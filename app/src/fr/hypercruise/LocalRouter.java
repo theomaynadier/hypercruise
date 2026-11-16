@@ -67,7 +67,7 @@ public final class LocalRouter {
   String[] regions=text.split(";");if(regions.length>4)throw new IllegalArgumentException("Trop de corridors exclus");rc.nogopoints=new ArrayList<>();
   for(String region:regions){String[] a=region.split(",");if(a.length!=3)throw new IllegalArgumentException("Corridor invalide");double lon=Double.parseDouble(a[0]),lat=Double.parseDouble(a[1]),radius=Double.parseDouble(a[2]);
    if(!Double.isFinite(lon)||!Double.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>90||!Double.isFinite(radius)||radius<=0||radius>2000)throw new IllegalArgumentException("Corridor invalide");
-   OsmNodeNamed n=new OsmNodeNamed();n.ilon=(int)Math.round((lon+180)*1e6);n.ilat=(int)Math.round((lat+90)*1e6);n.radius=radius;n.isNogo=true;n.name="variant"+rc.nogopoints.size();n.nogoWeight=Double.NaN;rc.nogopoints.add(n);
+   OsmNodeNamed n=new OsmNodeNamed();n.ilon=(int)Math.round((lon+180)*1e6);n.ilat=(int)Math.round((lat+90)*1e6);n.radius=radius;n.isNogo=true;n.name="nogo"+(int)Math.round(radius);n.nogoWeight=Double.NaN;rc.nogopoints.add(n);
   }RoutingContext.prepareNogoPoints(rc.nogopoints);
  }
 }

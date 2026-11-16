@@ -12,7 +12,7 @@ for(const name of files){
  const b=fs.readFileSync(target);
  try{new vm.Script(b.toString(),{filename:name})}catch(e){console.error('INVALID:',name,e.message);failed=true}
  if(a.equals(b)){console.error('UNCHANGED:',name);failed=true}
- if(b.length>=a.length){console.error('NOT SMALLER:',name,`${a.length} -> ${b.length}`);failed=true}
+ if(b.length>a.length*4){console.error('PROTECTED ASSET SIZE BUDGET EXCEEDED:',name,`${a.length} -> ${b.length}`);failed=true}
  report.push({file:name,originalBytes:a.length,transformedBytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')});
 }
 fs.mkdirSync(path.resolve(__dirname,'../build'),{recursive:true});

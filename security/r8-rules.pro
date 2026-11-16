@@ -1,10 +1,11 @@
-# Keep Android entry point and JavaScript bridge names.
--keep class fr.hypercruise.MainActivity { public <init>(); }
--keep class fr.hypercruise.MainActivity$Bridge { *; }
--keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
--keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
-# BRouter uses class-name reflection for some routing internals.
--keepnames class btools.router.**
-# Do not remove JNI methods if native code is introduced later.
--keepclasseswithmembernames class * { native <methods>; }
--dontwarn android.**
+# Android framework entry point; other members may be optimized and renamed.
+-keep,allowoptimization class fr.hypercruise.MainActivity { public <init>(); }
+# WebView invokes annotated public methods by name.
+-keepclassmembers,allowoptimization class fr.hypercruise.MainActivity$Bridge {
+    @android.webkit.JavascriptInterface public <methods>;
+}
+-keepattributes RuntimeVisibleAnnotations,AnnotationDefault
+# BRF profiles instantiate KinematicModel by name. Retain package access.
+-keeppackagenames btools.router
+-keep,allowoptimization class btools.router.KinematicModel { <init>(); }
+# Missing references must fail the build; no blanket dontwarn.

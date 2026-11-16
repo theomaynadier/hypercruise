@@ -1,0 +1,1 @@
+package fr.hypercruise;final class BuildIntegrity {static java.io.InputStream checkedAsset(android.content.Context c,String p){return new java.io.ByteArrayInputStream("{}".getBytes());}}

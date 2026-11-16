@@ -1,0 +1,303 @@
+{
+  "access_audiences": [],
+  "access_type": "open",
+  "access_type_reason": null,
+  "access_type_reason_category": null,
+  "acronym": null,
+  "archived": null,
+  "authorization_request_url": null,
+  "badges": [],
+  "contact_points": [],
+  "created_at": "2024-10-18T12:44:35.433000+00:00",
+  "deleted": null,
+  "description": "Ce jeu de données fournit des informations détaillées sur environ 3 400 radars automatiques fixes répartis sur le territoire français. Ces radars sont utilisés pour contrôler la vitesse des véhicules ainsi que le respect de certaines règles, comme le franchissement de zones spécifiques (feux rouges, passages à niveau, etc.).\nLes informations publiées pour chaque radar incluent :\n•\tIdentifiant unique : un code spécifique permettant d'identifier chaque radar individuellement.\n•\tEmplacement précis : les coordonnées GPS exactes (latitude et longitude) du radar.\n•\tDate de mise en service : la date à laquelle le radar a été activé et a commencé à fonctionner.\n•\tType de radar : la catégorie du radar, qui spécifie sa fonction et son mode de fonctionnement.\n•\tVMA : vitesse maximale autorisée.\nLes types de radars disponibles dans le jeu de données sont les suivants :\n•\tETF : radar vitesse fixe classique, conçu pour contrôler les excès de vitesse sur une portion de route précise.\n•\tETD : radar vitesse fixe discriminant, capable de différencier les types de véhicules (poids lourds, voitures) et d’appliquer des seuils de vitesse différents selon la catégorie.\n•\tETT : radar vitesse fixe de nouvelle génération, doté de fonctionnalités plus avancées de détection des infractions pour contrôler les excès de vitesse ou franchissement.\n•\tETU : radar vitesse fixe de nouvelle génération en milieu urbain pour contrôler les excès de vitesse ou franchissement.\n•\tETVM : radar vitesse moyenne, qui calcule la vitesse moyenne d’un véhicule sur une certaine distance entre deux points.\n•\tETFR : radar de franchissement de feu rouge, qui surveille le respect des feux tricolores.\n•\tETPN : radar de passage à niveau, utilisé pour vérifier le respect des consignes de sécurité aux passages à niveau.\n",
+  "description_short": null,
+  "doi": null,
+  "extras": {},
+  "featured": true,
+  "frequency": "annual",
+  "frequency_date": "2025-10-18T21:42:18+00:00",
+  "geopf": null,
+  "harvest": null,
+  "id": "6712583387af110196942793",
+  "internal": {
+    "created_at_internal": "2024-10-18T12:44:35.433000+00:00",
+    "last_modified_internal": "2025-12-30T13:51:11.727000+00:00"
+  },
+  "last_modified": "2025-12-30T13:51:11.727000+00:00",
+  "last_update": "2025-12-30T13:51:11.725000+00:00",
+  "license": "lov2",
+  "metrics": {
+    "dataservices": 1,
+    "discussions": 2,
+    "discussions_open": 2,
+    "followers": 6,
+    "followers_by_months": {
+      "2025-02": 0,
+      "2025-03": 0,
+      "2025-04": 0,
+      "2025-05": 0,
+      "2025-06": 0,
+      "2025-07": 0,
+      "2025-08": 0,
+      "2025-09": 0,
+      "2025-10": 0,
+      "2025-11": 0,
+      "2025-12": 0,
+      "2026-01": 0,
+      "2026-02": 0
+    },
+    "resources_downloads": 54615,
+    "reuses": 5,
+    "reuses_by_months": {
+      "2025-08": 0,
+      "2025-09": 0,
+      "2025-10": 0,
+      "2025-11": 0,
+      "2025-12": 0,
+      "2026-01": 0,
+      "2026-02": 0,
+      "2026-03": 0,
+      "2026-04": 0,
+      "2026-05": 0,
+      "2026-06": 1,
+      "2026-07": 0,
+      "2026-08": 1
+    },
+    "views": 33452
+  },
+  "organization": {
+    "acronym": "MI",
+    "badges": [
+      {
+        "kind": "public-service"
+      },
+      {
+        "kind": "certified"
+      }
+    ],
+    "class": "Organization",
+    "id": "534fff91a3a7292c64a77f53",
+    "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/e1/27853c13394328b06c071c7953856a.jpg",
+    "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/e1/27853c13394328b06c071c7953856a-100.jpg",
+    "name": "Ministère de l'intérieur",
+    "page": "https://www.data.gouv.fr/organizations/ministere-de-linterieur",
+    "permissions": {
+      "delete": false,
+      "edit": false,
+      "harvest": false,
+      "members": false,
+      "private": false
+    },
+    "slug": "ministere-de-linterieur",
+    "uri": "https://www.data.gouv.fr/api/1/organizations/ministere-de-linterieur/"
+  },
+  "owner": null,
+  "page": "https://www.data.gouv.fr/datasets/liste-des-radars-fixes-en-france",
+  "permissions": {
+    "delete": false,
+    "edit": false,
+    "edit_resources": false
+  },
+  "private": false,
+  "quality": {
+    "all_resources_available": true,
+    "dataset_description_quality": true,
+    "has_open_format": true,
+    "has_resources": true,
+    "license": true,
+    "resources_documentation": true,
+    "score": 1.0,
+    "spatial": true,
+    "temporal_coverage": true,
+    "update_frequency": true,
+    "update_fulfilled_in_time": true
+  },
+  "resources": [
+    {
+      "checksum": null,
+      "created_at": "2025-12-30T13:42:05.146000+00:00",
+      "description": "fichier csv (séparateur ;)\n",
+      "extras": {
+        "analysis:check_id": 54373691,
+        "analysis:checksum": "fbbeae02a7d31b69f746cda9fccb6a4e38d89ba6",
+        "analysis:content-length": 169819,
+        "analysis:last-modified-at": "2026-07-02T17:09:40+00:00",
+        "analysis:last-modified-detection": "last-modified-header",
+        "analysis:mime-type": "text/plain",
+        "analysis:parsing:finished_at": "2026-10-02T18:41:35.193608+00:00",
+        "analysis:parsing:parquet_size": 61273,
+        "analysis:parsing:parquet_url": "https://hydra.s3.rbx.io.cloud.ovh.net/parquet/17f7cfd9-a5fe-4b6a-9f5d-3625feaa396e.parquet",
+        "analysis:parsing:parsing_table": "35ee80e9d03aaf3b31e8bb4c777ac8fa",
+        "analysis:parsing:started_at": "2026-10-02T18:41:34.894632+00:00",
+        "check:available": true,
+        "check:cors:allow-credentials": "true",
+        "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+        "check:cors:allow-methods": "GET, OPTIONS",
+        "check:cors:allow-origin": "*",
+        "check:cors:max-age": "1728000",
+        "check:cors:status": 204,
+        "check:date": "2026-10-02T18:05:11.877970+00:00",
+        "check:headers:content-type": "text/csv",
+        "check:id": 54373691,
+        "check:status": 200,
+        "check:timeout": false
+      },
+      "filesize": 169819,
+      "filetype": "file",
+      "format": "csv",
+      "geopf": null,
+      "harvest": null,
+      "id": "17f7cfd9-a5fe-4b6a-9f5d-3625feaa396e",
+      "internal": {
+        "created_at_internal": "2025-12-30T13:42:05.146000+00:00",
+        "last_modified_internal": "2025-12-30T13:42:47.222000+00:00"
+      },
+      "last_modified": "2025-12-30T13:42:47.222000+00:00",
+      "latest": "https://www.data.gouv.fr/api/1/datasets/r/17f7cfd9-a5fe-4b6a-9f5d-3625feaa396e",
+      "metrics": {
+        "views": 36323
+      },
+      "mime": "text/csv",
+      "preview_url": "https://explore.data.gouv.fr/fr/resources/17f7cfd9-a5fe-4b6a-9f5d-3625feaa396e",
+      "schema": null,
+      "title": "jeu-de-donnees-liste-des-radars-fixes-en-france-12-2025.csv",
+      "type": "main",
+      "url": "https://static.data.gouv.fr/resources/liste-des-radars-fixes-en-france/20251230-134204/jeu-de-donnees-liste-des-radars-fixes-en-france-12-2025.csv"
+    },
+    {
+      "checksum": {
+        "type": "sha1",
+        "value": "ae6260e5de29a79b53460a144bde0cf8d1478561"
+      },
+      "created_at": "2024-10-18T12:50:29.820000+00:00",
+      "description": null,
+      "extras": {
+        "analysis:check_id": 55584665,
+        "analysis:checksum": "c52f1b27e79ae86040130ccb0ed4f3c214eedaaf",
+        "analysis:content-length": 461245,
+        "analysis:last-modified-at": "2026-10-16T12:26:25+00:00",
+        "analysis:last-modified-detection": "last-modified-header",
+        "analysis:mime-type": "application/pdf",
+        "check:available": true,
+        "check:cors:allow-credentials": "true",
+        "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+        "check:cors:allow-methods": "GET, OPTIONS",
+        "check:cors:allow-origin": "*",
+        "check:cors:max-age": "1728000",
+        "check:cors:status": 204,
+        "check:date": "2026-02-07T02:04:49.186945+00:00",
+        "check:headers:content-length": 461245,
+        "check:headers:content-type": "application/pdf",
+        "check:id": 41014864,
+        "check:status": 200,
+        "check:timeout": false
+      },
+      "filesize": 461245,
+      "filetype": "file",
+      "format": "pdf",
+      "geopf": null,
+      "harvest": null,
+      "id": "d0535dcb-b6f4-456c-bf0e-caa79ae69f0d",
+      "internal": {
+        "created_at_internal": "2024-10-18T12:50:29.820000+00:00",
+        "last_modified_internal": "2025-12-30T13:51:11.725000+00:00"
+      },
+      "last_modified": "2025-12-30T13:51:11.725000+00:00",
+      "latest": "https://www.data.gouv.fr/api/1/datasets/r/d0535dcb-b6f4-456c-bf0e-caa79ae69f0d",
+      "metrics": {
+        "views": 3106
+      },
+      "mime": "application/pdf",
+      "preview_url": null,
+      "schema": null,
+      "title": "jeu-de-donnees-liste-des-radars-fixes-en-france-v2.pdf",
+      "type": "documentation",
+      "url": "https://static.data.gouv.fr/resources/liste-des-radars-fixes-en-france/20251230-135111/jeu-de-donnees-liste-des-radars-fixes-en-france-v2.pdf"
+    },
+    {
+      "checksum": {
+        "type": "sha1",
+        "value": "51f468fcaff4e6d85ff2401c592df92d437dd889"
+      },
+      "created_at": "2024-10-18T12:45:08.962000+00:00",
+      "description": "fichier csv (séparateur ;)",
+      "extras": {
+        "analysis:check_id": 55203451,
+        "analysis:checksum": "51f468fcaff4e6d85ff2401c592df92d437dd889",
+        "analysis:content-length": 141024,
+        "analysis:last-modified-at": "2026-07-02T17:09:39+00:00",
+        "analysis:last-modified-detection": "last-modified-header",
+        "analysis:mime-type": "text/plain",
+        "analysis:parsing:finished_at": "2026-10-16T10:01:24.933384+00:00",
+        "analysis:parsing:geojson_size": 722036,
+        "analysis:parsing:geojson_url": "https://hydra.s3.rbx.io.cloud.ovh.net/geojson/402aa4fe-86a9-4dcd-af88-23753e290a58.geojson",
+        "analysis:parsing:parquet_size": 79765,
+        "analysis:parsing:parquet_url": "https://hydra.s3.rbx.io.cloud.ovh.net/parquet/402aa4fe-86a9-4dcd-af88-23753e290a58.parquet",
+        "analysis:parsing:parsing_table": "6b632f00512c02d0d6de0cde4ed9f1dc",
+        "analysis:parsing:pmtiles_size": 102902,
+        "analysis:parsing:pmtiles_url": "https://hydra.s3.rbx.io.cloud.ovh.net/pmtiles/402aa4fe-86a9-4dcd-af88-23753e290a58.pmtiles",
+        "analysis:parsing:started_at": "2026-10-16T10:01:24.426757+00:00",
+        "check:available": true,
+        "check:cors:allow-credentials": "true",
+        "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+        "check:cors:allow-methods": "GET, OPTIONS",
+        "check:cors:allow-origin": "*",
+        "check:cors:max-age": "1728000",
+        "check:cors:status": 204,
+        "check:date": "2026-10-16T08:43:37.160882+00:00",
+        "check:headers:content-type": "text/csv",
+        "check:id": 55203451,
+        "check:status": 200,
+        "check:timeout": false
+      },
+      "filesize": 141024,
+      "filetype": "file",
+      "format": "csv",
+      "geopf": null,
+      "harvest": null,
+      "id": "402aa4fe-86a9-4dcd-af88-23753e290a58",
+      "internal": {
+        "created_at_internal": "2024-10-18T12:45:08.962000+00:00",
+        "last_modified_internal": "2024-10-18T12:45:52.667000+00:00"
+      },
+      "last_modified": "2024-10-18T12:45:52.667000+00:00",
+      "latest": "https://www.data.gouv.fr/api/1/datasets/r/402aa4fe-86a9-4dcd-af88-23753e290a58",
+      "metrics": {
+        "views": 9408
+      },
+      "mime": "text/csv",
+      "preview_url": "https://explore.data.gouv.fr/fr/resources/402aa4fe-86a9-4dcd-af88-23753e290a58",
+      "schema": {
+        "name": null,
+        "url": null,
+        "version": null
+      },
+      "title": "jeu-de-donnees-liste-des-radars-fixes-en-france-2024-.csv",
+      "type": "main",
+      "url": "https://static.data.gouv.fr/resources/liste-des-radars-fixes-en-france/20241018-124508/jeu-de-donnees-liste-des-radars-fixes-en-france-2024-.csv"
+    }
+  ],
+  "schema": null,
+  "slug": "liste-des-radars-fixes-en-france",
+  "spatial": {
+    "geom": null,
+    "granularity": "other",
+    "zones": [
+      "country-subset:fr:metro"
+    ]
+  },
+  "tags": [
+    "carte-radars-fixes",
+    "emplacement-radars-fixes",
+    "radars",
+    "radars-automatiques",
+    "radars-fixes"
+  ],
+  "temporal_coverage": {
+    "end": "2024-05-31",
+    "start": "2024-01-01"
+  },
+  "title": "Liste des radars fixes en France",
+  "uri": "https://www.data.gouv.fr/api/1/datasets/liste-des-radars-fixes-en-france/"
+}

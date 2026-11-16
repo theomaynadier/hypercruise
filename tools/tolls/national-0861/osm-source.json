@@ -1,0 +1,1 @@
+{"url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "query": "[out:json][timeout:50];(node[barrier=toll_booth](41,-5.5,51.3,9.8);node[highway=toll_gantry](41,-5.5,51.3,9.8););out body;", "sha256": "8f1e2dce3a949299cba24c31b9562946ba43456dbb26253cdc12533391ef632d", "count": 2818, "checkedAt": "2026-10-23"}

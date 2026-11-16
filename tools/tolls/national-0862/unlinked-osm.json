@@ -1,0 +1,2634 @@
+{
+  "Auxerre Nord | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      47.8516043,
+      3.548605
+    ],
+    "id": 126217
+  },
+  "Senlis | SANEF | A 1 | ": {
+    "count": 1,
+    "point": [
+      49.2159976,
+      2.6274927
+    ],
+    "id": 144772
+  },
+  "Novara Est |  |  | ": {
+    "count": 2,
+    "point": [
+      45.4668647,
+      8.6726929
+    ],
+    "id": 172064
+  },
+  "Durango | Interbiak |  | ": {
+    "count": 16,
+    "point": [
+      43.1796896,
+      -2.6427901
+    ],
+    "id": 448261
+  },
+  "(sans nom) |  |  | ": {
+    "count": 712,
+    "point": [
+      43.073858,
+      -2.4639812
+    ],
+    "id": 506110
+  },
+  "Valence Nord | ASF | A 7 | ": {
+    "count": 1,
+    "point": [
+      44.9701868,
+      4.8876871
+    ],
+    "id": 656078
+  },
+  "Marcilla |  |  | ": {
+    "count": 2,
+    "point": [
+      42.3312054,
+      -1.7264146
+    ],
+    "id": 938123
+  },
+  "Sarasa |  |  | ": {
+    "count": 2,
+    "point": [
+      42.8676263,
+      -1.7487244
+    ],
+    "id": 938352
+  },
+  "Eibar-Soraluze |  |  | ": {
+    "count": 1,
+    "point": [
+      43.1905577,
+      -2.4494774
+    ],
+    "id": 6929503
+  },
+  "Saint-Jean-de-Védas | ASF | A 709 | ": {
+    "count": 1,
+    "point": [
+      43.5620435,
+      3.8298839
+    ],
+    "id": 8980695
+  },
+  "Aubagne | ESCOTA | A 52 | ": {
+    "count": 1,
+    "point": [
+      43.3241019,
+      5.5985467
+    ],
+    "id": 12155715
+  },
+  "Mâcon Sud | APRR | A 406 | ": {
+    "count": 1,
+    "point": [
+      46.2830852,
+      4.7929684
+    ],
+    "id": 13380044
+  },
+  "Terrazzano | Milano Serravalle - Milano Tangenziali S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.5410904,
+      9.0582251
+    ],
+    "id": 14461633
+  },
+  "Carcassonne Est | ASF | A 61 | ": {
+    "count": 1,
+    "point": [
+      43.2020504,
+      2.4182099
+    ],
+    "id": 14790565
+  },
+  "Sainte-Marie-de-Cuines | AREA | A 43 | ": {
+    "count": 1,
+    "point": [
+      45.3460503,
+      6.3056
+    ],
+    "id": 21032868
+  },
+  "Agrate Brianza | Milano Serravalle - Milano Tangenziali S.p.A. |  | ": {
+    "count": 4,
+    "point": [
+      45.5612276,
+      9.3336036
+    ],
+    "id": 21493764
+  },
+  "Milano Nord |  |  | ": {
+    "count": 4,
+    "point": [
+      45.5482508,
+      9.059654
+    ],
+    "id": 21493864
+  },
+  "Sainte Menehould | SANEF | A 4 | ": {
+    "count": 1,
+    "point": [
+      49.0764042,
+      4.8836695
+    ],
+    "id": 21528882
+  },
+  "Antibes | ESCOTA | A 8 | ": {
+    "count": 1,
+    "point": [
+      43.6027569,
+      7.0812408
+    ],
+    "id": 26024647
+  },
+  "Gerzat Ville | APRR | A 71 | ": {
+    "count": 2,
+    "point": [
+      45.8422376,
+      3.1596224
+    ],
+    "id": 26189019
+  },
+  "Laan 9 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2862969,
+      4.2894327
+    ],
+    "id": 26745788
+  },
+  "(sans nom) |  |  | toll_gantry": {
+    "count": 104,
+    "point": [
+      51.2358662,
+      4.3007444
+    ],
+    "id": 26748849
+  },
+  "Milano Ghisolfa (A4) | SATAP S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.5125326,
+      9.0610979
+    ],
+    "id": 29924823
+  },
+  "Casale Monferrato Nord |  |  | ": {
+    "count": 1,
+    "point": [
+      45.1640952,
+      8.4849874
+    ],
+    "id": 29927419
+  },
+  "Barriera di Gallarate |  |  | ": {
+    "count": 2,
+    "point": [
+      45.6844665,
+      8.8037921
+    ],
+    "id": 31284167
+  },
+  "Gallarate Ovest |  |  | ": {
+    "count": 2,
+    "point": [
+      45.6884568,
+      8.7764546
+    ],
+    "id": 31284385
+  },
+  "Bergamo | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.6741455,
+      9.6689995
+    ],
+    "id": 31330995
+  },
+  "Peaje de Alagon | Abertis |  | ": {
+    "count": 2,
+    "point": [
+      41.777228,
+      -1.124528
+    ],
+    "id": 35292790
+  },
+  "Val-de-Loing-Souppes | APRR | A 77 | ": {
+    "count": 1,
+    "point": [
+      48.1763206,
+      2.767298
+    ],
+    "id": 35665220
+  },
+  "Aiguebelette | AREA | A 43 | ": {
+    "count": 2,
+    "point": [
+      45.5768526,
+      5.7991392
+    ],
+    "id": 36675385
+  },
+  "Genova Ovest | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 3,
+    "point": [
+      44.4178582,
+      8.9026589
+    ],
+    "id": 38458899
+  },
+  "Aplledore Gate |  |  | ": {
+    "count": 1,
+    "point": [
+      51.0521601,
+      -4.2090969
+    ],
+    "id": 38859348
+  },
+  "Genova Est |  |  | ": {
+    "count": 3,
+    "point": [
+      44.4312766,
+      8.9459038
+    ],
+    "id": 38903907
+  },
+  "Pimply Gate |  |  | ": {
+    "count": 1,
+    "point": [
+      51.0469808,
+      -4.220753
+    ],
+    "id": 40884534
+  },
+  "Agoncillo |  |  | ": {
+    "count": 1,
+    "point": [
+      42.4364311,
+      -2.2892955
+    ],
+    "id": 46953393
+  },
+  "Bolzaneto |  |  | ": {
+    "count": 2,
+    "point": [
+      44.466166,
+      8.9064103
+    ],
+    "id": 57600155
+  },
+  "Chignin Les Marches | AREA | A 41 | ": {
+    "count": 1,
+    "point": [
+      45.508985,
+      6.0062316
+    ],
+    "id": 60314536
+  },
+  "Alessandria Ovest |  |  | ": {
+    "count": 1,
+    "point": [
+      44.9367393,
+      8.5831702
+    ],
+    "id": 81182232
+  },
+  "Barriera Villanova |  |  | ": {
+    "count": 4,
+    "point": [
+      44.9531593,
+      7.9232228
+    ],
+    "id": 82549861
+  },
+  "Imárcoain |  |  | ": {
+    "count": 2,
+    "point": [
+      42.7101335,
+      -1.6281318
+    ],
+    "id": 93036740
+  },
+  "Rapallo |  |  | ": {
+    "count": 7,
+    "point": [
+      44.356626,
+      9.2095884
+    ],
+    "id": 110004249
+  },
+  "Torino Sud | Autostrada dei Fiori S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      44.8541361,
+      7.7482091
+    ],
+    "id": 117966781
+  },
+  "Varazze |  |  | ": {
+    "count": 2,
+    "point": [
+      44.3677382,
+      8.6051837
+    ],
+    "id": 118351183
+  },
+  "Agrate |  |  | ": {
+    "count": 5,
+    "point": [
+      45.5706178,
+      9.3617935
+    ],
+    "id": 120223534
+  },
+  "Milano Ghisolfa (A4) |  |  | ": {
+    "count": 4,
+    "point": [
+      45.5127115,
+      9.0610568
+    ],
+    "id": 120338439
+  },
+  "Barriera Rondissone | SATAP S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.2389242,
+      7.9641513
+    ],
+    "id": 130010438
+  },
+  "Barriera Salbertrand |  |  | ": {
+    "count": 2,
+    "point": [
+      45.0583478,
+      6.8661152
+    ],
+    "id": 139019460
+  },
+  "Joigny | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      47.9397014,
+      3.2440644
+    ],
+    "id": 140090191
+  },
+  "Ramal Sant Vicenç-C55 | AUTEMA |  | ": {
+    "count": 9,
+    "point": [
+      41.6494918,
+      1.8606216
+    ],
+    "id": 141831078
+  },
+  "Peatge Túnel del Cadí |  |  | ": {
+    "count": 1,
+    "point": [
+      42.3401734,
+      1.8391593
+    ],
+    "id": 146302625
+  },
+  "(sans nom) |  | D 735 | ": {
+    "count": 1,
+    "point": [
+      46.1758574,
+      -1.2189203
+    ],
+    "id": 149534898
+  },
+  "Sainte-Marie-aux-Chênes | SANEF | A 4 | ": {
+    "count": 1,
+    "point": [
+      49.1933335,
+      5.9890228
+    ],
+    "id": 150591312
+  },
+  "Broni - Stradella |  |  | ": {
+    "count": 1,
+    "point": [
+      45.0778101,
+      9.2764247
+    ],
+    "id": 150643544
+  },
+  "Sant Vicenç | AUTEMA |  | ": {
+    "count": 10,
+    "point": [
+      41.6518869,
+      1.864582
+    ],
+    "id": 150686870
+  },
+  "Ventimiglia - Confine di stato |  |  | ": {
+    "count": 2,
+    "point": [
+      43.8003161,
+      7.5935092
+    ],
+    "id": 151021616
+  },
+  "Chiavari |  |  | ": {
+    "count": 2,
+    "point": [
+      44.3239491,
+      9.3193991
+    ],
+    "id": 196417107
+  },
+  "Serravalle |  |  | ": {
+    "count": 2,
+    "point": [
+      44.72936,
+      8.852346
+    ],
+    "id": 197065714
+  },
+  "Milano Est |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5558122,
+      9.2686148
+    ],
+    "id": 198255736
+  },
+  "Pavia Nord | Milano Serravalle - Milano Tangenziali S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.2478187,
+      9.0484241
+    ],
+    "id": 207127934
+  },
+  "Tournus | APRR | A 6 | ": {
+    "count": 2,
+    "point": [
+      46.579117,
+      4.9012462
+    ],
+    "id": 211475830
+  },
+  "Bléré | COFIROUTE | A 85 | ": {
+    "count": 1,
+    "point": [
+      47.2865437,
+      0.9844789
+    ],
+    "id": 228863617
+  },
+  "Replonges | APRR | A 40 | ": {
+    "count": 1,
+    "point": [
+      46.3007635,
+      4.8958474
+    ],
+    "id": 228876004
+  },
+  "Albenga |  |  | ": {
+    "count": 2,
+    "point": [
+      44.0621485,
+      8.1778911
+    ],
+    "id": 234722640
+  },
+  "Arma di Taggia |  |  | ": {
+    "count": 1,
+    "point": [
+      43.8514198,
+      7.8398554
+    ],
+    "id": 234772121
+  },
+  "Porte de Chevilly-Larue |  |  | ": {
+    "count": 1,
+    "point": [
+      48.7632862,
+      2.3458629
+    ],
+    "id": 241536033
+  },
+  "Beaune Sud | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      47.0025373,
+      4.8549243
+    ],
+    "id": 245806764
+  },
+  "Sénas | ASF | A 7 | ": {
+    "count": 1,
+    "point": [
+      43.7421517,
+      5.0899126
+    ],
+    "id": 246011442
+  },
+  "Arluno | ASTM |  | ": {
+    "count": 2,
+    "point": [
+      45.501131,
+      8.9239922
+    ],
+    "id": 247353626
+  },
+  "Le Tourneau | APRR | A 77 | ": {
+    "count": 1,
+    "point": [
+      47.9929506,
+      2.6774775
+    ],
+    "id": 247393204
+  },
+  "San Bartolomeo al Mare |  |  | ": {
+    "count": 1,
+    "point": [
+      43.9299302,
+      8.0975277
+    ],
+    "id": 248761157
+  },
+  "Andora |  |  | ": {
+    "count": 1,
+    "point": [
+      43.9689794,
+      8.1424739
+    ],
+    "id": 249152080
+  },
+  "Torino Nord |  |  | ": {
+    "count": 3,
+    "point": [
+      45.1456451,
+      7.7352804
+    ],
+    "id": 253010521
+  },
+  "Dalmine |  |  | ": {
+    "count": 3,
+    "point": [
+      45.6459922,
+      9.6226099
+    ],
+    "id": 253827717
+  },
+  "Saintes | ASF | A 10 | ": {
+    "count": 1,
+    "point": [
+      45.7522442,
+      -0.6639992
+    ],
+    "id": 253948577
+  },
+  "Kasse Scheffel |  |  | ": {
+    "count": 1,
+    "point": [
+      48.1266791,
+      8.2269663
+    ],
+    "id": 254083860
+  },
+  "Kasse Bergsee |  |  | ": {
+    "count": 1,
+    "point": [
+      48.1277985,
+      8.2273584
+    ],
+    "id": 254083888
+  },
+  "Peatge de les Fonts | AUTEMA |  | ": {
+    "count": 2,
+    "point": [
+      41.5177633,
+      2.0300347
+    ],
+    "id": 255558497
+  },
+  "Peatge Túnels de Vallvidrera |  |  | ": {
+    "count": 4,
+    "point": [
+      41.4372418,
+      2.0754407
+    ],
+    "id": 255620252
+  },
+  "Villefranche Nord | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      46.0222993,
+      4.7220834
+    ],
+    "id": 256748954
+  },
+  "Como Grandate |  |  | ": {
+    "count": 2,
+    "point": [
+      45.7739641,
+      9.0489744
+    ],
+    "id": 257797605
+  },
+  "Opel-Zoo Haupteingang |  |  | ": {
+    "count": 1,
+    "point": [
+      50.1839347,
+      8.484334
+    ],
+    "id": 257964362
+  },
+  "Courtenay | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      48.0598043,
+      3.095379
+    ],
+    "id": 260171882
+  },
+  "Ceva |  |  | ": {
+    "count": 2,
+    "point": [
+      44.3739058,
+      8.0392242
+    ],
+    "id": 262323581
+  },
+  "Rho |  |  | ": {
+    "count": 3,
+    "point": [
+      45.5077573,
+      9.0295213
+    ],
+    "id": 262436490
+  },
+  "Sesto Calende - Vergiate | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.7204732,
+      8.6707472
+    ],
+    "id": 264384742
+  },
+  "Albert | SANEF | A 1 | ": {
+    "count": 1,
+    "point": [
+      49.9656829,
+      2.863184
+    ],
+    "id": 264993278
+  },
+  "Marcallo - Mesero |  |  | ": {
+    "count": 2,
+    "point": [
+      45.4878397,
+      8.8556853
+    ],
+    "id": 268445209
+  },
+  "Casteletto Ticino | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 1,
+    "point": [
+      45.7070595,
+      8.6032042
+    ],
+    "id": 268447381
+  },
+  "Piacenza Ovest |  |  | ": {
+    "count": 2,
+    "point": [
+      45.0592651,
+      9.6588203
+    ],
+    "id": 269302882
+  },
+  "Sées | ALICORNE | A 88 | ": {
+    "count": 1,
+    "point": [
+      48.6360342,
+      0.1844053
+    ],
+    "id": 270111794
+  },
+  "Genova Nervi |  |  | ": {
+    "count": 3,
+    "point": [
+      44.3974206,
+      9.0143865
+    ],
+    "id": 270883779
+  },
+  "Milano Ovest | Milano Serravalle - Milano Tangenziali S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.3890643,
+      9.1390996
+    ],
+    "id": 275032166
+  },
+  "Trezzo sull'Adda |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5989697,
+      9.5046982
+    ],
+    "id": 275185241
+  },
+  "Zarautz |  |  | ": {
+    "count": 4,
+    "point": [
+      43.2791928,
+      -2.1591833
+    ],
+    "id": 275714819
+  },
+  "Alessandria Sud |  |  | ": {
+    "count": 1,
+    "point": [
+      44.8736695,
+      8.5777047
+    ],
+    "id": 276930210
+  },
+  "La Rochelle-Niort Sud | ASF | A 10 | ": {
+    "count": 1,
+    "point": [
+      46.2440011,
+      -0.460614
+    ],
+    "id": 277398779
+  },
+  "Orange nord | ASF | A 7 | ": {
+    "count": 1,
+    "point": [
+      44.1642263,
+      4.7645828
+    ],
+    "id": 277451985
+  },
+  "Finale Ligure |  |  | ": {
+    "count": 2,
+    "point": [
+      44.1838325,
+      8.3052331
+    ],
+    "id": 279198038
+  },
+  "Carrù |  |  | ": {
+    "count": 2,
+    "point": [
+      44.4663432,
+      7.8340528
+    ],
+    "id": 280495898
+  },
+  "Borghetto Santo Spirito |  |  | ": {
+    "count": 2,
+    "point": [
+      44.1218056,
+      8.2296489
+    ],
+    "id": 282018854
+  },
+  "Cavenago - Cambiago |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5772917,
+      9.4158748
+    ],
+    "id": 283308630
+  },
+  "Bierre-lès-Semur | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      47.4366313,
+      4.3094489
+    ],
+    "id": 289537367
+  },
+  "Chalon Sud | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      46.7534376,
+      4.8330649
+    ],
+    "id": 289537479
+  },
+  "Aumale | SANEF | A 29 | ": {
+    "count": 2,
+    "point": [
+      49.7590362,
+      1.6985951
+    ],
+    "id": 289611179
+  },
+  "Sestri Levante |  |  | ": {
+    "count": 1,
+    "point": [
+      44.2728782,
+      9.4195757
+    ],
+    "id": 290408387
+  },
+  "Piacenza Sud | ASPI |  | ": {
+    "count": 2,
+    "point": [
+      45.0445989,
+      9.7502098
+    ],
+    "id": 291008875
+  },
+  "La Croix Chalon | APRR | A 404 | ": {
+    "count": 1,
+    "point": [
+      46.177728,
+      5.5589096
+    ],
+    "id": 291568677
+  },
+  "Isola del Cantone | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      44.6418861,
+      8.956833
+    ],
+    "id": 292696361
+  },
+  "Felizzano - Quattordio |  |  | ": {
+    "count": 2,
+    "point": [
+      44.9076601,
+      8.4085401
+    ],
+    "id": 292711235
+  },
+  "Albiano | A.T.I.V.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.4231893,
+      7.9480067
+    ],
+    "id": 295446599
+  },
+  "Torino Nord | Ivrea Torino Piacenza S.p.A. |  | ": {
+    "count": 3,
+    "point": [
+      45.1455286,
+      7.7354798
+    ],
+    "id": 299237727
+  },
+  "Nîmes Centre | ASF | A 54 | ": {
+    "count": 1,
+    "point": [
+      43.807571,
+      4.3744874
+    ],
+    "id": 300688079
+  },
+  "Beasain | Bidegi |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      43.0476932,
+      -2.2339649
+    ],
+    "id": 301664947
+  },
+  "Carmagnola |  |  | ": {
+    "count": 2,
+    "point": [
+      44.8526775,
+      7.7461114
+    ],
+    "id": 302051087
+  },
+  "Biandrate - Vicolungo |  |  | ": {
+    "count": 2,
+    "point": [
+      45.4678981,
+      8.468692
+    ],
+    "id": 303385555
+  },
+  "Leucate | ASF | A 9 | ": {
+    "count": 1,
+    "point": [
+      42.9389144,
+      2.9730266
+    ],
+    "id": 306479406
+  },
+  "Salon Nord | ASF | A 7 | ": {
+    "count": 1,
+    "point": [
+      43.6594307,
+      5.1025902
+    ],
+    "id": 308235934
+  },
+  "Casalpusterlengo |  |  | ": {
+    "count": 3,
+    "point": [
+      45.1758494,
+      9.5823159
+    ],
+    "id": 311473187
+  },
+  "Laan 1 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2861201,
+      4.2900147
+    ],
+    "id": 319145079
+  },
+  "Alessandria Est |  |  | ": {
+    "count": 1,
+    "point": [
+      44.9215738,
+      8.7010277
+    ],
+    "id": 327388408
+  },
+  "Saint-Denis-lès-Sens | APRR | A 19 | ": {
+    "count": 1,
+    "point": [
+      48.2370235,
+      3.2623845
+    ],
+    "id": 332248643
+  },
+  "Sablé-La-Flèche | ASF | A 11 | ": {
+    "count": 2,
+    "point": [
+      47.7754682,
+      -0.2085546
+    ],
+    "id": 340097997
+  },
+  "Capriate |  |  | ": {
+    "count": 2,
+    "point": [
+      45.6114219,
+      9.5409643
+    ],
+    "id": 345417746
+  },
+  "Parking P2 | Aéroports de Paris |  | ": {
+    "count": 2,
+    "point": [
+      48.7298031,
+      2.3617693
+    ],
+    "id": 353766571
+  },
+  "Seriate |  |  | ": {
+    "count": 2,
+    "point": [
+      45.6533436,
+      9.7441678
+    ],
+    "id": 354154906
+  },
+  "Lago Maggiore | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.7403765,
+      8.5031504
+    ],
+    "id": 358467196
+  },
+  "Sigean | ASF | A 9 | ": {
+    "count": 1,
+    "point": [
+      43.0332324,
+      2.9561951
+    ],
+    "id": 360047970
+  },
+  "Spotorno |  |  | ": {
+    "count": 1,
+    "point": [
+      44.2293307,
+      8.3992461
+    ],
+    "id": 360899569
+  },
+  "Albisola |  |  | ": {
+    "count": 3,
+    "point": [
+      44.3360137,
+      8.5092127
+    ],
+    "id": 360903433
+  },
+  "Pont Saint Martin |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5964003,
+      7.7888763
+    ],
+    "id": 360915092
+  },
+  "Tortona |  |  | ": {
+    "count": 2,
+    "point": [
+      44.9093764,
+      8.8394331
+    ],
+    "id": 364987157
+  },
+  "Carisio | ASTM |  | ": {
+    "count": 2,
+    "point": [
+      45.4370587,
+      8.2245012
+    ],
+    "id": 375708392
+  },
+  "Gallarate | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.6665123,
+      8.7975743
+    ],
+    "id": 376018721
+  },
+  "Ivrea |  |  | ": {
+    "count": 2,
+    "point": [
+      45.4429147,
+      7.8460026
+    ],
+    "id": 387770601
+  },
+  "(sans nom) | Le Mans Parking |  | ": {
+    "count": 2,
+    "point": [
+      47.9948452,
+      0.1905526
+    ],
+    "id": 390961007
+  },
+  "Novara Ovest | SATAP S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.4752044,
+      8.5714679
+    ],
+    "id": 399277415
+  },
+  "Tarbes Ouest | ASF | A 64 | ": {
+    "count": 1,
+    "point": [
+      43.2206767,
+      0.0237502
+    ],
+    "id": 402871346
+  },
+  "Fino Mornasco |  |  | ": {
+    "count": 2,
+    "point": [
+      45.7477668,
+      9.040427
+    ],
+    "id": 416912548
+  },
+  "Barriera Torino Falchera |  |  | ": {
+    "count": 1,
+    "point": [
+      45.1344992,
+      7.7164334
+    ],
+    "id": 428790614
+  },
+  "Barriera Torino Falchera | Ivrea Torino Piacenza S.p.A. |  | ": {
+    "count": 1,
+    "point": [
+      45.1349053,
+      7.7159955
+    ],
+    "id": 428790629
+  },
+  "Binasco |  |  | ": {
+    "count": 3,
+    "point": [
+      45.3377008,
+      9.1015171
+    ],
+    "id": 432425497
+  },
+  "Altare | Autostade |  | ": {
+    "count": 1,
+    "point": [
+      44.3451613,
+      8.3229784
+    ],
+    "id": 434153424
+  },
+  "Sant'Albano |  |  | ": {
+    "count": 2,
+    "point": [
+      44.4798336,
+      7.691504
+    ],
+    "id": 434290163
+  },
+  "Voghera - A21 | SATAP |  | ": {
+    "count": 1,
+    "point": [
+      44.9986275,
+      8.9736681
+    ],
+    "id": 436558847
+  },
+  "La Brillanne | ESCOTA | A 51 | ": {
+    "count": 1,
+    "point": [
+      43.9239592,
+      5.893739
+    ],
+    "id": 439211886
+  },
+  "Barriera Avigliana |  |  | ": {
+    "count": 2,
+    "point": [
+      45.0944178,
+      7.3939064
+    ],
+    "id": 442927645
+  },
+  "Deiva Marina |  |  | ": {
+    "count": 2,
+    "point": [
+      44.2401193,
+      9.5478271
+    ],
+    "id": 444862316
+  },
+  "Vadò |  |  | ": {
+    "count": 2,
+    "point": [
+      44.9667567,
+      7.7262535
+    ],
+    "id": 446190293
+  },
+  "Niella Tanaro | Autostrada dei Fiori SpA |  | ": {
+    "count": 2,
+    "point": [
+      44.4035558,
+      7.9357983
+    ],
+    "id": 455568885
+  },
+  "Ovada |  |  | ": {
+    "count": 1,
+    "point": [
+      44.6283391,
+      8.6554537
+    ],
+    "id": 455892844
+  },
+  "Masone |  |  | ": {
+    "count": 1,
+    "point": [
+      44.5055782,
+      8.7042216
+    ],
+    "id": 455897351
+  },
+  "Savona |  |  | ": {
+    "count": 2,
+    "point": [
+      44.2869695,
+      8.4414737
+    ],
+    "id": 456357262
+  },
+  "Bolzaneto | Autostrade per l'Italia S.p.A. |  | ": {
+    "count": 1,
+    "point": [
+      44.4662033,
+      8.9062361
+    ],
+    "id": 456919505
+  },
+  "Fontainebleau | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      48.2888238,
+      2.6831519
+    ],
+    "id": 456955619
+  },
+  "Vignole - Arquata |  |  | ": {
+    "count": 2,
+    "point": [
+      44.7034355,
+      8.8882799
+    ],
+    "id": 457440795
+  },
+  "Escrennes | ARCOUR | A 19 | ": {
+    "count": 1,
+    "point": [
+      48.1164486,
+      2.1911178
+    ],
+    "id": 461625472
+  },
+  "Casteggio Casatisma | SATAP |  | ": {
+    "count": 2,
+    "point": [
+      45.0403688,
+      9.1332945
+    ],
+    "id": 461635690
+  },
+  "Péage de Bénesse-Maremne | ASF | A 63 | ": {
+    "count": 2,
+    "point": [
+      43.6239378,
+      -1.4003173
+    ],
+    "id": 465501472
+  },
+  "Bernay | ALIS | A 28 | ": {
+    "count": 1,
+    "point": [
+      49.1376606,
+      0.5780977
+    ],
+    "id": 469982848
+  },
+  "Crottet | APRR | A 406 | ": {
+    "count": 1,
+    "point": [
+      46.2866444,
+      4.8702018
+    ],
+    "id": 471322064
+  },
+  "Puget Ville | ESCOTA | A 57 | ": {
+    "count": 1,
+    "point": [
+      43.2577516,
+      6.122786
+    ],
+    "id": 482798707
+  },
+  "Monza |  |  | ": {
+    "count": 3,
+    "point": [
+      45.5573058,
+      9.2685428
+    ],
+    "id": 506766993
+  },
+  "Borgo d'Ale |  |  | ": {
+    "count": 2,
+    "point": [
+      45.3218339,
+      8.0715149
+    ],
+    "id": 510938893
+  },
+  "Castelsarrasin | ASF | A 62 | ": {
+    "count": 2,
+    "point": [
+      44.0557236,
+      1.0973955
+    ],
+    "id": 513660073
+  },
+  "(sans nom) | Bidegi |  | ": {
+    "count": 4,
+    "point": [
+      43.282084,
+      -2.1107527
+    ],
+    "id": 529263709
+  },
+  "Cherasco |  |  | ": {
+    "count": 2,
+    "point": [
+      44.6527241,
+      7.8698913
+    ],
+    "id": 563921616
+  },
+  "Volpiano |  |  | ": {
+    "count": 2,
+    "point": [
+      45.1961742,
+      7.7902881
+    ],
+    "id": 571387543
+  },
+  "San Giorgio |  |  | ": {
+    "count": 2,
+    "point": [
+      45.3179152,
+      7.8195288
+    ],
+    "id": 571873857
+  },
+  "Scarmagno |  |  | ": {
+    "count": 2,
+    "point": [
+      45.3869538,
+      7.8500625
+    ],
+    "id": 571878366
+  },
+  "(sans nom) | RAV |  | ": {
+    "count": 2,
+    "point": [
+      45.7097505,
+      7.2458537
+    ],
+    "id": 577376678
+  },
+  "Casello di Bra Marene | Autostrada Asti-Cuneo S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      44.6625257,
+      7.7787711
+    ],
+    "id": 578010919
+  },
+  "Fossano | Autostrada dei Fiori S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      44.5356415,
+      7.7871847
+    ],
+    "id": 578048898
+  },
+  "4 Temps | Indigo |  | ": {
+    "count": 1,
+    "point": [
+      48.8916405,
+      2.2337646
+    ],
+    "id": 596743741
+  },
+  "Ringstead |  |  | ": {
+    "count": 1,
+    "point": [
+      50.6421069,
+      -2.3582033
+    ],
+    "id": 597988981
+  },
+  "Casale Monferrato Sud |  |  | ": {
+    "count": 1,
+    "point": [
+      45.1271239,
+      8.4832689
+    ],
+    "id": 599385145
+  },
+  "Porte de Paray-Vieille-Poste |  |  | ": {
+    "count": 1,
+    "point": [
+      48.7553061,
+      2.3622222
+    ],
+    "id": 600113680
+  },
+  "Porte de Rungis |  |  | ": {
+    "count": 1,
+    "point": [
+      48.7527863,
+      2.3545868
+    ],
+    "id": 600203475
+  },
+  "Millesimo - Montezemolo |  |  | ": {
+    "count": 2,
+    "point": [
+      44.3651603,
+      8.1998143
+    ],
+    "id": 604918707
+  },
+  "Dole | APRR | A 36 | ": {
+    "count": 1,
+    "point": [
+      47.1360132,
+      5.506258
+    ],
+    "id": 609218048
+  },
+  "Casei Gerola | Milano Serravalle |  | ": {
+    "count": 1,
+    "point": [
+      45.0116725,
+      8.9265504
+    ],
+    "id": 624398069
+  },
+  "Nemours | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      48.2695454,
+      2.7134584
+    ],
+    "id": 649150142
+  },
+  "Bourg Nord | APRR | A 40 | ": {
+    "count": 1,
+    "point": [
+      46.2599044,
+      5.1669521
+    ],
+    "id": 652123095
+  },
+  "Porte Verte |  |  | ": {
+    "count": 1,
+    "point": [
+      48.8354884,
+      2.1851491
+    ],
+    "id": 666485450
+  },
+  "Borgomanero |  |  | ": {
+    "count": 1,
+    "point": [
+      45.6564291,
+      8.4898486
+    ],
+    "id": 671040652
+  },
+  "Vouillé | ASF | A 10 | ": {
+    "count": 1,
+    "point": [
+      46.3075509,
+      -0.3663733
+    ],
+    "id": 672506884
+  },
+  "Novi Ligure | Autostrade per l' Italia S.P.A. |  | ": {
+    "count": 1,
+    "point": [
+      44.7889353,
+      8.7361891
+    ],
+    "id": 694180234
+  },
+  "Beautot | SAPN | A 151 | ": {
+    "count": 1,
+    "point": [
+      49.6353029,
+      1.0506593
+    ],
+    "id": 705472696
+  },
+  "Beaune Nord | APRR | A 6 | ": {
+    "count": 1,
+    "point": [
+      47.0419351,
+      4.8504929
+    ],
+    "id": 711774392
+  },
+  "Lavagna |  |  | ": {
+    "count": 1,
+    "point": [
+      44.318692,
+      9.3488962
+    ],
+    "id": 727775479
+  },
+  "Romagnano Sesia - Ghemme |  |  | ": {
+    "count": 1,
+    "point": [
+      45.6098871,
+      8.405081
+    ],
+    "id": 747420305
+  },
+  "La Boisse-Montuel | APRR | A 42 | ": {
+    "count": 1,
+    "point": [
+      45.8407042,
+      5.0470261
+    ],
+    "id": 773072342
+  },
+  "Seynod Sud | AREA | A 41 | ": {
+    "count": 1,
+    "point": [
+      45.8459693,
+      6.0577301
+    ],
+    "id": 773491363
+  },
+  "Besançon Est | APRR | A 36 | ": {
+    "count": 1,
+    "point": [
+      47.3322412,
+      6.1513083
+    ],
+    "id": 814664691
+  },
+  "Sommesous | SANEF | A 26 | ": {
+    "count": 1,
+    "point": [
+      48.7306138,
+      4.2298436
+    ],
+    "id": 865277258
+  },
+  "Eling Causeway | Totton and Eling Town Council |  | ": {
+    "count": 1,
+    "point": [
+      50.9109938,
+      -1.4822923
+    ],
+    "id": 869431565
+  },
+  "Saint-Maixent-Soudan | ASF | A 10 | ": {
+    "count": 1,
+    "point": [
+      46.4255462,
+      -0.082237
+    ],
+    "id": 883346500
+  },
+  "Materialanmeldung | AWN |  | ": {
+    "count": 1,
+    "point": [
+      49.5027647,
+      9.3107825
+    ],
+    "id": 892612975
+  },
+  "Peaje de Zambrana |  |  | ": {
+    "count": 2,
+    "point": [
+      42.6731736,
+      -2.8864923
+    ],
+    "id": 893969113
+  },
+  "Ussel Est | ASF | A 89 | ": {
+    "count": 1,
+    "point": [
+      45.5889728,
+      2.4145957
+    ],
+    "id": 944248712
+  },
+  "(sans nom) | LPA |  | ": {
+    "count": 1,
+    "point": [
+      45.7601448,
+      4.8368753
+    ],
+    "id": 959448851
+  },
+  "Peaje del Kadagua | Interbiak |  | ": {
+    "count": 2,
+    "point": [
+      43.2535768,
+      -2.9717753
+    ],
+    "id": 976184426
+  },
+  "Vercelli Est |  |  | ": {
+    "count": 2,
+    "point": [
+      45.3672438,
+      8.4889258
+    ],
+    "id": 984082257
+  },
+  "Peaje de Trapagaran | Interbiak |  | ": {
+    "count": 1,
+    "point": [
+      43.3024314,
+      -3.0245347
+    ],
+    "id": 984774533
+  },
+  "Peaje de Santurtzi | Interbiak |  | ": {
+    "count": 1,
+    "point": [
+      43.3140433,
+      -3.0452488
+    ],
+    "id": 984851451
+  },
+  "Bolbec | SAPN | A 29 | ": {
+    "count": 1,
+    "point": [
+      49.5813339,
+      0.4430741
+    ],
+    "id": 984859299
+  },
+  "Poix-de-Picardie | SANEF | A 29 | ": {
+    "count": 1,
+    "point": [
+      49.8086115,
+      1.9687265
+    ],
+    "id": 988049756
+  },
+  "Mazères-Saverdun | ASF | A 66 | ": {
+    "count": 1,
+    "point": [
+      43.2344838,
+      1.6359572
+    ],
+    "id": 991655074
+  },
+  "Gacé | ALIS | A 28 | ": {
+    "count": 1,
+    "point": [
+      48.7769228,
+      0.3034005
+    ],
+    "id": 1042826707
+  },
+  "Imperia Est |  |  | ": {
+    "count": 2,
+    "point": [
+      43.9012486,
+      8.0427622
+    ],
+    "id": 1047782196
+  },
+  "Thennelières | APRR | A 26 | ": {
+    "count": 1,
+    "point": [
+      48.2893506,
+      4.1628728
+    ],
+    "id": 1049830277
+  },
+  "Péage de Corzé-Angers | ASF | A 11 | ": {
+    "count": 1,
+    "point": [
+      47.5393368,
+      -0.340805
+    ],
+    "id": 1157490221
+  },
+  "Toll Point Crow Point Road |  |  | ": {
+    "count": 1,
+    "point": [
+      51.0934455,
+      -4.168598
+    ],
+    "id": 1301046832
+  },
+  "Arona |  |  | ": {
+    "count": 8,
+    "point": [
+      45.732474,
+      8.5064268
+    ],
+    "id": 1307630844
+  },
+  "Westward Ho! Gate |  |  | ": {
+    "count": 1,
+    "point": [
+      51.043748,
+      -4.2341735
+    ],
+    "id": 1351772402
+  },
+  "Péage de Biarritz | ASF | A 63 | ": {
+    "count": 1,
+    "point": [
+      43.4487953,
+      -1.5533049
+    ],
+    "id": 1371313452
+  },
+  "Arras Nord | SANEF | A 26 | ": {
+    "count": 1,
+    "point": [
+      50.3450479,
+      2.7876579
+    ],
+    "id": 1371770814
+  },
+  "Porte du Delta |  |  | ": {
+    "count": 1,
+    "point": [
+      48.759052,
+      2.3428626
+    ],
+    "id": 1398749477
+  },
+  "Peaje de Ugarte | Interbiak |  | ": {
+    "count": 2,
+    "point": [
+      43.2923421,
+      -3.020729
+    ],
+    "id": 1428956242
+  },
+  "Larraskitu | Interbiak |  | ": {
+    "count": 1,
+    "point": [
+      43.2369994,
+      -2.9438148
+    ],
+    "id": 1430244679
+  },
+  "Valence-d'Agen | ASF | A 62 | ": {
+    "count": 1,
+    "point": [
+      44.064188,
+      0.8665399
+    ],
+    "id": 1451681686
+  },
+  "Salon Ouest | ASF | A 54 | ": {
+    "count": 1,
+    "point": [
+      43.6362588,
+      5.0228736
+    ],
+    "id": 1456366661
+  },
+  "(sans nom) | Zoll |  | ": {
+    "count": 1,
+    "point": [
+      47.6190101,
+      8.2400407
+    ],
+    "id": 1580363131
+  },
+  "Saint-Avold | SANEF | A 4 | ": {
+    "count": 1,
+    "point": [
+      49.1358288,
+      6.7129173
+    ],
+    "id": 1584068033
+  },
+  "Kasse Kenzele |  |  | ": {
+    "count": 1,
+    "point": [
+      48.1257068,
+      8.2271749
+    ],
+    "id": 1617957857
+  },
+  "Castelleto Stura | Autostrada Asti-Cuneo S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      44.4309704,
+      7.6091964
+    ],
+    "id": 1644772963
+  },
+  "Matiena |  |  | ": {
+    "count": 5,
+    "point": [
+      43.1685465,
+      -2.6049773
+    ],
+    "id": 1668079070
+  },
+  "Narbonne Est | ASF | A 9 | ": {
+    "count": 1,
+    "point": [
+      43.1791463,
+      3.0346883
+    ],
+    "id": 1669974392
+  },
+  "Béziers Ouest | ASF | A 9 | ": {
+    "count": 1,
+    "point": [
+      43.3044527,
+      3.219106
+    ],
+    "id": 1676618836
+  },
+  "Mâcon centre | APRR | A 40 | ": {
+    "count": 1,
+    "point": [
+      46.3382015,
+      4.8468841
+    ],
+    "id": 1739757654
+  },
+  "Péage de Cabariot | ASF | A 837 | ": {
+    "count": 2,
+    "point": [
+      45.9440747,
+      -0.8489795
+    ],
+    "id": 1767279376
+  },
+  "(sans nom) | Aeroporto di Orio al Serio |  | ": {
+    "count": 2,
+    "point": [
+      45.6646803,
+      9.7009095
+    ],
+    "id": 1768166002
+  },
+  "Beauvais Centre | SANEF | A 16 | ": {
+    "count": 2,
+    "point": [
+      49.3992223,
+      2.1256415
+    ],
+    "id": 1824875347
+  },
+  "Twannbachschlucht |  |  | ": {
+    "count": 1,
+    "point": [
+      47.0934903,
+      7.1518282
+    ],
+    "id": 1874457412
+  },
+  "Le-Boulou | ASF | A 9 | ": {
+    "count": 1,
+    "point": [
+      42.5236532,
+      2.8177941
+    ],
+    "id": 1987610456
+  },
+  "Aosta Est - Gran San Bernardo | SAV |  | ": {
+    "count": 3,
+    "point": [
+      45.7359652,
+      7.3783414
+    ],
+    "id": 1988153825
+  },
+  "Traforo del Monte Bianco | GEIE TMB |  | ": {
+    "count": 2,
+    "point": [
+      45.817119,
+      6.9518149
+    ],
+    "id": 2000892788
+  },
+  "Sesto San Giovanni | Milano Serravalle - Milano Tangenziali S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.55126,
+      9.2638503
+    ],
+    "id": 2022816982
+  },
+  "Sant Vicenç (Via-T) | AUTEMA |  | ": {
+    "count": 2,
+    "point": [
+      41.6512465,
+      1.864574
+    ],
+    "id": 2024647210
+  },
+  "(sans nom) | Corsica & Sardinia Ferries |  | ": {
+    "count": 1,
+    "point": [
+      44.2634138,
+      8.4462795
+    ],
+    "id": 2065289415
+  },
+  "Bourges | COFIROUTE | A 71 | ": {
+    "count": 1,
+    "point": [
+      47.0449287,
+      2.3417125
+    ],
+    "id": 2095595179
+  },
+  "Ezkio | Bidegi |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      43.077138,
+      -2.2992199
+    ],
+    "id": 2104862541
+  },
+  "Bram | ASF | A 61 | ": {
+    "count": 1,
+    "point": [
+      43.2389595,
+      2.100036
+    ],
+    "id": 2144776681
+  },
+  "Pont d'Espagne |  |  | ": {
+    "count": 3,
+    "point": [
+      42.8532377,
+      -0.1334287
+    ],
+    "id": 2231818712
+  },
+  "(sans nom) | Strassenkoorperation Rietbach |  | ": {
+    "count": 1,
+    "point": [
+      47.2323872,
+      9.1594475
+    ],
+    "id": 2245033073
+  },
+  "(sans nom) | Sparkasse Starkenburg |  | ": {
+    "count": 1,
+    "point": [
+      49.639919,
+      8.6407827
+    ],
+    "id": 2284287191
+  },
+  "(sans nom) | Strassenkoorperation Berg-Chlosteralp |  | ": {
+    "count": 1,
+    "point": [
+      47.2488449,
+      9.208746
+    ],
+    "id": 2290924609
+  },
+  "(sans nom) | Tierwelt |  | ": {
+    "count": 1,
+    "point": [
+      50.926511,
+      7.1775053
+    ],
+    "id": 2352669665
+  },
+  "Brig Autoverlad |  |  | ": {
+    "count": 1,
+    "point": [
+      46.3213047,
+      7.9937594
+    ],
+    "id": 2354773078
+  },
+  "SCI - Marie de Sormiou |  |  | ": {
+    "count": 1,
+    "point": [
+      43.2119709,
+      5.417813
+    ],
+    "id": 2371303331
+  },
+  "Liscate | BreBeMi |  | ": {
+    "count": 2,
+    "point": [
+      45.4657463,
+      9.4254711
+    ],
+    "id": 2421772260
+  },
+  "Balan | APRR | A 42 | ": {
+    "count": 1,
+    "point": [
+      45.8510083,
+      5.0994229
+    ],
+    "id": 2422255492
+  },
+  "Aosta Est - Gran San Bernardo | Società Autostrade Valdostane S.p.A. |  | ": {
+    "count": 1,
+    "point": [
+      45.7385791,
+      7.3822895
+    ],
+    "id": 2509359658
+  },
+  "Aosta - Monte Bianco | Società Autostrade Valdostane S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.7393805,
+      7.3887707
+    ],
+    "id": 2509359669
+  },
+  "Romano di Lombardia | BreBeMi |  | ": {
+    "count": 2,
+    "point": [
+      45.4906277,
+      9.7511061
+    ],
+    "id": 2518922466
+  },
+  "Caravaggio | BreBeMi |  | ": {
+    "count": 2,
+    "point": [
+      45.506297,
+      9.6280291
+    ],
+    "id": 2518925312
+  },
+  "Milano Sud |  |  | ": {
+    "count": 2,
+    "point": [
+      45.3494006,
+      9.309955
+    ],
+    "id": 2542231508
+  },
+  "Gendrey | APRR | A 36 | ": {
+    "count": 1,
+    "point": [
+      47.183491,
+      5.7087904
+    ],
+    "id": 2561189908
+  },
+  "Pozzuolo Martesana | TEEM |  | ": {
+    "count": 2,
+    "point": [
+      45.5160792,
+      9.4357207
+    ],
+    "id": 2599653537
+  },
+  "Villefontaine | AREA | A 43 | ": {
+    "count": 1,
+    "point": [
+      45.6284958,
+      5.1646263
+    ],
+    "id": 2993275543
+  },
+  "(sans nom) | Weggenossenschaft Mühletal-Engstlenalp |  | ": {
+    "count": 1,
+    "point": [
+      46.723899,
+      8.2692665
+    ],
+    "id": 3268631990
+  },
+  "Parkschranke Melchsee-Frutt |  |  | ": {
+    "count": 1,
+    "point": [
+      46.8169453,
+      8.2844638
+    ],
+    "id": 3292749147
+  },
+  "Villeneuve-Dondagre | APRR | A 19 | ": {
+    "count": 1,
+    "point": [
+      48.1495957,
+      3.1714122
+    ],
+    "id": 3296768915
+  },
+  "Péage tunnel du mont blanc | ATMB | N 205 | ": {
+    "count": 1,
+    "point": [
+      45.9010442,
+      6.8607047
+    ],
+    "id": 3306254832
+  },
+  "Quincinetto |  |  | ": {
+    "count": 3,
+    "point": [
+      45.5625038,
+      7.8095232
+    ],
+    "id": 3354805655
+  },
+  "Vercelli Ovest |  |  | ": {
+    "count": 2,
+    "point": [
+      45.2944949,
+      8.3888769
+    ],
+    "id": 3416568833
+  },
+  "Antzuola | Bidegi |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      43.0887991,
+      -2.3582012
+    ],
+    "id": 3417773128
+  },
+  "Mondovì |  |  | ": {
+    "count": 2,
+    "point": [
+      44.4238747,
+      7.8523869
+    ],
+    "id": 3495712850
+  },
+  "Como Grandate |  |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      45.7738647,
+      9.0506001
+    ],
+    "id": 3535554815
+  },
+  "Bordighera |  |  | ": {
+    "count": 2,
+    "point": [
+      43.79768,
+      7.6678421
+    ],
+    "id": 3545777815
+  },
+  "Poitiers Sud | ASF | A 10 | ": {
+    "count": 1,
+    "point": [
+      46.5490747,
+      0.2893823
+    ],
+    "id": 3634658165
+  },
+  "Péage d'entrée du lac coté plage |  |  | ": {
+    "count": 2,
+    "point": [
+      46.0110869,
+      4.3748949
+    ],
+    "id": 3719911155
+  },
+  "Blois | COFIROUTE | A 10 | ": {
+    "count": 1,
+    "point": [
+      47.6215103,
+      1.3465524
+    ],
+    "id": 3722209738
+  },
+  "Celle Ligure |  |  | ": {
+    "count": 2,
+    "point": [
+      44.3473723,
+      8.5569249
+    ],
+    "id": 3741493556
+  },
+  "Sanremo |  |  | ": {
+    "count": 2,
+    "point": [
+      43.8138947,
+      7.732187
+    ],
+    "id": 3898033631
+  },
+  "Aigrefeuille | ASF | A 83 | ": {
+    "count": 1,
+    "point": [
+      47.0693037,
+      -1.4372933
+    ],
+    "id": 3903235081
+  },
+  "Péage de Saint-Arnoult | Cofiroute | A 10 | ": {
+    "count": 1,
+    "point": [
+      48.5541345,
+      1.9299583
+    ],
+    "id": 4127019613
+  },
+  "Parc PX |  |  | ": {
+    "count": 1,
+    "point": [
+      49.0107553,
+      2.5752133
+    ],
+    "id": 4163758882
+  },
+  "Tunnel de Fréjus | SFTRF | A 43 | ": {
+    "count": 1,
+    "point": [
+      45.1943943,
+      6.6740616
+    ],
+    "id": 4172777904
+  },
+  "Bariano |  |  | ": {
+    "count": 2,
+    "point": [
+      45.510523,
+      9.6932869
+    ],
+    "id": 4227865207
+  },
+  "Thiers Est | ASF | A 89 | ": {
+    "count": 1,
+    "point": [
+      45.8787547,
+      3.6247994
+    ],
+    "id": 4422919911
+  },
+  "Barriera di Santena | Ivrea Torino Piacenza S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      44.9657593,
+      7.7368792
+    ],
+    "id": 4522135644
+  },
+  "Treviglio | BreBeMi S.p.A. |  | ": {
+    "count": 2,
+    "point": [
+      45.5058388,
+      9.5535545
+    ],
+    "id": 4682372507
+  },
+  "Pietra Ligure |  |  | ": {
+    "count": 2,
+    "point": [
+      44.1551771,
+      8.2710653
+    ],
+    "id": 4685140969
+  },
+  "Hochfelden | SANEF | A 4 | ": {
+    "count": 1,
+    "point": [
+      48.7687499,
+      7.6021868
+    ],
+    "id": 4802326993
+  },
+  "Péage |  |  | ": {
+    "count": 1,
+    "point": [
+      44.0340402,
+      5.0415373
+    ],
+    "id": 4914991639
+  },
+  "Gessate |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5449878,
+      9.4223494
+    ],
+    "id": 5034733519
+  },
+  "Annecy Nord | AREA | A 41 | ": {
+    "count": 1,
+    "point": [
+      45.9388742,
+      6.1172285
+    ],
+    "id": 5141229701
+  },
+  "Pessano con Bornago |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5599372,
+      9.3918021
+    ],
+    "id": 5204275644
+  },
+  "Porte de Thiais |  |  | ": {
+    "count": 3,
+    "point": [
+      48.7596006,
+      2.3643497
+    ],
+    "id": 5249922938
+  },
+  "Villon |  |  | ": {
+    "count": 2,
+    "point": [
+      48.8877745,
+      2.2425184
+    ],
+    "id": 5999709162
+  },
+  "Parking de la Mairie |  |  | ": {
+    "count": 1,
+    "point": [
+      48.9105155,
+      2.2881117
+    ],
+    "id": 6052569575
+  },
+  "Barrière de péage d'Ittenheim |  | A 355 | ": {
+    "count": 1,
+    "point": [
+      48.5997693,
+      7.6206487
+    ],
+    "id": 6838799446
+  },
+  "Barriera di Besnate |  |  | ": {
+    "count": 1,
+    "point": [
+      45.691661,
+      8.7603789
+    ],
+    "id": 6852516627
+  },
+  "Peatge de les Fonts (Via-T) | AUTEMA |  | ": {
+    "count": 2,
+    "point": [
+      41.5175587,
+      2.029898
+    ],
+    "id": 7034570661
+  },
+  "Chambéry Nord | AREA |  | toll_gantry": {
+    "count": 1,
+    "point": [
+      45.6105839,
+      5.8941669
+    ],
+    "id": 7346104910
+  },
+  "(sans nom) |  | Tunnel de Caluire Extérieur | ": {
+    "count": 1,
+    "point": [
+      45.7878769,
+      4.8620452
+    ],
+    "id": 7551873703
+  },
+  "(sans nom) | Société wallonne de Financement complémentaire des Infrastructures |  | toll_gantry": {
+    "count": 3,
+    "point": [
+      50.2403246,
+      6.0929118
+    ],
+    "id": 8423507651
+  },
+  "Wangen im Allgäu |  |  | toll_gantry": {
+    "count": 1,
+    "point": [
+      47.6737698,
+      9.7835634
+    ],
+    "id": 8533532636
+  },
+  "Saverne | SANEF | A 4 | ": {
+    "count": 1,
+    "point": [
+      48.7618496,
+      7.3902402
+    ],
+    "id": 8554613606
+  },
+  "(sans nom) | Indigo |  | ": {
+    "count": 2,
+    "point": [
+      49.1812421,
+      -0.3634664
+    ],
+    "id": 8600312530
+  },
+  "Lainate |  |  | ": {
+    "count": 2,
+    "point": [
+      45.5625641,
+      9.0368809
+    ],
+    "id": 9415414674
+  },
+  "Deskarga | Bidegi |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      43.0848582,
+      -2.3393848
+    ],
+    "id": 9427898716
+  },
+  "Peaje Vehiculos pesados |  |  | toll_gantry": {
+    "count": 5,
+    "point": [
+      43.2201864,
+      -2.024479
+    ],
+    "id": 10315534782
+  },
+  "Deux-Chaises | APRR | A 79 | ": {
+    "count": 1,
+    "point": [
+      46.3702746,
+      3.0279083
+    ],
+    "id": 10601205062
+  },
+  "Pedaggio per l'utilizzo della strada |  |  | ": {
+    "count": 1,
+    "point": [
+      46.2371275,
+      9.0766806
+    ],
+    "id": 10701169730
+  },
+  "Laan 2 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2864279,
+      4.2890069
+    ],
+    "id": 11186852904
+  },
+  "Laan 3 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2864114,
+      4.2890688
+    ],
+    "id": 11186852907
+  },
+  "Laan 4 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2863892,
+      4.2891308
+    ],
+    "id": 11186852910
+  },
+  "Laan 5 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2863717,
+      4.2891942
+    ],
+    "id": 11186852913
+  },
+  "Laan 6 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2863514,
+      4.2892531
+    ],
+    "id": 11186852916
+  },
+  "Laan 7 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2863349,
+      4.2893104
+    ],
+    "id": 11186852919
+  },
+  "Laan 8 | NV Tunnel Liefkenshoek |  | ": {
+    "count": 2,
+    "point": [
+      51.2863185,
+      4.2893739
+    ],
+    "id": 11186852922
+  },
+  "(sans nom) | https://www.asticuneo.it/ |  | toll_gantry": {
+    "count": 1,
+    "point": [
+      44.6761,
+      7.9307467
+    ],
+    "id": 11502868146
+  },
+  "Le Montet Ouest | aliae | A79 | toll_gantry": {
+    "count": 1,
+    "point": [
+      46.3891534,
+      3.0332229
+    ],
+    "id": 11578487417
+  },
+  "Le Montet Est | aliae | A79 | toll_gantry": {
+    "count": 1,
+    "point": [
+      46.4173177,
+      3.1072739
+    ],
+    "id": 11578487418
+  },
+  "Montbeugny Ouest | aliae | A79 | toll_gantry": {
+    "count": 1,
+    "point": [
+      46.5043315,
+      3.4261923
+    ],
+    "id": 11578487421
+  },
+  "Montbeugny Est | aliae | A79 | toll_gantry": {
+    "count": 1,
+    "point": [
+      46.5163289,
+      3.469011
+    ],
+    "id": 11578487422
+  },
+  "Molinet Est | aliae | A79 | toll_gantry": {
+    "count": 1,
+    "point": [
+      46.463195,
+      3.9773358
+    ],
+    "id": 11578487424
+  },
+  "Molinet Ouest | aliae | A79 | toll_gantry": {
+    "count": 1,
+    "point": [
+      46.4562472,
+      3.9042425
+    ],
+    "id": 11578487426
+  },
+  "Ventimiglia |  |  | ": {
+    "count": 2,
+    "point": [
+      43.7997426,
+      7.5938258
+    ],
+    "id": 11681634187
+  },
+  "Baumwipfelpfad Saarschleife |  |  | ": {
+    "count": 1,
+    "point": [
+      49.5040701,
+      6.5348444
+    ],
+    "id": 12090461261
+  },
+  "Montesson |  |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      48.9142945,
+      2.1510977
+    ],
+    "id": 12120628914
+  },
+  "Traforo del Gran San Bernardo |  |  | ": {
+    "count": 1,
+    "point": [
+      45.8499136,
+      7.1610721
+    ],
+    "id": 12575266456
+  },
+  "Dozulé | SAPN |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      49.2285023,
+      -0.081239
+    ],
+    "id": 12736555742
+  },
+  "Bourneville | SAPN |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      49.3849097,
+      0.6036631
+    ],
+    "id": 12736955010
+  },
+  "(sans nom) | Bizkaia Provincial Council |  | toll_gantry": {
+    "count": 1,
+    "point": [
+      43.3429203,
+      -3.1415694
+    ],
+    "id": 12912137407
+  },
+  "Redevance nordique |  |  | ": {
+    "count": 1,
+    "point": [
+      45.9831187,
+      5.6347056
+    ],
+    "id": 13668548281
+  },
+  "Quetteville | SAPN |  | toll_gantry": {
+    "count": 2,
+    "point": [
+      49.3205376,
+      0.3110684
+    ],
+    "id": 13682107013
+  },
+  "Péage de Quetteville | SAPN |  | toll_gantry": {
+    "count": 1,
+    "point": [
+      49.3207978,
+      0.3103755
+    ],
+    "id": 13682107014
+  }
+}

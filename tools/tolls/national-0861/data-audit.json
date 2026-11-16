@@ -1,0 +1,1434 @@
+{
+  "changes": [
+    {
+      "label": "Manosque",
+      "old": "A51|MANOSQUE",
+      "key": "ESC|MANOSQUE",
+      "kind": "closed"
+    },
+    {
+      "label": "Manosque",
+      "old": "A51|MANOSQUE",
+      "key": "ESC|MANOSQUE",
+      "kind": "closed"
+    },
+    {
+      "label": "La Brillanne",
+      "old": "A51|LA BRILLANNE",
+      "key": "ESC|LA BRILLANNE",
+      "kind": "closed"
+    },
+    {
+      "label": "La Brillanne",
+      "old": "A51|LA BRILLANNE",
+      "key": "ESC|LA BRILLANNE",
+      "kind": "closed"
+    },
+    {
+      "label": "Peyruis",
+      "old": "A51|PEYRUIS",
+      "key": "ESC|PEYRUIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Peyruis",
+      "old": "A51|PEYRUIS",
+      "key": "ESC|PEYRUIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Aubignosc OUEST",
+      "old": "A51|AUBIGNOSC",
+      "key": "ESC|AUBIGNOSC",
+      "kind": "closed"
+    },
+    {
+      "label": "Aubignosc OUEST",
+      "old": "A51|AUBIGNOSC",
+      "key": "ESC|AUBIGNOSC",
+      "kind": "closed"
+    },
+    {
+      "label": "Aubignosc Est",
+      "old": "A51|AUBIGNOSC",
+      "key": "ESC|AUBIGNOSC",
+      "kind": "closed"
+    },
+    {
+      "label": "Aubignosc Est",
+      "old": "A51|AUBIGNOSC",
+      "key": "ESC|AUBIGNOSC",
+      "kind": "closed"
+    },
+    {
+      "label": "Sisteron Sud",
+      "old": "A51|SISTERON SUD",
+      "key": "ESC|SISTERON SUD",
+      "kind": "closed"
+    },
+    {
+      "label": "Sisteron Sud",
+      "old": "A51|SISTERON SUD",
+      "key": "ESC|SISTERON SUD",
+      "kind": "closed"
+    },
+    {
+      "label": "Sisteron Nord",
+      "old": "A51|SISTERON NORD",
+      "key": "ESC|SISTERON NORD",
+      "kind": "closed"
+    },
+    {
+      "label": "Sisteron Nord",
+      "old": "A51|SISTERON NORD",
+      "key": "ESC|SISTERON NORD",
+      "kind": "closed"
+    },
+    {
+      "label": "Antibes Ouest Sortie",
+      "old": "A8|ANTIBES",
+      "key": "ESC|ANTIBES",
+      "kind": "closed"
+    },
+    {
+      "label": "Antibes Ouest Entrée",
+      "old": "A8|ANTIBES",
+      "key": "ESC|ANTIBES",
+      "kind": "closed"
+    },
+    {
+      "label": "Antibes Est Entrée 2/2",
+      "old": "A8|ANTIBES",
+      "key": "ESC|ANTIBES",
+      "kind": "closed"
+    },
+    {
+      "label": "Sophia",
+      "old": "A8|ANTIBES",
+      "key": "ESC|ANTIBES",
+      "kind": "closed"
+    },
+    {
+      "label": "Antibes Est Sortie",
+      "old": "A8|ANTIBES",
+      "key": "ESC|ANTIBES",
+      "kind": "closed"
+    },
+    {
+      "label": "Cagnes Ouest Sud",
+      "old": "A8|CAGNES OUEST",
+      "key": "ESC|CAGNES OUEST",
+      "kind": "closed"
+    },
+    {
+      "label": "Cagnes Ouest Nord",
+      "old": "A8|CAGNES OUEST",
+      "key": "ESC|CAGNES OUEST",
+      "kind": "closed"
+    },
+    {
+      "label": "Cagnes Est",
+      "old": "A8|CAGNES EST",
+      "key": "ESC|CAGNES EST",
+      "kind": "closed"
+    },
+    {
+      "label": "Cagnes Est",
+      "old": "A8|CAGNES EST",
+      "key": "ESC|CAGNES EST",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Isidore Ech Ouest Sortie",
+      "old": "A8|NICE ST ISIDORE",
+      "key": "ESC|NICE ST ISIDORE",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Isidore Ech Est Entrée",
+      "old": "A8|NICE ST ISIDORE",
+      "key": "ESC|NICE ST ISIDORE",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Isidore Ech Est Sortie",
+      "old": "A8|NICE ST ISIDORE",
+      "key": "ESC|NICE ST ISIDORE",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Isidore Ech Ouest Entrée",
+      "old": "A8|NICE ST ISIDORE",
+      "key": "ESC|NICE ST ISIDORE",
+      "kind": "closed"
+    },
+    {
+      "label": "La Turbie Echangeur",
+      "old": "A8|LA TURBIE",
+      "key": "ESC|LA TURBIE",
+      "kind": "closed"
+    },
+    {
+      "label": "La Turbie Echangeur",
+      "old": "A8|LA TURBIE",
+      "key": "ESC|LA TURBIE",
+      "kind": "closed"
+    },
+    {
+      "label": "Laghet Sortie Tunnel Sens 2",
+      "old": "unknown|LAGHETSORTIETUNNELSENS2",
+      "key": "ESC|OPEN|A500",
+      "kind": "open"
+    },
+    {
+      "label": "Laghet Entrée Tunnel Sens 1",
+      "old": "unknown|LAGHETENTREETUNNELSENS1",
+      "key": "ESC|OPEN|A500",
+      "kind": "open"
+    },
+    {
+      "label": "Le Canet De Meyreuil",
+      "old": "A8|LE CANNET DE MEYREUIL",
+      "key": "ESC|LE CANNET DE MEYREUIL",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Canet De Meyreuil",
+      "old": "A8|LE CANNET DE MEYREUIL",
+      "key": "ESC|LE CANNET DE MEYREUIL",
+      "kind": "closed"
+    },
+    {
+      "label": "Cassis",
+      "old": "A50|CASSIS",
+      "key": "ESC|CASSIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Cassis",
+      "old": "A50|CASSIS",
+      "key": "ESC|CASSIS",
+      "kind": "closed"
+    },
+    {
+      "label": "La Ciotat Ech.",
+      "old": "A50|LA CIOTAT",
+      "key": "ESC|LA CIOTAT",
+      "kind": "closed"
+    },
+    {
+      "label": "La Ciotat Ech.",
+      "old": "A50|LA CIOTAT",
+      "key": "ESC|LA CIOTAT",
+      "kind": "closed"
+    },
+    {
+      "label": "Pertuis Nord",
+      "old": "A51|PERTUIS",
+      "key": "ESC|PERTUIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Pertuis Sud",
+      "old": "A51|PERTUIS",
+      "key": "ESC|PERTUIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Pertuis Sud",
+      "old": "A51|PERTUIS",
+      "key": "ESC|PERTUIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Pertuis Nord",
+      "old": "A51|PERTUIS",
+      "key": "ESC|PERTUIS",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Paul Lez Durance",
+      "old": "A51|ST PAUL LEZ DURANCES",
+      "key": "ESC|ST PAUL LEZ DURANCES",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Paul Lez Durance",
+      "old": "A51|ST PAUL LEZ DURANCES",
+      "key": "ESC|ST PAUL LEZ DURANCES",
+      "kind": "closed"
+    },
+    {
+      "label": "Pas De Trets",
+      "old": "A52|PAS DE TRETS",
+      "key": "ESC|PAS DE TRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Pas De Trets",
+      "old": "A52|PAS DE TRETS",
+      "key": "ESC|PAS DE TRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Pas De Trets",
+      "old": "A52|PAS DE TRETS",
+      "key": "ESC|PAS DE TRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Dozule Echangeur Sortie",
+      "old": "unknown|DOZULEECHANGEURSORTIE",
+      "key": "SAPN|DOZULÉ",
+      "kind": "matrix"
+    },
+    {
+      "label": "Dozule Echangeur Entree",
+      "old": "unknown|DOZULEECHANGEURENTREE",
+      "key": "SAPN|DOZULÉ",
+      "kind": "matrix"
+    },
+    {
+      "label": "Troarn Entree",
+      "old": "unknown|TROARNENTREE",
+      "key": "SAPN|TROARN",
+      "kind": "matrix"
+    },
+    {
+      "label": "Troarn Sortie",
+      "old": "unknown|TROARNSORTIE",
+      "key": "SAPN|TROARN",
+      "kind": "matrix"
+    },
+    {
+      "label": "Heudebouville Echangeur Sortie",
+      "old": "unknown|HEUDEBOUVILLEECHANGEURSORTIE",
+      "key": "SAPN|HEUDEBOUVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Heudebouville Echangeur Entree",
+      "old": "unknown|HEUDEBOUVILLEECHANGEURENTREE",
+      "key": "SAPN|HEUDEBOUVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bourg-Achard Sortie",
+      "old": "unknown|BOURGACHARDSORTIE",
+      "key": "SAPN|BOURG-ACHARD",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bourg-Achard Entree",
+      "old": "unknown|BOURGACHARDENTREE",
+      "key": "SAPN|BOURG-ACHARD",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bourneville Annexe Sortie",
+      "old": "unknown|BOURNEVILLEANNEXESORTIE",
+      "key": "SAPN|BOURNEVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bourneville Annexe Entree",
+      "old": "unknown|BOURNEVILLEANNEXEENTREE",
+      "key": "SAPN|BOURNEVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Toutainville Sortie",
+      "old": "unknown|TOUTAINVILLESORTIE",
+      "key": "SAPN|TOUTAINVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Toutainville Entree",
+      "old": "unknown|TOUTAINVILLEENTREE",
+      "key": "SAPN|TOUTAINVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beuzeville Echangeur Rouen Sortie",
+      "old": "unknown|BEUZEVILLEECHANGEURROUENSORTIE",
+      "key": "SAPN|BEUZEVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beuzeville Echangeur Caen Entree",
+      "old": "unknown|BEUZEVILLEECHANGEURCAENENTREE",
+      "key": "SAPN|BEUZEVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beuzeville Echangeur Rouen Entree",
+      "old": "unknown|BEUZEVILLEECHANGEURROUENENTREE",
+      "key": "SAPN|BEUZEVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Luigny",
+      "old": "unknown|LUIGNY",
+      "key": "A11|BROU",
+      "kind": "closed"
+    },
+    {
+      "label": "Luigny",
+      "old": "unknown|LUIGNY",
+      "key": "A11|BROU",
+      "kind": "closed"
+    },
+    {
+      "label": "Chambray Ouest depuis RD943",
+      "old": "unknown|CHAMBRAYOUESTDEPUISRD943",
+      "key": "A10|CHAMBRAY",
+      "kind": "closed"
+    },
+    {
+      "label": "Chambray Est depuis RD943",
+      "old": "unknown|CHAMBRAYESTDEPUISRD943",
+      "key": "A10|CHAMBRAY",
+      "kind": "closed"
+    },
+    {
+      "label": "Chambray Ouest vers RD910",
+      "old": "unknown|CHAMBRAYOUESTVERSRD910",
+      "key": "A10|CHAMBRAY",
+      "kind": "closed"
+    },
+    {
+      "label": "Chambray Est depuis RD910",
+      "old": "unknown|CHAMBRAYESTDEPUISRD910",
+      "key": "A10|CHAMBRAY",
+      "kind": "closed"
+    },
+    {
+      "label": "Moirans Sud",
+      "old": "unknown|MOIRANSSUD",
+      "key": "FR|MOIRANS",
+      "kind": "closed"
+    },
+    {
+      "label": "Moirans Sud",
+      "old": "unknown|MOIRANSSUD",
+      "key": "FR|MOIRANS",
+      "kind": "closed"
+    },
+    {
+      "label": "Capbreton Sortie Nord",
+      "old": "A63|CAPBRETON",
+      "key": "A63|OPEN|CAPBRETON",
+      "kind": "open"
+    },
+    {
+      "label": "Capbreton Entree",
+      "old": "A63|CAPBRETON",
+      "key": "A63|OPEN|CAPBRETON",
+      "kind": "open"
+    },
+    {
+      "label": "Capbreton Sortie Sud",
+      "old": "A63|CAPBRETON",
+      "key": "A63|OPEN|CAPBRETON",
+      "kind": "open"
+    },
+    {
+      "label": "Ondres E",
+      "old": "A63|ONDRES",
+      "key": "A63|OPEN|ONDRES",
+      "kind": "open"
+    },
+    {
+      "label": "Ondres S",
+      "old": "A63|ONDRES",
+      "key": "A63|OPEN|ONDRES",
+      "kind": "open"
+    },
+    {
+      "label": "Gondreville la Franche",
+      "old": "unknown|GONDREVILLELAFRANCHE",
+      "key": "A19|GONDREVILLE LA FRANCHE NORD",
+      "kind": "closed"
+    },
+    {
+      "label": " \tGondreville la Franche",
+      "old": "unknown|GONDREVILLELAFRANCHE",
+      "key": "A19|GONDREVILLE LA FRANCHE NORD",
+      "kind": "closed"
+    },
+    {
+      "label": "Plateau Entree Sens 1",
+      "old": "unknown|PLATEAUENTREESENS1",
+      "key": "SAPN|PLATEAU",
+      "kind": "closed"
+    },
+    {
+      "label": "Plateau Sortie Sens 2",
+      "old": "unknown|PLATEAUSORTIESENS2",
+      "key": "SAPN|PLATEAU",
+      "kind": "closed"
+    },
+    {
+      "label": "Bayonne Sud S",
+      "old": "A63|BAYONNE SUD",
+      "key": "A63|OPEN|BAYONNESUD",
+      "kind": "open"
+    },
+    {
+      "label": "Bayonne Sud E",
+      "old": "A63|BAYONNE SUD",
+      "key": "A63|OPEN|BAYONNESUD",
+      "kind": "open"
+    },
+    {
+      "label": "Saint Jean De Luz Sud S",
+      "old": "A63|ST JEAN DE LUZ SUD",
+      "key": "A63|OPEN|STJEANDELUZSUD",
+      "kind": "open"
+    },
+    {
+      "label": "Saint Jean De Luz Sud E",
+      "old": "A63|ST JEAN DE LUZ SUD",
+      "key": "A63|OPEN|STJEANDELUZSUD",
+      "kind": "open"
+    },
+    {
+      "label": "St Pierre de Belleville",
+      "old": "unknown|STPIERREDEBELLEVILLE",
+      "key": "FR|STPIERREBELLEVILLE",
+      "kind": "closed"
+    },
+    {
+      "label": "St Pierre de Belleville",
+      "old": "unknown|STPIERREDEBELLEVILLE",
+      "key": "FR|STPIERREBELLEVILLE",
+      "kind": "closed"
+    },
+    {
+      "label": "St Michel Echangeur",
+      "old": "unknown|STMICHELECHANGEUR",
+      "key": "FR|STMICHELMAURIENNEECH",
+      "kind": "closed"
+    },
+    {
+      "label": "St Michel amont",
+      "old": "unknown|STMICHELAMONT",
+      "key": "FR|STMICHELMAURIENNEBAR",
+      "kind": "closed"
+    },
+    {
+      "label": "St Michel amont",
+      "old": "unknown|STMICHELAMONT",
+      "key": "FR|STMICHELMAURIENNEBAR",
+      "kind": "closed"
+    },
+    {
+      "label": "St Michel Echangeur",
+      "old": "unknown|STMICHELECHANGEUR",
+      "key": "FR|STMICHELMAURIENNEECH",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Romain de Colbosc (ferme) Sortie",
+      "old": "unknown|STROMAINDECOLBOSCFERMESORTIE",
+      "key": "SAPN|ST-ROMAIN-DE-COLBOSC",
+      "kind": "matrix"
+    },
+    {
+      "label": "Saint Romain de Colbosc (ferme) Entree",
+      "old": "unknown|STROMAINDECOLBOSCFERMEENTREE",
+      "key": "SAPN|ST-ROMAIN-DE-COLBOSC",
+      "kind": "matrix"
+    },
+    {
+      "label": "Saint Romain de Colbosc (ouvert) Sortie",
+      "old": "unknown|STROMAINDECOLBOSCOUVERTSORTIE",
+      "key": "SAPN|ST-ROMAIN-DE-COLBOSC",
+      "kind": "matrix"
+    },
+    {
+      "label": "Saint Romain de Colbosc (ouvert) Entree",
+      "old": "unknown|STROMAINDECOLBOSCOUVERTENTREE",
+      "key": "SAPN|ST-ROMAIN-DE-COLBOSC",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bolbec Sortie",
+      "old": "unknown|BOLBECSORTIE",
+      "key": "SAPN|BOLBEC",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bolbec Entree",
+      "old": "unknown|BOLBECENTREE",
+      "key": "SAPN|BOLBEC",
+      "kind": "matrix"
+    },
+    {
+      "label": "Fecamp Sortie",
+      "old": "unknown|FECAMPSORTIE",
+      "key": "SAPN|FECAMP",
+      "kind": "matrix"
+    },
+    {
+      "label": "Fecamp Entree",
+      "old": "unknown|FECAMPENTREE",
+      "key": "SAPN|FECAMP",
+      "kind": "matrix"
+    },
+    {
+      "label": "Yerville Sortie",
+      "old": "unknown|YERVILLESORTIE",
+      "key": "SAPN|YERVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Yerville Entree",
+      "old": "unknown|YERVILLEENTREE",
+      "key": "SAPN|YERVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Montreuil bretelles vers Reims Sortie",
+      "old": "unknown|MONTREUILBRETELLESVERSREIMSSORTIE",
+      "key": "A4|MONTREUIL AUX LIONS",
+      "kind": "matrix"
+    },
+    {
+      "label": "Montreuil bretelles vers Reims Entree",
+      "old": "unknown|MONTREUILBRETELLESVERSREIMSENTREE",
+      "key": "A4|MONTREUIL AUX LIONS",
+      "kind": "matrix"
+    },
+    {
+      "label": "Montreuil bretelle vers Paris Sortie",
+      "old": "unknown|MONTREUILBRETELLEVERSPARISSORTIE",
+      "key": "A4|MONTREUIL AUX LIONS",
+      "kind": "matrix"
+    },
+    {
+      "label": "Montreuil bretelle vers Paris Entree",
+      "old": "unknown|MONTREUILBRETELLEVERSPARISENTREE",
+      "key": "A4|MONTREUIL AUX LIONS",
+      "kind": "matrix"
+    },
+    {
+      "label": "Poix-de-Picardie Sortie",
+      "old": "FR|POIXDEPICARDIE",
+      "key": "FR|POIXDEPICARDIE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Poix-de-Picardie Entree",
+      "old": "FR|POIXDEPICARDIE",
+      "key": "FR|POIXDEPICARDIE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Villers Bretonneux Sortie",
+      "old": "FR|VILLERSBRETONNEUX",
+      "key": "FR|VILLERSBRETONNEUX",
+      "kind": "matrix"
+    },
+    {
+      "label": "Villers Bretonneux Entree",
+      "old": "FR|VILLERSBRETONNEUX",
+      "key": "FR|VILLERSBRETONNEUX",
+      "kind": "matrix"
+    },
+    {
+      "label": "Athies Sortie",
+      "old": "FR|ATHIES",
+      "key": "FR|ATHIES",
+      "kind": "matrix"
+    },
+    {
+      "label": "Athies Entree",
+      "old": "FR|ATHIES",
+      "key": "FR|ATHIES",
+      "kind": "matrix"
+    },
+    {
+      "label": "Saint Maximin",
+      "old": "A8|SAINT MAXIMIN",
+      "key": "ESC|SAINT MAXIMIN",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Maximin",
+      "old": "A8|SAINT MAXIMIN",
+      "key": "ESC|SAINT MAXIMIN",
+      "kind": "closed"
+    },
+    {
+      "label": "Brignoles",
+      "old": "A8|BRIGNOLES",
+      "key": "ESC|BRIGNOLES",
+      "kind": "closed"
+    },
+    {
+      "label": "Brignoles",
+      "old": "A8|BRIGNOLES",
+      "key": "ESC|BRIGNOLES",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Muy",
+      "old": "A8|LE MUY",
+      "key": "ESC|LE MUY",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Muy",
+      "old": "A8|LE MUY",
+      "key": "ESC|LE MUY",
+      "kind": "closed"
+    },
+    {
+      "label": "Puget-sur-Argens",
+      "old": "A8|PUGET SUR ARGENS",
+      "key": "ESC|PUGET SUR ARGENS",
+      "kind": "closed"
+    },
+    {
+      "label": "Puget-sur-Argens",
+      "old": "A8|PUGET SUR ARGENS",
+      "key": "ESC|PUGET SUR ARGENS",
+      "kind": "closed"
+    },
+    {
+      "label": "Fréjus Ouest",
+      "old": "A8|FREJUS OUEST",
+      "key": "ESC|FREJUS OUEST",
+      "kind": "closed"
+    },
+    {
+      "label": "Fréjus Ouest",
+      "old": "A8|FREJUS OUEST",
+      "key": "ESC|FREJUS OUEST",
+      "kind": "closed"
+    },
+    {
+      "label": "Fréjus Est",
+      "old": "A8|FREJUS EST",
+      "key": "ESC|FREJUS OUEST",
+      "kind": "closed"
+    },
+    {
+      "label": "Fréjus Est",
+      "old": "A8|FREJUS EST",
+      "key": "ESC|FREJUS OUEST",
+      "kind": "closed"
+    },
+    {
+      "label": "Les Adrets Sud Sortie",
+      "old": "A8|LES ADRETS",
+      "key": "ESC|LES ADRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Les Adrets Sud Entrée",
+      "old": "A8|LES ADRETS",
+      "key": "ESC|LES ADRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Les Adrets Nord Sortie",
+      "old": "A8|LES ADRETS",
+      "key": "ESC|LES ADRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Les Adrets Nord Entrée",
+      "old": "A8|LES ADRETS",
+      "key": "ESC|LES ADRETS",
+      "kind": "closed"
+    },
+    {
+      "label": "Bandol Echangeur",
+      "old": "A50|BANDOL",
+      "key": "ESC|BANDOL",
+      "kind": "closed"
+    },
+    {
+      "label": "Bandol Echangeur",
+      "old": "A50|BANDOL",
+      "key": "ESC|BANDOL",
+      "kind": "closed"
+    },
+    {
+      "label": "Carnoules",
+      "old": "A57|CARNOULES",
+      "key": "ESC|CARNOULES",
+      "kind": "closed"
+    },
+    {
+      "label": "Carnoules",
+      "old": "A57|CARNOULES",
+      "key": "ESC|CARNOULES",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Cannet Des Maures",
+      "old": "A57|CANNET DES MAURES",
+      "key": "ESC|CANNET DES MAURES",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Cannet Des Maures",
+      "old": "A57|CANNET DES MAURES",
+      "key": "ESC|CANNET DES MAURES",
+      "kind": "closed"
+    },
+    {
+      "label": "Coutevroult BPV sens 1",
+      "old": "FR|PARISNOISYLEGRANDPEAGEDECOUTEVROULT",
+      "key": "FR|PARISNOISYLEGRANDPEAGEDECOUTEVROULT",
+      "kind": "matrix"
+    },
+    {
+      "label": "Montreuil BPV sens 1",
+      "old": "unknown|MONTREUILBPVSENS1",
+      "key": "FR|PARISNOISYLEGRANDPEAGEDECOUTEVROULT",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beaumont BPV Sens 1",
+      "old": "A4|BEAUMONT",
+      "key": "FR|METZA31",
+      "kind": "matrix"
+    },
+    {
+      "label": "Saint-Avold A BPV Sens 1",
+      "old": "FR|STAVOLD",
+      "key": "FR|STAVOLD",
+      "kind": "matrix"
+    },
+    {
+      "label": "Loupershouse BPV Sens 1",
+      "old": "FR|FAREBERSVILLER",
+      "key": "FR|FREYMINGMERLEBACHA320",
+      "kind": "matrix"
+    },
+    {
+      "label": "Schwindratzheim BPV Sens 1",
+      "old": "FR|STRASBOURG",
+      "key": "FR|STRASBOURG",
+      "kind": "matrix"
+    },
+    {
+      "label": "Coutevroult BPV sens 2",
+      "old": "FR|PARISNOISYLEGRANDPEAGEDECOUTEVROULT",
+      "key": "FR|PARISNOISYLEGRANDPEAGEDECOUTEVROULT",
+      "kind": "matrix"
+    },
+    {
+      "label": "Montreuil BPV Sens 2",
+      "old": "unknown|MONTREUILBPVSENS2",
+      "key": "FR|PARISNOISYLEGRANDPEAGEDECOUTEVROULT",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beaumont BPV Sens 2",
+      "old": "A4|BEAUMONT",
+      "key": "FR|METZA31",
+      "kind": "matrix"
+    },
+    {
+      "label": "Saint-Avold A BPV Sens 2",
+      "old": "FR|STAVOLD",
+      "key": "FR|STAVOLD",
+      "kind": "matrix"
+    },
+    {
+      "label": "Loupershouse BPV Sens 2",
+      "old": "FR|FAREBERSVILLER",
+      "key": "FR|FREYMINGMERLEBACHA320",
+      "kind": "matrix"
+    },
+    {
+      "label": "Schwindratzheim BPV Sens 2",
+      "old": "FR|STRASBOURG",
+      "key": "FR|STRASBOURG",
+      "kind": "matrix"
+    },
+    {
+      "label": "La Barque BPV",
+      "old": "unknown|LABARQUEBPV",
+      "key": "ESC|ORIGINE A8",
+      "kind": "closed"
+    },
+    {
+      "label": "Capitou BPV",
+      "old": "unknown|CAPITOUBPV",
+      "key": "ESC|MANDELIEU",
+      "kind": "closed"
+    },
+    {
+      "label": "Antibes  Sud BPV",
+      "old": "unknown|ANTIBESSUDBPV",
+      "key": "ESC|OPEN|ANTIBES",
+      "kind": "open"
+    },
+    {
+      "label": "Saint Isidore BPV Nord",
+      "old": "unknown|STISIDOREBPVNORD",
+      "key": "ESC|OPEN|STISIDORE",
+      "kind": "open"
+    },
+    {
+      "label": "La Turbie BPV",
+      "old": "A8|LA TURBIE",
+      "key": "ESC|LA TURBIE",
+      "kind": "closed"
+    },
+    {
+      "label": "La Barque BPV",
+      "old": "unknown|LABARQUEBPV",
+      "key": "ESC|ORIGINE A8",
+      "kind": "closed"
+    },
+    {
+      "label": "Capitou BPV",
+      "old": "unknown|CAPITOUBPV",
+      "key": "ESC|MANDELIEU",
+      "kind": "closed"
+    },
+    {
+      "label": "Antibes Nord BPV",
+      "old": "unknown|ANTIBESNORDBPV",
+      "key": "ESC|OPEN|ANTIBES",
+      "kind": "open"
+    },
+    {
+      "label": "Saint Isidore BPV Sud",
+      "old": "unknown|STISIDOREBPVSUD",
+      "key": "ESC|OPEN|STISIDORE",
+      "kind": "open"
+    },
+    {
+      "label": "La Turbie BPV",
+      "old": "A8|LA TURBIE",
+      "key": "ESC|LA TURBIE",
+      "kind": "closed"
+    },
+    {
+      "label": "Buchelay BPV Sens 1",
+      "old": "A13|BUCHELAY",
+      "key": "SAPN|POISSY / ORGEVAL",
+      "kind": "matrix"
+    },
+    {
+      "label": "Heudebouville BPV Sens 1",
+      "old": "A13|HEUDEBOUVILLE",
+      "key": "SAPN|CRIQUEBEUF",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beuzeville BPV Sens 1",
+      "old": "A13|BEUZEVILLE",
+      "key": "SAPN|TANCARVILLE (A131) A13",
+      "kind": "matrix"
+    },
+    {
+      "label": "Dozule BPV Nord Sens 1",
+      "old": "A13|DOZULE",
+      "key": "SAPN|CAEN",
+      "kind": "matrix"
+    },
+    {
+      "label": "Buchelay BPV Sens 2",
+      "old": "A13|BUCHELAY",
+      "key": "SAPN|POISSY / ORGEVAL",
+      "kind": "matrix"
+    },
+    {
+      "label": "Heudebouville BPV Sens 2",
+      "old": "A13|HEUDEBOUVILLE",
+      "key": "SAPN|CRIQUEBEUF",
+      "kind": "matrix"
+    },
+    {
+      "label": "Beuzeville BPV Sens 2",
+      "old": "A13|BEUZEVILLE",
+      "key": "SAPN|TANCARVILLE (A131) A13",
+      "kind": "matrix"
+    },
+    {
+      "label": "Dozule BPV Sud Sens 2",
+      "old": "A13|DOZULE",
+      "key": "SAPN|CAEN",
+      "kind": "matrix"
+    },
+    {
+      "label": "Quetteville BPV Sens 1",
+      "old": "unknown|QUETTEVILLEBPVSENS1",
+      "key": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+      "kind": "matrix"
+    },
+    {
+      "label": "Epretot BPV Sens 1",
+      "old": "unknown|EPRETOTBPVSENS1",
+      "key": "SAPN|LE HAVRE / A131",
+      "kind": "matrix"
+    },
+    {
+      "label": "Cottevrard BPV Sortie Sens 1",
+      "old": "unknown|COTTEVRARDBPVSORTIESENS1",
+      "key": "SAPN|ST-SAËNS",
+      "kind": "matrix"
+    },
+    {
+      "label": "Quetteville BPV Sens 2",
+      "old": "unknown|QUETTEVILLEBPVSENS2",
+      "key": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+      "kind": "matrix"
+    },
+    {
+      "label": "Epretot BPV Sens 2",
+      "old": "unknown|EPRETOTBPVSENS2",
+      "key": "SAPN|LE HAVRE / A131",
+      "kind": "matrix"
+    },
+    {
+      "label": "Cottevrard BPV Entree Sens 2",
+      "old": "unknown|COTTEVRARDBPVENTREESENS2",
+      "key": "SAPN|ST-SAËNS",
+      "kind": "matrix"
+    },
+    {
+      "label": "St Michel Barriere",
+      "old": "unknown|STMICHELBARRIERE",
+      "key": "FR|STMICHELMAURIENNEBAR",
+      "kind": "closed"
+    },
+    {
+      "label": "St Michel Barriere",
+      "old": "unknown|STMICHELBARRIERE",
+      "key": "FR|STMICHELMAURIENNEBAR",
+      "kind": "closed"
+    },
+    {
+      "label": "La Ciotat BPV",
+      "old": "A50|LA CIOTAT",
+      "key": "ESC|OPEN|LACIOTAT",
+      "kind": "open"
+    },
+    {
+      "label": "Bandol BPV",
+      "old": "A50|BANDOL",
+      "key": "ESC|OPEN|BANDOL",
+      "kind": "open"
+    },
+    {
+      "label": "La Ciotat BPV",
+      "old": "A50|LA CIOTAT",
+      "key": "ESC|OPEN|LACIOTAT",
+      "kind": "open"
+    },
+    {
+      "label": "Bandol BPV",
+      "old": "A50|BANDOL",
+      "key": "ESC|OPEN|BANDOL",
+      "kind": "open"
+    },
+    {
+      "label": "Meyrargues BPV",
+      "old": "unknown|MEYRARGUESBPV",
+      "key": "ESC|AIX A51",
+      "kind": "closed"
+    },
+    {
+      "label": "La Saulce BPV",
+      "old": "A51|LA SAULCE",
+      "key": "ESC|LA SAULCE",
+      "kind": "closed"
+    },
+    {
+      "label": "Meyrargues BPV",
+      "old": "unknown|MEYRARGUESBPV",
+      "key": "ESC|AIX A51",
+      "kind": "closed"
+    },
+    {
+      "label": "La Saulce BPV",
+      "old": "A51|LA SAULCE",
+      "key": "ESC|LA SAULCE",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Crozet",
+      "old": "A51|OPEN|LECROZET",
+      "key": "FR|LECROZET",
+      "kind": "closed"
+    },
+    {
+      "label": "Le Crozet",
+      "old": "A51|OPEN|LECROZET",
+      "key": "FR|LECROZET",
+      "kind": "closed"
+    },
+    {
+      "label": "Pont de L'Etoile BPV",
+      "old": "unknown|PONTDELETOILEBPV",
+      "key": "ESC|AUBAGNE EST",
+      "kind": "closed"
+    },
+    {
+      "label": "Pont de L'Etoile BPV",
+      "old": "unknown|PONTDELETOILEBPV",
+      "key": "ESC|AUBAGNE EST",
+      "kind": "closed"
+    },
+    {
+      "label": "Puget Ville BPV",
+      "old": "unknown|PUGETVILLEBPV",
+      "key": "ESC|ORIGINE A57 TOULON",
+      "kind": "closed"
+    },
+    {
+      "label": "Puget Ville BPV",
+      "old": "unknown|PUGETVILLEBPV",
+      "key": "ESC|ORIGINE A57 TOULON",
+      "kind": "closed"
+    },
+    {
+      "label": "Benesse vers Espagne",
+      "old": "A63|BENESSE",
+      "key": "A63|OPEN|BENESSE",
+      "kind": "open"
+    },
+    {
+      "label": "La Negresse vers Espagne",
+      "old": "A63|BIARRITZ BARRIERE",
+      "key": "A63|OPEN|LANEGRESSE",
+      "kind": "open"
+    },
+    {
+      "label": "Biriatou vers Espagne",
+      "old": "A63|BIRIATOU",
+      "key": "A63|OPEN|BIRIATOU",
+      "kind": "open"
+    },
+    {
+      "label": "Benesse vers Bordeaux",
+      "old": "A63|BENESSE",
+      "key": "A63|OPEN|BENESSE",
+      "kind": "open"
+    },
+    {
+      "label": "La Negresse vers Bordeaux",
+      "old": "A63|BIARRITZ BARRIERE",
+      "key": "A63|OPEN|LANEGRESSE",
+      "kind": "open"
+    },
+    {
+      "label": "Biriatou vers Bordeaux",
+      "old": "A63|BIRIATOU",
+      "key": "A63|OPEN|BIRIATOU",
+      "kind": "open"
+    },
+    {
+      "label": "Sees Est",
+      "old": "unknown|SEESEST",
+      "key": "A88|SEES",
+      "kind": "closed"
+    },
+    {
+      "label": "Sees Ouest",
+      "old": "unknown|SEESOUEST",
+      "key": "A88|SEES",
+      "kind": "closed"
+    },
+    {
+      "label": "Bourneville BPV Principale Sens 1",
+      "old": "unknown|BOURNEVILLEBPVPRINCIPALESENS1",
+      "key": "SAPN|TANCARVILLE (A131) A13",
+      "kind": "matrix"
+    },
+    {
+      "label": "Bourneville BPV Principale Sens 2",
+      "old": "unknown|BOURNEVILLEBPVPRINCIPALESENS2",
+      "key": "SAPN|TANCARVILLE (A131) A13",
+      "kind": "matrix"
+    },
+    {
+      "label": "Incarville BPV Sens 1",
+      "old": "unknown|INCARVILLEBPVSENS1",
+      "key": "SAPN|INCARVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Incarville BPV Sens 2",
+      "old": "unknown|INCARVILLEBPVSENS2",
+      "key": "SAPN|INCARVILLE",
+      "kind": "matrix"
+    },
+    {
+      "label": "Monaco Sortie Tunnel Sens 2",
+      "old": "A500|MONACO",
+      "key": "ESC|OPEN|A500",
+      "kind": "open"
+    },
+    {
+      "label": "Monaco Entree Tunnel Sens 1",
+      "old": "A500|MONACO",
+      "key": "ESC|OPEN|A500",
+      "kind": "open"
+    },
+    {
+      "label": "Auriol",
+      "old": "A52|AURIOL",
+      "key": "ESC|AURIOL",
+      "kind": "closed"
+    },
+    {
+      "label": "Auriol",
+      "old": "A52|AURIOL",
+      "key": "ESC|AURIOL",
+      "kind": "closed"
+    },
+    {
+      "label": "Chambourcy Entree",
+      "old": "unknown|CHAMBOURCYENTREE",
+      "key": "A14|CHAMBOURCY",
+      "kind": "open"
+    },
+    {
+      "label": "Chambourcy Sortie",
+      "old": "unknown|CHAMBOURCYSORTIE",
+      "key": "A14|CHAMBOURCY",
+      "kind": "open"
+    },
+    {
+      "label": "Montesson BPV Sens 1",
+      "old": "unknown|MONTESSONBPVSENS1",
+      "key": "A14|MONTESSON",
+      "kind": "open"
+    },
+    {
+      "label": "Montesson BPV Sens 2",
+      "old": "unknown|MONTESSONBPVSENS2",
+      "key": "A14|MONTESSON",
+      "kind": "open"
+    },
+    {
+      "label": "Pont-Colbert Bpv",
+      "old": "unknown|PONTCOLBERTBPV",
+      "key": "A86|VELIZY",
+      "kind": "duplex"
+    },
+    {
+      "label": "Pont-Colbert BPV",
+      "old": "unknown|PONTCOLBERTBPV",
+      "key": "A86|VELIZY",
+      "kind": "duplex"
+    },
+    {
+      "label": "Vaucresson Le Chesnay Bpv",
+      "old": "unknown|VAUCRESSONLECHESNAYBPV",
+      "key": "A86|VAUCRESSON",
+      "kind": "duplex"
+    },
+    {
+      "label": "Vaucresson Le Chesnay BPV",
+      "old": "unknown|VAUCRESSONLECHESNAYBPV",
+      "key": "A86|VAUCRESSON",
+      "kind": "duplex"
+    },
+    {
+      "label": "Rueil-Malmaison Bpv",
+      "old": "unknown|RUEILMALMAISONBPV",
+      "key": "A86|RUEIL",
+      "kind": "duplex"
+    },
+    {
+      "label": "Lusse",
+      "old": "FR|LUSSE",
+      "key": "TUNNEL|MAURICE-LEMAIRE",
+      "kind": "open"
+    },
+    {
+      "label": "Puymorens A-PO",
+      "old": "unknown|PUYMORENSAPO",
+      "key": "TUNNEL|PUYMORENS",
+      "kind": "open"
+    },
+    {
+      "label": "Cagny Entree",
+      "old": "unknown|CAGNYENTREE",
+      "key": "SAPN|CAGNY (A813)",
+      "kind": "matrix"
+    },
+    {
+      "label": "Cagny Sortie",
+      "old": "unknown|CAGNYSORTIE",
+      "key": "SAPN|CAGNY (A813)",
+      "kind": "matrix"
+    },
+    {
+      "label": "Vallee de la Hem Sortie Sens 1",
+      "old": "unknown|VALLEEDELAHEMSORTIESENS1",
+      "key": "SANEF|VALLEE-HEM",
+      "kind": "open"
+    },
+    {
+      "label": "Vallee de la Hem Entree Sens 1",
+      "old": "unknown|VALLEEDELAHEMENTREESENS1",
+      "key": "SANEF|VALLEE-HEM",
+      "kind": "open"
+    },
+    {
+      "label": "Vallee de la Hem Sortie Sens 2",
+      "old": "unknown|VALLEEDELAHEMSORTIESENS2",
+      "key": "SANEF|VALLEE-HEM",
+      "kind": "open"
+    },
+    {
+      "label": "Vallee de la Hem Entree Sens 2",
+      "old": "unknown|VALLEEDELAHEMENTREESENS2",
+      "key": "SANEF|VALLEE-HEM",
+      "kind": "open"
+    },
+    {
+      "label": "Le Boulou",
+      "old": "unknown|LEBOULOU",
+      "key": "A9|LE BOULOU (F)",
+      "kind": "choice"
+    },
+    {
+      "label": "Le Boulou",
+      "old": "unknown|LEBOULOU",
+      "key": "A9|LE BOULOU (F)",
+      "kind": "choice"
+    },
+    {
+      "label": "Le Boulou",
+      "old": "unknown|LEBOULOU",
+      "key": "A9|LE BOULOU (F)",
+      "kind": "choice"
+    },
+    {
+      "label": "Le Boulou",
+      "old": "unknown|LEBOULOU",
+      "key": "A9|LE BOULOU (F)",
+      "kind": "choice"
+    },
+    {
+      "label": "St Julien Mont Denis",
+      "old": "unknown|STJULIENMONTDENIS",
+      "key": "SFTRF|ST JULIEN",
+      "kind": "closed"
+    },
+    {
+      "label": "St Julien Mont Denis",
+      "old": "unknown|STJULIENMONTDENIS",
+      "key": "SFTRF|ST JULIEN",
+      "kind": "closed"
+    },
+    {
+      "label": "Beautot Sortie",
+      "old": "unknown|BEAUTOTSORTIE",
+      "key": "SAPN|BEAUTOT / A151",
+      "kind": "matrix"
+    },
+    {
+      "label": "Aumale Est Sortie",
+      "old": "unknown|AUMALEESTSORTIE",
+      "key": "FR|AUMALE",
+      "kind": "closed"
+    },
+    {
+      "label": "Aumale Est Entree",
+      "old": "unknown|AUMALEESTENTREE",
+      "key": "FR|AUMALE",
+      "kind": "closed"
+    },
+    {
+      "label": "Aumale Ouest Sortie",
+      "old": "unknown|AUMALEOUESTSORTIE",
+      "key": "FR|AUMALE",
+      "kind": "closed"
+    },
+    {
+      "label": "Aumale Ouest Entree",
+      "old": "unknown|AUMALEOUESTENTREE",
+      "key": "FR|AUMALE",
+      "kind": "closed"
+    },
+    {
+      "label": "Yvetot Sortie",
+      "old": "unknown|YVETOTSORTIE",
+      "key": "SAPN|YVETOT / A150",
+      "kind": "matrix"
+    },
+    {
+      "label": "Yvetot Entree",
+      "old": "unknown|YVETOTENTREE",
+      "key": "SAPN|YVETOT / A150",
+      "kind": "matrix"
+    },
+    {
+      "label": "Santerre Sortie",
+      "old": "unknown|SANTERRESORTIE",
+      "key": "FR|GARETGV",
+      "kind": "closed"
+    },
+    {
+      "label": "Santerre Entree",
+      "old": "unknown|SANTERREENTREE",
+      "key": "FR|GARETGV",
+      "kind": "closed"
+    },
+    {
+      "label": "Haudricourt BPV Sens 1",
+      "old": "unknown|HAUDRICOURTBPVSENS1",
+      "key": "FR|NEUFCHATELENBRAYA28",
+      "kind": "closed"
+    },
+    {
+      "label": "Haudricourt BPV Sens 2",
+      "old": "unknown|HAUDRICOURTBPVSENS2",
+      "key": "FR|NEUFCHATELENBRAYA28",
+      "kind": "closed"
+    },
+    {
+      "label": "Necy Est",
+      "old": "unknown|NECYEST",
+      "key": "A88|NECY",
+      "kind": "open"
+    },
+    {
+      "label": "Necy Ouest",
+      "old": "unknown|NECYOUEST",
+      "key": "A88|NECY",
+      "kind": "open"
+    },
+    {
+      "label": "Saint Martin de Bellevue A410",
+      "old": "unknown|STMARTINDEBELLEVUEA410",
+      "key": "FR|ALLONZIER",
+      "kind": "closed"
+    },
+    {
+      "label": "Saint Martin de Bellevue A410",
+      "old": "unknown|STMARTINDEBELLEVUEA410",
+      "key": "FR|ALLONZIER",
+      "kind": "closed"
+    }
+  ],
+  "coverage": {
+    "geography": "France métropolitaine et Corse",
+    "exhaustive": false,
+    "class": 1,
+    "verifiedPairCount": 20016,
+    "plazaCount": 2702,
+    "supportedPlazas": 2702,
+    "limitations": [
+      "Classe 1 ; abonnements exclus",
+      "Tarifs horaires évalués au passage estimé",
+      "Gares sans correspondance vérifiée : coût à confirmer ; jamais zéro supposé"
+    ]
+  },
+  "remaining": []
+}

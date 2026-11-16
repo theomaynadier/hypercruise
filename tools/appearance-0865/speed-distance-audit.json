@@ -1,0 +1,14 @@
+[
+  {
+    "fixture": "pau-bayonne-fast",
+    "km": 115.489,
+    "knownLimitKm": 102.1419764877778,
+    "knownLimitDistancePercent": 88.44303482390339
+  },
+  {
+    "fixture": "valdurenque-pau-fast",
+    "km": 289.76,
+    "knownLimitKm": 248.7675223751884,
+    "knownLimitDistancePercent": 85.85295498867629
+  }
+]

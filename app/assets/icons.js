@@ -3,6 +3,7 @@
 const accent='var(--icon-accent,#00d991)',secondary='var(--icon-secondary,#142337)';
 const stroke=d=>'<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
 const paths={
+radar:`<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="7" height="10" rx="2"/><path d="M7.5 10V7m7-3a10 10 0 0 1 6 9m-6-5a6 6 0 0 1 2 5M6 15h3"/></g>`,
  menu:stroke('M4 6h16M4 12h16M4 18h16'),
  search:'<path fill-rule="evenodd" d="M10 2a8 8 0 1 0 4.9 14.3l5.2 5.2a1.8 1.8 0 0 0 2.5-2.5l-5.2-5.2A8 8 0 0 0 10 2Zm0 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/>',
  pin:'<path fill-rule="evenodd" d="M12 1.5a8.5 8.5 0 0 0-8.5 8.5c0 5 7.1 11.9 7.7 12.4a1.2 1.2 0 0 0 1.6 0c.6-.5 7.7-7.4 7.7-12.4A8.5 8.5 0 0 0 12 1.5Zm0 4.8a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4Z"/>',

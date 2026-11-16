@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+(async()=>{const nodes=new Map(),events={},calls=[],draws=[],pending=[];let generation=0,lastAllowed=false,lastEnabled=false,width=10000;
+const node=id=>{if(!nodes.has(id))nodes.set(id,{checked:true,value:'',listeners:{},addEventListener(n,f){(this.listeners[n]??=[]).push(f)},fire(n){for(const f of this.listeners[n]||[])f()}});return nodes.get(id)};
+let seq=0;const timers=new Map(),setTimer=(f,d)=>{timers.set(++seq,{f,d});return seq},clearTimer=id=>timers.delete(id),flush=()=>new Promise(r=>setImmediate(r));
+const map={getTrafficView:()=>({west:-.5,east:-.2,south:43.2,north:43.4,widthMeters:width}),setTomTomTraffic:c=>draws.push(c),on(n,f){events[n]=f}};
+const ctx={Date,Number,Math,document:{getElementById:node},setTimeout:setTimer,clearTimeout:clearTimer};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync('app/assets/traffic-tomtom.js','utf8'),ctx);
+const api=ctx.HCTomTom.create({map,setTimer,clearTimer,request:(k,p)=>{calls.push(p);return new Promise(resolve=>pending.push(()=>{if(lastAllowed!==p.view.allowed||lastEnabled!==p.enabled)generation++;lastAllowed=p.view.allowed;lastEnabled=p.enabled;resolve({configured:true,state:'live',viewAllowed:lastAllowed,generation})}))}});
+const ack=async()=>{assert(pending.length);pending.shift()();await flush()};await ack();assert(draws.at(-1));
+let n=calls.length;node('trafficRefresh').fire('click');assert.equal(calls.length,n+1,'Actualiser must sync TomTom on stationary map');assert(draws.at(-1),'already-loaded traffic stays visible during refresh');await ack();assert(draws.at(-1));
+n=calls.length;node('trafficButton').fire('click');assert.equal(calls.length,n+1,'opening traffic resyncs current stationary view');await ack();assert(draws.at(-1));
+node('trafficEnabled').checked=false;node('trafficEnabled').fire('change');await ack();assert.equal(draws.at(-1),null);node('trafficEnabled').checked=true;node('trafficEnabled').fire('change');assert.equal(draws.at(-1),null,'no premature tiles with previous disabled generation');await ack();assert(draws.at(-1),'activation loads without camera events');
+node('trafficRefresh').fire('click');width=60000;await ack();assert.equal(draws.at(-1),null);assert(pending.length,'view changed during native reply queued immediately');await ack();assert.equal(draws.at(-1),null);
+width=10000;node('trafficButton').fire('click');await ack();assert(draws.at(-1),'button at same zoom restores source');
+api.pause();api.resume();assert.equal(draws.at(-1),null);await ack();assert(draws.at(-1));console.log('PASS stationary open/refresh/toggle, native permission ordering, stale in-flight view, 50km guard, foreground restore.');
+})().catch(e=>{console.error(e);process.exit(1)});

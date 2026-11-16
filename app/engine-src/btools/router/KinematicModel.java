@@ -62,6 +62,7 @@ final class KinematicModel extends OsmPathModel {
 
   private int nodeIdxMaxspeed;
   private int wayIdxThermalPreference;
+  private int wayIdxRoadPenalty;
   private int nodeIdxThermalWait;
 
   protected BExpressionContextWay ctxWay;
@@ -85,6 +86,7 @@ final class KinematicModel extends OsmPathModel {
       // Cached expressions only preserve registered outputs, not scratch variables.
       wayIdxCruiseSpeed = ctxWay.getOutputVariableIndex("cruise_speedlimit", false);
       wayIdxThermalPreference = ctxWay.getOutputVariableIndex("thermal_preference_lpkm", false);
+      wayIdxRoadPenalty = ctxWay.getOutputVariableIndex("thermal_road_penalty_spkm", false);
       nodeIdxThermalWait = ctxNode.getOutputVariableIndex("thermal_wait_seconds", false);
       wayIdxThermalStructure = ctxWay.getOutputVariableIndex("thermal_structure", false);
       nodeIdxThermalSignal = ctxNode.getOutputVariableIndex("thermal_signal", false);
@@ -167,6 +169,8 @@ final class KinematicModel extends OsmPathModel {
   public double thermalScore(double liters, double seconds) {
     return (thermalTimeOnly ? seconds : liters + seconds * thermalTimeWeight) / cost0;
   }
+
+  public double getRoadPenalty() { return ctxWay.getBuildInVariable(wayIdxRoadPenalty); }
 
   public double getThermalPreference() {
     return ctxWay.getBuildInVariable(wayIdxThermalPreference);

@@ -1,0 +1,11 @@
+Hypercruise French voice pack 1.0
+163 complete French recordings synthesized offline, voice ff_siwis.
+Model: Kokoro-82M v1.0, hexgrad, Apache License 2.0.
+https://huggingface.co/hexgrad/Kokoro-82M
+ONNX conversion and runtime wrapper: thewh1teagle/kokoro-onnx (MIT).
+https://github.com/thewh1teagle/kokoro-onnx
+French training voice provenance: SIWIS French Speech Synthesis Database (CC BY 4.0), University of Edinburgh.
+https://datashare.ed.ac.uk/handle/10283/2353
+Recordings are synthesized, not recordings of a navigation provider or a cloned voice.
+Only the generated audio is embedded. No model, ONNX runtime, generation API, or API key is embedded in the Android app.
+Generation uses local CPU inference, telemetry disabled before runtime import.

@@ -1,0 +1,46 @@
+[
+  {
+    "noHighways": false,
+    "noTolls": false,
+    "rules": {
+      "extreme": false,
+      "noHighways": false,
+      "noTolls": false,
+      "cruise": 110,
+      "key": "[13,false,false,false,1300,3.5,1300,1.75,1]"
+    }
+  },
+  {
+    "noHighways": false,
+    "noTolls": true,
+    "rules": {
+      "extreme": false,
+      "noHighways": false,
+      "noTolls": true,
+      "cruise": 110,
+      "key": "[13,false,false,true,1300,3.5,1300,1.75,1]"
+    }
+  },
+  {
+    "noHighways": true,
+    "noTolls": false,
+    "rules": {
+      "extreme": false,
+      "noHighways": true,
+      "noTolls": false,
+      "cruise": 110,
+      "key": "[13,false,true,false,1300,3.5,1300,1.75,1]"
+    }
+  },
+  {
+    "noHighways": true,
+    "noTolls": true,
+    "rules": {
+      "extreme": false,
+      "noHighways": true,
+      "noTolls": true,
+      "cruise": 110,
+      "key": "[13,false,true,true,1300,3.5,1300,1.75,1]"
+    }
+  }
+]

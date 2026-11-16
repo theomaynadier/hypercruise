@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+(async()=>{const elements=new Map(),timers=[],calls=[],layers=[];let answer={configured:false,state:'absent',generation:1,lastSuccess:0},pending;
+const el=id=>{if(!elements.has(id))elements.set(id,{checked:true,value:'',hidden:false,addEventListener(e,f){this[e]=f}});return elements.get(id)};
+const ctx={setTimeout(f){timers.push(f);return timers.length},clearTimeout(){},Date,document:{getElementById:el}};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync('app/assets/traffic-tomtom.js','utf8'),ctx);
+const api=ctx.HCTomTom.create({map:{getTrafficView:()=>({widthMeters:10000,west:-1,east:1,south:42,north:44}),setTomTomTraffic:c=>layers.push(c)},request:async(k,p)=>{calls.push({k,p});return pending?await pending:answer}});const flush=()=>new Promise(r=>setImmediate(r));await flush();assert.equal(layers.at(-1),null);
+answer={configured:true,state:'ready',generation:2,lastSuccess:0};el('tomtomKey').value='test_fixture_key_0123456789';el('tomtomSave').onclick();await flush();assert.equal(el('tomtomKey').value,'');assert.equal(layers.at(-1).generation,2);assert(calls.at(-1).p.key);assert(!JSON.stringify(layers).includes('test_fixture_key'));
+el('trafficEnabled').checked=false;el('trafficEnabled').change();await flush();assert.equal(layers.at(-1),null);assert.equal(calls.at(-1).p.enabled,false);
+el('trafficEnabled').checked=true;el('trafficEnabled').change();await flush();api.pause();assert.equal(layers.at(-1),null);api.resume();await flush();assert(layers.at(-1));
+answer={configured:true,state:'quota',generation:3,lastSuccess:0};timers.at(-1)();await flush();assert.equal(layers.at(-1),null);assert(el('tomtomStatus').textContent.includes('Quota'));
+answer={configured:true,state:'auth',generation:4};timers.at(-1)();await flush();assert(el('tomtomStatus').textContent.includes('403'));assert.equal(layers.at(-1),null);
+answer={configured:false,state:'absent',generation:5};el('tomtomRemove').onclick();await flush();assert(calls.at(-1).p.remove);assert(el('tomtomRemove').hidden);
+let resolve;pending=new Promise(r=>resolve=r);timers.at(-1)();api.pause();resolve({configured:true,state:'ready',generation:6});await flush();assert.equal(layers.at(-1),null);console.log('PASS TomTom credential UI, toggle, pause/resume, quota/auth fallback, deletion and late response; no key in tile configuration.');
+})().catch(e=>{console.error(e);process.exit(1)});

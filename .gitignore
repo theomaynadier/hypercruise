@@ -29,3 +29,8 @@ releases/*.apk
 # Sorties du benchmark
 tests/benchmark-results/
 tests/comparison.json
+
+# 0.8.71 : preuves et traces volumineuses (gardees localement)
+evidence/
+tools/traffic-geometry/
+/*.log

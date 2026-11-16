@@ -1,0 +1,1093 @@
+Trajet;plage horaire;classe;Tarif_TTC;groupe_euro
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;1;2,4;  
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;2;4,4;  
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;9,4;0
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;9,4;1
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;9,4;2
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;9,4;3
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;9,4;4
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;8,8;5
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;8;6
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;8,8;15
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;8,4;  
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,6;0
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,6;1
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,6;2
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,6;3
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,6;4
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,4;5
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9;6
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9,4;15
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;9;  
+Itthenheim Barrière;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;5;1,6;  
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;1;2,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;2;4,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;12,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;12,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;12,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;12,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;12,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;11,8;5
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;10,4;6
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;11,8;15
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;3;11,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13;5
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;12;6
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;13;15
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;4;12,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 05h00 à 05h59;5;1,6;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;1;3,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;2;5,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;13,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;13,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;13,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;13,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;13,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;12,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;11,2;6
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;12,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;3;12;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13;5
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;12;6
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;13;15
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;4;12,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h00 à 06h29;5;1,6;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;1;4,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;2;6,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;13,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;13,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;13,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;13,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;13,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;12,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;11,2;6
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;12,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;3;12;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;16,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;16,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;16,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;16,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;16,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;15,8;5
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;14,8;6
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;15,8;15
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;4;15;  
+Itthenheim Barrière;Du lundi au jeudi, de 06h30 à 06h59;5;2;  
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;1;5,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;2;7,6;  
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;14,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;14,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;14,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;14,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;14,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;13,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;12,4;6
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;13,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;13;  
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;16,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;16,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;16,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;16,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;16,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;15,8;5
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;15;6
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;15,8;15
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;15;  
+Itthenheim Barrière;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;5;2,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;1;4,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;2;6,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;14,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;14,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;14,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;14,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;14,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;13,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;12,4;6
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;13,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;3;13;  
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16,4;0
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16,4;1
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16,4;2
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16,4;3
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16,4;4
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16;5
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;15,2;6
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;16;15
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;4;15,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 09h00 à 15h29;5;2,6;  
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;1;4,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;2;7,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;14,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;14,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;14,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;14,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;14,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;13,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;12,4;6
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;13,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;3;13;  
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;16,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;16,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;16,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;16,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;16,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;15,8;5
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;15;6
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;15,8;15
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;4;15;  
+Itthenheim Barrière;Du lundi au jeudi, de 15h30 à 15h59;5;2,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;1;5;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;2;7,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;14,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;14,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;14,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;14,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;14,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;13,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;12,4;6
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;13,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;3;13;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;16;0
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;16;1
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;16;2
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;16;3
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;16;4
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;15,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;14,6;6
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;15,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;4;14,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h00 à 16h29;5;2,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;1;5;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;2;7,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;13;0
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;13;1
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;13;2
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;13;3
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;13;4
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;12,4;5
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;11;6
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;12,4;15
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;3;11,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;16;0
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;16;1
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;16;2
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;16;3
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;16;4
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;15,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;14,6;6
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;15,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;4;14,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 16h30 à 17h29;5;2,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;1;5;  
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;2;6;  
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;13;0
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;13;1
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;13;2
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;13;3
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;13;4
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;12,4;5
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;11;6
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;12,4;15
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;3;11,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;16;0
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;16;1
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;16;2
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;16;3
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;16;4
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;15,6;5
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;14,6;6
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;15,6;15
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;4;14,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 17h30 à 18h29;5;2,6;  
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;1;4,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;2;5,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;13;0
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;13;1
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;13;2
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;13;3
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;13;4
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;12,4;5
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;11;6
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;12,4;15
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;3;11,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13;5
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;12,2;6
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;13;15
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;4;12,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 18h30 à 18h59;5;2;  
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;1;3,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;2;4,4;  
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;13;0
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;13;1
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;13;2
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;13;3
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;13;4
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;12,4;5
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;11;6
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;12,4;15
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;3;11,8;  
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13,2;0
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13,2;1
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13,2;2
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13,2;3
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13,2;4
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13;5
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;12,2;6
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;13;15
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;4;12,2;  
+Itthenheim Barrière;Du lundi au jeudi, de 19h00 à 19h29;5;2;  
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;1;2,4;  
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;2;4,4;  
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;9,4;0
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;9,4;1
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;9,4;2
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;9,4;3
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;9,4;4
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;8,8;5
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;8;6
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;8,8;15
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;8,4;  
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,6;0
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,6;1
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,6;2
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,6;3
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,6;4
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,2;5
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;12,6;6
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;13,2;15
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;12,6;  
+Itthenheim Barrière;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;5;1,6;  
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;1;2,4;  
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;2;4,4;  
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;13;0
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;13;1
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;13;2
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;13;3
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;13;4
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;12,4;5
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;11,2;6
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;12,4;15
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;11,8;  
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,6;0
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,6;1
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,6;2
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,6;3
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,6;4
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,2;5
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;12,6;6
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;13,2;15
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;12,6;  
+Itthenheim Barrière;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;5;1,6;  
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;1;3,4;  
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;2;6;  
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;13;0
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;13;1
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;13;2
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;13;3
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;13;4
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;12,4;5
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;11,2;6
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;12,4;15
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;3;11,8;  
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,6;0
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,6;1
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,6;2
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,6;3
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,6;4
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,2;5
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;12,6;6
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;13,2;15
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;4;12,6;  
+Itthenheim Barrière;Les samedis de 07h00 à 08h59;5;2,4;  
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;1;5,4;  
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;2;7,4;  
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;13;0
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;13;1
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;13;2
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;13;3
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;13;4
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;12,4;5
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;11,2;6
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;12,4;15
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;11,8;  
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,6;0
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,6;1
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,6;2
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,6;3
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,6;4
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,2;5
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;12,6;6
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;13,2;15
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;12,6;  
+Itthenheim Barrière;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;5;3;  
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;1;5,4;  
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;2;7;  
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;12;0
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;12;1
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;12;2
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;12;3
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;12;4
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;11,6;5
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;10,4;6
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;11,6;15
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;3;11;  
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,4;0
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,4;1
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,4;2
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,4;3
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,4;4
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,2;5
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;10,6;6
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;11,2;15
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;4;10,6;  
+Itthenheim Barrière;Les samedis de 15h00 à 18h59;5;3;  
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;1;3,6;  
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;2;6;  
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11,4;0
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11,4;1
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11,4;2
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11,4;3
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11,4;4
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11;5
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;9,8;6
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;11;15
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;3;10,4;  
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,4;0
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,4;1
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,4;2
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,4;3
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,4;4
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,2;5
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;10,4;6
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;11,2;15
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;4;10,6;  
+Itthenheim Barrière;Les samedis de 19h00 à 20h29;5;2,6;  
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;1;3,6;  
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;2;5,4;  
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;13;0
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;13;1
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;13;2
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;13;3
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;13;4
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;12,4;5
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;11,2;6
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;12,4;15
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;11,8;  
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,6;0
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,6;1
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,6;2
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,6;3
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,6;4
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,2;5
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;12,6;6
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;13,2;15
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;12,6;  
+Itthenheim Barrière;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;5;2,2;  
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;1;4;  
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;2;7,4;  
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;14,4;0
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;14,4;1
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;14,4;2
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;14,4;3
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;14,4;4
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;13,8;5
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;12,6;6
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;13,8;15
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;3;13,2;  
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;16,2;0
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;16,2;1
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;16,2;2
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;16,2;3
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;16,2;4
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;15,8;5
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;14,8;6
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;15,8;15
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;4;15;  
+Itthenheim Barrière;Les vendredis  de 06h30 à 07h29;5;2,6;  
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;1;4,6;  
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;2;7,4;  
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14,4;0
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14,4;1
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14,4;2
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14,4;3
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14,4;4
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14;5
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;12,6;6
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;14;15
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;3;13,2;  
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;16,2;0
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;16,2;1
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;16,2;2
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;16,2;3
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;16,2;4
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;15,8;5
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;14,8;6
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;15,8;15
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;4;15;  
+Itthenheim Barrière;Les vendredis  de 07h30 à 08h59;5;2,6;  
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;1;4,2;  
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;2;6,8;  
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;14,2;0
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;14,2;1
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;14,2;2
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;14,2;3
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;14,2;4
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;13,6;5
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;12,4;6
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;13,6;15
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;3;13;  
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;16,2;0
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;16,2;1
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;16,2;2
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;16,2;3
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;16,2;4
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;15,8;5
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;15;6
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;15,8;15
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;4;15;  
+Itthenheim Barrière;Les vendredis  de 09h00 à 13h59;5;2,8;  
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;1;4,8;  
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;2;7,6;  
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;14,2;0
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;14,2;1
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;14,2;2
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;14,2;3
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;14,2;4
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;13,6;5
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;12,4;6
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;13,6;15
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;3;13;  
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;16,2;0
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;16,2;1
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;16,2;2
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;16,2;3
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;16,2;4
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;15,8;5
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;15;6
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;15,8;15
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;4;15;  
+Itthenheim Barrière;Les vendredis  de 14h00 à 15h59;5;2,8;  
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;1;5,2;  
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;2;7,6;  
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;13,4;0
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;13,4;1
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;13,4;2
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;13,4;3
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;13,4;4
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;12,8;5
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;11,6;6
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;12,8;15
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;3;12,2;  
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13,2;0
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13,2;1
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13,2;2
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13,2;3
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13,2;4
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13;5
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;12,2;6
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;13;15
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;4;12,2;  
+Itthenheim Barrière;Les vendredis  de 16h30 à 18h29;5;2,8;  
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;1;4,8;  
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;2;5,8;  
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,8;0
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,8;1
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,8;2
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,8;3
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,8;4
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,2;5
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;11;6
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;12,2;15
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;3;11,6;  
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13,2;0
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13,2;1
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13,2;2
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13,2;3
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13,2;4
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13;5
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;12,2;6
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;13;15
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;4;12,2;  
+Itthenheim Barrière;Les vendredis  de 18h30 à 18h59;5;2,6;  
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;1;4;  
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;2;5,8;  
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,8;0
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,8;1
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,8;2
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,8;3
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,8;4
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,2;5
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;11;6
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;12,2;15
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;3;11,6;  
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13,2;0
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13,2;1
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13,2;2
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13,2;3
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13,2;4
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13;5
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;12;6
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;13;15
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;4;12,2;  
+Itthenheim Barrière;Les vendredis  de 19h00 à 19h59;5;2,6;  
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;1;1,2;  
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;2;2,2;  
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,7;0
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,7;1
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,7;2
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,7;3
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,7;4
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,4;5
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4;6
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,4;15
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;3;4,2;  
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,8;0
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,8;1
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,8;2
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,8;3
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,8;4
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,7;5
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,5;6
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,7;15
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;4;4,5;  
+Itthenheim Gare Latérale;Tous les jours de 00h00 à 04h59, les dimanches et jours fériés de 05h00 à 05h59, du lundi au jeudi de19h30 à 19h59, du lundi au vendredi de 20h00 à 20h29, du lundi au samedi de 20h30 à 23h59;5;0,8;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;1;1,2;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;2;2,2;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;6,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;6,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;6,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;6,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;6,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;5,9;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;5,2;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;5,9;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;3;5,6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,6;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,6;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,6;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,6;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,6;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,5;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,5;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;4;6,1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 05h00 à 05h59;5;0,8;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;1;1,6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;2;2,7;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,6;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,6;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,6;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,6;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,6;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,3;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;5,6;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6,3;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;3;6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,6;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,6;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,6;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,6;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,6;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,5;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,5;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;4;6,1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h00 à 06h29;5;0,8;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;1;2,1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;2;3,2;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,6;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,6;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,6;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,6;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,6;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,3;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;5,6;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6,3;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;3;6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;8,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;8,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;8,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;8,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;8,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;7,9;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;7,4;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;7,9;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;4;7,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 06h30 à 06h59;5;1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;1;2,6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;2;3,8;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;7,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;7,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;7,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;7,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;7,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;6,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;6,2;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;6,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;3;6,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;8,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;8,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;8,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;8,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;8,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;7,9;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;7,5;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;7,9;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;4;7,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 07h00 à 08h59, les vendredis de 16h00 à 16h29;5;1,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;1;2,2;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;2;3,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;7,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;7,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;7,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;7,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;7,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;6,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;6,2;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;6,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;3;6,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8,2;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8,2;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8,2;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8,2;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8,2;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;7,6;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;4;7,6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 09h00 à 15h29;5;1,3;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;1;2,2;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;2;3,7;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;7,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;7,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;7,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;7,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;7,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;6,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;6,2;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;6,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;3;6,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;8,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;8,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;8,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;8,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;8,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;7,9;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;7,5;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;7,9;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;4;7,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 15h30 à 15h59;5;1,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;1;2,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;2;3,7;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;7,1;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;7,1;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;7,1;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;7,1;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;7,1;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;6,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;6,2;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;6,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;3;6,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;8;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;8;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;8;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;8;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;8;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;7,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;7,3;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;7,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;4;7,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h00 à 16h29;5;1,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;1;2,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;2;3,7;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,5;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,5;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,5;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,5;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,5;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,2;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;5,5;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;6,2;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;3;5,9;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;8;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;8;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;8;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;8;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;8;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;7,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;7,3;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;7,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;4;7,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 16h30 à 17h29;5;1,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;1;2,5;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;2;3;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,5;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,5;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,5;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,5;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,5;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,2;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;5,5;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;6,2;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;3;5,9;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;8;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;8;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;8;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;8;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;8;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;7,8;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;7,3;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;7,8;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;4;7,4;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 17h30 à 18h29;5;1,3;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;1;2,1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;2;2,7;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,5;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,5;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,5;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,5;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,5;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,2;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;5,5;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;6,2;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;3;5,9;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,6;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,6;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,6;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,6;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,6;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,5;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,1;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,5;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;4;6,1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 18h30 à 18h59;5;1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;1;1,6;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;2;2,2;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,5;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,5;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,5;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,5;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,5;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,2;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;5,5;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;6,2;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;3;5,9;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,6;0
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,6;1
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,6;2
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,6;3
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,6;4
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,5;5
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,1;6
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,5;15
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;4;6,1;  
+Itthenheim Gare Latérale;Du lundi au jeudi, de 19h00 à 19h29;5;1;  
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;1;1,2;  
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;2;2,2;  
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,7;0
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,7;1
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,7;2
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,7;3
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,7;4
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,4;5
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4;6
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,4;15
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;3;4,2;  
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,8;0
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,8;1
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,8;2
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,8;3
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,8;4
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,6;5
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,3;6
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,6;15
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;4;6,3;  
+Itthenheim Gare Latérale;Les vendredis  de 05h00 à 05h29, les samedis  de 05h00 à 05h29, les dimanches et jours fériés de 21h00 à 23h59;5;0,8;  
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;1;1,2;  
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;2;2,2;  
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,5;0
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,5;1
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,5;2
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,5;3
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,5;4
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,2;5
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;5,6;6
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;6,2;15
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;3;5,9;  
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,8;0
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,8;1
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,8;2
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,8;3
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,8;4
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,6;5
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,3;6
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,6;15
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;4;6,3;  
+Itthenheim Gare Latérale;Les vendredis  de 05h30 à 06h29, les samedis  de 05h30 à 06h59, les dimanches et jours fériés de 06h00 à 07h29;5;0,8;  
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;1;1,7;  
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;2;3;  
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,5;0
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,5;1
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,5;2
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,5;3
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,5;4
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,2;5
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;5,6;6
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;6,2;15
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;3;5,9;  
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,8;0
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,8;1
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,8;2
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,8;3
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,8;4
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,6;5
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,3;6
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,6;15
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;4;6,3;  
+Itthenheim Gare Latérale;Les samedis de 07h00 à 08h59;5;1,2;  
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;1;2,7;  
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;2;3,7;  
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,5;0
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,5;1
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,5;2
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,5;3
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,5;4
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,2;5
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;5,6;6
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;6,2;15
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;3;5,9;  
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,8;0
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,8;1
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,8;2
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,8;3
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,8;4
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,6;5
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,3;6
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,6;15
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;4;6,3;  
+Itthenheim Gare Latérale;Les samedis de 09h00 à 14h59, les dimanches et jours fériés de 9h00 à 19h29;5;1,5;  
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;1;2,7;  
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;2;3,5;  
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;6;0
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;6;1
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;6;2
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;6;3
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;6;4
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;5,8;5
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;5,2;6
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;5,8;15
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;3;5,5;  
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,7;0
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,7;1
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,7;2
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,7;3
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,7;4
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,6;5
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,3;6
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,6;15
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;4;5,3;  
+Itthenheim Gare Latérale;Les samedis de 15h00 à 18h59;5;1,5;  
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;1;1,8;  
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;2;3;  
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,7;0
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,7;1
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,7;2
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,7;3
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,7;4
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,5;5
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;4,9;6
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,5;15
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;3;5,2;  
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,7;0
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,7;1
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,7;2
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,7;3
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,7;4
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,6;5
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,2;6
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,6;15
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;4;5,3;  
+Itthenheim Gare Latérale;Les samedis de 19h00 à 20h29;5;1,3;  
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;1;1,8;  
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;2;2,7;  
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,5;0
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,5;1
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,5;2
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,5;3
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,5;4
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,2;5
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;5,6;6
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;6,2;15
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;3;5,9;  
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,8;0
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,8;1
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,8;2
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,8;3
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,8;4
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,6;5
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,3;6
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,6;15
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;4;6,3;  
+Itthenheim Gare Latérale;Les dimanches et jours fériés de 07h30 à 08h59 et de 19h30 à 20h59;5;1,1;  
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;1;2;  
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;2;3,7;  
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;7,2;0
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;7,2;1
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;7,2;2
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;7,2;3
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;7,2;4
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;6,9;5
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;6,3;6
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;6,9;15
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;3;6,6;  
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;8,1;0
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;8,1;1
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;8,1;2
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;8,1;3
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;8,1;4
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;7,9;5
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;7,4;6
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;7,9;15
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;4;7,5;  
+Itthenheim Gare Latérale;Les vendredis  de 06h30 à 07h29;5;1,3;  
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;1;2,3;  
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;2;3,7;  
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7,2;0
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7,2;1
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7,2;2
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7,2;3
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7,2;4
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7;5
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;6,3;6
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;7;15
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;3;6,6;  
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;8,1;0
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;8,1;1
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;8,1;2
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;8,1;3
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;8,1;4
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;7,9;5
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;7,4;6
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;7,9;15
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;4;7,5;  
+Itthenheim Gare Latérale;Les vendredis  de 07h30 à 08h59;5;1,3;  
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;1;2,1;  
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;2;3,4;  
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;7,1;0
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;7,1;1
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;7,1;2
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;7,1;3
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;7,1;4
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;6,8;5
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;6,2;6
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;6,8;15
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;3;6,5;  
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;8,1;0
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;8,1;1
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;8,1;2
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;8,1;3
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;8,1;4
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;7,9;5
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;7,5;6
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;7,9;15
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;4;7,5;  
+Itthenheim Gare Latérale;Les vendredis  de 09h00 à 13h59;5;1,4;  
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;1;2,4;  
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;2;3,8;  
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;7,1;0
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;7,1;1
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;7,1;2
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;7,1;3
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;7,1;4
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;6,8;5
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;6,2;6
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;6,8;15
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;3;6,5;  
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;8,1;0
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;8,1;1
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;8,1;2
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;8,1;3
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;8,1;4
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;7,9;5
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;7,5;6
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;7,9;15
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;4;7,5;  
+Itthenheim Gare Latérale;Les vendredis  de 14h00 à 15h59;5;1,4;  
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;1;2,6;  
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;2;3,8;  
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,7;0
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,7;1
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,7;2
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,7;3
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,7;4
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,4;5
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;5,8;6
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,4;15
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;3;6,1;  
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,6;0
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,6;1
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,6;2
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,6;3
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,6;4
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,5;5
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,1;6
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,5;15
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;4;6,1;  
+Itthenheim Gare Latérale;Les vendredis  de 16h30 à 18h29;5;1,4;  
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;1;2,4;  
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;2;2,9;  
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,4;0
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,4;1
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,4;2
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,4;3
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,4;4
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,1;5
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;5,5;6
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;6,1;15
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;3;5,8;  
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,6;0
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,6;1
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,6;2
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,6;3
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,6;4
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,5;5
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,1;6
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,5;15
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;4;6,1;  
+Itthenheim Gare Latérale;Les vendredis  de 18h30 à 18h59;5;1,3;  
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;1;2;  
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;2;2,9;  
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,4;0
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,4;1
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,4;2
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,4;3
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,4;4
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,1;5
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;5,5;6
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;6,1;15
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;3;5,8;  
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,6;0
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,6;1
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,6;2
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,6;3
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,6;4
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,5;5
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6;6
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,5;15
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;4;6,1;  
+Itthenheim Gare Latérale;Les vendredis  de 19h00 à 19h59;5;1,3;  

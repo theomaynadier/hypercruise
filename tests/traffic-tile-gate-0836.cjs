@@ -1,0 +1,8 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+(async()=>{let protocol,fetches=0;class MapStub{constructor(){}addControl(){}on(){}getSource(){return null}getLayer(){return null}}
+const ctx={Map,Set,Promise,DOMException,ResizeObserver:class{observe(){}},document:{getElementById:()=>({})},maplibregl:{Map:MapStub,AttributionControl:class{},setWorkerUrl(){},addProtocol(name,fn){assert.equal(name,'hcflow');protocol=fn}},fetch:async(url,opt)=>{fetches++;assert(url.startsWith('https://appassets.androidplatform.net/tomtom-traffic/'));assert(opt.signal);return {ok:true,arrayBuffer:async()=>new ArrayBuffer(3)}}};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync('app/assets/map-adapter.js','utf8'),ctx);const map=ctx.L.map('map'),url='hcflow://tiles/'+map.trafficOwner+'/1/12/2000/1500.pbf?r=1';
+const a=new AbortController(),p=protocol({url},a);await Promise.resolve();assert.equal(fetches,0);assert.equal(map.trafficWaiters.size,1);map.setTrafficTileLoading(true);assert.equal((await p).data.byteLength,3);assert.equal(fetches,1);assert.equal(map.trafficWaiters.size,0);
+map.setTrafficTileLoading(false);const b=new AbortController(),aborted=protocol({url},b);b.abort();await assert.rejects(aborted,{name:'AbortError'});assert.equal(map.trafficWaiters.size,0);assert.equal(fetches,1);
+await assert.rejects(protocol({url:'hcflow://evil.example/1/2/3'},new AbortController()));assert.equal(fetches,1);
+map.setTrafficTileLoading(true);await protocol({url},new AbortController());assert.equal(fetches,2);console.log('PASS deferred vector tile fetch, retained waiters, abort cleanup, fixed HTTPS target, invalid URL rejection and resume.');
+})().catch(e=>{console.error(e);process.exit(1)});

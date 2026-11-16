@@ -168,7 +168,9 @@ final class KinematicPath extends OsmPath {
     if (isStartpoint) {
       // for forward direction, we start with target speed
       if (!rc.inverseDirection) {
-        extraTime = 0.5 * (1. - cosangle) * 40.; // 40 seconds turn penalty
+        if (rc.startDirectionValid && rc.forceUseStartDirection) {
+          cost += km.thermalScore(0., 0.5 * (1. - cosangle) * 180.);
+        } else extraTime = 0.5 * (1. - cosangle) * 40.;
       }
     } else {
       double turnspeed = 999.; // just high
@@ -283,6 +285,7 @@ final class KinematicPath extends OsmPath {
       // Preference affects route choice only; it is never reported as fuel burned.
       double preference = km.getThermalPreference();
       if (!km.thermalTimeOnly) cost += dist * preference * km.thermalLocalPreference / (1000. * km.cost0);
+      else cost += km.thermalScore(0., dist * km.getRoadPenalty() * km.thermalLocalPreference / 1000.);
       double fuel = extraTime * km.thermalIdleLitersPerSecond;
       totalEnergy += fuel * km.thermalFuelJoulesPerLiter;
       if (accounting != null) { accounting.waitLiters += fuel; accounting.waitingSeconds += extraTime; accounting.junctionWaitSeconds += extraTime; }

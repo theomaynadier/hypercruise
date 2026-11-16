@@ -1,0 +1,19 @@
+import fr.hypercruise.MapStore;import java.io.*;import java.net.*;import java.nio.file.*;import java.util.*;import java.util.zip.*;
+public class MapStore0838 {
+ static File graph;static int calls,failAt=-1,checks;static void check(boolean v){if(!v)throw new AssertionError("check "+checks);checks++;}
+ static byte[] zip(String[]names,File[]files)throws Exception{ByteArrayOutputStream b=new ByteArrayOutputStream();try(ZipOutputStream z=new ZipOutputStream(b)){for(int i=0;i<names.length;i++){z.putNextEntry(new ZipEntry(names[i]));Files.copy(files[i].toPath(),z);z.closeEntry();}}return b.toByteArray();}
+ interface Task{void go()throws Exception;}static void reject(Task t)throws Exception{boolean no=false;try{t.go();}catch(Exception e){no=true;}check(no);}
+ public static void main(String[]args)throws Exception{
+ graph=new File(args[0]);URL.setURLStreamHandlerFactory(protocol->protocol.equals("https")?new URLStreamHandler(){protected URLConnection openConnection(URL u){return new HttpURLConnection(u){File file=new File(graph,u.getPath().substring(u.getPath().lastIndexOf('/')+1));public void connect(){}public void disconnect(){}public boolean usingProxy(){return false;}public int getResponseCode(){check(u.toString().startsWith(MapStore.BASE));return ++calls==failAt?503:200;}public long getContentLengthLong(){return file.length();}public InputStream getInputStream()throws IOException{return new FileInputStream(file);}};}}:null);
+ File root=Files.createTempDirectory("hc-map-test").toFile(),dir=new File(root,"segments");MapStore s=new MapStore(dir);check(s.count()==0);check(MapStore.tile(-5.2,48.4).equals("W10_N45.rd5"));check(MapStore.tile(8.7,41.9).equals("E5_N40.rd5"));check(!s.contains(Double.NaN,43));
+ failAt=3;reject(()->s.install(x->{}));check(s.count()==2);check(calls==3);check(!new File(dir,MapStore.FILES[2]+".part").exists());failAt=-1;s.install(x->{});check(s.count()==10);check(s.contains(2.35,48.8));check(s.contains(8.7,41.9));check(!s.contains(-61,16));int old=calls;s.install(x->{});check(calls==old);
+ File small=new File(graph,"W10_N45.rd5"),bad=new File(root,"bad.rd5");Files.copy(small.toPath(),bad.toPath());try(RandomAccessFile f=new RandomAccessFile(bad,"rw")){f.seek(1000);f.write(123);}
+ long length=new File(dir,"W10_N45.rd5").length();reject(()->s.importZip(new ByteArrayInputStream(zip(new String[]{"W10_N45.rd5"},new File[]{bad})),x->{}));check(s.present("W10_N45.rd5"));check(new File(dir,"W10_N45.rd5").length()==length);
+ reject(()->s.importZip(new ByteArrayInputStream(zip(new String[]{"../W10_N45.rd5"},new File[]{small})),x->{}));reject(()->s.importZip(new ByteArrayInputStream(zip(new String[]{"nested.zip"},new File[]{small})),x->{}));
+ File partial=new File(root,"partial");MapStore p=new MapStore(partial);p.importZip(new ByteArrayInputStream(zip(new String[]{"folder/W10_N45.rd5"},new File[]{small})),x->{});check(p.count()==1);check(p.contains(-5.2,48.4));reject(()->p.importZip(new ByteArrayInputStream(zip(new String[]{"W10_N45.rd5","W5_N45.rd5"},new File[]{small,bad})),x->{}));check(p.count()==1);
+ Files.move(new File(partial,"W10_N45.rd5").toPath(),new File(partial,"W10_N45.rd5.backup").toPath());MapStore recovered=new MapStore(partial);check(recovered.count()==1);check(!new File(partial,"W10_N45.rd5.backup").exists());
+ Files.write(new File(partial,"W10_N45.rd5").toPath(),new byte[500]);check(!recovered.present("W10_N45.rd5"));
+ try(java.util.stream.Stream<Path> paths=Files.walk(root.toPath())){paths.sorted(Comparator.reverseOrder()).forEach(x->{try{Files.delete(x);}catch(Exception e){throw new RuntimeException(e);}});}
+ System.out.println("PASS "+checks+" checks: ten real graphs, fixed URLs, partial download/resume, no duplicate transfer, import CRC failure/rollback, traversal, nested ZIP, partial packs, Corsica/Paris coverage, receipt and crash recovery.");
+ }
+}

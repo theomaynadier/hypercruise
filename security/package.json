@@ -1,7 +1,10 @@
 {
   "name": "hypercruise-release-security",
   "private": true,
-  "version": "0.8.25",
+  "version": "0.8.27",
   "description": "Reproducible staging transformation for Hypercruise beta builds",
-  "dependencies": { "terser": "5.36.0" }
+  "dependencies": {
+    "terser": "5.36.0",
+    "javascript-obfuscator": "4.1.1"
+  }
 }

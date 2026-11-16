@@ -1,0 +1,38 @@
+{
+  "version": "0.8.71",
+  "variant": "selective",
+  "R8": "release, shrink, optimize, obfuscate",
+  "terser": {
+    "version": "5.36.0",
+    "unsafe": false,
+    "passes": 1,
+    "defaults": false,
+    "dead_code": true,
+    "booleans": true,
+    "conditionals": true,
+    "comparisons": true,
+    "evaluate": true,
+    "unused": true
+  },
+  "javascriptObfuscator": {
+    "version": "4.1.1",
+    "modules": [
+      "toll-cost.js",
+      "toll-rules.js",
+      "route-selector.js"
+    ],
+    "identifierNamesGenerator": "mangled-shuffled",
+    "unicodeEscapeSequence": true,
+    "renameGlobals": false,
+    "renameProperties": false,
+    "stringArray": false,
+    "controlFlowFlattening": false,
+    "deadCodeInjection": false,
+    "selfDefending": false,
+    "debugProtection": false,
+    "excludedForPerformance": [
+      "core.js",
+      "local-planner.js"
+    ]
+  }
+}

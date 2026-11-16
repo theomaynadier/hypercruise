@@ -1,0 +1,1 @@
+package android.content.res;import java.io.*;import java.util.zip.*;public class AssetManager {private final ZipFile apk;public AssetManager(String p)throws Exception{apk=new ZipFile(p);}public InputStream open(String path)throws IOException{ZipEntry e=apk.getEntry("assets/"+path);if(e==null)throw new FileNotFoundException(path);return apk.getInputStream(e);}}

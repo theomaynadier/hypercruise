@@ -1,0 +1,2322 @@
+<?xml version="1.0" encoding="UTF-8"?><d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datex2.eu/schema/2/2_0 DATEXIISchema_2_2_3.xsd" modelBaseVersion="2">
+			<exchange>
+				<clientIdentification>TIPI</clientIdentification>
+				<supplierIdentification>
+					<country>fr</country>
+					<nationalIdentifier>TraficBreizhRennes</nationalIdentifier>
+				</supplierIdentification>
+			</exchange>
+			<payloadPublication lang="fr" xsi:type="MeasuredDataPublication">
+				<publicationTime>2026-10-19T22:30:20</publicationTime>
+				<publicationCreator>
+					<country>fr</country>
+					<nationalIdentifier>TraficBreizhRennes</nationalIdentifier>
+				</publicationCreator>
+				<measurementSiteTableReference targetClass="MeasurementSiteTable" id="TraficBreizhRennes" version="1"/>
+				<headerInformation>
+					<confidentiality>noRestriction</confidentiality>
+					<informationStatus>real</informationStatus>
+				</headerInformation>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T096_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T096_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T098_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T098_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T099_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T100_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T102_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T105_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T105_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T105_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T107_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35A0084T107_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T062_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T062_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T063_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T063_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T064_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T064_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T065_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T065_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T066_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T066_08G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T067_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T067_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T067_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T068_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T069_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T070_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T071_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T072_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T073_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0012T074_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T000_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T000_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>heavy</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T000_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T000_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>heavy</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T003_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T003_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T004_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T004_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T005_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T005_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T006_08G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T008_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T008_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T011_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T011_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T013_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0024T013_04G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T000_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T000_13G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T001_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T001_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T002_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T002_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T002_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T003_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T004_04G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T004_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T005_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T005_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T005_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T006_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T006_04G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T006_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T007_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T007_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T007_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T008_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T008_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T008_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T008_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T008_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T008_08G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T009_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T009_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T009_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T009_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T009_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T010_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T010_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T010_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T010_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T011_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T011_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T011_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T011_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T012_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T012_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T012_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T013_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T013_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T013_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T013_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T013_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T014_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T014_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T014_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T014_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T014_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T015_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T015_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T015_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T015_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T015_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T015_08G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T016_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T016_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T016_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T017_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T017_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T017_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T018_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T018_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T018_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T018_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T019_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T020_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T020_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T021_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T022_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T023_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T023_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T024_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T024_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T025_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T025_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T025_08G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T025_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T026_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T026_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T027_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T027_04G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T028_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T028_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T028_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T029_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T029_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T030_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0136T030_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T031_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T031_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T033_01D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T033_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T035_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T035_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T036_04G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T036_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T037_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T038_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T038_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T039_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T039_01G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T040_06D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T041_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T041_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T042_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>heavy</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0137T042_09G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T028_08D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T028_08G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T033_02D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T033_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T034_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T036_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T037_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T037_04D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T038_06G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T038_07D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T039_07G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T039_09D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T040_05D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N0157T040_05G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N1012T000_00D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N1012T000_00G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N1012T000_02G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N1012T001_03D" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="35N1012T001_03G" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:30:20+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+			</payloadPublication>
+		</d2LogicalModel>

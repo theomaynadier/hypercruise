@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="UTF-8"?><d2LogicalModel xmlns="http://datex2.eu/schema/2/2_0" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datex2.eu/schema/2/2_0 DATEXIISchema_2_2_3.xsd" modelBaseVersion="2">
+			<exchange>
+				<clientIdentification>TIPI</clientIdentification>
+				<supplierIdentification>
+					<country>fr</country>
+					<nationalIdentifier>TraficMyrabel</nationalIdentifier>
+				</supplierIdentification>
+			</exchange>
+			<payloadPublication lang="fr" xsi:type="MeasuredDataPublication">
+				<publicationTime>2026-10-19T22:33:30</publicationTime>
+				<publicationCreator>
+					<country>fr</country>
+					<nationalIdentifier>TraficMyrabel</nationalIdentifier>
+				</publicationCreator>
+				<measurementSiteTableReference targetClass="MeasurementSiteTable" id="TraficMyrabel" version="1"/>
+				<headerInformation>
+					<confidentiality>noRestriction</confidentiality>
+					<informationStatus>real</informationStatus>
+				</headerInformation>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ154.12" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="12">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ154.11" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="12">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ157.11" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ157.12" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ357.31" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ357.32" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ357.42" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="23">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ357.41" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="23">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ357.51" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ357.52" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ557.51" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZ557.52" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.11" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.12" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.21" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="4">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.22" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="4">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.31" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="3">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.32" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="3">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.42" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="9">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.41" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="9">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.52" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.51" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.62" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.61" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.71" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="10">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.72" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="10">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.82" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="12">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.81" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="12">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.92" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.91" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.B1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="5">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.B2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="5">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.H1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="1">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.H2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="1">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.K1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="3">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.K2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="3">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.R2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="6">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.R1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="6">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.X2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="1">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZE54.X1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="1">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZM57.81" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="16">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZM57.82" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="16">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZM57.91" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="3">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZM57.92" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="3">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.11" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="5">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.12" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="5">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.22" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="4">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.21" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="4">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.41" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.42" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.51" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="10">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.52" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="10">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.61" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="17">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.62" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="17">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.72" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="29">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.71" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="29">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.82" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="17">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.81" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="17">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.91" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.92" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="0">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.Q1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="6">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.Q2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="6">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.R1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="5">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.R2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="5">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.S2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="26">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.S1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="26">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.X1" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZO57.X2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="8">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="#MZo57.2" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="30">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZo57.22" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="30">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZo57.31" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="28">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZo57.32" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="28">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZo57.71" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="15">
+									<trafficStatusValue>unknown</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+				<siteMeasurements>
+					<measurementSiteReference targetClass="MeasurementSiteRecord" id="MZo57.72" version="1.0"/>
+					<measurementTimeDefault>2026-10-19T22:33:30+02:00</measurementTimeDefault>
+					<measuredValue index="0">
+						<measuredValue>
+							<basicData xsi:type="TrafficStatus">
+								<trafficStatus numberOfInputValuesUsed="15">
+									<trafficStatusValue>freeFlow</trafficStatusValue>
+								</trafficStatus>
+							</basicData>
+						</measuredValue>
+					</measuredValue>
+				</siteMeasurements>
+			</payloadPublication>
+		</d2LogicalModel>

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "A64-A65",
+    "witnesses": [
+      [
+        43.360008,
+        -0.442436
+      ],
+      [
+        43.369902,
+        -0.4489
+      ]
+    ],
+    "radius": 70,
+    "northKeys": [
+      "A64|LIMITE A64-A65",
+      "A65|PAU A64"
+    ],
+    "labels": [
+      "Jonction A64/A65 (ASF)",
+      "Pau - entrée A65"
+    ],
+    "geometrySource": "BRouter / OpenStreetMap snapshot 2026-10-20; A65 main carriageways north of A64 junction"
+  },
+  {
+    "id": "A65-A62",
+    "witnesses": [
+      [
+        44.509262,
+        -0.200814
+      ],
+      [
+        44.520254,
+        -0.196315
+      ]
+    ],
+    "radius": 70,
+    "northKeys": [
+      "A65|LANGON A62",
+      "A62|LIMITE A62-A65"
+    ],
+    "labels": [
+      "Langon - sortie A65",
+      "Jonction A65/A62 (ASF)"
+    ],
+    "geometrySource": "BRouter / OpenStreetMap snapshot 2026-10-20; A65 main carriageways south of A62 junction"
+  }
+]

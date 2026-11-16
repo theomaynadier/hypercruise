@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('assert');global.HC=require('../app/assets/core.js');global.HCTrafficEngine=require('../app/assets/traffic-engine.js');const T=require('../app/assets/route-traffic.js'),C=HC,now=Date.now(),points=[[43,0],[43,.01],[43,.02]];
+const obs=(coordinates,properties={})=>({type:'Feature',geometry:{type:'LineString',coordinates},properties:{status:'jam',observedAt:now,...properties}});
+let r=T.build(points,[obs([[.002,43],[.008,43]])],now);assert(r.features.length);assert(r.features.every(f=>f.properties.status==='jam'));assert(r.features.every(f=>f.geometry.coordinates.every(p=>Math.abs(p[1]-43)<1e-8)));
+r=T.build(points,[obs([[.002,43.002],[.008,43.002]])],now);assert.equal(r.features.length,0,'parallel street must not color route');
+r=T.build(points,[obs([[.008,43],[.002,43]])],now);assert.equal(r.features.length,0,'opposite direction must not color route');
+r=T.build(points,[obs([[.002,43],[.008,43]],{observedAt:now-1000000})],now);assert.equal(r.features.length,0,'expired observation removed');
+r=T.build(points,[obs([[.002,43],[.008,43]],{status:undefined,speedRatio:.6,confidence:.8})],now);assert(r.features.length);assert.equal(r.features[0].properties.status,'slow');
+r=T.build(points,[obs([[.002,43],[.008,43]],{status:undefined,speedRatio:.9,confidence:.8})],now);assert.equal(r.features.length,0,'free flow has no colored band');
+r=T.build(points,[obs([[.002,43],[.008,43]],{status:undefined,speedRatio:.1,confidence:.8})],now);assert.equal(r.features[0].properties.status,'jam');
+console.log('PASS selected-route red/yellow clipping, aligned geometry, opposite direction, parallel road, freshness, measured ratios and free flow');

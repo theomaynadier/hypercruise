@@ -1,0 +1,416 @@
+{
+  "changes": [
+    {
+      "label": "Tarare Est ouvert E",
+      "before": {
+        "key": "A89|TARARE EST ENTREE O",
+        "kind": "closed",
+        "matrixNetwork": null,
+        "cents": null,
+        "lat": 45.8762585,
+        "lon": 4.521991
+      },
+      "after": {
+        "key": "A89|OPEN|TARARE-EST",
+        "kind": "open",
+        "cents": 180,
+        "source": "Tarifs_ASF.txt"
+      }
+    },
+    {
+      "label": "Tarare Est ouvert S",
+      "before": {
+        "key": "A89|TARARE EST SORTIE O",
+        "kind": "closed",
+        "matrixNetwork": null,
+        "cents": null,
+        "lat": 45.8763822,
+        "lon": 4.5221034
+      },
+      "after": {
+        "key": "A89|OPEN|TARARE-EST",
+        "kind": "open",
+        "cents": 180,
+        "source": "Tarifs_ASF.txt"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5482282,
+        "lon": 0.9217897
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5480854,
+        "lon": 0.9214956
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Ittenheim · A355",
+      "before": {
+        "key": "A355|ITTENHEIM",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 240,
+        "lat": 48.599769,
+        "lon": 7.620649
+      },
+      "after": {
+        "scheduleFacility": "barrier"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5482832,
+        "lon": 0.9218618
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5480908,
+        "lon": 0.9215364
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5482049,
+        "lon": 0.9216808
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5482284,
+        "lon": 0.9217291
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5482563,
+        "lon": 0.9217948
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.548017,
+        "lon": 0.9213594
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.548041,
+        "lon": 0.921424
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5480718,
+        "lon": 0.9214766
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5481535,
+        "lon": 0.9216381
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Bouville",
+      "before": {
+        "key": "A150|BOUVILLE",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 420,
+        "lat": 49.5481279,
+        "lon": 0.9215877
+      },
+      "after": {
+        "kind": "matrix",
+        "matrixNetwork": "SAPN29N",
+        "source": "ALBEA-joint-2026"
+      }
+    },
+    {
+      "label": "Ittenheim · A355",
+      "before": {
+        "key": "A355|ITTENHEIM",
+        "kind": "open",
+        "matrixNetwork": null,
+        "cents": 240,
+        "lat": 48.5994931,
+        "lon": 7.6211721
+      },
+      "after": {
+        "scheduleFacility": "barrier"
+      }
+    }
+  ],
+  "resolvedLanes": [
+    {
+      "node": 720736848,
+      "key": "SAPN|ST-ROMAIN-DE-COLBOSC",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 1246344270,
+      "key": "A65|MONT DE MARSAN",
+      "source": "published entry/exit matrix"
+    },
+    {
+      "node": 1400972216,
+      "key": "A89|OPEN|TARARE-EST",
+      "source": "Tarifs_ASF.txt"
+    },
+    {
+      "node": 1430086827,
+      "key": "SAPN|OPEN|PLATEAU",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 1430086859,
+      "key": "SAPN|OPEN|PLATEAU",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 1433077455,
+      "key": "FR|REIMSOUESTPEAGEDETHILLOIS",
+      "source": "SANEF.pdf"
+    },
+    {
+      "node": 1520347089,
+      "key": "FR|REIMSNORDPEAGEDORMES",
+      "source": "SANEF.pdf"
+    },
+    {
+      "node": 1520347094,
+      "key": "FR|REIMSOUESTPEAGEDETHILLOIS",
+      "source": "SANEF.pdf"
+    },
+    {
+      "node": 1520347114,
+      "key": "FR|REIMSNORDPEAGEDORMES",
+      "source": "SANEF.pdf"
+    },
+    {
+      "node": 1707784060,
+      "key": "A89|OPEN|TARARE-EST",
+      "source": "Tarifs_ASF.txt"
+    },
+    {
+      "node": 2624404947,
+      "key": "ESC|OPEN|OLLIOULES",
+      "source": "Tarifs_ESCOTA.txt"
+    },
+    {
+      "node": 2624404948,
+      "key": "ESC|OPEN|OLLIOULES",
+      "source": "Tarifs_ESCOTA.txt"
+    },
+    {
+      "node": 4422924492,
+      "key": "A89|TARARE EST F",
+      "source": "published entry/exit matrix"
+    },
+    {
+      "node": 4422924495,
+      "key": "A89|TARARE EST F",
+      "source": "published entry/exit matrix"
+    },
+    {
+      "node": 6576722978,
+      "key": "A355|ITTENHEIM-LATERAL",
+      "source": "Tarifs_Arcos.txt"
+    },
+    {
+      "node": 6838794070,
+      "key": "A355|ITTENHEIM-LATERAL",
+      "source": "Tarifs_Arcos.txt"
+    },
+    {
+      "node": 7346104910,
+      "key": "FR|CHAMBERYNORD",
+      "source": "AREA.pdf"
+    },
+    {
+      "node": 12736555742,
+      "key": "SAPN|DOZULÉ",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 12736555743,
+      "key": "SAPN|DOZULÉ",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 12736955010,
+      "key": "SAPN|TANCARVILLE (A131) A13",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 12736955011,
+      "key": "SAPN|TANCARVILLE (A131) A13",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 13682107013,
+      "key": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 13682107014,
+      "key": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+      "source": "SAPN.pdf"
+    },
+    {
+      "node": 13682107015,
+      "key": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+      "source": "SAPN.pdf"
+    }
+  ],
+  "quarantinedMinistryPoints": [
+    {
+      "key": "SAPN|PLATEAU",
+      "label": "Plateau Entree Sens 1",
+      "lat": 50.6754104,
+      "lon": 1.6643439,
+      "kind": "closed",
+      "barrier": false,
+      "road": "A16",
+      "matchSource": "published-fare-and-physical-gate-0861"
+    },
+    {
+      "key": "SAPN|PLATEAU",
+      "label": "Plateau Sortie Sens 2",
+      "lat": 50.6758774,
+      "lon": 1.660782,
+      "kind": "closed",
+      "barrier": false,
+      "road": "A16",
+      "matchSource": "published-fare-and-physical-gate-0861"
+    }
+  ],
+  "remaining": [],
+  "coverage": {
+    "geography": "France métropolitaine et Corse",
+    "exhaustive": false,
+    "class": 1,
+    "verifiedPairCount": 20021,
+    "plazaCount": 2724,
+    "supportedPlazas": 2724,
+    "limitations": [
+      "Classe 1 ; abonnements exclus",
+      "Tarifs horaires évalués au passage estimé",
+      "Gares sans correspondance vérifiée : coût à confirmer ; jamais zéro supposé"
+    ]
+  }
+}

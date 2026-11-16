@@ -1,0 +1,24 @@
+'use strict';
+const fs=require('fs'),path=require('path'),cp=require('child_process'),readline=require('readline'),assert=require('assert/strict');
+const assets=path.resolve(process.env.ASSETS_DIR||'app/assets');
+global.HC=require(assets+'/core.js');require(assets+'/nav-policy.js');require(assets+'/speed-limit.js');require(assets+'/toll-data.js');require(assets+'/toll-cost.js');require(assets+'/route-selector.js');
+const RP=require(assets+'/reroute-policy.js'),P=require(assets+'/local-planner.js'),Old=require('./fixtures/reroute-0867/local-planner-0866.js'),C=HC;
+const prior=JSON.parse(fs.readFileSync('evidence/corridors-0866/valdurenque/plan.json')),r=prior.routes.find(r=>r.selectionRole==='compromise'),eco=prior.routes[0];let progress,selected;
+const indices=r.coordinates.map((q,i)=>i).filter(i=>i+1<r.coordinates.length&&r.cumulative[i]>=0&&r.cumulative[i]<=r.cumulative.at(-1)-5000);
+for(let i=1;i<eco.coordinates.length-1;i+=7){const q=eco.coordinates[i];let best={meters:Infinity};for(const j of indices){const m=C.project(q,r.coordinates[j],r.coordinates[j+1]);if(m.meters<best.meters)best={...m,index:j};}if(best.meters>=120&&best.meters<=1500){selected={q,heading:C.bearing(q,eco.coordinates[i+1]),meters:best.meters};progress=r.cumulative[best.index];break;}}
+assert(selected,'real different road near the selected corridor');
+const from={lat:selected.q[0],lon:selected.q[1]},end=r.coordinates.at(-1),to={lat:end[0],lon:end[1]},profile={...C.defaults},context={route:r,progress};
+const child=cp.spawn('java',['-Xmx512m','-cp','build/session-0849/classes:tests/traffic-native/lib/json-20240303.jar','SessionRunner0849',path.resolve('build/session-0849/data'),assets]);
+let ready;const opened=new Promise(res=>ready=res),pending=[],jobs=[];let nativeCorridor=null;
+readline.createInterface({input:child.stdout}).on('line',line=>{if(!line.startsWith('{'))return;const r=JSON.parse(line);if(r.ready)return ready();const q=pending.shift();if(!q)return;r.fatal?q.reject(Error(r.fatal)):q.resolve(r);});
+child.stderr.on('data',s=>process.stderr.write(s));child.on('exit',code=>{for(const q of pending.splice(0))q.reject(Error('native exit '+code));});
+async function request(kind,payload){const result=await new Promise((resolve,reject)=>{pending.push({resolve,reject});child.stdin.write(JSON.stringify({kind,payload})+'\n');});if(kind==='localJob'){if(payload.op==='corridor'&&result.routes?.[0])nativeCorridor=result.routes[0].data;jobs.push({op:payload.op,mode:payload.mode,tag:payload.tag,timeWeight:payload.timeWeight,nogo:payload.nogo,pointCount:payload.points.split('|').length,status:result.status,error:result.error});console.log(payload.tag,result.status,result.error||'');}return result;}
+function summary(r){return {label:r.label,mode:r.mode,role:r.selectionRole,seconds:r.seconds,km:r.km,liters:r.nativeFuel.liters,cost:C.costBreakdown(r,profile).totalEuros,motorwayKm:r.roads.segments.filter(s=>s.roadClass==='motorway').reduce((n,s)=>n+s.km,0),localShare:RP.localShare(r),continuity:r.rerouteContinuity,strategy:r.routingStrategy};}
+(async()=>{try{
+ await opened;let old=null,oldError=null;try{old=await Old.create(request).reroute(from,to,profile,false,selected.heading,'compromise',r.routingStrategy);}catch(e){oldError=e.message;}
+ const fixed=await P.create(request).reroute(from,to,profile,false,selected.heading,'compromise',r.routingStrategy,context);
+ assert.equal(fixed.mode,'compromise');assert.equal(fixed.selectionRole,'compromise');assert.equal(fixed.plan.extreme,false);assert.equal(fixed.routingStrategy.timeWeight,8);assert.equal(fixed.routingStrategy.nogo,'');assert(C.allowed(fixed,profile));
+ assert(fixed.rerouteContinuity.preserved,'native corridor must be preserved in regression case');if(old)assert(fixed.seconds<=old.seconds+60,'avoid the real fuel-only detour');else assert(/killed|timeout|termin|délai/i.test(oldError),'captured old bounded-search failure');assert(summary(fixed).motorwayKm>10,'motorway portion preserved');if(old)assert(summary(fixed).localShare<=summary(old).localShare+.01,'no downgrade to local streets');
+ const suffix=process.env.ASSETS_DIR?'apk':'source',out=path.resolve('evidence/reroute-0867/'+suffix);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/old.json',JSON.stringify(old||{error:oldError}));fs.writeFileSync(out+'/fixed.json',JSON.stringify(fixed));fs.writeFileSync(out+'/native-corridor.json',JSON.stringify(nativeCorridor));
+ const result={from,to,heading:selected.heading,offRouteMeters:selected.meters,priorStrategy:r.routingStrategy,old:old?summary(old):{error:oldError},fixed:summary(fixed),jobs};fs.writeFileSync(out+'/metrics.json',JSON.stringify(result,null,2));console.log('PASS real missed-route Compromis',JSON.stringify(result));
+ }finally{child.stdin.end();}})().catch(e=>{console.error(e);child.kill();process.exitCode=1;});

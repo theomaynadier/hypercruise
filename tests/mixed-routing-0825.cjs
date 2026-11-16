@@ -20,15 +20,19 @@ for(const id of ['pau-valdurenque','valdurenque-pau-priority','pau-bayonne']){
  const candidates=routes.map((r,i)=>({name:'r'+i,active:r,normal:r,balanced:r,D:r.km,L:r.nativeFuel.liters,T:r.seconds}));
  const one=S.select([candidates[2],{...candidates[2],name:'clone'}],p);check(()=>A.equal(one.cards.length,1));check(()=>A.equal(one.complete,false));
 }
-// Controlled shortcut cases: the real native plans above verify full geometries.
+// Joint pair selection cases (0849 supersedes the per-Eco shortcut metadata): the real native plans above verify full geometries.
 const originalCost=C.costBreakdown,originalDistinct=C.distinctCorridor;
 C.distinctCorridor=(a,b)=>a.id!==b.id;
 C.costBreakdown=(r,p)=>({complete:true,fuelEuros:r.nativeFuel.liters*p.price,tollEuros:r.fee,totalEuros:r.nativeFuel.liters*p.price+r.fee});
-function candidate(id,sec,liters,fee,legalSec=sec,legalL=liters){const active={id,km:10,cumulative:[0,10000],roads:{segments:[{from:0,to:10000,km:10,roadClass:'primary'}]},seconds:sec,nativeFuel:{liters},fee},normal={...active,seconds:legalSec,nativeFuel:{liters:legalL}};return {name:id,active,normal,balanced:normal,D:10,L:liters,T:sec};}
+function candidate(id,sec,liters,fee,legalSec=sec,legalL=liters){const active={id,km:10,cumulative:[0,10000],roads:{segments:[{from:0,to:10000,km:10,roadClass:'primary'}]},seconds:sec,nativeFuel:{liters,version:C.VERSION,physicalKey:JSON.stringify([p.base,p.mass,p.calibrationMass])},diagnostic:{signals:0,stops:0},fee},normal={...active,seconds:legalSec,nativeFuel:{liters:legalL,version:C.VERSION,physicalKey:JSON.stringify([p.base,p.mass,p.calibrationMass])}};return {name:id,active,normal,balanced:normal,D:10,L:liters,T:sec};}
 const fast=candidate('fast',3600,6,10),comp=candidate('comp',3900,6,5.5),cheap=candidate('cheap',4500,5,1.25),tiny=candidate('tiny',4200,5.03,1.3975);
-let picked=S.select([fast,comp,cheap,tiny],p);check(()=>A.equal(picked.cards[0].name,'tiny'));check(()=>A(Math.abs(picked.timeTradeoff.extraEuros-.2)<1e-8));check(()=>A.equal(picked.timeTradeoff.secondsSaved,300));
+let picked=S.select([fast,comp,cheap,tiny],p);check(()=>A.equal(picked.cards[0].name,'cheap'));check(()=>A(picked.jointRegret>=0));check(()=>A.equal(picked.cards[0].T,4500));
 const tooPaid=candidate('tooPaid',4200,5.03,3),tooFuel=candidate('tooFuel',4200,5.5,.5),tooSlow=candidate('tooSlow',6000,2,0);
-for(const alt of [tooPaid,tooFuel,tooSlow])check(()=>A.equal(S.select([fast,comp,cheap,alt],p).cards[0].name,'cheap'));
+for(const alt of [tooPaid,tooFuel,tooSlow]){
+ const result=S.select([fast,comp,cheap,alt],p),eco=result.cards.find(c=>c.role==='economy'),mid=result.cards.find(c=>c.role==='compromise');
+ check(()=>A(eco.T>0));check(()=>A(eco.cost.totalEuros< C.costBreakdown(fast.normal,p).totalEuros-.25));
+ if(mid){check(()=>A(mid.T<eco.T));check(()=>A(eco.cost.totalEuros<=mid.cost.totalEuros-.25));}
+} 
 C.costBreakdown=originalCost;C.distinctCorridor=originalDistinct;
 const assets=path.resolve(__dirname,'../app/assets'),app=fs.readFileSync(assets+'/app.js','utf8'),chrome=fs.readFileSync(assets+'/chrome.js','utf8'),html=fs.readFileSync(assets+'/index.html','utf8');check(()=>A(app.includes("gain.euros<-.005?'−':'+'")));check(()=>A(app.includes('Total ')));check(()=>A(chrome.includes("'Péages · '")));check(()=>A(chrome.includes("'Total · '")));check(()=>A(!chrome.includes('tarif non inclus')));check(()=>A(html.indexOf('toll-cost.js')<html.indexOf('local-planner.js')));
-console.log('PASS '+checks+' tariff, unknown coverage, total cost, fastest +0, independent options, three distinct native corridors, ordered savings, time bounds, duplicate suppression and UI checks');
+console.log('PASS '+checks+' tariff, unknown coverage, total cost, fastest +0, independent options, three distinct native corridors, ordered savings, useful middle, duplicate suppression and UI checks');

@@ -7,10 +7,12 @@ check command -v node
 check command -v npm
 check command -v python3
 check command -v java
-check command -v javac
+check "$HYPER_JAVA" --module jdk.compiler/com.sun.tools.javac.Main -version
 if [ -z "${HYPER_SDK:-}" ]; then echo 'FAIL HYPER_SDK is unset'; fail=1
 else
- for p in platforms/android-35/android.jar build-tools/35.0.0/aapt2 build-tools/35.0.0/zipalign build-tools/35.0.0/lib/d8.jar build-tools/35.0.0/lib/apksigner.jar; do
+ dex_jar=d8.jar
+ if [ "${HYPER_USE_R8:-1}" = "1" ]; then dex_jar=r8.jar; fi
+ for p in platforms/android-35/android.jar build-tools/35.0.0/aapt2 build-tools/35.0.0/zipalign "build-tools/35.0.0/lib/$dex_jar" build-tools/35.0.0/lib/apksigner.jar; do
   if [ -f "$HYPER_SDK/$p" ]; then echo "OK   $p"; else echo "FAIL $p"; fail=1; fi
  done
 fi

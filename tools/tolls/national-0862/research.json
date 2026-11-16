@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ALBEA",
+    "url": "https://www.a150-albea.fr/wp-content/uploads/2026/01/tarifs-peage-2026-albea.pdf",
+    "status": "ok",
+    "sha256": "e5114bf5bedea81eda70f432894a80ec4c18d6bc2f8877c4748f819eb78e1b10"
+  },
+  {
+    "id": "SANEF",
+    "url": "https://www.autoroutes.sanef.com/sites/default/files/2026-01/2026_02-Grille-Sanef.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "SAPN",
+    "url": "https://www.autoroutes.sanef.com/sites/default/files/2026-01/2026_02-Grille-SAPN.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "ASF-C1",
+    "url": "https://public-content.vinci-autoroutes.com/PDF/Tarifs-peage-asf/ASF-Tarifs-classe1.pdf",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

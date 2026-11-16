@@ -1,0 +1,6522 @@
+[
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 350,
+    "key": "FR|AIGUEBELETTE~FR|AIXNORD"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 290,
+    "key": "FR|AIGUEBELETTE~FR|AIXSUD"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 850,
+    "key": "FR|AIGUEBELETTE~FR|ALLONZIER"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 700,
+    "key": "FR|AIGUEBELETTE~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 730,
+    "key": "FR|AIGUEBELETTE~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 530,
+    "key": "FR|AIGUEBELETTE~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 160,
+    "key": "FR|AIGUEBELETTE~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1740,
+    "key": "FR|AIGUEBELETTE~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 620,
+    "key": "FR|AIGUEBELETTE~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1450,
+    "key": "FR|AIGUEBELETTE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 400,
+    "key": "FR|AIGUEBELETTE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 210,
+    "key": "FR|AIGUEBELETTE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 910,
+    "key": "FR|AIGUEBELETTE~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 730,
+    "key": "FR|AIGUEBELETTE~FR|RIVES"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 560,
+    "key": "FR|AIGUEBELETTE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 160,
+    "key": "FR|AIGUEBELETTE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1280,
+    "key": "FR|AIGUEBELETTE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 620,
+    "key": "FR|AIGUEBELETTE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1170,
+    "key": "FR|AIGUEBELETTE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1100,
+    "key": "FR|AIGUEBELETTE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 740,
+    "key": "FR|AIGUEBELETTE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1040,
+    "key": "FR|AIGUEBELETTE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 690,
+    "key": "FR|AIGUEBELETTE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1190,
+    "key": "FR|AIGUEBELETTE~FR|VINAY"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 870,
+    "key": "FR|AIGUEBELETTE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3007",
+    "entry": "AIGUEBELETTE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1070,
+    "key": "FR|AIGUEBELETTE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 420,
+    "key": "FR|AITON~FR|CHIGNINBARRIERE"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 280,
+    "key": "FR|AITON~FR|CHIGNINLESMARCHES"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 800,
+    "key": "FR|AITON~FR|CROLLESBARRIERE"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 730,
+    "key": "FR|AITON~FR|CROLLESBRIGNOUD"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 460,
+    "key": "FR|AITON~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 220,
+    "key": "FR|AITON~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 410,
+    "key": "FR|AITON~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3033",
+    "entry": "AITON",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 200,
+    "key": "FR|AITON~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 350,
+    "key": "FR|AIGUEBELETTE~FR|AIXNORD"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 90,
+    "key": "FR|AIXNORD~FR|AIXSUD"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 450,
+    "key": "FR|AIXNORD~FR|ALLONZIER"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 340,
+    "key": "FR|AIXNORD~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 380,
+    "key": "FR|AIXNORD~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 960,
+    "key": "FR|AIXNORD~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 200,
+    "key": "FR|AIXNORD~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2130,
+    "key": "FR|AIXNORD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 980,
+    "key": "FR|AIXNORD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1730,
+    "key": "FR|AIXNORD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 800,
+    "key": "FR|AIXNORD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 630,
+    "key": "FR|AIXNORD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1150,
+    "key": "FR|AIXNORD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1020,
+    "key": "FR|AIXNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 170,
+    "key": "FR|AIXNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 580,
+    "key": "FR|AIXNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1580,
+    "key": "FR|AIXNORD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 250,
+    "key": "FR|AIXNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 770,
+    "key": "FR|AIXNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1440,
+    "key": "FR|AIXNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1090,
+    "key": "FR|AIXNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1290,
+    "key": "FR|AIXNORD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1040,
+    "key": "FR|AIXNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1460,
+    "key": "FR|AIXNORD~FR|VINAY"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1110,
+    "key": "FR|AIXNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3010",
+    "entry": "AIX NORD",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1360,
+    "key": "FR|AIXNORD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 290,
+    "key": "FR|AIGUEBELETTE~FR|AIXSUD"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 90,
+    "key": "FR|AIXNORD~FR|AIXSUD"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 510,
+    "key": "FR|AIXSUD~FR|ALLONZIER"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 420,
+    "key": "FR|AIXSUD~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 450,
+    "key": "FR|AIXSUD~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 830,
+    "key": "FR|AIXSUD~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 100,
+    "key": "FR|AIXSUD~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2070,
+    "key": "FR|AIXSUD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 950,
+    "key": "FR|AIXSUD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1670,
+    "key": "FR|AIXSUD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 690,
+    "key": "FR|AIXSUD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 540,
+    "key": "FR|AIXSUD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1140,
+    "key": "FR|AIXSUD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 980,
+    "key": "FR|AIXSUD~FR|RIVES"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 240,
+    "key": "FR|AIXSUD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 480,
+    "key": "FR|AIXSUD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1520,
+    "key": "FR|AIXSUD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 330,
+    "key": "FR|AIXSUD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 840,
+    "key": "FR|AIXSUD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1410,
+    "key": "FR|AIXSUD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1050,
+    "key": "FR|AIXSUD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1260,
+    "key": "FR|AIXSUD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 980,
+    "key": "FR|AIXSUD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1410,
+    "key": "FR|AIXSUD~FR|VINAY"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1050,
+    "key": "FR|AIXSUD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3009",
+    "entry": "AIX SUD",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1320,
+    "key": "FR|AIXSUD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 850,
+    "key": "FR|AIGUEBELETTE~FR|ALLONZIER"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 450,
+    "key": "FR|AIXNORD~FR|ALLONZIER"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 510,
+    "key": "FR|AIXSUD~FR|ALLONZIER"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 180,
+    "key": "FR|ALLONZIER~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 100,
+    "key": "FR|ALLONZIER~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1330,
+    "key": "FR|ALLONZIER~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 680,
+    "key": "FR|ALLONZIER~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2550,
+    "key": "FR|ALLONZIER~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1420,
+    "key": "FR|ALLONZIER~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 2140,
+    "key": "FR|ALLONZIER~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1190,
+    "key": "FR|ALLONZIER~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1090,
+    "key": "FR|ALLONZIER~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1560,
+    "key": "FR|ALLONZIER~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1430,
+    "key": "FR|ALLONZIER~FR|RIVES"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 320,
+    "key": "FR|ALLONZIER~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1050,
+    "key": "FR|ALLONZIER~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 2000,
+    "key": "FR|ALLONZIER~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 220,
+    "key": "FR|ALLONZIER~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1860,
+    "key": "FR|ALLONZIER~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1570,
+    "key": "FR|ALLONZIER~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1720,
+    "key": "FR|ALLONZIER~FR|TULLINS"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1490,
+    "key": "FR|ALLONZIER~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1860,
+    "key": "FR|ALLONZIER~FR|VINAY"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1500,
+    "key": "FR|ALLONZIER~FR|VOIRON"
+  },
+  {
+    "entryCode": "3014",
+    "entry": "ALLONZIER",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1820,
+    "key": "FR|ALLONZIER~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 700,
+    "key": "FR|AIGUEBELETTE~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 340,
+    "key": "FR|AIXNORD~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 420,
+    "key": "FR|AIXSUD~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 180,
+    "key": "FR|ALLONZIER~FR|ANNECYCENTRE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 60,
+    "key": "FR|ANNECYCENTRE~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1210,
+    "key": "FR|ANNECYCENTRE~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 560,
+    "key": "FR|ANNECYCENTRE~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2490,
+    "key": "FR|ANNECYCENTRE~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1290,
+    "key": "FR|ANNECYCENTRE~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 2050,
+    "key": "FR|ANNECYCENTRE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1120,
+    "key": "FR|ANNECYCENTRE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1010,
+    "key": "FR|ANNECYCENTRE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1500,
+    "key": "FR|ANNECYCENTRE~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1350,
+    "key": "FR|ANNECYCENTRE~FR|RIVES"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 170,
+    "key": "FR|ANNECYCENTRE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 910,
+    "key": "FR|ANNECYCENTRE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1880,
+    "key": "FR|ANNECYCENTRE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 80,
+    "key": "FR|ANNECYCENTRE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 510,
+    "key": "FR|ANNECYCENTRE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1770,
+    "key": "FR|ANNECYCENTRE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1410,
+    "key": "FR|ANNECYCENTRE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1630,
+    "key": "FR|ANNECYCENTRE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1350,
+    "key": "FR|ANNECYCENTRE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1730,
+    "key": "FR|ANNECYCENTRE~FR|VINAY"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1380,
+    "key": "FR|ANNECYCENTRE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3012",
+    "entry": "ANNECY CENTRE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1720,
+    "key": "FR|ANNECYCENTRE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 730,
+    "key": "FR|AIGUEBELETTE~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 380,
+    "key": "FR|AIXNORD~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 450,
+    "key": "FR|AIXSUD~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 100,
+    "key": "FR|ALLONZIER~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 60,
+    "key": "FR|ANNECYCENTRE~FR|ANNECYNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1240,
+    "key": "FR|ANNECYNORD~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 590,
+    "key": "FR|ANNECYNORD~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2530,
+    "key": "FR|ANNECYNORD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1310,
+    "key": "FR|ANNECYNORD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 2080,
+    "key": "FR|ANNECYNORD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1160,
+    "key": "FR|ANNECYNORD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1050,
+    "key": "FR|ANNECYNORD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1500,
+    "key": "FR|ANNECYNORD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1360,
+    "key": "FR|ANNECYNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 230,
+    "key": "FR|ANNECYNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 970,
+    "key": "FR|ANNECYNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1890,
+    "key": "FR|ANNECYNORD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 140,
+    "key": "FR|ANNECYNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 490,
+    "key": "FR|ANNECYNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1840,
+    "key": "FR|ANNECYNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1480,
+    "key": "FR|ANNECYNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1660,
+    "key": "FR|ANNECYNORD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1410,
+    "key": "FR|ANNECYNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1800,
+    "key": "FR|ANNECYNORD~FR|VINAY"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1440,
+    "key": "FR|ANNECYNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3013",
+    "entry": "ANNECY NORD",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1740,
+    "key": "FR|ANNECYNORD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 530,
+    "key": "FR|AIGUEBELETTE~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 960,
+    "key": "FR|AIXNORD~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 830,
+    "key": "FR|AIXSUD~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1330,
+    "key": "FR|ALLONZIER~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1210,
+    "key": "FR|ANNECYCENTRE~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1240,
+    "key": "FR|ANNECYNORD~FR|BOURGOIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 760,
+    "key": "FR|BOURGOIN~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1530,
+    "key": "FR|BOURGOIN~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 70,
+    "key": "FR|BOURGOIN~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1170,
+    "key": "FR|BOURGOIN~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 120,
+    "key": "FR|BOURGOIN~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 160,
+    "key": "FR|BOURGOIN~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 330,
+    "key": "FR|BOURGOIN~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 500,
+    "key": "FR|BOURGOIN~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 320,
+    "key": "FR|BOURGOIN~FR|RIVES"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1090,
+    "key": "FR|BOURGOIN~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 380,
+    "key": "FR|BOURGOIN~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1000,
+    "key": "FR|BOURGOIN~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1120,
+    "key": "FR|BOURGOIN~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1670,
+    "key": "FR|BOURGOIN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 460,
+    "key": "FR|BOURGOIN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 180,
+    "key": "FR|BOURGOIN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 710,
+    "key": "FR|BOURGOIN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 140,
+    "key": "FR|BOURGOIN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 880,
+    "key": "FR|BOURGOIN~FR|VINAY"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 440,
+    "key": "FR|BOURGOIN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3004",
+    "entry": "BOURGOIN",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 720,
+    "key": "FR|BOURGOIN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 160,
+    "key": "FR|AIGUEBELETTE~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 200,
+    "key": "FR|AIXNORD~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 100,
+    "key": "FR|AIXSUD~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 680,
+    "key": "FR|ALLONZIER~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 560,
+    "key": "FR|ANNECYCENTRE~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 590,
+    "key": "FR|ANNECYNORD~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 760,
+    "key": "FR|BOURGOIN~FR|CHAMBERYNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2030,
+    "key": "FR|CHAMBERYNORD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 880,
+    "key": "FR|CHAMBERYNORD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1700,
+    "key": "FR|CHAMBERYNORD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 620,
+    "key": "FR|CHAMBERYNORD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 450,
+    "key": "FR|CHAMBERYNORD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1100,
+    "key": "FR|CHAMBERYNORD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 920,
+    "key": "FR|CHAMBERYNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 360,
+    "key": "FR|CHAMBERYNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 380,
+    "key": "FR|CHAMBERYNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1530,
+    "key": "FR|CHAMBERYNORD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 450,
+    "key": "FR|CHAMBERYNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1070,
+    "key": "FR|CHAMBERYNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1340,
+    "key": "FR|CHAMBERYNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1040,
+    "key": "FR|CHAMBERYNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1220,
+    "key": "FR|CHAMBERYNORD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 970,
+    "key": "FR|CHAMBERYNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1380,
+    "key": "FR|CHAMBERYNORD~FR|VINAY"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1050,
+    "key": "FR|CHAMBERYNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3008",
+    "entry": "CHAMBERY NORD",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1330,
+    "key": "FR|CHAMBERYNORD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1740,
+    "key": "FR|AIGUEBELETTE~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 2130,
+    "key": "FR|AIXNORD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 2070,
+    "key": "FR|AIXSUD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 2550,
+    "key": "FR|ALLONZIER~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 2490,
+    "key": "FR|ANNECYCENTRE~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 2530,
+    "key": "FR|ANNECYNORD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1530,
+    "key": "FR|BOURGOIN~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 2030,
+    "key": "FR|CHAMBERYNORD~FR|CHATUZANGEBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1540,
+    "key": "FR|CHATUZANGEBARRIERE~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 260,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1540,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 1580,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1670,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3084",
+    "exit": "MOIRANS",
+    "cents": 990,
+    "key": "FR|CHATUZANGEBARRIERE~FR|MOIRANS"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1170,
+    "key": "FR|CHATUZANGEBARRIERE~FR|RIVES"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 2240,
+    "key": "FR|CHATUZANGEBARRIERE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1770,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 420,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 2300,
+    "key": "FR|CHATUZANGEBARRIERE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 3000,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1900,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1670,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 750,
+    "key": "FR|CHATUZANGEBARRIERE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1570,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 550,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VINAY"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1100,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3091",
+    "entry": "CHATUZANGE BARRIERE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1130,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3071",
+    "entry": "CHESNES",
+    "exitCode": "3400",
+    "exit": "Système Ouvert",
+    "cents": 230,
+    "key": "FR|CHESNES~FR|SYSTEMEOUVERT"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 420,
+    "key": "FR|AITON~FR|CHIGNINBARRIERE"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 670,
+    "key": "FR|CHIGNINBARRIERE~FR|CROLLESBARRIERE"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 600,
+    "key": "FR|CHIGNINBARRIERE~FR|CROLLESBRIGNOUD"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 340,
+    "key": "FR|CHIGNINBARRIERE~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 190,
+    "key": "FR|CHIGNINBARRIERE~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 210,
+    "key": "FR|CHIGNINBARRIERE~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 310,
+    "key": "FR|CHIGNINBARRIERE~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3026",
+    "entry": "CHIGNIN BARRIERE",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 610,
+    "key": "FR|CHIGNINBARRIERE~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3027",
+    "entry": "CHIGNIN BRETELLE",
+    "exitCode": "3400",
+    "exit": "Système Ouvert",
+    "cents": 100,
+    "key": "FR|CHIGNINBRETELLE~FR|SYSTEMEOUVERT"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 280,
+    "key": "FR|AITON~FR|CHIGNINLESMARCHES"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 470,
+    "key": "FR|CHIGNINLESMARCHES~FR|CROLLESBARRIERE"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 410,
+    "key": "FR|CHIGNINLESMARCHES~FR|CROLLESBRIGNOUD"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 240,
+    "key": "FR|CHIGNINLESMARCHES~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 90,
+    "key": "FR|CHIGNINLESMARCHES~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 130,
+    "key": "FR|CHIGNINLESMARCHES~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 210,
+    "key": "FR|CHIGNINLESMARCHES~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3025",
+    "entry": "CHIGNIN LES MARCHES",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 440,
+    "key": "FR|CHIGNINLESMARCHES~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 800,
+    "key": "FR|AITON~FR|CROLLESBARRIERE"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 670,
+    "key": "FR|CHIGNINBARRIERE~FR|CROLLESBARRIERE"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 470,
+    "key": "FR|CHIGNINLESMARCHES~FR|CROLLESBARRIERE"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 230,
+    "key": "FR|CROLLESBARRIERE~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 610,
+    "key": "FR|CROLLESBARRIERE~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 380,
+    "key": "FR|CROLLESBARRIERE~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 680,
+    "key": "FR|CROLLESBARRIERE~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3021",
+    "entry": "CROLLES BARRIERE",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 1050,
+    "key": "FR|CROLLESBARRIERE~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 730,
+    "key": "FR|AITON~FR|CROLLESBRIGNOUD"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 600,
+    "key": "FR|CHIGNINBARRIERE~FR|CROLLESBRIGNOUD"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 410,
+    "key": "FR|CHIGNINLESMARCHES~FR|CROLLESBRIGNOUD"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 180,
+    "key": "FR|CROLLESBRIGNOUD~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 510,
+    "key": "FR|CROLLESBRIGNOUD~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 320,
+    "key": "FR|CROLLESBRIGNOUD~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 610,
+    "key": "FR|CROLLESBRIGNOUD~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3022",
+    "entry": "CROLLES BRIGNOUD",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 960,
+    "key": "FR|CROLLESBRIGNOUD~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3016",
+    "entry": "CRUSEILLES A",
+    "exitCode": "410",
+    "exit": "3400          Système Ouvert",
+    "cents": 320,
+    "key": "FR|3400SYSTEMEOUVERT~FR|CRUSEILLESA"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 620,
+    "key": "FR|AIGUEBELETTE~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 980,
+    "key": "FR|AIXNORD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 950,
+    "key": "FR|AIXSUD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1420,
+    "key": "FR|ALLONZIER~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1290,
+    "key": "FR|ANNECYCENTRE~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1310,
+    "key": "FR|ANNECYNORD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 70,
+    "key": "FR|BOURGOIN~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 880,
+    "key": "FR|CHAMBERYNORD~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1540,
+    "key": "FR|CHATUZANGEBARRIERE~FR|ISLEDABEAUCENTRE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1230,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 220,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 260,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 410,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 700,
+    "key": "FR|ISLEDABEAUCENTRE~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 510,
+    "key": "FR|ISLEDABEAUCENTRE~FR|RIVES"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1100,
+    "key": "FR|ISLEDABEAUCENTRE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 450,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1080,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1180,
+    "key": "FR|ISLEDABEAUCENTRE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1750,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 370,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 110,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 780,
+    "key": "FR|ISLEDABEAUCENTRE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 70,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 960,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VINAY"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 640,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3003",
+    "entry": "ISLE D'ABEAU CENTRE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 930,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1450,
+    "key": "FR|AIGUEBELETTE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1730,
+    "key": "FR|AIXNORD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1670,
+    "key": "FR|AIXSUD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 2140,
+    "key": "FR|ALLONZIER~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 2050,
+    "key": "FR|ANNECYCENTRE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 2080,
+    "key": "FR|ANNECYNORD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1170,
+    "key": "FR|BOURGOIN~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1700,
+    "key": "FR|CHAMBERYNORD~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 260,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1230,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LABAUMEDHOSTUN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1190,
+    "key": "FR|LABAUMEDHOSTUN~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 1210,
+    "key": "FR|LABAUMEDHOSTUN~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1300,
+    "key": "FR|LABAUMEDHOSTUN~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3084",
+    "exit": "MOIRANS",
+    "cents": 630,
+    "key": "FR|LABAUMEDHOSTUN~FR|MOIRANS"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 810,
+    "key": "FR|LABAUMEDHOSTUN~FR|RIVES"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1880,
+    "key": "FR|LABAUMEDHOSTUN~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1440,
+    "key": "FR|LABAUMEDHOSTUN~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 160,
+    "key": "FR|LABAUMEDHOSTUN~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1920,
+    "key": "FR|LABAUMEDHOSTUN~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 2460,
+    "key": "FR|LABAUMEDHOSTUN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1620,
+    "key": "FR|LABAUMEDHOSTUN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1350,
+    "key": "FR|LABAUMEDHOSTUN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 470,
+    "key": "FR|LABAUMEDHOSTUN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1300,
+    "key": "FR|LABAUMEDHOSTUN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 280,
+    "key": "FR|LABAUMEDHOSTUN~FR|VINAY"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 680,
+    "key": "FR|LABAUMEDHOSTUN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3092",
+    "entry": "LA BAUME D'HOSTUN",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 740,
+    "key": "FR|LABAUMEDHOSTUN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 400,
+    "key": "FR|AIGUEBELETTE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 800,
+    "key": "FR|AIXNORD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 690,
+    "key": "FR|AIXSUD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1190,
+    "key": "FR|ALLONZIER~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1120,
+    "key": "FR|ANNECYCENTRE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1160,
+    "key": "FR|ANNECYNORD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 120,
+    "key": "FR|BOURGOIN~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 620,
+    "key": "FR|CHAMBERYNORD~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1540,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 220,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1190,
+    "key": "FR|LABAUMEDHOSTUN~FR|LATOURDUPIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 40,
+    "key": "FR|LATOURDUPIN~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 180,
+    "key": "FR|LATOURDUPIN~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 610,
+    "key": "FR|LATOURDUPIN~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 390,
+    "key": "FR|LATOURDUPIN~FR|RIVES"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 970,
+    "key": "FR|LATOURDUPIN~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 230,
+    "key": "FR|LATOURDUPIN~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1030,
+    "key": "FR|LATOURDUPIN~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1020,
+    "key": "FR|LATOURDUPIN~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1580,
+    "key": "FR|LATOURDUPIN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 660,
+    "key": "FR|LATOURDUPIN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 380,
+    "key": "FR|LATOURDUPIN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 730,
+    "key": "FR|LATOURDUPIN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 300,
+    "key": "FR|LATOURDUPIN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 900,
+    "key": "FR|LATOURDUPIN~FR|VINAY"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 560,
+    "key": "FR|LATOURDUPIN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3005",
+    "entry": "LA TOUR DU PIN",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 830,
+    "key": "FR|LATOURDUPIN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 160,
+    "key": "FR|BOURGOIN~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1580,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 260,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1210,
+    "key": "FR|LABAUMEDHOSTUN~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 40,
+    "key": "FR|LATOURDUPIN~FR|LATOURDUPINEST"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 650,
+    "key": "FR|LATOURDUPINEST~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 420,
+    "key": "FR|LATOURDUPINEST~FR|RIVES"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1070,
+    "key": "FR|LATOURDUPINEST~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 690,
+    "key": "FR|LATOURDUPINEST~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 400,
+    "key": "FR|LATOURDUPINEST~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 770,
+    "key": "FR|LATOURDUPINEST~FR|TULLINS"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 330,
+    "key": "FR|LATOURDUPINEST~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 900,
+    "key": "FR|LATOURDUPINEST~FR|VINAY"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 590,
+    "key": "FR|LATOURDUPINEST~FR|VOIRON"
+  },
+  {
+    "entryCode": "3072",
+    "entry": "LA TOUR DU PIN EST",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 860,
+    "key": "FR|LATOURDUPINEST~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3041",
+    "entry": "LE CROZET",
+    "exitCode": "3400",
+    "exit": "Système Ouvert",
+    "cents": 450,
+    "key": "FR|LECROZET~FR|SYSTEMEOUVERT"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 460,
+    "key": "FR|AITON~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 340,
+    "key": "FR|CHIGNINBARRIERE~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 240,
+    "key": "FR|CHIGNINLESMARCHES~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 230,
+    "key": "FR|CROLLESBARRIERE~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 180,
+    "key": "FR|CROLLESBRIGNOUD~FR|LETOUVET"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 240,
+    "key": "FR|LETOUVET~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 120,
+    "key": "FR|LETOUVET~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 380,
+    "key": "FR|LETOUVET~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3023",
+    "entry": "LE TOUVET",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 670,
+    "key": "FR|LETOUVET~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 210,
+    "key": "FR|AIGUEBELETTE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 630,
+    "key": "FR|AIXNORD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 540,
+    "key": "FR|AIXSUD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1090,
+    "key": "FR|ALLONZIER~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1010,
+    "key": "FR|ANNECYCENTRE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1050,
+    "key": "FR|ANNECYNORD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 330,
+    "key": "FR|BOURGOIN~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 450,
+    "key": "FR|CHAMBERYNORD~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1670,
+    "key": "FR|CHATUZANGEBARRIERE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 410,
+    "key": "FR|ISLEDABEAUCENTRE~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1300,
+    "key": "FR|LABAUMEDHOSTUN~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 180,
+    "key": "FR|LATOURDUPIN~FR|LESABRETS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 740,
+    "key": "FR|LESABRETS~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 570,
+    "key": "FR|LESABRETS~FR|RIVES"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 800,
+    "key": "FR|LESABRETS~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 50,
+    "key": "FR|LESABRETS~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1130,
+    "key": "FR|LESABRETS~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 910,
+    "key": "FR|LESABRETS~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1480,
+    "key": "FR|LESABRETS~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 850,
+    "key": "FR|LESABRETS~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 570,
+    "key": "FR|LESABRETS~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 890,
+    "key": "FR|LESABRETS~FR|TULLINS"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 490,
+    "key": "FR|LESABRETS~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1000,
+    "key": "FR|LESABRETS~FR|VINAY"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 650,
+    "key": "FR|LESABRETS~FR|VOIRON"
+  },
+  {
+    "entryCode": "3006",
+    "entry": "LES ABRETS",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 960,
+    "key": "FR|LESABRETS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3084",
+    "entry": "MOIRANS",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 990,
+    "key": "FR|CHATUZANGEBARRIERE~FR|MOIRANS"
+  },
+  {
+    "entryCode": "3084",
+    "entry": "MOIRANS",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 630,
+    "key": "FR|LABAUMEDHOSTUN~FR|MOIRANS"
+  },
+  {
+    "entryCode": "3084",
+    "entry": "MOIRANS",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 440,
+    "key": "FR|MOIRANS~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3084",
+    "entry": "MOIRANS",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 140,
+    "key": "FR|MOIRANS~FR|TULLINS"
+  },
+  {
+    "entryCode": "3084",
+    "entry": "MOIRANS",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 320,
+    "key": "FR|MOIRANS~FR|VINAY"
+  },
+  {
+    "entryCode": "3084",
+    "entry": "MOIRANS",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 190,
+    "key": "FR|MOIRANS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 910,
+    "key": "FR|AIGUEBELETTE~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1150,
+    "key": "FR|AIXNORD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1140,
+    "key": "FR|AIXSUD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1560,
+    "key": "FR|ALLONZIER~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1500,
+    "key": "FR|ANNECYCENTRE~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1500,
+    "key": "FR|ANNECYNORD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 500,
+    "key": "FR|BOURGOIN~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1100,
+    "key": "FR|CHAMBERYNORD~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 700,
+    "key": "FR|ISLEDABEAUCENTRE~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 610,
+    "key": "FR|LATOURDUPIN~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 650,
+    "key": "FR|LATOURDUPINEST~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 740,
+    "key": "FR|LESABRETS~FR|MOIRANSNORD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 180,
+    "key": "FR|MOIRANSNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1300,
+    "key": "FR|MOIRANSNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 800,
+    "key": "FR|MOIRANSNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1360,
+    "key": "FR|MOIRANSNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1900,
+    "key": "FR|MOIRANSNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1140,
+    "key": "FR|MOIRANSNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 860,
+    "key": "FR|MOIRANSNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 750,
+    "key": "FR|MOIRANSNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3083",
+    "entry": "MOIRANS NORD",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 40,
+    "key": "FR|MOIRANSNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 220,
+    "key": "FR|AITON~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 190,
+    "key": "FR|CHIGNINBARRIERE~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 90,
+    "key": "FR|CHIGNINLESMARCHES~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 610,
+    "key": "FR|CROLLESBARRIERE~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 510,
+    "key": "FR|CROLLESBRIGNOUD~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 240,
+    "key": "FR|LETOUVET~FR|MONTMELIAN"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 120,
+    "key": "FR|MONTMELIAN~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 140,
+    "key": "FR|MONTMELIAN~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3031",
+    "entry": "MONTMELIAN",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 370,
+    "key": "FR|MONTMELIAN~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 410,
+    "key": "FR|AITON~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 210,
+    "key": "FR|CHIGNINBARRIERE~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 130,
+    "key": "FR|CHIGNINLESMARCHES~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 380,
+    "key": "FR|CROLLESBARRIERE~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 320,
+    "key": "FR|CROLLESBRIGNOUD~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 120,
+    "key": "FR|LETOUVET~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 120,
+    "key": "FR|MONTMELIAN~FR|PONTCHARRA"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3032",
+    "exit": "SAINT PIERRE D'ALBIGNY",
+    "cents": 270,
+    "key": "FR|PONTCHARRA~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3024",
+    "entry": "PONTCHARRA",
+    "exitCode": "3034",
+    "exit": "STE HELENE BARRIERE",
+    "cents": 620,
+    "key": "FR|PONTCHARRA~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 730,
+    "key": "FR|AIGUEBELETTE~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1020,
+    "key": "FR|AIXNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 980,
+    "key": "FR|AIXSUD~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1430,
+    "key": "FR|ALLONZIER~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1350,
+    "key": "FR|ANNECYCENTRE~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1360,
+    "key": "FR|ANNECYNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 320,
+    "key": "FR|BOURGOIN~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 920,
+    "key": "FR|CHAMBERYNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1170,
+    "key": "FR|CHATUZANGEBARRIERE~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 510,
+    "key": "FR|ISLEDABEAUCENTRE~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 810,
+    "key": "FR|LABAUMEDHOSTUN~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 390,
+    "key": "FR|LATOURDUPIN~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 420,
+    "key": "FR|LATOURDUPINEST~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 570,
+    "key": "FR|LESABRETS~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 180,
+    "key": "FR|MOIRANSNORD~FR|RIVES"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1140,
+    "key": "FR|RIVES~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 640,
+    "key": "FR|RIVES~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 660,
+    "key": "FR|RIVES~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1200,
+    "key": "FR|RIVES~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1790,
+    "key": "FR|RIVES~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 930,
+    "key": "FR|RIVES~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 640,
+    "key": "FR|RIVES~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 360,
+    "key": "FR|RIVES~FR|TULLINS"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 560,
+    "key": "FR|RIVES~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 540,
+    "key": "FR|RIVES~FR|VINAY"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 120,
+    "key": "FR|RIVES~FR|VOIRON"
+  },
+  {
+    "entryCode": "3085",
+    "entry": "RIVES",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 390,
+    "key": "FR|RIVES~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 560,
+    "key": "FR|AIGUEBELETTE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 170,
+    "key": "FR|AIXNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 240,
+    "key": "FR|AIXSUD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 320,
+    "key": "FR|ALLONZIER~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 170,
+    "key": "FR|ANNECYCENTRE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 230,
+    "key": "FR|ANNECYNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1090,
+    "key": "FR|BOURGOIN~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 360,
+    "key": "FR|CHAMBERYNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2240,
+    "key": "FR|CHATUZANGEBARRIERE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1100,
+    "key": "FR|ISLEDABEAUCENTRE~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1880,
+    "key": "FR|LABAUMEDHOSTUN~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 970,
+    "key": "FR|LATOURDUPIN~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 800,
+    "key": "FR|LESABRETS~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1300,
+    "key": "FR|MOIRANSNORD~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1140,
+    "key": "FR|RIVES~FR|RUMILLY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 700,
+    "key": "FR|RUMILLY~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1720,
+    "key": "FR|RUMILLY~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 90,
+    "key": "FR|RUMILLY~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 640,
+    "key": "FR|RUMILLY~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1530,
+    "key": "FR|RUMILLY~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1210,
+    "key": "FR|RUMILLY~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1450,
+    "key": "FR|RUMILLY~FR|TULLINS"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1160,
+    "key": "FR|RUMILLY~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1620,
+    "key": "FR|RUMILLY~FR|VINAY"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1230,
+    "key": "FR|RUMILLY~FR|VOIRON"
+  },
+  {
+    "entryCode": "3011",
+    "entry": "RUMILLY",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1540,
+    "key": "FR|RUMILLY~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3070",
+    "entry": "SAINT EXUPERY",
+    "exitCode": "3400",
+    "exit": "Système Ouvert",
+    "cents": 230,
+    "key": "FR|STEXUPERY~FR|SYSTEMEOUVERT"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 160,
+    "key": "FR|AIGUEBELETTE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 580,
+    "key": "FR|AIXNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 480,
+    "key": "FR|AIXSUD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1050,
+    "key": "FR|ALLONZIER~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 910,
+    "key": "FR|ANNECYCENTRE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 970,
+    "key": "FR|ANNECYNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 380,
+    "key": "FR|BOURGOIN~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 380,
+    "key": "FR|CHAMBERYNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1770,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 450,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1440,
+    "key": "FR|LABAUMEDHOSTUN~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 230,
+    "key": "FR|LATOURDUPIN~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 50,
+    "key": "FR|LESABRETS~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 800,
+    "key": "FR|MOIRANSNORD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 640,
+    "key": "FR|RIVES~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 700,
+    "key": "FR|RUMILLY~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1260,
+    "key": "FR|STGENIXSURGUIERS~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 750,
+    "key": "FR|SEYNODSUD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1400,
+    "key": "FR|STGENIXSURGUIERS~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 920,
+    "key": "FR|STGENIXSURGUIERS~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 620,
+    "key": "FR|STGENIXSURGUIERS~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 970,
+    "key": "FR|STGENIXSURGUIERS~FR|TULLINS"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 570,
+    "key": "FR|STGENIXSURGUIERS~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1130,
+    "key": "FR|STGENIXSURGUIERS~FR|VINAY"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 750,
+    "key": "FR|STGENIXSURGUIERS~FR|VOIRON"
+  },
+  {
+    "entryCode": "3061",
+    "entry": "SAINT GENIX SUR GUIERS",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1040,
+    "key": "FR|STGENIXSURGUIERS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1280,
+    "key": "FR|AIGUEBELETTE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1580,
+    "key": "FR|AIXNORD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1520,
+    "key": "FR|AIXSUD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 2000,
+    "key": "FR|ALLONZIER~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1880,
+    "key": "FR|ANNECYCENTRE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1890,
+    "key": "FR|ANNECYNORD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1000,
+    "key": "FR|BOURGOIN~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1530,
+    "key": "FR|CHAMBERYNORD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 420,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1080,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 160,
+    "key": "FR|LABAUMEDHOSTUN~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1030,
+    "key": "FR|LATOURDUPIN~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 1070,
+    "key": "FR|LATOURDUPINEST~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1130,
+    "key": "FR|LESABRETS~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3084",
+    "exit": "MOIRANS",
+    "cents": 440,
+    "key": "FR|MOIRANS~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 660,
+    "key": "FR|RIVES~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1720,
+    "key": "FR|RUMILLY~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1260,
+    "key": "FR|STGENIXSURGUIERS~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1780,
+    "key": "FR|SEYNODSUD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 2310,
+    "key": "FR|STMARCELLIN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1490,
+    "key": "FR|STMARCELLIN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1190,
+    "key": "FR|STMARCELLIN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 300,
+    "key": "FR|STMARCELLIN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1150,
+    "key": "FR|STMARCELLIN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 130,
+    "key": "FR|STMARCELLIN~FR|VINAY"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 550,
+    "key": "FR|STMARCELLIN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3093",
+    "entry": "SAINT MARCELLIN",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 620,
+    "key": "FR|STMARCELLIN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 310,
+    "key": "FR|CHIGNINBARRIERE~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 210,
+    "key": "FR|CHIGNINLESMARCHES~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 680,
+    "key": "FR|CROLLESBARRIERE~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 610,
+    "key": "FR|CROLLESBRIGNOUD~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 380,
+    "key": "FR|LETOUVET~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 140,
+    "key": "FR|MONTMELIAN~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3032",
+    "entry": "SAINT PIERRE D'ALBIGNY",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 270,
+    "key": "FR|PONTCHARRA~FR|STPIERREDALBIGNY"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 620,
+    "key": "FR|AIGUEBELETTE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 250,
+    "key": "FR|AIXNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 330,
+    "key": "FR|AIXSUD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 220,
+    "key": "FR|ALLONZIER~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 80,
+    "key": "FR|ANNECYCENTRE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 140,
+    "key": "FR|ANNECYNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1120,
+    "key": "FR|BOURGOIN~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 450,
+    "key": "FR|CHAMBERYNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 2300,
+    "key": "FR|CHATUZANGEBARRIERE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1180,
+    "key": "FR|ISLEDABEAUCENTRE~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1920,
+    "key": "FR|LABAUMEDHOSTUN~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1020,
+    "key": "FR|LATOURDUPIN~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 910,
+    "key": "FR|LESABRETS~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1360,
+    "key": "FR|MOIRANSNORD~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1200,
+    "key": "FR|RIVES~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 90,
+    "key": "FR|RUMILLY~FR|SEYNODSUD"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 750,
+    "key": "FR|SEYNODSUD~FR|STGENIXSURGUIERS"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1780,
+    "key": "FR|SEYNODSUD~FR|STMARCELLIN"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 540,
+    "key": "FR|SEYNODSUD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1640,
+    "key": "FR|SEYNODSUD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1300,
+    "key": "FR|SEYNODSUD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1550,
+    "key": "FR|SEYNODSUD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1240,
+    "key": "FR|SEYNODSUD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1650,
+    "key": "FR|SEYNODSUD~FR|VINAY"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1290,
+    "key": "FR|SEYNODSUD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3020",
+    "entry": "SEYNOD SUD",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1620,
+    "key": "FR|SEYNODSUD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1170,
+    "key": "FR|AIGUEBELETTE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 770,
+    "key": "FR|AIXNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 840,
+    "key": "FR|AIXSUD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 510,
+    "key": "FR|ANNECYCENTRE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 490,
+    "key": "FR|ANNECYNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 1670,
+    "key": "FR|BOURGOIN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1070,
+    "key": "FR|CHAMBERYNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 3000,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 1750,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 2460,
+    "key": "FR|LABAUMEDHOSTUN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 1580,
+    "key": "FR|LATOURDUPIN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1480,
+    "key": "FR|LESABRETS~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1900,
+    "key": "FR|MOIRANSNORD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 1790,
+    "key": "FR|RIVES~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 640,
+    "key": "FR|RUMILLY~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1400,
+    "key": "FR|STGENIXSURGUIERS~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 2310,
+    "key": "FR|STMARCELLIN~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 540,
+    "key": "FR|SEYNODSUD~FR|STMARTINBELLEVUEA410"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 2250,
+    "key": "FR|STMARTINBELLEVUEA410~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1940,
+    "key": "FR|STMARTINBELLEVUEA410~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 2010,
+    "key": "FR|STMARTINBELLEVUEA410~FR|TULLINS"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1820,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 2110,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VINAY"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1850,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VOIRON"
+  },
+  {
+    "entryCode": "3015",
+    "entry": "ST MARTIN BELLEVUE A410",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 2180,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1100,
+    "key": "FR|AIGUEBELETTE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1440,
+    "key": "FR|AIXNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1410,
+    "key": "FR|AIXSUD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1860,
+    "key": "FR|ALLONZIER~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1770,
+    "key": "FR|ANNECYCENTRE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1840,
+    "key": "FR|ANNECYNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 460,
+    "key": "FR|BOURGOIN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1340,
+    "key": "FR|CHAMBERYNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1900,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 370,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1620,
+    "key": "FR|LABAUMEDHOSTUN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 660,
+    "key": "FR|LATOURDUPIN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 690,
+    "key": "FR|LATOURDUPINEST~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 850,
+    "key": "FR|LESABRETS~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 1140,
+    "key": "FR|MOIRANSNORD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 930,
+    "key": "FR|RIVES~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1530,
+    "key": "FR|RUMILLY~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 920,
+    "key": "FR|STGENIXSURGUIERS~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1490,
+    "key": "FR|STMARCELLIN~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1640,
+    "key": "FR|SEYNODSUD~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 2250,
+    "key": "FR|STMARTINBELLEVUEA410~FR|STQUENTINFALBARRIERE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 1180,
+    "key": "FR|STQUENTINFALBARRIERE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 300,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1360,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VINAY"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 1090,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3001",
+    "entry": "ST QUENTIN FAL. BARRIERE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1370,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 740,
+    "key": "FR|AIGUEBELETTE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1090,
+    "key": "FR|AIXNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1050,
+    "key": "FR|AIXSUD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1570,
+    "key": "FR|ALLONZIER~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1410,
+    "key": "FR|ANNECYCENTRE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1480,
+    "key": "FR|ANNECYNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 180,
+    "key": "FR|BOURGOIN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1040,
+    "key": "FR|CHAMBERYNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1670,
+    "key": "FR|CHATUZANGEBARRIERE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 110,
+    "key": "FR|ISLEDABEAUCENTRE~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1350,
+    "key": "FR|LABAUMEDHOSTUN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 380,
+    "key": "FR|LATOURDUPIN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 400,
+    "key": "FR|LATOURDUPINEST~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 570,
+    "key": "FR|LESABRETS~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 860,
+    "key": "FR|MOIRANSNORD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 640,
+    "key": "FR|RIVES~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1210,
+    "key": "FR|RUMILLY~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 620,
+    "key": "FR|STGENIXSURGUIERS~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1190,
+    "key": "FR|STMARCELLIN~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1300,
+    "key": "FR|SEYNODSUD~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1940,
+    "key": "FR|STMARTINBELLEVUEA410~FR|STQUENTINFALBRETELLE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 900,
+    "key": "FR|STQUENTINFALBRETELLE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 50,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1050,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VINAY"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 720,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3002",
+    "entry": "ST QUENTIN FAL. BRETELLE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 1100,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3033",
+    "exit": "AITON",
+    "cents": 200,
+    "key": "FR|AITON~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3026",
+    "exit": "CHIGNIN BARRIERE",
+    "cents": 610,
+    "key": "FR|CHIGNINBARRIERE~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3025",
+    "exit": "CHIGNIN LES MARCHES",
+    "cents": 440,
+    "key": "FR|CHIGNINLESMARCHES~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3021",
+    "exit": "CROLLES BARRIERE",
+    "cents": 1050,
+    "key": "FR|CROLLESBARRIERE~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3022",
+    "exit": "CROLLES BRIGNOUD",
+    "cents": 960,
+    "key": "FR|CROLLESBRIGNOUD~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3023",
+    "exit": "LE TOUVET",
+    "cents": 670,
+    "key": "FR|LETOUVET~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3031",
+    "exit": "MONTMELIAN",
+    "cents": 370,
+    "key": "FR|MONTMELIAN~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3034",
+    "entry": "STE HELENE BARRIERE",
+    "exitCode": "3024",
+    "exit": "PONTCHARRA",
+    "cents": 620,
+    "key": "FR|PONTCHARRA~FR|STEHELENEBARRIERE"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1040,
+    "key": "FR|AIGUEBELETTE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1290,
+    "key": "FR|AIXNORD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1260,
+    "key": "FR|AIXSUD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1720,
+    "key": "FR|ALLONZIER~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1630,
+    "key": "FR|ANNECYCENTRE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1660,
+    "key": "FR|ANNECYNORD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 710,
+    "key": "FR|BOURGOIN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1220,
+    "key": "FR|CHAMBERYNORD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 750,
+    "key": "FR|CHATUZANGEBARRIERE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 780,
+    "key": "FR|ISLEDABEAUCENTRE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 470,
+    "key": "FR|LABAUMEDHOSTUN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 730,
+    "key": "FR|LATOURDUPIN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 770,
+    "key": "FR|LATOURDUPINEST~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 890,
+    "key": "FR|LESABRETS~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3084",
+    "exit": "MOIRANS",
+    "cents": 140,
+    "key": "FR|MOIRANS~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 360,
+    "key": "FR|RIVES~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1450,
+    "key": "FR|RUMILLY~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 970,
+    "key": "FR|STGENIXSURGUIERS~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 300,
+    "key": "FR|STMARCELLIN~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1550,
+    "key": "FR|SEYNODSUD~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 2010,
+    "key": "FR|STMARTINBELLEVUEA410~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1180,
+    "key": "FR|STQUENTINFALBARRIERE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 900,
+    "key": "FR|STQUENTINFALBRETELLE~FR|TULLINS"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 850,
+    "key": "FR|TULLINS~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 180,
+    "key": "FR|TULLINS~FR|VINAY"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 220,
+    "key": "FR|TULLINS~FR|VOIRON"
+  },
+  {
+    "entryCode": "3095",
+    "entry": "TULLINS",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 270,
+    "key": "FR|TULLINS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 690,
+    "key": "FR|AIGUEBELETTE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1040,
+    "key": "FR|AIXNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 980,
+    "key": "FR|AIXSUD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1490,
+    "key": "FR|ALLONZIER~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1350,
+    "key": "FR|ANNECYCENTRE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1410,
+    "key": "FR|ANNECYNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 140,
+    "key": "FR|BOURGOIN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 970,
+    "key": "FR|CHAMBERYNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1570,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 70,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 1300,
+    "key": "FR|LABAUMEDHOSTUN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 300,
+    "key": "FR|LATOURDUPIN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 330,
+    "key": "FR|LATOURDUPINEST~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 490,
+    "key": "FR|LESABRETS~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 750,
+    "key": "FR|MOIRANSNORD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 560,
+    "key": "FR|RIVES~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1160,
+    "key": "FR|RUMILLY~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 570,
+    "key": "FR|STGENIXSURGUIERS~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 1150,
+    "key": "FR|STMARCELLIN~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1240,
+    "key": "FR|SEYNODSUD~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1820,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 300,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 50,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 850,
+    "key": "FR|TULLINS~FR|VILLEFONTAINE"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 1020,
+    "key": "FR|VILLEFONTAINE~FR|VINAY"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 660,
+    "key": "FR|VILLEFONTAINE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3062",
+    "entry": "VILLEFONTAINE",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 970,
+    "key": "FR|VILLEFONTAINE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1190,
+    "key": "FR|AIGUEBELETTE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1460,
+    "key": "FR|AIXNORD~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1410,
+    "key": "FR|AIXSUD~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1860,
+    "key": "FR|ALLONZIER~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1730,
+    "key": "FR|ANNECYCENTRE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1800,
+    "key": "FR|ANNECYNORD~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 880,
+    "key": "FR|BOURGOIN~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1380,
+    "key": "FR|CHAMBERYNORD~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 550,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 960,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 280,
+    "key": "FR|LABAUMEDHOSTUN~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 900,
+    "key": "FR|LATOURDUPIN~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 900,
+    "key": "FR|LATOURDUPINEST~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 1000,
+    "key": "FR|LESABRETS~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3084",
+    "exit": "MOIRANS",
+    "cents": 320,
+    "key": "FR|MOIRANS~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 540,
+    "key": "FR|RIVES~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1620,
+    "key": "FR|RUMILLY~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1130,
+    "key": "FR|STGENIXSURGUIERS~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 130,
+    "key": "FR|STMARCELLIN~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1650,
+    "key": "FR|SEYNODSUD~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 2110,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1360,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1050,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 180,
+    "key": "FR|TULLINS~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 1020,
+    "key": "FR|VILLEFONTAINE~FR|VINAY"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 400,
+    "key": "FR|VINAY~FR|VOIRON"
+  },
+  {
+    "entryCode": "3094",
+    "entry": "VINAY",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 460,
+    "key": "FR|VINAY~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 870,
+    "key": "FR|AIGUEBELETTE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1110,
+    "key": "FR|AIXNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1050,
+    "key": "FR|AIXSUD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1500,
+    "key": "FR|ALLONZIER~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1380,
+    "key": "FR|ANNECYCENTRE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1440,
+    "key": "FR|ANNECYNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 440,
+    "key": "FR|BOURGOIN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1050,
+    "key": "FR|CHAMBERYNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1100,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 640,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 680,
+    "key": "FR|LABAUMEDHOSTUN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 560,
+    "key": "FR|LATOURDUPIN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 590,
+    "key": "FR|LATOURDUPINEST~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 650,
+    "key": "FR|LESABRETS~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3083",
+    "exit": "MOIRANS NORD",
+    "cents": 40,
+    "key": "FR|MOIRANSNORD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 120,
+    "key": "FR|RIVES~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1230,
+    "key": "FR|RUMILLY~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 750,
+    "key": "FR|STGENIXSURGUIERS~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 550,
+    "key": "FR|STMARCELLIN~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1290,
+    "key": "FR|SEYNODSUD~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 1850,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1090,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 720,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 220,
+    "key": "FR|TULLINS~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 660,
+    "key": "FR|VILLEFONTAINE~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 400,
+    "key": "FR|VINAY~FR|VOIRON"
+  },
+  {
+    "entryCode": "3086",
+    "entry": "VOIRON",
+    "exitCode": "3087",
+    "exit": "VOREPPE BARRIERE",
+    "cents": 250,
+    "key": "FR|VOIRON~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3007",
+    "exit": "AIGUEBELETTE",
+    "cents": 1070,
+    "key": "FR|AIGUEBELETTE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3010",
+    "exit": "AIX NORD",
+    "cents": 1360,
+    "key": "FR|AIXNORD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3009",
+    "exit": "AIX SUD",
+    "cents": 1320,
+    "key": "FR|AIXSUD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3014",
+    "exit": "ALLONZIER",
+    "cents": 1820,
+    "key": "FR|ALLONZIER~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3012",
+    "exit": "ANNECY CENTRE",
+    "cents": 1720,
+    "key": "FR|ANNECYCENTRE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3013",
+    "exit": "ANNECY NORD",
+    "cents": 1740,
+    "key": "FR|ANNECYNORD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3004",
+    "exit": "BOURGOIN",
+    "cents": 720,
+    "key": "FR|BOURGOIN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3008",
+    "exit": "CHAMBERY NORD",
+    "cents": 1330,
+    "key": "FR|CHAMBERYNORD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3091",
+    "exit": "CHATUZANGE BARRIERE",
+    "cents": 1130,
+    "key": "FR|CHATUZANGEBARRIERE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3003",
+    "exit": "ISLE D'ABEAU CENTRE",
+    "cents": 930,
+    "key": "FR|ISLEDABEAUCENTRE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3092",
+    "exit": "LA BAUME D'HOSTUN",
+    "cents": 740,
+    "key": "FR|LABAUMEDHOSTUN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3005",
+    "exit": "LA TOUR DU PIN",
+    "cents": 830,
+    "key": "FR|LATOURDUPIN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3072",
+    "exit": "LA TOUR DU PIN EST",
+    "cents": 860,
+    "key": "FR|LATOURDUPINEST~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3006",
+    "exit": "LES ABRETS",
+    "cents": 960,
+    "key": "FR|LESABRETS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3084",
+    "exit": "MOIRANS",
+    "cents": 190,
+    "key": "FR|MOIRANS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3085",
+    "exit": "RIVES",
+    "cents": 390,
+    "key": "FR|RIVES~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3011",
+    "exit": "RUMILLY",
+    "cents": 1540,
+    "key": "FR|RUMILLY~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3061",
+    "exit": "SAINT GENIX SUR GUIERS",
+    "cents": 1040,
+    "key": "FR|STGENIXSURGUIERS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3093",
+    "exit": "SAINT MARCELLIN",
+    "cents": 620,
+    "key": "FR|STMARCELLIN~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3020",
+    "exit": "SEYNOD SUD",
+    "cents": 1620,
+    "key": "FR|SEYNODSUD~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3015",
+    "exit": "ST MARTIN BELLEVUE A410",
+    "cents": 2180,
+    "key": "FR|STMARTINBELLEVUEA410~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3001",
+    "exit": "ST QUENTIN FAL. BARRIERE",
+    "cents": 1370,
+    "key": "FR|STQUENTINFALBARRIERE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3002",
+    "exit": "ST QUENTIN FAL. BRETELLE",
+    "cents": 1100,
+    "key": "FR|STQUENTINFALBRETELLE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3095",
+    "exit": "TULLINS",
+    "cents": 270,
+    "key": "FR|TULLINS~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3062",
+    "exit": "VILLEFONTAINE",
+    "cents": 970,
+    "key": "FR|VILLEFONTAINE~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3094",
+    "exit": "VINAY",
+    "cents": 460,
+    "key": "FR|VINAY~FR|VOREPPEBARRIERE"
+  },
+  {
+    "entryCode": "3087",
+    "entry": "VOREPPE BARRIERE",
+    "exitCode": "3086",
+    "exit": "VOIRON",
+    "cents": 250,
+    "key": "FR|VOIRON~FR|VOREPPEBARRIERE"
+  }
+]

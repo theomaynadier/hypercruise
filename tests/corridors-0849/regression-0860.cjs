@@ -1,0 +1,11 @@
+'use strict';
+const A=require('assert/strict'),fs=require('fs'),path=require('path'),assets=path.resolve(process.env.ASSETS_DIR||'app/assets');
+global.HC=require(assets+'/core.js');global.HCTollData=require(assets+'/toll-data.js');require(assets+'/toll-cost.js');const S=require(assets+'/route-selector.js');
+const brive=JSON.parse(fs.readFileSync('evidence/corridors-0850/brive/plan.json'));
+for(const r of brive.routes)delete r._grid;
+const pool=brive.routes.map((r,i)=>({name:'stored-'+i,D:r.km,normal:r,active:r,balanced:{...r,mode:'compromise',plan:{...r.plan,habitual:false}}}));
+const selected=S.select(pool,HC.defaults);A.deepEqual(selected.cards.map(c=>c.role),['economy','compromise','fast']);A.equal(selected.cards.find(c=>c.role==='fast').active.seconds,brive.reference.route.seconds);
+const actual=JSON.parse(fs.readFileSync('evidence/corridors-0860/biarritz/plan.json'));A.deepEqual(actual.routes.map(r=>r.selectionRole),['economy','compromise','fast']);A.equal(actual.routes[2].tollQuote.euros,10.9);A.equal(actual.routes[1].tollQuote.euros,5.2);A.equal(actual.routes[0].tollQuote.euros,0);A(actual.routes[1].routingMix.motorwayKm>30&&actual.routes[1].routingMix.motorwayKm<actual.routes[2].routingMix.motorwayKm-20);
+const urban=JSON.parse(fs.readFileSync('evidence/corridors-0860/urban/plan.json'));A.equal(urban.routes.length,3);A.equal(urban.routes.filter(r=>r.selectionRole==='variant').length,2);A(urban.routes.filter(r=>r.selectionRole==='variant').every(r=>r.rank==='gray'));A.equal(new Set(urban.routes.map(r=>JSON.stringify(r.coordinates))).size,3);
+const free=JSON.parse(fs.readFileSync('evidence/corridors-0860/biarritz_no_tolls/plan.json'));A(free.routes.every(r=>HC.allowed(r,{...HC.defaults,noTolls:true})&&r.tollQuote.euros===0));
+console.log('PASS stored Pau–Brive useful triplet preserved; actual native Rue Ronsard–Biarritz three geometries and priced motorway mix; actual urban gray variants; no-toll routing preserved');

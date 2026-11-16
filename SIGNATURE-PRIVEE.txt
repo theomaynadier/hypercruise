@@ -1,0 +1,5 @@
+La cle privee n'est pas incluse dans cette sauvegarde.
+Elle reste dans la sauvegarde privee 0.8.25 originale et dans le dossier prive signing/ de cette session.
+Pour compiler : restaurer uniquement signing/hypercruise.p12 et signing/password.txt depuis cette sauvegarde privee, sans les ajouter aux ressources app/.
+La compilation refuse de generer une nouvelle cle et verifie le certificat public stable.
+Ne partager que l'APK final. Les sources, mappings R8 et rapports internes de cette sauvegarde doivent rester prives.

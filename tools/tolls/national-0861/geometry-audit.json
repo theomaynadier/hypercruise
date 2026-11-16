@@ -1,0 +1,150 @@
+{
+  "osmNodeCount": 2818,
+  "addedLanePoints": 1420,
+  "unresolvedReferenceNodes": [
+    {
+      "id": 720736848,
+      "ref": "A29",
+      "name": "Saint-Romain",
+      "point": [
+        49.5516542,
+        0.335833
+      ]
+    },
+    {
+      "id": 1246344270,
+      "ref": "A65",
+      "name": "Mont-de-Marsan",
+      "point": [
+        43.9469871,
+        -0.393924
+      ]
+    },
+    {
+      "id": 1400972216,
+      "ref": "A89",
+      "name": "Tarare Est-système-ouvert",
+      "point": [
+        45.8763941,
+        4.522101
+      ]
+    },
+    {
+      "id": 1430086827,
+      "ref": "A29",
+      "name": "Plateau",
+      "point": [
+        49.3918425,
+        0.2508584
+      ]
+    },
+    {
+      "id": 1430086859,
+      "ref": "A29",
+      "name": "Plateau",
+      "point": [
+        49.3919628,
+        0.250938
+      ]
+    },
+    {
+      "id": 1433077455,
+      "ref": "A4",
+      "name": "Péage de Reims Ouest",
+      "point": [
+        49.2494753,
+        3.9559137
+      ]
+    },
+    {
+      "id": 1520347089,
+      "ref": "A26",
+      "name": "Péage de Reims Nord ",
+      "point": [
+        49.246141,
+        3.9620327
+      ]
+    },
+    {
+      "id": 1520347094,
+      "ref": "A4",
+      "name": "Péage de Reims Ouest",
+      "point": [
+        49.2497257,
+        3.9557637
+      ]
+    },
+    {
+      "id": 1520347114,
+      "ref": "A26",
+      "name": "Péage de Reims Nord ",
+      "point": [
+        49.246331,
+        3.9625189
+      ]
+    },
+    {
+      "id": 1707784060,
+      "ref": "A89",
+      "name": "Tarare Est-système-ouvert",
+      "point": [
+        45.8762433,
+        4.5220348
+      ]
+    },
+    {
+      "id": 2624404947,
+      "ref": "A50",
+      "name": "Ollioules",
+      "point": [
+        43.1251205,
+        5.825445
+      ]
+    },
+    {
+      "id": 2624404948,
+      "ref": "A50",
+      "name": "Ollioules",
+      "point": [
+        43.125429,
+        5.8264373
+      ]
+    },
+    {
+      "id": 4422924492,
+      "ref": "A89",
+      "name": "Tarare-Est-système-fermé",
+      "point": [
+        45.8715022,
+        4.5090453
+      ]
+    },
+    {
+      "id": 4422924495,
+      "ref": "A89",
+      "name": "Tarare-Est-système-fermé",
+      "point": [
+        45.8722877,
+        4.5086609
+      ]
+    },
+    {
+      "id": 6576722978,
+      "ref": "A355",
+      "name": "Barrière de péage d'Ittenheim",
+      "point": [
+        48.6004291,
+        7.6176433
+      ]
+    },
+    {
+      "id": 6838794070,
+      "ref": "A355",
+      "name": "Barrière de péage d'Ittenheim",
+      "point": [
+        48.600345,
+        7.6179173
+      ]
+    }
+  ]
+}

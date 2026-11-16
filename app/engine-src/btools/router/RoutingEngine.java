@@ -1061,6 +1061,14 @@ public class RoutingEngine extends Thread {
 
     OsmPath.seg = 1; // set segment counter
     for (int i = 0; i < matchedWaypoints.size() - 1; i++) {
+      // Navigation continuity: the vehicle heading constrains the real start,
+      // not the headings of every later via point on the selected corridor.
+      if (routingContext.keyValues != null && "1".equals(routingContext.keyValues.get("lab_initial_direction_only"))) {
+        String direction = i == 0 ? routingContext.keyValues.get("lab_start_direction") : null;
+        routingContext.startDirection = direction == null ? null : Integer.valueOf(direction);
+        routingContext.forceUseStartDirection = direction != null;
+      }
+
       if (lastTracks[i] != null) {
         if (refTracks[i] == null) refTracks[i] = new OsmTrack();
         double labCoreFraction = Double.parseDouble(routingContext.keyValues.getOrDefault("lab_alt_core_fraction", "1"));

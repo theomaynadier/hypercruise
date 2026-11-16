@@ -1,0 +1,1 @@
+package org.json;public class JSONObject {public JSONObject(){}public JSONObject(String s){}String id;public JSONObject getJSONObject(String k){JSONObject o=new JSONObject();o.id=k;return o;}public java.util.Iterator<String> keys(){return java.util.Arrays.asList("right_now","left_now","preview").iterator();}public String getString(String k){return id+".ogg";}}

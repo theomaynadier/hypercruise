@@ -1,0 +1,289 @@
+[
+  {
+    "id": 26745788,
+    "name": "Laan 9",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137310,
+    "point": [
+      51.2862969,
+      4.2894327
+    ]
+  },
+  {
+    "id": 26745791,
+    "name": "Laan 9",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137311,
+    "point": [
+      51.2862754,
+      4.289499
+    ]
+  },
+  {
+    "id": 319145079,
+    "name": "Laan 1",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137314,
+    "point": [
+      51.2861201,
+      4.2900147
+    ]
+  },
+  {
+    "id": 2765746313,
+    "name": "Laan 1",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137307,
+    "point": [
+      51.286455,
+      4.2889228
+    ]
+  },
+  {
+    "id": 3719911155,
+    "name": "Péage d'entrée du lac coté plage",
+    "meters": 13467,
+    "point": [
+      46.0110869,
+      4.3748949
+    ]
+  },
+  {
+    "id": 3719911195,
+    "name": "Péage d'entrée du lac coté plage",
+    "meters": 13475,
+    "point": [
+      46.0111678,
+      4.3749603
+    ]
+  },
+  {
+    "id": 4914991639,
+    "name": "Péage",
+    "meters": 13533,
+    "point": [
+      44.0340402,
+      5.0415373
+    ]
+  },
+  {
+    "id": 7346104910,
+    "name": "Chambéry Nord",
+    "operator": "AREA",
+    "meters": 1022,
+    "point": [
+      45.6105839,
+      5.8941669
+    ]
+  },
+  {
+    "id": 11186852904,
+    "name": "Laan 2",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137307,
+    "point": [
+      51.2864279,
+      4.2890069
+    ]
+  },
+  {
+    "id": 11186852907,
+    "name": "Laan 3",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137308,
+    "point": [
+      51.2864114,
+      4.2890688
+    ]
+  },
+  {
+    "id": 11186852910,
+    "name": "Laan 4",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137308,
+    "point": [
+      51.2863892,
+      4.2891308
+    ]
+  },
+  {
+    "id": 11186852913,
+    "name": "Laan 5",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137309,
+    "point": [
+      51.2863717,
+      4.2891942
+    ]
+  },
+  {
+    "id": 11186852916,
+    "name": "Laan 6",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137309,
+    "point": [
+      51.2863514,
+      4.2892531
+    ]
+  },
+  {
+    "id": 11186852919,
+    "name": "Laan 7",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137309,
+    "point": [
+      51.2863349,
+      4.2893104
+    ]
+  },
+  {
+    "id": 11186852922,
+    "name": "Laan 8",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137310,
+    "point": [
+      51.2863185,
+      4.2893739
+    ]
+  },
+  {
+    "id": 11186867250,
+    "name": "Laan 6",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137312,
+    "point": [
+      51.2862247,
+      4.2896707
+    ]
+  },
+  {
+    "id": 11186867251,
+    "name": "Laan 8",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137311,
+    "point": [
+      51.286264,
+      4.2895551
+    ]
+  },
+  {
+    "id": 11186867252,
+    "name": "Laan 7",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137312,
+    "point": [
+      51.2862432,
+      4.2896136
+    ]
+  },
+  {
+    "id": 11186867253,
+    "name": "Laan 2",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137314,
+    "point": [
+      51.2861519,
+      4.289921
+    ]
+  },
+  {
+    "id": 11186867254,
+    "name": "Laan 3",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137313,
+    "point": [
+      51.2861663,
+      4.2898617
+    ]
+  },
+  {
+    "id": 11186867255,
+    "name": "Laan 4",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137313,
+    "point": [
+      51.2861881,
+      4.289798
+    ]
+  },
+  {
+    "id": 11186867256,
+    "name": "Laan 5",
+    "operator": "NV Tunnel Liefkenshoek",
+    "meters": 137313,
+    "point": [
+      51.2862071,
+      4.2897395
+    ]
+  },
+  {
+    "id": 12736555742,
+    "name": "Dozulé",
+    "operator": "SAPN",
+    "meters": 182,
+    "point": [
+      49.2285023,
+      -0.081239
+    ]
+  },
+  {
+    "id": 12736555743,
+    "name": "Dozulé",
+    "operator": "SAPN",
+    "meters": 194,
+    "point": [
+      49.228405,
+      -0.0811895
+    ]
+  },
+  {
+    "id": 12736955010,
+    "name": "Bourneville",
+    "operator": "SAPN",
+    "meters": 350,
+    "point": [
+      49.3849097,
+      0.6036631
+    ]
+  },
+  {
+    "id": 12736955011,
+    "name": "Bourneville",
+    "operator": "SAPN",
+    "meters": 350,
+    "point": [
+      49.3849699,
+      0.6038179
+    ]
+  },
+  {
+    "id": 13682107013,
+    "name": "Quetteville",
+    "operator": "SAPN",
+    "meters": 244,
+    "point": [
+      49.3205376,
+      0.3110684
+    ]
+  },
+  {
+    "id": 13682107014,
+    "name": "Péage de Quetteville",
+    "operator": "SAPN",
+    "meters": 187,
+    "point": [
+      49.3207978,
+      0.3103755
+    ]
+  },
+  {
+    "id": 13682107015,
+    "name": "Quetteville",
+    "operator": "SAPN",
+    "meters": 245,
+    "point": [
+      49.3205858,
+      0.3111332
+    ]
+  }
+]

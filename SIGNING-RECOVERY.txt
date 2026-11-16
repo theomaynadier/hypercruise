@@ -1,0 +1,2 @@
+Stable signer SHA256: 671d425a9af88f3ebba6b04b0e9225c02e2fded9704a22e3f6990c49d4d3d929
+The existing private signing material is retained in Hypercruise-0.8.25-sauvegarde-privee.zip (Library libfile_6b142322ce848191aca2f3d3bf38b16b). Sources archives after 0.8.25 exclude signing secrets. Recover this original key for updates; never generate a replacement silently.

@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+(async()=>{let now=1000,next=0,width=40000,busyResolve;const timers=new Map(),events={},nodes=new Map(),draws=[],requests=[],gates=[];
+const node=id=>{if(!nodes.has(id))nodes.set(id,{checked:true,value:'',addEventListener(n,f){this[n]=f}});return nodes.get(id)};
+const setTimer=(f,delay)=>{timers.set(++next,{f,t:now+delay});return next},clearTimer=id=>timers.delete(id),flush=()=>new Promise(r=>setImmediate(r));
+const tick=async dt=>{now+=dt;for(let i=0;i<20;i++){let due=[...timers].filter(([id,o])=>o.t<=now);if(!due.length)break;for(const [id,o]of due){timers.delete(id);o.f()}await flush()}};
+const map={getTrafficView:()=>({widthMeters:width,west:-.5,east:-.2,south:43.2,north:43.4}),setTomTomTraffic:c=>draws.push(c),setTrafficTileLoading:b=>gates.push(b),on(n,f){events[n]=f}};
+const ctx={Date,Number,Math,document:{getElementById:node},setTimeout:setTimer,clearTimeout:clearTimer};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync('app/assets/traffic-tomtom.js','utf8'),ctx);
+const api=ctx.HCTomTom.create({map,now:()=>now,setTimer,clearTimer,request:async(k,p)=>{requests.push(p);if(busyResolve)await new Promise(r=>busyResolve=r);return {configured:true,state:'ready',generation:1,viewAllowed:p.view.allowed}}});await flush();assert(draws.at(-1));assert(requests.at(-1).view.allowed);
+width=50001;events.move();assert.equal(draws.at(-1),null);events.moveend();await tick(1000);assert(!requests.at(-1).view.allowed);assert(node('tomtomStatus').textContent.includes('50 km'));
+width=50000;events.moveend();await tick(1000);assert(requests.at(-1).view.allowed);assert(draws.at(-1));
+events.movestart({originalEvent:{type:'pointerdown'}});await flush();assert(draws.at(-1),'loaded traffic survives gesture');assert.equal(gates.at(-1),false);assert(requests.at(-1).view.allowed);width=10000;events.moveend();await tick(799);assert(draws.at(-1));assert.equal(gates.at(-1),false);await tick(1);assert(draws.at(-1));assert(requests.at(-1).view.allowed);
+events.zoomstart({originalEvent:{type:'wheel'}});await flush();for(let i=0;i<4;i++){events.moveend();await tick(200);assert(draws.at(-1));assert.equal(gates.at(-1),false)}await tick(600);assert(draws.at(-1));
+api.pause();assert.equal(draws.at(-1),null);api.resume();await flush();assert(draws.at(-1));
+let n=requests.length;for(let i=0;i<30;i++)events.moveend();await tick(1000);assert.equal(requests.length,n+1,'automatic camera motion coalesced');assert(requests.at(-1).view.allowed);
+node('trafficEnabled').checked=false;node('trafficEnabled').change();await flush();assert.equal(draws.at(-1),null);assert(!requests.at(-1).enabled);console.log('PASS 50 km inclusive threshold, wide-view block, manual gesture debounce, navigation update coalescing, foreground lifecycle and toggle.');
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -60,6 +60,7 @@ assign thermal_anticipation = 1
 assign thermal_local_preference = 1
 # Main axes in normal modes, original preference in Extremiling.
 assign prefer_main_axes = 1
+assign force_main_axes = 0
 # 0 legal, 1 public eco, 2 extremiling (70 km/h maximum)
 assign lab_driving_policy = 0
 # Candidate generation only; NOT an actual toll price.
@@ -251,16 +252,45 @@ assign quality_speedlimit = if unsuitable_road then 0
 # Explicit user preference, expressed as equivalent L/km in the search score.
 # Actual consumption and savings must exclude this preference.
 # RD5 omits road refs; unclassified is not synonymous with non-departmental.
-assign thermal_preference_lpkm = add ( if toll=yes then lab_toll_disutility_lpkm else 0 )
-  if prefer_main_axes then
-    add ( if highway=service then 0.12
-      else if highway=unclassified then 0.045
-      else if isresidentialorliving then 0.07 else 0 )
-      ( if and lanes=1|1.5 not oneway=yes|true|1|-1|reversible then 0.04 else 0 )
-  else if highway=service then 0.006
-  else if highway=unclassified then 0.003
-  else if isresidentialorliving then 0.002
+# Through roads remain eligible regardless of the map's visual color.
+# Missing lane tags alone are never evidence of a narrow road.
+assign narrow_two_way = and lanes=1|1.5 not oneway=yes|true|1|-1|reversible
+assign mapped_through_road = or lanes=2|3|4|5|6 greater maxspeed_explicit 49
+assign strong_through_road = or lanes=2|3|4|5|6 and not equal maxspeed_explicit 999 greater maxspeed_explicit 49
+assign strong_axes_fuel =
+  if highway=service then 1.2
+  else if or highway=living_street living_street=yes then 0.8
+  else if highway=residential then 0.6
+  else if highway=unclassified then ( if strong_through_road then 0.15 else 0.4 )
+  else if highway=tertiary|tertiary_link then ( if strong_through_road then 0.02 else 0.06 )
   else 0
+assign strong_axes_seconds =
+  if highway=service then 1200
+  else if or highway=living_street living_street=yes then 900
+  else if highway=residential then 600
+  else if highway=unclassified then ( if strong_through_road then 240 else 480 )
+  else if highway=tertiary|tertiary_link then ( if strong_through_road then 30 else 90 )
+  else 0
+assign road_fuel_preference =
+  add ( if highway=service then 0.14
+    else if or highway=living_street living_street=yes then 0.12
+    else if highway=residential then 0.035
+    else if highway=unclassified then ( if and mapped_through_road not equal maxspeed_explicit 999 then 0.004 else if lanes=2|3|4|5|6 then 0.004 else 0.012 ) else 0 )
+  add ( if narrow_two_way then 0.08 else 0 )
+      ( if smoothness=bad|poor|rough then 0.04 else 0 )
+assign thermal_preference_lpkm = add ( if toll=yes then lab_toll_disutility_lpkm else 0 )
+  add ( if prefer_main_axes then road_fuel_preference else 0 )
+      ( if force_main_axes then add strong_axes_fuel ( if narrow_two_way then 0.3 else 0 ) else 0 )
+assign thermal_road_penalty_spkm =
+ add ( if force_main_axes then add strong_axes_seconds ( if narrow_two_way then 600 else 0 ) else 0 )
+ ( if prefer_main_axes then
+    add ( if highway=service then 180
+      else if or highway=living_street living_street=yes then 120
+      else if highway=residential then 35
+      else if highway=unclassified then ( if lanes=2|3|4|5|6 then 0 else if and not equal maxspeed_explicit 999 greater maxspeed_explicit 49 then 0 else 10 ) else 0 )
+    add ( if narrow_two_way then 100 else 0 )
+        ( if smoothness=bad|poor|rough then 60 else 0 )
+  else 0 )
 
 # Estimated flowing speed, distinct from legal/access restrictions.
 # Provisional hypotheses; missing lanes do NOT imply a narrow road.
@@ -269,8 +299,8 @@ assign is_two_way = and not highway=motorway|motorway_link not oneway=yes|true|1
 # Driving targets are distinct from mapped legal limits.
 assign lab_legal_target = min 130 estimated_speedlimit
 assign lab_public_target =
-  if equal lab_driving_policy 2 then min 70 lab_legal_target
-  else if equal lab_driving_policy 1 then
+  if and equal lab_driving_policy 2 not or highway=motorway|motorway_link|trunk|trunk_link motorroad=yes then min 70 lab_legal_target
+  else if or equal lab_driving_policy 1 equal lab_driving_policy 2 then
     if greater lab_legal_target 120 then 110
     else if greater lab_legal_target 110 then 105
     else if greater lab_legal_target 100 then 100

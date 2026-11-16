@@ -1,0 +1,6380 @@
+[
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|SISTERON NORD",
+    "cents": 280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|SISTERON SUD",
+    "cents": 370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|SISTERON SUD",
+    "cents": 90
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|AUBIGNOSC",
+    "cents": 450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|AUBIGNOSC",
+    "cents": 180
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|AUBIGNOSC",
+    "cents": 60
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|PEYRUIS",
+    "cents": 570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|PEYRUIS",
+    "cents": 330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|PEYRUIS",
+    "cents": 180
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|PEYRUIS",
+    "cents": 120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LA BRILLANNE",
+    "cents": 750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LA BRILLANNE",
+    "cents": 530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LA BRILLANNE",
+    "cents": 410
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LA BRILLANNE",
+    "cents": 300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LA BRILLANNE",
+    "cents": 160
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|MANOSQUE",
+    "cents": 940
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|MANOSQUE",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|MANOSQUE",
+    "cents": 560
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|MANOSQUE",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|MANOSQUE",
+    "cents": 340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|MANOSQUE",
+    "cents": 160
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 1170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 1010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 540
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|ST PAUL LEZ DURANCES",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|PERTUIS",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|PERTUIS",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|PERTUIS",
+    "cents": 1020
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|PERTUIS",
+    "cents": 920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|PERTUIS",
+    "cents": 790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|PERTUIS",
+    "cents": 580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|PERTUIS",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|PERTUIS",
+    "cents": 250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|AIX A51",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|AIX A51",
+    "cents": 1400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|AIX A51",
+    "cents": 1150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|AIX A51",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|AIX A51",
+    "cents": 910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|AIX A51",
+    "cents": 720
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|AIX A51",
+    "cents": 560
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|AIX A51",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|AIX A51",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 2780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 2690
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 2440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 2380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 2010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 1850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 1690
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 1430
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|ORIGINE A57 TOULON",
+    "cents": 270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|TOULON OUEST",
+    "cents": 2380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|TOULON OUEST",
+    "cents": 2290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|TOULON OUEST",
+    "cents": 2040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|TOULON OUEST",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|TOULON OUEST",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|TOULON OUEST",
+    "cents": 1610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|TOULON OUEST",
+    "cents": 1450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|TOULON OUEST",
+    "cents": 1290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|TOULON OUEST",
+    "cents": 1030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|TOULON OUEST",
+    "cents": 270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|TOULON OUEST",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|SIX FOURS",
+    "cents": 2380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|SIX FOURS",
+    "cents": 2290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|SIX FOURS",
+    "cents": 2040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|SIX FOURS",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|SIX FOURS",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|SIX FOURS",
+    "cents": 1610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|SIX FOURS",
+    "cents": 1450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|SIX FOURS",
+    "cents": 1290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|SIX FOURS",
+    "cents": 1030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|SIX FOURS",
+    "cents": 270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|SIX FOURS",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|SIX FOURS",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|OLLIOULES",
+    "cents": 2380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|OLLIOULES",
+    "cents": 2290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|OLLIOULES",
+    "cents": 2040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|OLLIOULES",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|OLLIOULES",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|OLLIOULES",
+    "cents": 1610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|OLLIOULES",
+    "cents": 1450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|OLLIOULES",
+    "cents": 1290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|OLLIOULES",
+    "cents": 1030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|OLLIOULES",
+    "cents": 360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|OLLIOULES",
+    "cents": 90
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|OLLIOULES",
+    "cents": 90
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|OLLIOULES",
+    "cents": 90
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|BANDOL",
+    "cents": 2260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|BANDOL",
+    "cents": 2170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|BANDOL",
+    "cents": 1920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|BANDOL",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|BANDOL",
+    "cents": 1680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|BANDOL",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|BANDOL",
+    "cents": 1330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|BANDOL",
+    "cents": 1170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|BANDOL",
+    "cents": 910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|BANDOL",
+    "cents": 410
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|BANDOL",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|BANDOL",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|BANDOL",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|BANDOL",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LE CASTELLET",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LE CASTELLET",
+    "cents": 2030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LE CASTELLET",
+    "cents": 1780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LE CASTELLET",
+    "cents": 1720
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LE CASTELLET",
+    "cents": 1540
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|LE CASTELLET",
+    "cents": 1350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|LE CASTELLET",
+    "cents": 1190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|LE CASTELLET",
+    "cents": 1030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|LE CASTELLET",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|LE CASTELLET",
+    "cents": 530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|LE CASTELLET",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|LE CASTELLET",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|LE CASTELLET",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|LE CASTELLET",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|LE CASTELLET",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LA CIOTAT",
+    "cents": 2000
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LA CIOTAT",
+    "cents": 1910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LA CIOTAT",
+    "cents": 1660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LA CIOTAT",
+    "cents": 1600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LA CIOTAT",
+    "cents": 1420
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|LA CIOTAT",
+    "cents": 1230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|LA CIOTAT",
+    "cents": 1070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|LA CIOTAT",
+    "cents": 910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|LA CIOTAT",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|LA CIOTAT",
+    "cents": 670
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|LA CIOTAT",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|LA CIOTAT",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|LA CIOTAT",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|LA CIOTAT",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|LA CIOTAT",
+    "cents": 280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|LA CIOTAT",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|CASSIS",
+    "cents": 1970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|CASSIS",
+    "cents": 1880
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|CASSIS",
+    "cents": 1630
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|CASSIS",
+    "cents": 1570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|CASSIS",
+    "cents": 1390
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|CASSIS",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|CASSIS",
+    "cents": 1040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|CASSIS",
+    "cents": 880
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|CASSIS",
+    "cents": 620
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|CASSIS",
+    "cents": 790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|CASSIS",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|CASSIS",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|CASSIS",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|CASSIS",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|CASSIS",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|CASSIS",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|CASSIS",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LA BEDOULE",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LA BEDOULE",
+    "cents": 1770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LA BEDOULE",
+    "cents": 1520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LA BEDOULE",
+    "cents": 1460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LA BEDOULE",
+    "cents": 1280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|LA BEDOULE",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|LA BEDOULE",
+    "cents": 930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|LA BEDOULE",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|LA BEDOULE",
+    "cents": 510
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|LA BEDOULE",
+    "cents": 790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|LA BEDOULE",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|LA BEDOULE",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|LA BEDOULE",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|LA BEDOULE",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|LA BEDOULE",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|LA BEDOULE",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|LA BEDOULE",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|LA BEDOULE",
+    "cents": 110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 1770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 1520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 1460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 1280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 510
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AIX A51",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|AUBAGNE EST",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|GEMENOS",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|GEMENOS",
+    "cents": 1770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|GEMENOS",
+    "cents": 1520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|GEMENOS",
+    "cents": 1460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|GEMENOS",
+    "cents": 1280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|GEMENOS",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|GEMENOS",
+    "cents": 930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|GEMENOS",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|GEMENOS",
+    "cents": 510
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|GEMENOS",
+    "cents": 1450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|AURIOL",
+    "cents": 640
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|AURIOL",
+    "cents": 640
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|AURIOL",
+    "cents": 640
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|AURIOL",
+    "cents": 520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|AURIOL",
+    "cents": 380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|AURIOL",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|AURIOL",
+    "cents": 230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|AURIOL",
+    "cents": 120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|AURIOL",
+    "cents": 120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|AURIOL",
+    "cents": 120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 1750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 1660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 1410
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 1350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 1170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 820
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 1290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 540
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|PAS DE TRETS",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|BELCODENE",
+    "cents": 1740
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|BELCODENE",
+    "cents": 1650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|BELCODENE",
+    "cents": 1400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|BELCODENE",
+    "cents": 1340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|BELCODENE",
+    "cents": 1160
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|BELCODENE",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|BELCODENE",
+    "cents": 810
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|BELCODENE",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|BELCODENE",
+    "cents": 390
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|BELCODENE",
+    "cents": 1280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|BELCODENE",
+    "cents": 730
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|BELCODENE",
+    "cents": 730
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|BELCODENE",
+    "cents": 730
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|BELCODENE",
+    "cents": 610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|BELCODENE",
+    "cents": 470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|BELCODENE",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|BELCODENE",
+    "cents": 320
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|BELCODENE",
+    "cents": 210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|BELCODENE",
+    "cents": 210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|BELCODENE",
+    "cents": 210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|BELCODENE",
+    "cents": 50
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|ORIGINE A8",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|ORIGINE A8",
+    "cents": 1400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|ORIGINE A8",
+    "cents": 1150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|ORIGINE A8",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|ORIGINE A8",
+    "cents": 910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|ORIGINE A8",
+    "cents": 720
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|ORIGINE A8",
+    "cents": 560
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|ORIGINE A8",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|ORIGINE A8",
+    "cents": 140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|ORIGINE A8",
+    "cents": 1290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|ORIGINE A8",
+    "cents": 890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|ORIGINE A8",
+    "cents": 890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|ORIGINE A8",
+    "cents": 890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|ORIGINE A8",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|ORIGINE A8",
+    "cents": 630
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|ORIGINE A8",
+    "cents": 510
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|ORIGINE A8",
+    "cents": 480
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|ORIGINE A8",
+    "cents": 370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|ORIGINE A8",
+    "cents": 370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|ORIGINE A8",
+    "cents": 370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|ORIGINE A8",
+    "cents": 260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|ORIGINE A8",
+    "cents": 250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 1590
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 1500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 1190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 1010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 820
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|LE CANNET DE MEYREUIL",
+    "cents": 100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|POURRIERES",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1590
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1160
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1000
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 880
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 1070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 810
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 690
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 390
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|SAINT MAXIMIN",
+    "cents": 110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|BRIGNOLES",
+    "cents": 2180
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|BRIGNOLES",
+    "cents": 2090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1410
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|BRIGNOLES",
+    "cents": 830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|BRIGNOLES",
+    "cents": 700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|BRIGNOLES",
+    "cents": 700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|BRIGNOLES",
+    "cents": 700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|BRIGNOLES",
+    "cents": 790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|BRIGNOLES",
+    "cents": 1090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|BRIGNOLES",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|BRIGNOLES",
+    "cents": 940
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|BRIGNOLES",
+    "cents": 830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|BRIGNOLES",
+    "cents": 830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|BRIGNOLES",
+    "cents": 830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|BRIGNOLES",
+    "cents": 580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|BRIGNOLES",
+    "cents": 570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|BRIGNOLES",
+    "cents": 690
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|BRIGNOLES",
+    "cents": 310
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|BRIGNOLES",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 2420
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 2330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 2080
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 2020
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 630
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 1120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 820
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|CANNET DES MAURES",
+    "cents": 240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LE MUY",
+    "cents": 2640
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LE MUY",
+    "cents": 2550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LE MUY",
+    "cents": 2300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LE MUY",
+    "cents": 2240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LE MUY",
+    "cents": 2060
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|LE MUY",
+    "cents": 1870
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|LE MUY",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|LE MUY",
+    "cents": 1550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|LE MUY",
+    "cents": 1290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|LE MUY",
+    "cents": 750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|LE MUY",
+    "cents": 750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|LE MUY",
+    "cents": 750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|LE MUY",
+    "cents": 840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|LE MUY",
+    "cents": 890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|LE MUY",
+    "cents": 1010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|LE MUY",
+    "cents": 1150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|LE MUY",
+    "cents": 1270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|LE MUY",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|LE MUY",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|LE MUY",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|LE MUY",
+    "cents": 1070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|LE MUY",
+    "cents": 1060
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|LE MUY",
+    "cents": 1150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|LE MUY",
+    "cents": 780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|LE MUY",
+    "cents": 680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|LE MUY",
+    "cents": 540
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|LE MUY",
+    "cents": 270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 2850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 2760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 2510
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 2450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 2270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 2080
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 960
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 960
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 960
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1050
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1220
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1480
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 870
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|PUGET SUR ARGENS",
+    "cents": 160
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 2870
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 2780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 2530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 2470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 2290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 2100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1940
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1060
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 1380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 740
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|FREJUS OUEST",
+    "cents": 70
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|MANDELIEU",
+    "cents": 3260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|MANDELIEU",
+    "cents": 3170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|MANDELIEU",
+    "cents": 2920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|MANDELIEU",
+    "cents": 2860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|MANDELIEU",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|MANDELIEU",
+    "cents": 2490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|MANDELIEU",
+    "cents": 2330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|MANDELIEU",
+    "cents": 2170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|MANDELIEU",
+    "cents": 1910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|MANDELIEU",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|MANDELIEU",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|MANDELIEU",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|MANDELIEU",
+    "cents": 1450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|MANDELIEU",
+    "cents": 1500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|MANDELIEU",
+    "cents": 1620
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|MANDELIEU",
+    "cents": 1760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|MANDELIEU",
+    "cents": 1880
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|MANDELIEU",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|MANDELIEU",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|MANDELIEU",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|MANDELIEU",
+    "cents": 1630
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|MANDELIEU",
+    "cents": 1600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|MANDELIEU",
+    "cents": 1770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|MANDELIEU",
+    "cents": 1310
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|MANDELIEU",
+    "cents": 1300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|MANDELIEU",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|MANDELIEU",
+    "cents": 850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|MANDELIEU",
+    "cents": 600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|MANDELIEU",
+    "cents": 430
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|MANDELIEU",
+    "cents": 300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|MOUGINS",
+    "cents": 3260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|MOUGINS",
+    "cents": 3170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|MOUGINS",
+    "cents": 2920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|MOUGINS",
+    "cents": 2860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|MOUGINS",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|MOUGINS",
+    "cents": 2490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|MOUGINS",
+    "cents": 2330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|MOUGINS",
+    "cents": 2170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|MOUGINS",
+    "cents": 1910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|MOUGINS",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|MOUGINS",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|MOUGINS",
+    "cents": 1360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|MOUGINS",
+    "cents": 1450
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|MOUGINS",
+    "cents": 1500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|MOUGINS",
+    "cents": 1620
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|MOUGINS",
+    "cents": 1760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|MOUGINS",
+    "cents": 1880
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|MOUGINS",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|MOUGINS",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|MOUGINS",
+    "cents": 1840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|MOUGINS",
+    "cents": 1630
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|MOUGINS",
+    "cents": 1600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|MOUGINS",
+    "cents": 1770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|MOUGINS",
+    "cents": 1310
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|MOUGINS",
+    "cents": 1300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|MOUGINS",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|MOUGINS",
+    "cents": 850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|MOUGINS",
+    "cents": 600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|MOUGINS",
+    "cents": 430
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|MOUGINS",
+    "cents": 300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|MOUGINS",
+    "cents": 150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|ANTIBES",
+    "cents": 3430
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|ANTIBES",
+    "cents": 3340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|ANTIBES",
+    "cents": 3090
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|ANTIBES",
+    "cents": 3030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|ANTIBES",
+    "cents": 2850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|ANTIBES",
+    "cents": 2660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|ANTIBES",
+    "cents": 2500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|ANTIBES",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|ANTIBES",
+    "cents": 2080
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|ANTIBES",
+    "cents": 1530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|ANTIBES",
+    "cents": 1530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|ANTIBES",
+    "cents": 1530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|ANTIBES",
+    "cents": 1620
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|ANTIBES",
+    "cents": 1670
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|ANTIBES",
+    "cents": 1790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|ANTIBES",
+    "cents": 1930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|ANTIBES",
+    "cents": 2050
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|ANTIBES",
+    "cents": 2010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|ANTIBES",
+    "cents": 2010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|ANTIBES",
+    "cents": 2010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|ANTIBES",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|ANTIBES",
+    "cents": 1770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|ANTIBES",
+    "cents": 1940
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|ANTIBES",
+    "cents": 1480
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|ANTIBES",
+    "cents": 1470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|ANTIBES",
+    "cents": 1370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|ANTIBES",
+    "cents": 1020
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|ANTIBES",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|ANTIBES",
+    "cents": 600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|ANTIBES",
+    "cents": 470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|ANTIBES",
+    "cents": 320
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|ANTIBES",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 3610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 3520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 3270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 3210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 3030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|CAGNES OUEST",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|ST LAURENT",
+    "cents": 3610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|ST LAURENT",
+    "cents": 3520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|ST LAURENT",
+    "cents": 3270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|ST LAURENT",
+    "cents": 3210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|ST LAURENT",
+    "cents": 3030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|ST LAURENT",
+    "cents": 2840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|ST LAURENT",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|ST LAURENT",
+    "cents": 2520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|ST LAURENT",
+    "cents": 2260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|ST LAURENT",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|ST LAURENT",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|ST LAURENT",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|ST LAURENT",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|ST LAURENT",
+    "cents": 1850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|ST LAURENT",
+    "cents": 1970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|ST LAURENT",
+    "cents": 2110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|ST LAURENT",
+    "cents": 2230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|ST LAURENT",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|ST LAURENT",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|ST LAURENT",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|ST LAURENT",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|ST LAURENT",
+    "cents": 1950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|ST LAURENT",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|ST LAURENT",
+    "cents": 1660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|ST LAURENT",
+    "cents": 1650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|ST LAURENT",
+    "cents": 1550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|ST LAURENT",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|ST LAURENT",
+    "cents": 950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|ST LAURENT",
+    "cents": 780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|ST LAURENT",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|ST LAURENT",
+    "cents": 500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|ST LAURENT",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|ST LAURENT",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|ST LAURENT",
+    "cents": 80
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|ST LAURENT",
+    "cents": 70
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|NICE OUEST",
+    "cents": 3610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|NICE OUEST",
+    "cents": 3520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|NICE OUEST",
+    "cents": 3270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|NICE OUEST",
+    "cents": 3210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|NICE OUEST",
+    "cents": 3030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|NICE OUEST",
+    "cents": 2840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|NICE OUEST",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|NICE OUEST",
+    "cents": 2520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|NICE OUEST",
+    "cents": 2260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|NICE OUEST",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|NICE OUEST",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|NICE OUEST",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|NICE OUEST",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|NICE OUEST",
+    "cents": 1850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|NICE OUEST",
+    "cents": 1970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|NICE OUEST",
+    "cents": 2110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|NICE OUEST",
+    "cents": 2230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|NICE OUEST",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|NICE OUEST",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|NICE OUEST",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|NICE OUEST",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|NICE OUEST",
+    "cents": 1950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|NICE OUEST",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|NICE OUEST",
+    "cents": 1660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|NICE OUEST",
+    "cents": 1650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|NICE OUEST",
+    "cents": 1550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|NICE OUEST",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|NICE OUEST",
+    "cents": 950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|NICE OUEST",
+    "cents": 780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|NICE OUEST",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|NICE OUEST",
+    "cents": 500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|NICE OUEST",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|NICE OUEST",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|NICE OUEST",
+    "cents": 80
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|NICE OUEST",
+    "cents": 70
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|NICE OUEST",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|CARROS",
+    "cents": 3610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|CARROS",
+    "cents": 3520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|CARROS",
+    "cents": 3270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|CARROS",
+    "cents": 3210
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|CARROS",
+    "cents": 3030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|CARROS",
+    "cents": 2840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|CARROS",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|CARROS",
+    "cents": 2520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|CARROS",
+    "cents": 2260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|CARROS",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|CARROS",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|CARROS",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|CARROS",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|CARROS",
+    "cents": 1850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|CARROS",
+    "cents": 1970
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|CARROS",
+    "cents": 2110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|CARROS",
+    "cents": 2230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|CARROS",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|CARROS",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|CARROS",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|CARROS",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|CARROS",
+    "cents": 1950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|CARROS",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|CARROS",
+    "cents": 1660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|CARROS",
+    "cents": 1650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|CARROS",
+    "cents": 1550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|CARROS",
+    "cents": 1200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|CARROS",
+    "cents": 950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|CARROS",
+    "cents": 780
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|CARROS",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|CARROS",
+    "cents": 500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|CARROS",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|CARROS",
+    "cents": 170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|CARROS",
+    "cents": 80
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|CARROS",
+    "cents": 70
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|CARROS",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|CARROS",
+    "cents": 0
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 3660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 3570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 3320
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 3260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 3080
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2730
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2310
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1850
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1900
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2020
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2160
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2280
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2030
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2000
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 2170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1710
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 1000
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 550
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 400
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 220
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 130
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 50
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|NICE ST ISIDORE",
+    "cents": 50
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|NICE EST",
+    "cents": 3760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|NICE EST",
+    "cents": 3670
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|NICE EST",
+    "cents": 3420
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|NICE EST",
+    "cents": 3360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|NICE EST",
+    "cents": 3180
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|NICE EST",
+    "cents": 2990
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|NICE EST",
+    "cents": 2830
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|NICE EST",
+    "cents": 2670
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|NICE EST",
+    "cents": 2410
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|NICE EST",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|NICE EST",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|NICE EST",
+    "cents": 1860
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|NICE EST",
+    "cents": 1950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|NICE EST",
+    "cents": 2000
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|NICE EST",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|NICE EST",
+    "cents": 2260
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|NICE EST",
+    "cents": 2380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|NICE EST",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|NICE EST",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|NICE EST",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|NICE EST",
+    "cents": 2130
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|NICE EST",
+    "cents": 2100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|NICE EST",
+    "cents": 2270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|NICE EST",
+    "cents": 1810
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|NICE EST",
+    "cents": 1800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|NICE EST",
+    "cents": 1700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|NICE EST",
+    "cents": 1350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|NICE EST",
+    "cents": 1100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|NICE EST",
+    "cents": 930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|NICE EST",
+    "cents": 800
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|NICE EST",
+    "cents": 650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|NICE EST",
+    "cents": 500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|NICE EST",
+    "cents": 320
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|NICE EST",
+    "cents": 230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|NICE EST",
+    "cents": 220
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|NICE EST",
+    "cents": 150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|NICE EST",
+    "cents": 150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CARROS",
+    "b": "ESC|NICE EST",
+    "cents": 100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|MONACO",
+    "cents": 4000
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|MONACO",
+    "cents": 3910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|MONACO",
+    "cents": 3660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|MONACO",
+    "cents": 3600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|MONACO",
+    "cents": 3420
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|MONACO",
+    "cents": 3230
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|MONACO",
+    "cents": 3070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|MONACO",
+    "cents": 2910
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|MONACO",
+    "cents": 2650
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|MONACO",
+    "cents": 2100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|MONACO",
+    "cents": 2100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|MONACO",
+    "cents": 2100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|MONACO",
+    "cents": 2190
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|MONACO",
+    "cents": 2240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|MONACO",
+    "cents": 2360
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|MONACO",
+    "cents": 2500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|MONACO",
+    "cents": 2620
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|MONACO",
+    "cents": 2580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|MONACO",
+    "cents": 2580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|MONACO",
+    "cents": 2580
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|MONACO",
+    "cents": 2370
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|MONACO",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|MONACO",
+    "cents": 2510
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|MONACO",
+    "cents": 2050
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|MONACO",
+    "cents": 2040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|MONACO",
+    "cents": 1940
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|MONACO",
+    "cents": 1590
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|MONACO",
+    "cents": 1340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|MONACO",
+    "cents": 1170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|MONACO",
+    "cents": 1040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|MONACO",
+    "cents": 890
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|MONACO",
+    "cents": 740
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|MONACO",
+    "cents": 560
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|MONACO",
+    "cents": 470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|MONACO",
+    "cents": 460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|MONACO",
+    "cents": 390
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|MONACO",
+    "cents": 390
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CARROS",
+    "b": "ESC|MONACO",
+    "cents": 340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|NICE ST ISIDORE",
+    "b": "ESC|MONACO",
+    "cents": 240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|LA TURBIE",
+    "cents": 3880
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|LA TURBIE",
+    "cents": 3790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|LA TURBIE",
+    "cents": 3540
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|LA TURBIE",
+    "cents": 3480
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|LA TURBIE",
+    "cents": 3300
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|LA TURBIE",
+    "cents": 3110
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|LA TURBIE",
+    "cents": 2950
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|LA TURBIE",
+    "cents": 2790
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|LA TURBIE",
+    "cents": 2530
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|LA TURBIE",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|LA TURBIE",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|LA TURBIE",
+    "cents": 1980
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|LA TURBIE",
+    "cents": 2070
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|LA TURBIE",
+    "cents": 2120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|LA TURBIE",
+    "cents": 2240
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|LA TURBIE",
+    "cents": 2380
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|LA TURBIE",
+    "cents": 2500
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|LA TURBIE",
+    "cents": 2460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|LA TURBIE",
+    "cents": 2460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|LA TURBIE",
+    "cents": 2460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|LA TURBIE",
+    "cents": 2250
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|LA TURBIE",
+    "cents": 2220
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|LA TURBIE",
+    "cents": 2390
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|LA TURBIE",
+    "cents": 1930
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|LA TURBIE",
+    "cents": 1920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|LA TURBIE",
+    "cents": 1820
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|LA TURBIE",
+    "cents": 1470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|LA TURBIE",
+    "cents": 1220
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|LA TURBIE",
+    "cents": 1050
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|LA TURBIE",
+    "cents": 920
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|LA TURBIE",
+    "cents": 770
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|LA TURBIE",
+    "cents": 620
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|LA TURBIE",
+    "cents": 440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|LA TURBIE",
+    "cents": 350
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|LA TURBIE",
+    "cents": 340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|LA TURBIE",
+    "cents": 270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|LA TURBIE",
+    "cents": 270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CARROS",
+    "b": "ESC|LA TURBIE",
+    "cents": 220
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|NICE ST ISIDORE",
+    "b": "ESC|LA TURBIE",
+    "cents": 120
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 4100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 4010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 3760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 3700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 3520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 3330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 3170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 3010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2720
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 2040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 1690
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 1440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 1270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 1140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 990
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 560
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CARROS",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|NICE ST ISIDORE",
+    "b": "ESC|BEAUSOLEIL",
+    "cents": 340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA SAULCE",
+    "b": "ESC|MENTON",
+    "cents": 4100
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON NORD",
+    "b": "ESC|MENTON",
+    "cents": 4010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SISTERON SUD",
+    "b": "ESC|MENTON",
+    "cents": 3760
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBIGNOSC",
+    "b": "ESC|MENTON",
+    "cents": 3700
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PEYRUIS",
+    "b": "ESC|MENTON",
+    "cents": 3520
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BRILLANNE",
+    "b": "ESC|MENTON",
+    "cents": 3330
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANOSQUE",
+    "b": "ESC|MENTON",
+    "cents": 3170
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST PAUL LEZ DURANCES",
+    "b": "ESC|MENTON",
+    "cents": 3010
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PERTUIS",
+    "b": "ESC|MENTON",
+    "cents": 2750
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A57 TOULON",
+    "b": "ESC|MENTON",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|TOULON OUEST",
+    "b": "ESC|MENTON",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SIX FOURS",
+    "b": "ESC|MENTON",
+    "cents": 2200
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|OLLIOULES",
+    "b": "ESC|MENTON",
+    "cents": 2290
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BANDOL",
+    "b": "ESC|MENTON",
+    "cents": 2340
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE CASTELLET",
+    "b": "ESC|MENTON",
+    "cents": 2460
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA CIOTAT",
+    "b": "ESC|MENTON",
+    "cents": 2600
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CASSIS",
+    "b": "ESC|MENTON",
+    "cents": 2720
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LA BEDOULE",
+    "b": "ESC|MENTON",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|AUBAGNE EST",
+    "b": "ESC|MENTON",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|GEMENOS",
+    "b": "ESC|MENTON",
+    "cents": 2680
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PAS DE TRETS",
+    "b": "ESC|MENTON",
+    "cents": 2470
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BELCODENE",
+    "b": "ESC|MENTON",
+    "cents": 2440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ORIGINE A8",
+    "b": "ESC|MENTON",
+    "cents": 2610
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|POURRIERES",
+    "b": "ESC|MENTON",
+    "cents": 2150
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|SAINT MAXIMIN",
+    "b": "ESC|MENTON",
+    "cents": 2140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|BRIGNOLES",
+    "b": "ESC|MENTON",
+    "cents": 2040
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CANNET DES MAURES",
+    "b": "ESC|MENTON",
+    "cents": 1690
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LE MUY",
+    "b": "ESC|MENTON",
+    "cents": 1440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|PUGET SUR ARGENS",
+    "b": "ESC|MENTON",
+    "cents": 1270
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|FREJUS OUEST",
+    "b": "ESC|MENTON",
+    "cents": 1140
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|LES ADRETS",
+    "b": "ESC|MENTON",
+    "cents": 990
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MANDELIEU",
+    "b": "ESC|MENTON",
+    "cents": 840
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|MOUGINS",
+    "b": "ESC|MENTON",
+    "cents": 660
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ANTIBES",
+    "b": "ESC|MENTON",
+    "cents": 570
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES OUEST",
+    "b": "ESC|MENTON",
+    "cents": 560
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CAGNES EST",
+    "b": "ESC|MENTON",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|ST LAURENT",
+    "b": "ESC|MENTON",
+    "cents": 490
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|CARROS",
+    "b": "ESC|MENTON",
+    "cents": 440
+  },
+  {
+    "source": "ESCOTA-guide-C1",
+    "a": "ESC|NICE ST ISIDORE",
+    "b": "ESC|MENTON",
+    "cents": 340
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "cents": 120
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|BOLBEC",
+    "cents": 250
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "b": "SAPN|BOLBEC",
+    "cents": 100
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|FECAMP",
+    "cents": 420
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "b": "SAPN|FECAMP",
+    "cents": 240
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOLBEC",
+    "b": "SAPN|FECAMP",
+    "cents": 160
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|YVETOT / A150",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "b": "SAPN|YVETOT / A150",
+    "cents": 370
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOLBEC",
+    "b": "SAPN|YVETOT / A150",
+    "cents": 350
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|FECAMP",
+    "b": "SAPN|YVETOT / A150",
+    "cents": 190
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|YERVILLE",
+    "cents": 560
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "b": "SAPN|YERVILLE",
+    "cents": 370
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOLBEC",
+    "b": "SAPN|YERVILLE",
+    "cents": 310
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|FECAMP",
+    "b": "SAPN|YERVILLE",
+    "cents": 190
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|BEAUTOT / A151",
+    "cents": 670
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "b": "SAPN|BEAUTOT / A151",
+    "cents": 490
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOLBEC",
+    "b": "SAPN|BEAUTOT / A151",
+    "cents": 430
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|FECAMP",
+    "b": "SAPN|BEAUTOT / A151",
+    "cents": 290
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|YERVILLE",
+    "b": "SAPN|BEAUTOT / A151",
+    "cents": 140
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LE HAVRE / A131",
+    "b": "SAPN|ST-SAËNS",
+    "cents": 950
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|ST-ROMAIN-DE-COLBOSC",
+    "b": "SAPN|ST-SAËNS",
+    "cents": 600
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOLBEC",
+    "b": "SAPN|ST-SAËNS",
+    "cents": 590
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|FECAMP",
+    "b": "SAPN|ST-SAËNS",
+    "cents": 460
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|YERVILLE",
+    "b": "SAPN|ST-SAËNS",
+    "cents": 310
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEAUTOT / A151",
+    "b": "SAPN|ST-SAËNS",
+    "cents": 200
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|CAGNY (A813)",
+    "cents": 90
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|TROARN",
+    "cents": 90
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|TROARN",
+    "cents": 90
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|DOZULÉ",
+    "cents": 220
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|DOZULÉ",
+    "cents": 220
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|DOZULÉ",
+    "cents": 220
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "cents": 420
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "cents": 420
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "cents": 420
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "cents": 220
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "cents": 370
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "cents": 150
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "cents": 150
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|PLATEAU",
+    "cents": 50
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|CHENARD",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|CHENARD",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|CHENARD",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|CHENARD",
+    "cents": 370
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|CHENARD",
+    "cents": 150
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|CHENARD",
+    "cents": 150
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 610
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 610
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 610
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 410
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 190
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 190
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 190
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|BEUZEVILLE",
+    "cents": 190
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 850
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 460
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 410
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|BOURNEVILLE",
+    "cents": 340
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 850
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 460
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 410
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 340
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURNEVILLE",
+    "b": "SAPN|BOURG-ACHARD",
+    "cents": 330
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 1050
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 850
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 630
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 460
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 410
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 340
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURNEVILLE",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 330
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURG-ACHARD",
+    "b": "SAPN|CRIQUEBEUF",
+    "cents": 200
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|INCARVILLE",
+    "cents": 1290
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|INCARVILLE",
+    "cents": 1290
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|INCARVILLE",
+    "cents": 1290
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|INCARVILLE",
+    "cents": 1090
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|INCARVILLE",
+    "cents": 870
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|INCARVILLE",
+    "cents": 870
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|INCARVILLE",
+    "cents": 870
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|INCARVILLE",
+    "cents": 870
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|INCARVILLE",
+    "cents": 700
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|INCARVILLE",
+    "cents": 650
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|INCARVILLE",
+    "cents": 580
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURNEVILLE",
+    "b": "SAPN|INCARVILLE",
+    "cents": 570
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURG-ACHARD",
+    "b": "SAPN|INCARVILLE",
+    "cents": 440
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CRIQUEBEUF",
+    "b": "SAPN|INCARVILLE",
+    "cents": 240
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 1300
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 1300
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 1300
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 1100
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 880
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 880
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 880
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 880
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 710
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 660
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 590
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURNEVILLE",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 580
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURG-ACHARD",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 450
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CRIQUEBEUF",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 250
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|INCARVILLE",
+    "b": "SAPN|HEUDEBOUVILLE",
+    "cents": 250
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1500
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1500
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1500
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1300
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1080
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1080
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1080
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 1080
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 910
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 860
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 790
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURNEVILLE",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 780
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURG-ACHARD",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 650
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CRIQUEBEUF",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 450
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|INCARVILLE",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 450
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|HEUDEBOUVILLE",
+    "b": "SAPN|CHAUFOUR",
+    "cents": 240
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAEN",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1800
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CAGNY (A813)",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1800
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TROARN",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1800
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|DOZULÉ",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1600
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA HAIE-TONDUE",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1380
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|PONT L'EVÊQUE, DEAUVILLE (A132)",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1380
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|LA RIVIÈRE-SAINT-SAUVEUR",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1380
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHENARD",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1380
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BEUZEVILLE",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1210
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TOUTAINVILLE",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1160
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|TANCARVILLE (A131) A13",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1090
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURNEVILLE",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 1080
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BOURG-ACHARD",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 950
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CRIQUEBEUF",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 750
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|INCARVILLE",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 750
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|HEUDEBOUVILLE",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 540
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|CHAUFOUR",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 300
+  },
+  {
+    "source": "SAPN.pdf",
+    "a": "SAPN|BONNIÈRES-SUR-SEINE (A13a)",
+    "b": "SAPN|POISSY / ORGEVAL",
+    "cents": 300
+  }
+]

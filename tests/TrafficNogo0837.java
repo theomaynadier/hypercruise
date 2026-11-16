@@ -1,0 +1,3 @@
+package fr.hypercruise;
+import btools.router.*;import java.lang.reflect.*;import java.util.*;
+public class TrafficNogo0837{public static void main(String[] args)throws Exception{Method m=LocalRouter.class.getDeclaredMethod("nogo",RoutingContext.class,Map.class);m.setAccessible(true);RoutingContext r=new RoutingContext();r.keyValues=new HashMap<>();m.invoke(null,r,Map.of("lab_nogo","1.0,43.0,120;2.0,44.0,800"));if(r.nogopoints.size()!=2||r.nogopoints.get(0).radius!=120||r.nogopoints.get(1).radius!=800)throw new AssertionError();System.out.println("PASS actual 120m traffic-bypass radius and 800m corridor radius preserved in BRouter context.");}}
