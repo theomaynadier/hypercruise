@@ -1,1 +1,6 @@
-{ "printWidth": 110, "singleQuote": true }
+{
+  "printWidth": 110,
+  "singleQuote": true,
+  "plugins": ["prettier-plugin-java"],
+  "overrides": [{ "files": "*.java", "options": { "tabWidth": 4 } }]
+}

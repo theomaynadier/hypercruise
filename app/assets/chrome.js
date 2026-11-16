@@ -506,9 +506,14 @@ render = function () {
   $('routeDetails').hidden = !routes.length;
   if (routes.length && !document.body.classList.contains('calculating')) {
     setPlannerCollapsed(true);
-    $('routeStatus').textContent = 'Gains estimés · carburant + péages';
+    $('routeStatus').textContent = routeStatusLine();
   }
 };
+// Le résumé court ne doit jamais masquer un avertissement (données incomplètes, calcul en échec…).
+function routeStatusLine() {
+  if (calculationError) return 'Le trajet précédent reste affiché. ' + calculationError;
+  return ['Gains estimés · carburant + péages', ...routeWarnings].join(' · ');
+}
 const calculateClassic = calculate;
 calculate = async function () {
   document.body.classList.remove('home');
@@ -518,12 +523,12 @@ calculate = async function () {
     setPlannerCollapsed(true);
     setRouteSheetState(false);
     $('routeSheetContent').scrollTop = 0;
-    $('routeStatus').textContent = 'Gains estimés · carburant + péages';
+    $('routeStatus').textContent = routeStatusLine();
     setTimeout(() => {
       if (!nav && !document.body.classList.contains('home')) fitRoutes();
     }, 0);
   }
-  if (routes.length && !example && endpoints.destination) rememberDestination();
+  if (routes.length && !example && !calculationError && endpoints.destination) rememberDestination();
   measureOverlays();
 };
 const startClassic = startNavigation;
@@ -531,7 +536,11 @@ startNavigation = function (demo) {
   closePanels();
   startClassic(demo);
   if (nav) {
-    nav.bilanGain = HC.savings(nav.route, reference, profile);
+    // Une variante grise n'est pas un gain certifié : elle n'alimente pas « Mon bilan ».
+    nav.bilanGain =
+      nav.route.selectionRole === 'variant'
+        ? { available: false }
+        : HC.savings(nav.route, reference, profile);
     nav.tripId =
       window.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
   }

@@ -57,7 +57,7 @@ public class MainActivity extends Activity implements LocationListener {
             .getDecorView()
             .setSystemUiVisibility(
                 android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
-                    android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
             );
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         trafficTomTom = new TrafficTomTom(this);
@@ -100,16 +100,14 @@ public class MainActivity extends Activity implements LocationListener {
                     String mime = path.endsWith(".html")
                         ? "text/html"
                         : path.endsWith(".js")
-                          ? "application/javascript"
-                          : path.endsWith(".css")
-                            ? "text/css"
-                            : path.endsWith(".ttf")
-                              ? "font/ttf"
-                              : path.endsWith(".png")
-                                ? "image/png"
-                                : path.endsWith(".ogg")
-                                  ? "audio/ogg"
-                                  : "application/json";
+                            ? "application/javascript"
+                            : path.endsWith(".css")
+                                ? "text/css"
+                                : path.endsWith(".ttf")
+                                    ? "font/ttf"
+                                    : path.endsWith(".png")
+                                        ? "image/png"
+                                        : path.endsWith(".ogg") ? "audio/ogg" : "application/json";
                     try {
                         return new WebResourceResponse(
                             mime,
@@ -161,6 +159,11 @@ public class MainActivity extends Activity implements LocationListener {
         });
     }
 
+    /** Message sans rapport avec le GPS (export, sauvegarde) : simple notification côté interface. */
+    private void notice(String text) {
+        js("window.onNotice&&onNotice(" + JSONObject.quote(text) + ")");
+    }
+
     private void gpsStatus(String text) {
         js("window.onGpsError&&onGpsError(" + JSONObject.quote(text) + ")");
     }
@@ -171,7 +174,7 @@ public class MainActivity extends Activity implements LocationListener {
             checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) !=
                 PackageManager.PERMISSION_GRANTED &&
             checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) !=
-                PackageManager.PERMISSION_GRANTED
+            PackageManager.PERMISSION_GRANTED
         ) {
             requestPermissions(
                 new String[] {
@@ -187,11 +190,10 @@ public class MainActivity extends Activity implements LocationListener {
             for (String provider : new String[] {
                 LocationManager.GPS_PROVIDER,
                 LocationManager.NETWORK_PROVIDER,
-            })
-                if (lm.isProviderEnabled(provider)) {
-                    lm.requestLocationUpdates(provider, 1000, 1, this);
-                    active = true;
-                }
+            }) if (lm.isProviderEnabled(provider)) {
+                lm.requestLocationUpdates(provider, 1000, 1, this);
+                active = true;
+            }
             if (!active) gpsStatus("Active la localisation dans les réglages Android.");
         } catch (Exception e) {
             gpsStatus("Impossible de démarrer le GPS.");
@@ -329,7 +331,7 @@ public class MainActivity extends Activity implements LocationListener {
                 out.write(content.getBytes("UTF-8"));
                 js("window.onExportSaved&&onExportSaved(true)");
             } catch (Exception e) {
-                gpsStatus("Impossible d’enregistrer le fichier.");
+                notice("Impossible d’enregistrer le fichier.");
             }
         });
     }
@@ -337,17 +339,17 @@ public class MainActivity extends Activity implements LocationListener {
     private void replyImport(String id, JSONObject value, String error) {
         if (value != null) js(
             "onResponse(" +
-                JSONObject.quote(id) +
-                ",true,JSON.parse(" +
-                JSONObject.quote(value.toString()) +
-                "))"
+            JSONObject.quote(id) +
+            ",true,JSON.parse(" +
+            JSONObject.quote(value.toString()) +
+            "))"
         );
         else js(
             "onResponse(" +
-                JSONObject.quote(id) +
-                ",false," +
-                JSONObject.quote(error == null ? "Import impossible" : error) +
-                ")"
+            JSONObject.quote(id) +
+            ",false," +
+            JSONObject.quote(error == null ? "Import impossible" : error) +
+            ")"
         );
     }
 
@@ -358,13 +360,10 @@ public class MainActivity extends Activity implements LocationListener {
             ui.post(() -> {
                 getWindow().setStatusBarColor(night ? 0xff171f2a : 0xfff8faf8);
                 getWindow().setNavigationBarColor(night ? 0xff171f2a : 0xffffffff);
-                int flags = getWindow().getDecorView().getSystemUiVisibility(),
-                    light =
-                        android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
-                        android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                getWindow()
-                    .getDecorView()
-                    .setSystemUiVisibility(night ? flags & ~light : flags | light);
+                int flags = getWindow().getDecorView().getSystemUiVisibility(), light =
+                    android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+                    android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                getWindow().getDecorView().setSystemUiVisibility(night ? flags & ~light : flags | light);
             });
         }
 
@@ -433,22 +432,22 @@ public class MainActivity extends Activity implements LocationListener {
                     else throw new IOException("Requête inconnue");
                     js(
                         "onResponse(" +
-                            JSONObject.quote(id) +
-                            ",true,JSON.parse(" +
-                            JSONObject.quote(value.toString()) +
-                            "))"
+                        JSONObject.quote(id) +
+                        ",true,JSON.parse(" +
+                        JSONObject.quote(value.toString()) +
+                        "))"
                     );
                 } catch (Throwable e) {
                     js(
                         "onResponse(" +
-                            JSONObject.quote(id) +
-                            ",false," +
-                            JSONObject.quote(
-                                e.getMessage() == null
-                                    ? "Mémoire ou données insuffisantes pour ce calcul"
-                                    : e.getMessage()
-                            ) +
-                            ")"
+                        JSONObject.quote(id) +
+                        ",false," +
+                        JSONObject.quote(
+                            e.getMessage() == null
+                                ? "Mémoire ou données insuffisantes pour ce calcul"
+                                : e.getMessage()
+                        ) +
+                        ")"
                     );
                 }
             };
@@ -480,7 +479,7 @@ public class MainActivity extends Activity implements LocationListener {
                         file.finishWrite(out);
                     } catch (Exception e) {
                         if (out != null) file.failWrite(out);
-                        gpsStatus("La sauvegarde a échoué : exporte avant de fermer.");
+                        notice("La sauvegarde a échoué : exporte avant de fermer.");
                     }
                 }
             });
@@ -490,11 +489,11 @@ public class MainActivity extends Activity implements LocationListener {
         public void exportFile(String name, String mime, String contents) {
             ui.post(() -> {
                 if (exportData != null) {
-                    gpsStatus("Un export est déjà ouvert.");
+                    notice("Un export est déjà ouvert.");
                     return;
                 }
                 if (contents.length() > 16000000) {
-                    gpsStatus("Export trop volumineux.");
+                    notice("Export trop volumineux.");
                     return;
                 }
                 exportData = contents;
@@ -506,7 +505,7 @@ public class MainActivity extends Activity implements LocationListener {
                     startActivityForResult(intent, 81);
                 } catch (Exception e) {
                     exportData = null;
-                    gpsStatus("Aucune application ne permet d’enregistrer ce fichier.");
+                    notice("Aucune application ne permet d’enregistrer ce fichier.");
                 }
             });
         }

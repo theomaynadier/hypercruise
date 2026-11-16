@@ -8,7 +8,8 @@
     "test:ui": "node tests/run.cjs --ui",
     "test:all": "node tests/run.cjs --all",
     "format": "prettier --write app/assets \"app/src/**/*.java\"",
-    "format:check": "prettier --check app/assets \"app/src/**/*.java\""
+    "format:check": "prettier --check app/assets \"app/src/**/*.java\"",
+    "preview": "node tools/preview/serve.cjs"
   },
   "devDependencies": {
     "playwright": "1.49.1",

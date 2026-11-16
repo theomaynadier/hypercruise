@@ -18,11 +18,9 @@ final class GuidanceAudio {
     private final AudioAttributes attributes;
     private final AudioFocusRequest focus;
     private final Runnable failed;
-    private final Set<String> available = new HashSet<>(),
-        verified = new HashSet<>();
+    private final Set<String> available = new HashSet<>(), verified = new HashSet<>();
     private MediaPlayer player;
-    private boolean focused = false,
-        closed = false;
+    private boolean focused = false, closed = false;
     private long generation = 0;
 
     GuidanceAudio(Context context, Runnable failed) {
@@ -82,8 +80,7 @@ final class GuidanceAudio {
         String path = "voice/fr/" + id + ".ogg";
         try {
             if (!verified.contains(id)) {
-                try (InputStream in = BuildIntegrity.checkedAsset(context, path)) {
-                }
+                try (InputStream in = BuildIntegrity.checkedAsset(context, path)) {}
                 verified.add(id);
             }
             final MediaPlayer next = new MediaPlayer();

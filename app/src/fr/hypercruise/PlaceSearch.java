@@ -31,41 +31,38 @@ final class PlaceSearch {
             "https://photon.komoot.io/api/?lang=fr&limit=6&q=" + encoded,
         };
         boolean answered = false;
-        for (String url : urls)
-            try {
-                JSONObject data = transport.get(url);
-                JSONArray input = data.optJSONArray("features");
-                if (input == null) throw new IOException("Réponse de recherche invalide");
-                JSONArray features = new JSONArray();
-                for (int i = 0; i < input.length() && features.length() < 6; i++) {
-                    JSONObject f = input.optJSONObject(i);
-                    if (f == null) continue;
-                    JSONObject g = f.optJSONObject("geometry"),
-                        p = f.optJSONObject("properties");
-                    JSONArray c = g == null ? null : g.optJSONArray("coordinates");
-                    if (
-                        p == null ||
-                        g == null ||
-                        !"Point".equals(g.optString("type")) ||
-                        c == null ||
-                        c.length() < 2
-                    ) continue;
-                    double lon = c.optDouble(0, Double.NaN),
-                        lat = c.optDouble(1, Double.NaN);
-                    if (
-                        Double.isFinite(lon) &&
-                        Double.isFinite(lat) &&
-                        Math.abs(lon) <= 180 &&
-                        Math.abs(lat) <= 90
-                    ) features.put(f);
-                }
-                answered = true;
-                if (features.length() > 0) return new JSONObject()
-                    .put("type", "FeatureCollection")
-                    .put("features", features);
-            } catch (Exception e) {
-                if (Thread.currentThread().isInterrupted()) throw e;
+        for (String url : urls) try {
+            JSONObject data = transport.get(url);
+            JSONArray input = data.optJSONArray("features");
+            if (input == null) throw new IOException("Réponse de recherche invalide");
+            JSONArray features = new JSONArray();
+            for (int i = 0; i < input.length() && features.length() < 6; i++) {
+                JSONObject f = input.optJSONObject(i);
+                if (f == null) continue;
+                JSONObject g = f.optJSONObject("geometry"), p = f.optJSONObject("properties");
+                JSONArray c = g == null ? null : g.optJSONArray("coordinates");
+                if (
+                    p == null ||
+                    g == null ||
+                    !"Point".equals(g.optString("type")) ||
+                    c == null ||
+                    c.length() < 2
+                ) continue;
+                double lon = c.optDouble(0, Double.NaN), lat = c.optDouble(1, Double.NaN);
+                if (
+                    Double.isFinite(lon) &&
+                    Double.isFinite(lat) &&
+                    Math.abs(lon) <= 180 &&
+                    Math.abs(lat) <= 90
+                ) features.put(f);
             }
+            answered = true;
+            if (features.length() > 0) return new JSONObject()
+                .put("type", "FeatureCollection")
+                .put("features", features);
+        } catch (Exception e) {
+            if (Thread.currentThread().isInterrupted()) throw e;
+        }
         if (answered) return empty();
         throw new IOException(
             "Recherche indisponible sur les deux services. Vérifie Internet puis réessaie."

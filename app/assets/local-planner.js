@@ -616,26 +616,36 @@
                 ? 'Recherche de la référence rapide…'
                 : 'Recherche de corridors économes…',
           );
-          const r = await nativeRequest('localJob', {
-            session,
-            op,
-            tag: id + '-' + tag,
-            points,
-            mode,
-            speed,
-            avoid: !!avoid,
-            toll: !!toll,
-            penalty,
-            tollDisutility,
-            timeWeight,
-            maxMs: ms,
-            last: last || '',
-            nogo: nogo || '',
-            ...(Number.isFinite(profile._startHeading) && op !== 'fixed' && op !== 'splice'
-              ? { heading: profile._startHeading }
-              : {}),
-            ...extra,
-          });
+          let r;
+          try {
+            r = await nativeRequest('localJob', {
+              session,
+              op,
+              tag: id + '-' + tag,
+              points,
+              mode,
+              speed,
+              avoid: !!avoid,
+              toll: !!toll,
+              penalty,
+              tollDisutility,
+              timeWeight,
+              maxMs: ms,
+              last: last || '',
+              nogo: nogo || '',
+              ...(Number.isFinite(profile._startHeading) && op !== 'fixed' && op !== 'splice'
+                ? { heading: profile._startHeading }
+                : {}),
+              ...extra,
+            });
+          } catch (e) {
+            // Une recherche facultative qui échoue (délai, mémoire) ne doit pas faire perdre les
+            // trajets déjà trouvés. Sans aucun trajet, l'erreur remonte : il n'y a rien à montrer.
+            if (!data.size) throw e;
+            errors.push(e.message || 'Calcul incomplet');
+            jobs.push({ tag, op, status: 'failed', ms: 0 });
+            return { status: 'error', error: e.message, routes: [], names: [] };
+          }
           const fullnames = [];
           for (const value of r.routes || []) {
             data.set(value.name, value.data);
@@ -1223,7 +1233,13 @@
             if (!eco) throw Error('Aucune base Éco complète pour Extremiling.');
             // Every already evaluated Eco corridor remains eligible; adaptive replay
             // timing must never hide a cheaper known solution.
-            const options = [eco, ...pool.map((c) => c.active)],
+            // Le chemin de Rapide roulé plus lentement n'est pas un itinéraire Extremiling : ce serait
+            // un doublon de la carte Rapide. Le tracé de la base Éco, lui, reste toujours éligible
+            // (y compris quand il n'existe qu'une seule route).
+            const fastRoute = result.reference?.normal,
+              same = (a, b) => !S.distinct({ active: a }, { active: b }),
+              offFast = (r) => !fastRoute || !same(r, fastRoute) || same(r, eco);
+            const options = [eco, ...pool.map((c) => c.active).filter(offFast)],
               evaluated = [],
               replayed = new Set();
             async function replayExtreme(fullname, name) {
@@ -1256,7 +1272,7 @@
                 return;
               try {
                 const r = route(raw, 'Extremiling', p, 'extreme');
-                if (!C.allowed(r, p)) return;
+                if (!C.allowed(r, p) || !offFast(r)) return;
                 if (traffic) traffic.apply(r, p);
                 r.routingStrategy = { ...(strategies.get(name) || {}), drivingPolicy: 2 };
                 options.push(r);

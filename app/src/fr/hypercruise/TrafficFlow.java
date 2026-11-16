@@ -14,8 +14,7 @@ final class TrafficFlow {
     }
 
     private final Credential credential;
-    private long window = 0,
-        blockedUntil = 0;
+    private long window = 0, blockedUntil = 0;
     private int count = 0;
     private volatile long networkCalls = 0;
     private String lastCredential = "";
@@ -50,8 +49,7 @@ final class TrafficFlow {
         List<double[]> valid = new ArrayList<>();
         for (int i = 0; i < points.length(); i++) {
             JSONObject p = points.getJSONObject(i);
-            double lat = p.optDouble("lat", Double.NaN),
-                lon = p.optDouble("lon", Double.NaN);
+            double lat = p.optDouble("lat", Double.NaN), lon = p.optDouble("lon", Double.NaN);
             if (
                 !Double.isFinite(lat) || !Double.isFinite(lon) || Math.abs(lat) > 85 || Math.abs(lon) > 180
             ) throw new IOException("Point trafic invalide");
@@ -73,13 +71,12 @@ final class TrafficFlow {
         List<Callable<JSONObject>> jobs = new ArrayList<>();
         for (double[] p : valid) jobs.add(() -> fetch(p[0], p[1], key));
         try {
-            for (Future<JSONObject> f : workers.invokeAll(jobs, 12, TimeUnit.SECONDS))
-                try {
-                    if (!f.isCancelled()) {
-                        JSONObject item = f.get();
-                        if (item != null) features.put(item);
-                    }
-                } catch (Exception ignored) {}
+            for (Future<JSONObject> f : workers.invokeAll(jobs, 12, TimeUnit.SECONDS)) try {
+                if (!f.isCancelled()) {
+                    JSONObject item = f.get();
+                    if (item != null) features.put(item);
+                }
+            } catch (Exception ignored) {}
         } finally {
             workers.shutdownNow();
         }
@@ -90,9 +87,7 @@ final class TrafficFlow {
                 "status",
                 features.length() == valid.size() && features.length() > 0
                     ? "live"
-                    : features.length() > 0
-                      ? "partial"
-                      : "unavailable"
+                    : features.length() > 0 ? "partial" : "unavailable"
             )
             .put("observedAt", System.currentTimeMillis())
             .put("networkCalls", networkCalls)
@@ -148,9 +143,10 @@ final class TrafficFlow {
                 }
             }
             JSONObject d = new JSONObject(out.toString("UTF-8")).getJSONObject("flowSegmentData");
-            double speed = d.optDouble("currentSpeed", -1),
-                free = d.optDouble("freeFlowSpeed", -1),
-                confidence = d.optDouble("confidence", -1);
+            double speed = d.optDouble("currentSpeed", -1), free = d.optDouble(
+                "freeFlowSpeed",
+                -1
+            ), confidence = d.optDouble("confidence", -1);
             if (
                 !Double.isFinite(speed) ||
                 !Double.isFinite(free) ||
@@ -162,13 +158,12 @@ final class TrafficFlow {
                 confidence < 0 ||
                 confidence > 1
             ) throw new IOException();
-            JSONArray coords = d.getJSONObject("coordinates").getJSONArray("coordinate"),
-                line = new JSONArray();
+            JSONArray coords = d.getJSONObject("coordinates").getJSONArray("coordinate"), line =
+                new JSONArray();
             if (coords.length() < 2 || coords.length() > 2500) throw new IOException();
             for (int i = 0; i < coords.length(); i++) {
                 JSONObject p = coords.getJSONObject(i);
-                double la = p.getDouble("latitude"),
-                    lo = p.getDouble("longitude");
+                double la = p.getDouble("latitude"), lo = p.getDouble("longitude");
                 if (
                     !Double.isFinite(la) || !Double.isFinite(lo) || Math.abs(la) > 85 || Math.abs(lo) > 180
                 ) throw new IOException();
@@ -190,11 +185,7 @@ final class TrafficFlow {
             synchronized (this) {
                 if (key.equals(credential.get())) {
                     cache.put(id, new Entry(feature));
-                    int bytes = cache
-                        .values()
-                        .stream()
-                        .mapToInt(e -> e.size)
-                        .sum();
+                    int bytes = cache.values().stream().mapToInt(e -> e.size).sum();
                     Iterator<Entry> it = cache.values().iterator();
                     while (bytes > 4 * 1024 * 1024 && it.hasNext()) {
                         bytes -= it.next().size;

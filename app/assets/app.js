@@ -259,6 +259,13 @@ function render() {
       : profile.name + (profile.useTraffic === false ? ' · sans trafic' : ' · trafic partiel estimé')) +
     (profile.forceMainAxes ? ' · gros axes prioritaires' : '');
   $('routeCount').textContent = routes.length + ' trajet' + (routes.length > 1 ? 's' : '');
+  routeWarnings = [
+    example && 'démonstration locale',
+    !complete && 'données incomplètes · classement suspendu',
+    routes.some((r) => r.provider?.includes('secours')) && 'recherche de secours',
+    routes.length === 1 && 'une seule route distincte disponible',
+    routes.every((r) => r.isBaseline) && 'référence seule, recherche éco incomplète',
+  ].filter(Boolean);
   $('routeStatus').textContent =
     (example ? 'Démonstration locale · ' : '') +
     (complete
@@ -303,7 +310,9 @@ function render() {
             : 'péages à confirmer'
           : gain.euros < -0.005
             ? 'surcoût total estimé'
-            : 'gain total estimé';
+            : r.selectionRole === 'variant'
+              ? 'écart estimé · variante'
+              : 'gain total estimé';
     const freeKm = window.HCTollReport?.summary(r).freeMotorwayKm || 0;
     const mixLine =
       (r.routingMix
@@ -373,7 +382,7 @@ function render() {
       b.querySelector('.route-summary').insertAdjacentHTML(
         'beforeend',
         '<span class="compromise-expand">' +
-          escapeText(r.compromiseChoice?.label || 'Équilibré') +
+          escapeText(r.compromiseChoice?.label || 'Compromis') +
           ' · Voir les compromis <span aria-hidden="true">⌄</span></span>',
       );
       const group = document.createElement('section');
@@ -586,6 +595,7 @@ async function calculate() {
     toast('Attends la position GPS avant de comparer.');
     return;
   }
+  calculationError = null;
   pick = null;
   $('mapPick').hidden = true;
   clearTimeout(toastTimer);
@@ -644,6 +654,7 @@ async function calculate() {
       );
   } catch (e) {
     if (serial !== calculationSerial) return;
+    calculationError = e.message;
     toast(e.message);
     if (routes.length) render();
     $('routeStatus').textContent = (routes.length ? 'Le trajet précédent reste affiché. ' : '') + e.message;
@@ -836,6 +847,9 @@ function startGps() {
     );
 }
 let locatingOrigin = false;
+// Dernière erreur de calcul (null si le dernier calcul a abouti) et avertissements du classement affiché.
+let calculationError = null,
+  routeWarnings = [];
 $('locateOrigin').onclick = () => {
   invalidateRoutes();
   locatingOrigin = true;
@@ -1506,9 +1520,11 @@ function positionForNav(p, demo) {
   }
 }
 window.onGpsError = (t) => {
+  locatingOrigin = false;
   toast(t);
   if (nav && !nav.demo) warning(t);
 };
+window.onNotice = (t) => toast(t);
 window.onVoiceError = () => toast('Annonce audio indisponible. Le guidage visuel reste actif.');
 window.onBackground = () => {
   HCGuidanceVoice.stop(N);
@@ -1625,11 +1641,12 @@ $('profileForm').onsubmit = (e) => {
     );
     return;
   }
-  if (nav) stopNavigation();
   let changed = HC.rules(profile).key !== HC.rules(next).key;
+  // Un réglage qui ne change pas les règles de calcul (nom, prix…) ne coupe pas le guidage.
+  if (nav && changed) stopNavigation();
   profile = next;
   if (changed) invalidateRoutes();
-  else {
+  else if (!nav) {
     chosen = 0;
     render();
   }
@@ -1647,6 +1664,12 @@ window.handleBack = () => {
     return;
   }
   if (nav) {
+    // Un geste Retour involontaire ne doit pas terminer le trajet : il faut le répéter.
+    if (!nav.demo && Date.now() - (nav.backPressedAt || 0) > 3000) {
+      nav.backPressedAt = Date.now();
+      toast('Appuie encore sur Retour pour arrêter le guidage.');
+      return;
+    }
     stopNavigation();
     return;
   }
@@ -1656,9 +1679,14 @@ window.handleBack = () => {
 };
 async function init() {
   try {
-    let stored = N
-      ? (await request('planLoad', {})).plan
-      : JSON.parse(localStorage.getItem('hc.last') || 'null');
+    let stored = null;
+    try {
+      stored = N
+        ? (await request('planLoad', {})).plan
+        : JSON.parse(localStorage.getItem('hc.last') || 'null');
+    } catch (_) {
+      // Sauvegarde absente ou illisible : on repart des lieux par défaut, affichés tels quels.
+    }
     if (stored?.endpoints?.origin && stored?.endpoints?.destination) {
       endpoints = stored.endpoints;
       example = !!stored.example;
@@ -2148,10 +2176,12 @@ function renderCompromiseChoices() {
         ? '+' + Math.round((option.seconds - reference.route.seconds) / 60) + ' min vs Rapide'
         : 'Durée estimée') +
       '</small></span><span class="compromise-option-cost"><strong>' +
-      f(q.tollEuros, 2) +
-      ' €</strong><small>péages estimés</small><span>Total ' +
-      f(q.totalEuros, 2) +
-      ' €</span></span><span class="compromise-option-check" aria-hidden="true">' +
+      (q.complete ? f(q.tollEuros, 2) + ' €' : '—') +
+      '</strong><small>' +
+      (q.complete ? 'péages estimés' : 'péages à confirmer') +
+      '</small><span>' +
+      (q.complete ? 'Total ' + f(q.totalEuros, 2) + ' €' : 'Carburant ' + f(q.fuelEuros, 2) + ' €') +
+      '</span></span><span class="compromise-option-check" aria-hidden="true">' +
       (selected ? HCI('check') : '') +
       '</span>';
     button.onclick = () => chooseCompromise(option);

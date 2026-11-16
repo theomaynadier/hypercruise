@@ -26,17 +26,12 @@ final class TrafficTomTom {
     }
 
     private static final String BUILTIN_KEY = "c3y2utp728DAakZ4uSqmk432XI3n7Ugm";
-    private volatile String key = "",
-        state = "absent";
-    private volatile boolean enabled = false,
-        foreground = true;
-    private volatile long generation = 1,
-        blockedUntil = 0,
-        lastSuccess = 0;
+    private volatile String key = "", state = "absent";
+    private volatile boolean enabled = false, foreground = true;
+    private volatile long generation = 1, blockedUntil = 0, lastSuccess = 0;
     private boolean viewAllowed = false;
     private double west, south, east, north;
-    private long cacheHits = 0,
-        networkCalls = 0;
+    private long cacheHits = 0, networkCalls = 0;
     private final Map<String, Object> tileLocks = new HashMap<>();
     private int requests = 0;
     private long window = 0;
@@ -155,11 +150,15 @@ final class TrafficTomTom {
         }
         if (p.has("view")) {
             JSONObject v = p.optJSONObject("view");
-            double width = v == null ? Double.NaN : v.optDouble("widthMeters", Double.NaN),
-                w = v == null ? Double.NaN : v.optDouble("west", Double.NaN),
-                e = v == null ? Double.NaN : v.optDouble("east", Double.NaN),
-                s = v == null ? Double.NaN : v.optDouble("south", Double.NaN),
-                n = v == null ? Double.NaN : v.optDouble("north", Double.NaN);
+            double width = v == null ? Double.NaN : v.optDouble("widthMeters", Double.NaN), w = v == null
+                ? Double.NaN
+                : v.optDouble("west", Double.NaN), e = v == null
+                ? Double.NaN
+                : v.optDouble("east", Double.NaN), s = v == null
+                ? Double.NaN
+                : v.optDouble("south", Double.NaN), n = v == null
+                ? Double.NaN
+                : v.optDouble("north", Double.NaN);
             boolean allow =
                 v != null &&
                 v.optBoolean("allowed") &&
@@ -255,11 +254,7 @@ final class TrafficTomTom {
 
     private void storeTile(String id, Tile tile) {
         cache.put(id, tile);
-        long bytes = cache
-            .values()
-            .stream()
-            .mapToLong(t -> t.bytes.length)
-            .sum();
+        long bytes = cache.values().stream().mapToLong(t -> t.bytes.length).sum();
         Iterator<Tile> it = cache.values().iterator();
         while (bytes > 8 * 1024 * 1024 && it.hasNext()) {
             bytes -= it.next().bytes.length;
@@ -272,12 +267,10 @@ final class TrafficTomTom {
     }
 
     private boolean inView(int z, int x, int y) {
-        double scale = 1L << z,
-            pad = 360 / scale,
-            w = (x / scale) * 360 - 180,
-            e = ((x + 1) / scale) * 360 - 180,
-            n = Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / scale)))),
-            s = Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 1)) / scale))));
+        double scale = 1L << z, pad = 360 / scale, w = (x / scale) * 360 - 180, e =
+            ((x + 1) / scale) * 360 - 180, n = Math.toDegrees(
+            Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / scale)))
+        ), s = Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 1)) / scale))));
         return e >= west - pad && w <= east + pad && n >= south - pad && s <= north + pad;
     }
 
@@ -285,9 +278,9 @@ final class TrafficTomTom {
         Matcher m = PATH.matcher(path);
         if (!m.matches()) return response(new byte[0], 404);
         long requested = Long.parseLong(m.group(1));
-        int z = Integer.parseInt(m.group(2)),
-            x = Integer.parseInt(m.group(3)),
-            y = Integer.parseInt(m.group(4));
+        int z = Integer.parseInt(m.group(2)), x = Integer.parseInt(m.group(3)), y = Integer.parseInt(
+            m.group(4)
+        );
         if (z > 22 || x >= 1L << z || y >= 1L << z) return response(new byte[0], 404);
         final String credential;
         final long token;

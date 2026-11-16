@@ -114,11 +114,9 @@ public final class LocalRouter {
         try {
             engine.doRun(milliseconds);
             List<Result> results = new ArrayList<>();
-            List<OsmTrack> detailed = engine.getLabDetailedTracks(),
-                raw = engine.getLabRawTracks();
+            List<OsmTrack> detailed = engine.getLabDetailedTracks(), raw = engine.getLabRawTracks();
             for (int i = 0; i < detailed.size(); i++) {
-                OsmTrack t = detailed.get(i),
-                    r = raw.get(i);
+                OsmTrack t = detailed.get(i), r = raw.get(i);
                 results.add(
                     t != null && r != null && !t.isDirty && t.nodes.size() > 1
                         ? new Result(new FormatJson(rc).format(t), r)
@@ -167,9 +165,8 @@ public final class LocalRouter {
         for (String region : regions) {
             String[] a = region.split(",");
             if (a.length != 3) throw new IllegalArgumentException("Corridor invalide");
-            double lon = Double.parseDouble(a[0]),
-                lat = Double.parseDouble(a[1]),
-                radius = Double.parseDouble(a[2]);
+            double lon = Double.parseDouble(a[0]), lat = Double.parseDouble(a[1]), radius =
+                Double.parseDouble(a[2]);
             if (
                 !Double.isFinite(lon) ||
                 !Double.isFinite(lat) ||

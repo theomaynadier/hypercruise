@@ -31,10 +31,8 @@ final class TrafficFeed {
     }
 
     synchronized JSONObject load(JSONObject box) throws Exception {
-        double w = box.getDouble("west"),
-            s = box.getDouble("south"),
-            e = box.getDouble("east"),
-            n = box.getDouble("north");
+        double w = box.getDouble("west"), s = box.getDouble("south"), e = box.getDouble("east"), n =
+            box.getDouble("north");
         if (
             !Double.isFinite(w) ||
             !Double.isFinite(e) ||
@@ -55,8 +53,7 @@ final class TrafficFeed {
             int count = 0;
             for (int j = 0; j < sites.length(); j++) {
                 JSONArray p = sites.getJSONArray(j);
-                double x = p.getDouble(1),
-                    y = p.getDouble(2);
+                double x = p.getDouble(1), y = p.getDouble(2);
                 if (
                     intersects(x, y, sectionCoordinates(r.getString("id") + ":" + p.getString(0)), w, s, e, n)
                 ) count++;
@@ -66,14 +63,11 @@ final class TrafficFeed {
                 scores.put(r.getString("id"), count);
             }
         }
-        selected.sort((a, b) ->
-            Integer.compare(scores.get(b.optString("id")), scores.get(a.optString("id")))
+        selected.sort((a, b) -> Integer.compare(scores.get(b.optString("id")), scores.get(a.optString("id")))
         );
-        JSONArray features = new JSONArray(),
-            sources = new JSONArray();
+        JSONArray features = new JSONArray(), sources = new JSONArray();
         long now = System.currentTimeMillis();
-        int measured = 0,
-            failed = 0;
+        int measured = 0, failed = 0;
         boolean truncated = selected.size() > 3;
         for (int i = 0; i < Math.min(3, selected.size()); i++) {
             JSONObject r = selected.get(i);
@@ -101,11 +95,9 @@ final class TrafficFeed {
             JSONArray fs = result.getJSONArray("features");
             int local = 0;
             for (int j = 0; j < fs.length(); j++) {
-                JSONObject f = fs.getJSONObject(j),
-                    prop = f.getJSONObject("properties");
+                JSONObject f = fs.getJSONObject(j), prop = f.getJSONObject("properties");
                 JSONArray c = f.getJSONObject("geometry").getJSONArray("coordinates");
-                double x = c.getDouble(0),
-                    y = c.getDouble(1);
+                double x = c.getDouble(0), y = c.getDouble(1);
                 long at = prop.getLong("observedAt");
                 if (
                     intersects(x, y, sectionCoordinates(prop.getString("id")), w, s, e, n) && fresh(at, now)
@@ -142,24 +134,13 @@ final class TrafficFeed {
         return section == null ? null : section.optJSONArray("coordinates");
     }
 
-    static boolean intersects(
-        double x,
-        double y,
-        JSONArray line,
-        double w,
-        double s,
-        double e,
-        double n
-    ) throws Exception {
+    static boolean intersects(double x, double y, JSONArray line, double w, double s, double e, double n)
+        throws Exception {
         if (x >= w && x <= e && y >= s && y <= n) return true;
         if (line == null) return false;
         for (int i = 1; i < line.length(); i++) {
-            JSONArray a = line.getJSONArray(i - 1),
-                b = line.getJSONArray(i);
-            double ax = a.getDouble(0),
-                ay = a.getDouble(1),
-                bx = b.getDouble(0),
-                by = b.getDouble(1);
+            JSONArray a = line.getJSONArray(i - 1), b = line.getJSONArray(i);
+            double ax = a.getDouble(0), ay = a.getDouble(1), bx = b.getDouble(0), by = b.getDouble(1);
             if (
                 Math.max(ax, bx) >= w &&
                 Math.min(ax, bx) <= e &&

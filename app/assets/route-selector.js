@@ -243,7 +243,12 @@
     // No maximum duration or ratio to the fastest route. Reject only invalid,
     // identical or financially useless candidates, then compare time AND price.
     const finite = (r) => Number.isFinite(r.time) && r.time > 0 && Number.isFinite(r.cost);
-    const choices = eco.filter((r) => finite(r) && r.cost <= fast.cost - minEcoGain && distinct(r, fast));
+    // Coûts en centimes flottants : un écart d'exactement 25 centimes ne doit pas être refusé
+    // pour une erreur d'arrondi (956.0000000000001 − 931).
+    const EPS = 1e-6;
+    const choices = eco.filter(
+      (r) => finite(r) && r.cost <= fast.cost - minEcoGain + EPS && distinct(r, fast),
+    );
     const E = [...choices].sort((a, b) => a.cost - b.cost || cmp(a, b))[0];
     if (!E) return { cards: [{ ...fast, role: 'fast' }], score: null, reason: 'no-distinct-saving-route' };
     // A useful middle saves money over Fast and time over Eco, on another road.
@@ -251,8 +256,8 @@
     const middle = normal.filter(
       (r) =>
         finite(r) &&
-        r.cost <= fast.cost - minGain &&
-        r.cost >= E.cost + minPairGain &&
+        r.cost <= fast.cost - minGain + EPS &&
+        r.cost >= E.cost + minPairGain - EPS &&
         r.time < E.time &&
         distinct(r, fast) &&
         distinct(r, E),

@@ -31,8 +31,8 @@
       .filter(
         (q) =>
           q.cost.complete &&
-          q.cost.total <= F.total - 0.25 &&
-          q.cost.total >= E.total + 0.25 &&
+          q.cost.total <= F.total - 0.25 + 1e-9 &&
+          q.cost.total >= E.total + 0.25 - 1e-9 &&
           q.route.seconds >= fast.seconds - 1 &&
           q.route.seconds < eco.seconds &&
           distinct(q.route, fast) &&

@@ -25,10 +25,7 @@ public final class LocalSplice {
     }
 
     public static OsmTrack join(OsmTrack ref, OsmTrack bypass, int from, int to) {
-        int ra = -1,
-            ba = -1,
-            rb = -1,
-            bb = -1;
+        int ra = -1, ba = -1, rb = -1, bb = -1;
         start: for (int b = 0; b + 1 < bypass.nodes.size(); b++) for (
             int r = Math.max(0, from - 12);
             r + 1 < Math.min(ref.nodes.size(), from + 13);
@@ -66,10 +63,9 @@ public final class LocalSplice {
         out.nodes.addAll(bypass.nodes.subList(ba + 1, bb + 1));
         out.nodes.addAll(ref.nodes.subList(rb + 1, ref.nodes.size()));
         Set<Long> visited = new HashSet<>();
-        for (OsmPathElement n : out.nodes)
-            if (!visited.add(n.getIdFromPos())) throw new IllegalArgumentException(
-                "Repeated graph node in stitched route"
-            );
+        for (OsmPathElement n : out.nodes) if (
+            !visited.add(n.getIdFromPos())
+        ) throw new IllegalArgumentException("Repeated graph node in stitched route");
         if (
             !same(out.nodes.get(0), ref.nodes.get(0)) ||
             !same(out.nodes.get(out.nodes.size() - 1), ref.nodes.get(ref.nodes.size() - 1))

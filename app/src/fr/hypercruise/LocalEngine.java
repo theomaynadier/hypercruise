@@ -103,12 +103,10 @@ public final class LocalEngine {
         if (!ready()) throw new IOException("Installe les cartes dans les réglages avant de comparer");
         profiles();
         JSONObject p = input.getJSONObject("profile");
-        double mass = p.optDouble("mass", 1300),
-            referenceMass = p.optDouble("calibrationMass", 1300),
-            base = p.optDouble("base", 3.5),
-            v = 75 / 3.6;
-        double roll = mass * 9.81 * .012,
-            eff = ((referenceMass * 9.81 * .012 + .39 * v * v + 700 / v) * 100000) / (base * 36e6);
+        double mass = p.optDouble("mass", 1300), referenceMass = p.optDouble("calibrationMass", 1300), base =
+            p.optDouble("base", 3.5), v = 75 / 3.6;
+        double roll = mass * 9.81 * .012, eff =
+            ((referenceMass * 9.81 * .012 + .39 * v * v + 700 / v) * 100000) / (base * 36e6);
         if (
             !Double.isFinite(eff) || eff <= 0 || eff >= .55 || mass < 500 || mass > 5000
         ) throw new IOException("Profil véhicule incohérent");
@@ -147,10 +145,9 @@ public final class LocalEngine {
         Session s = session(input);
         long ms = Math.min(input.getLong("maxMs"), s.remaining() - 500);
         if (ms < 150) return new JSONObject().put("status", "budget").put("routes", new JSONArray());
-        String op = input.getString("op"),
-            tag = input.getString("tag"),
-            points = input.getString("points"),
-            mode = input.getString("mode");
+        String op = input.getString("op"), tag = input.getString("tag"), points = input.getString(
+            "points"
+        ), mode = input.getString("mode");
         if (!tag.matches("[a-zA-Z0-9_-]{1,96}")) throw new IOException("Nom de calcul invalide");
         String[] positions = points.split("\\|");
         if (op.equals("corridor")) {
@@ -161,8 +158,7 @@ public final class LocalEngine {
         for (String point : positions) {
             String[] a = point.split(",");
             if (a.length != 2) throw new IOException("Coordonnées invalides");
-            double lon = Double.parseDouble(a[0]),
-                lat = Double.parseDouble(a[1]);
+            double lon = Double.parseDouble(a[0]), lat = Double.parseDouble(a[1]);
             if (
                 !Double.isFinite(lon) || !Double.isFinite(lat) || !maps.contains(lon, lat)
             ) throw new IOException(
@@ -239,8 +235,10 @@ public final class LocalEngine {
                 if (prior == null || prior.raw == null) throw new IOException(
                     "Reference raw track unavailable"
                 );
-                int from = LocalSplice.at(prior.raw, input.getDouble("cutFromMeters")),
-                    to = LocalSplice.at(prior.raw, input.getDouble("cutToMeters"));
+                int from = LocalSplice.at(prior.raw, input.getDouble("cutFromMeters")), to = LocalSplice.at(
+                    prior.raw,
+                    input.getDouble("cutToMeters")
+                );
                 if (to <= from + 2) throw new IOException("Invalid local interval");
                 Map<String, String> local = new HashMap<>(params);
                 local.remove("lab_time_cap");

@@ -28,8 +28,7 @@ public final class MapStore {
         "E5_N45.rd5",
         "E5_N50.rd5",
     };
-    public static final long ESTIMATED_BYTES = 1126500919L,
-        MAX_FILE = 450000000L;
+    public static final long ESTIMATED_BYTES = 1126500919L, MAX_FILE = 450000000L;
     private final File dir;
 
     public MapStore(File d) {
@@ -57,8 +56,7 @@ public final class MapStore {
     }
 
     public static String tile(double lon, double lat) {
-        int x = (int) Math.floor(lon / 5) * 5,
-            y = (int) Math.floor(lat / 5) * 5;
+        int x = (int) Math.floor(lon / 5) * 5, y = (int) Math.floor(lat / 5) * 5;
         return (x < 0 ? "W" + -x : "E" + x) + "_" + (y < 0 ? "S" + -y : "N" + y) + ".rd5";
     }
 
@@ -76,8 +74,7 @@ public final class MapStore {
 
     public boolean present(String n) {
         if (!allowed(n)) return false;
-        File f = new File(dir, n),
-            receipt = new File(dir, n + ".verified");
+        File f = new File(dir, n), receipt = new File(dir, n + ".verified");
         // Keep the previously delivered, pinned Sud-Ouest graph usable during migration.
         if (
             !receipt.isFile() &&
@@ -156,8 +153,7 @@ public final class MapStore {
     }
 
     private void promote(Map<String, File> files) throws Exception {
-        List<String> backed = new ArrayList<>(),
-            moved = new ArrayList<>();
+        List<String> backed = new ArrayList<>(), moved = new ArrayList<>();
         try {
             for (String n : files.keySet()) {
                 File target = new File(dir, n);
@@ -210,8 +206,7 @@ public final class MapStore {
                 if (expected > MAX_FILE || (expected >= 0 && expected < 200)) throw new IOException(
                     "Réponse de cartes invalide"
                 );
-                long count = 0,
-                    last = 0;
+                long count = 0, last = 0;
                 try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(tmp)) {
                     byte[] b = new byte[65536];
                     int k;
@@ -225,14 +220,14 @@ public final class MapStore {
                         if (count - last > 1048576) {
                             progress.send(
                                 "France : " +
-                                    done +
-                                    "/" +
-                                    FILES.length +
-                                    " cartes · " +
-                                    n +
-                                    " · " +
-                                    count / 1000000 +
-                                    " Mo"
+                                done +
+                                "/" +
+                                FILES.length +
+                                " cartes · " +
+                                n +
+                                " · " +
+                                count / 1000000 +
+                                " Mo"
                             );
                             last = count;
                         }
@@ -273,15 +268,15 @@ public final class MapStore {
                     byte[] b = new byte[8192];
                     int k;
                     long skipped = 0;
-                    while ((k = zip.read(b)) != -1)
-                        if ((skipped += k) > 65536) throw new IOException("Métadonnées trop volumineuses");
+                    while ((k = zip.read(b)) != -1) if ((skipped += k) > 65536) throw new IOException(
+                        "Métadonnées trop volumineuses"
+                    );
                     continue;
                 }
                 if (staged.containsKey(n)) throw new IOException("Carte présente deux fois");
                 File tmp = new File(dir, n + ".import");
                 staged.put(n, tmp);
-                long bytes = 0,
-                    last = 0;
+                long bytes = 0, last = 0;
                 try (FileOutputStream out = new FileOutputStream(tmp)) {
                     byte[] b = new byte[65536];
                     int k;
