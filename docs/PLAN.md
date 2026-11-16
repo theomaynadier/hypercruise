@@ -7,6 +7,41 @@ Ce document dit **quoi changer, dans quel ordre, et comment savoir que c'est mie
 Statut des affirmations : « vérifié » = lu dans le code ou mesuré ; « proposition » = mon analyse,
 à confirmer par une mesure avant d'y investir. Rien ici n'a été essayé sur téléphone.
 
+## Décision de cadrage : on continue sur cette base, on ne réécrit pas tout
+
+Question posée par Théo le 2026-11-17 : refaire le projet « dans les grandes lignes » avec un gros
+modèle, ou continuer sur cette base et l'affiner ? Réponse retenue : **continuer sur cette base**, en
+réécrivant en place deux zones précises. Ne pas rouvrir ce débat sans fait nouveau.
+
+Pourquoi pas une réécriture complète :
+
+- **Le plus dur à refaire fonctionne déjà** : moteur de calcul et modèle physique, grilles de péage,
+  radars, rendu de carte. Les bancs sur cartes réelles passaient (5/5 avant les dernières retouches du
+  planificateur ; à relancer, voir §0).
+- **Le code contient des mois de retours terrain** : chaque version 0.8.x a corrigé un cas concret
+  (Orthez, Tarbes Est–Tournay, Pau–Valdurenque). Une réécriture les perdrait et Théo les
+  redécouvrirait un par un sur la route.
+- **Une réécriture ne se vérifie pas ici** : pas de téléphone branché, donc un code neuf n'a aucune
+  référence. En gardant la base, l'ancienne version sert de point de comparaison à chaque étape.
+- **Le gros modèle ne sera plus disponible** : une réécriture commencée par un modèle puissant et
+  finie par un moins puissant est le pire scénario. Affiner module par module avec des mesures est ce
+  qu'un modèle comme Opus 5.5 fait bien.
+
+Ce qui est à réécrire, et ce qui ne l'est pas :
+
+| Zone | Taille | Sort |
+|---|---|---|
+| Orchestration de la recherche d'itinéraires (`local-planner.js`, sélecteurs) | ~2 500 lignes | À réécrire en place, étapes B et C |
+| Colle de l'interface (`app.js` + `chrome.js`) | ~3 100 lignes | À démêler progressivement, étape F |
+| Moteur, modèle physique, péages, carte, données | tout le reste | À garder tel quel |
+
+Ces deux zones font environ 15 % du code. L'ancienne version reste en secours tant que le banc ne
+montre pas mieux.
+
+Si un gros modèle redevient disponible ponctuellement : le dépenser sur **l'étape C** (recherche
+systématique temps contre argent). C'est la seule partie qui demande de la conception ; le reste est
+du travail méthodique que cette feuille de route encadre.
+
 ## 0. Avant toute chose
 
 1. `npm test` doit donner 33/33. Puis `python3 tests/corridors-0849/build.py --maps-dir data/maps/benchmark-data`
