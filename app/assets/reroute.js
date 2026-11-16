@@ -42,9 +42,9 @@
     begin() {
       this.busy = true;
     }
-    finish(now, success) {
+    finish(now, success, retryDelay = 10000) {
       this.busy = false;
-      this.next = now + (success ? 5000 : 10000);
+      this.next = now + (success ? 5000 : retryDelay);
       this.offSince = null;
       this.first = null;
       this.fixes = 0;

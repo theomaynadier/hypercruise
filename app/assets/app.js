@@ -1119,7 +1119,8 @@ async function recalculateNavigation(p, manualTraffic = false) {
   const from = { lat: p.lat, lon: p.lon, label: 'Ma position' },
     destination = { ...session.destination },
     heading = session.travelHeading.heading(p.time);
-  let success = false;
+  let success = false,
+    retryDelay = 10000;
   try {
     const next = await planner.reroute(
       from,
@@ -1137,7 +1138,12 @@ async function recalculateNavigation(p, manualTraffic = false) {
       throw Error('En attente d’une position GPS précise pour reprendre le guidage.');
     const motion = new HCNavMotion(next),
       match = motion.match(latest, session.travelHeading.heading(latest.time));
-    if (!match) throw Error('Tu as continué à avancer : le recalcul repartira de ta nouvelle position.');
+    if (!match) {
+      // La voiture a dépassé le début du tracé calculé, ou celui-ci part à contresens du cap :
+      // on ne l'adopte pas (pas de demi-tour imposé) et on relance vite depuis la position actuelle.
+      retryDelay = 1500;
+      throw Error('Tu as continué à avancer : le recalcul repart de ta nouvelle position.');
+    }
     motion.push(latest, match, performance.now());
     session.completedKm += session.progress / 1000;
     session.route = next;
@@ -1204,7 +1210,7 @@ async function recalculateNavigation(p, manualTraffic = false) {
       $('instruction').textContent = 'Ta position reste suivie. Vérifie la route devant toi.';
     }
   } finally {
-    session.rerouting.finish(performance.now(), success);
+    session.rerouting.finish(performance.now(), success, retryDelay);
     if (manualTraffic) {
       $('trafficRecalculate').disabled = false;
       $('navTrafficRecalculate').disabled = false;

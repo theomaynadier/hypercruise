@@ -18,7 +18,7 @@
     // A few vertices at tunnels/bridges can lack DEM. Bound each filled gap to 100m;
     // retain native fuel accounting and disclose interpolated elevation samples.
     const heights = raw.map((q) => q[2]);
-    for (let i = 0; i < raw.length;) {
+    for (let i = 0; i < raw.length; ) {
       if (Number.isFinite(heights[i])) {
         i++;
         continue;
@@ -358,7 +358,13 @@
         const RP =
             root.HCReroutePolicy || (typeof require === 'function' ? require('./reroute-policy.js') : null),
           compromise = !habitual && drivingMode === 'compromise',
-          navigationStrategy = compromise ? RP.strategy(strategy) : strategy;
+          // Les exclusions (nogo) n'ont servi qu'à découvrir le trajet initial : rejouées depuis une autre
+          // position elles imposent des détours ou des demi-tours. Aucun mode ne les garde au recalcul.
+          navigationStrategy = compromise
+            ? RP.strategy(strategy)
+            : strategy
+              ? { ...strategy, nogo: '' }
+              : strategy;
         const p = { ...C.defaults, ...profile, ...C.rules(profile) },
           speed = habitual ? 130 : p.extreme ? 70 : drivingMode === 'compromise' ? 130 : 110,
           points = from.lon + ',' + from.lat + '|' + to.lon + ',' + to.lat;

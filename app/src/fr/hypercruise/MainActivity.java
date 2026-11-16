@@ -19,6 +19,7 @@ import org.json.*;
 
 public class MainActivity extends Activity implements LocationListener {
 
+    private long lastGpsFixNanos;
     private WebView web;
     private Handler ui = new Handler(Looper.getMainLooper());
     private LocalEngine engine;
@@ -214,7 +215,16 @@ public class MainActivity extends Activity implements LocationListener {
     @Override
     public void onLocationChanged(Location l) {
         try {
+            long now = android.os.SystemClock.elapsedRealtimeNanos();
+            boolean gps = LocationManager.GPS_PROVIDER.equals(l.getProvider());
+            // Position ancienne (retour d'arrière-plan, cache du système) : jamais un point de guidage.
+            if (now - l.getElapsedRealtimeNanos() > 10_000_000_000L) return;
+            // Tant que le GPS répond, les positions Wi-Fi/antennes sont ignorées : elles n'ont ni cap ni
+            // vitesse et peuvent tomber sur la chaussée d'en face, ce qui déclenchait des recalculs.
+            if (gps) lastGpsFixNanos = now;
+            else if (lastGpsFixNanos != 0 && now - lastGpsFixNanos < 10_000_000_000L) return;
             JSONObject o = new JSONObject();
+            o.put("provider", gps ? "gps" : "network");
             o.put("lat", l.getLatitude());
             o.put("lon", l.getLongitude());
             o.put("accuracy", l.getAccuracy());

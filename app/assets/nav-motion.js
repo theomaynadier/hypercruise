@@ -8,6 +8,14 @@
       this.lastTime = 0;
       this.value = null;
       this.measuredAt = 0;
+      this.heldAt = null;
+      this.heldSince = 0;
+    }
+    set(value, p) {
+      this.value = value;
+      this.measuredAt = p.time;
+      this.heldAt = [p.lat, p.lon];
+      this.heldSince = p.time;
     }
     observe(p) {
       const t = p.time;
@@ -31,13 +39,26 @@
         p.bearing < 360 &&
         p.speed >= 8 &&
         (!Number.isFinite(p.bearingAccuracy) || p.bearingAccuracy <= 35);
-      if (moved) {
-        this.value = HC.bearing([a.lat, a.lon], [p.lat, p.lon]);
+      const displacement = moved ? HC.bearing([a.lat, a.lon], [p.lat, p.lon]) : null;
+      // Un fix qui saute de chaussée se déplace de travers et trop vite pour la vitesse mesurée, alors
+      // que le cap Doppler du GPS reste stable. Deux indices, chacun suffisant :
+      //  - le déplacement implique une vitesse nettement supérieure à celle du GPS ;
+      //  - le GPS annonce un cap précis (≤ 15°) qui contredit le déplacement de plus de 45°.
+      const tooFast = moved && p.speed >= 8 && d / dt > (p.speed / 3.6) * 1.6 + 3;
+      const contradicted =
+        moved && bearing && p.bearingAccuracy <= 15 && Math.abs(HC.angleDelta(displacement, p.bearing)) > 45;
+      const jump = tooFast || contradicted;
+      if (moved && !jump) this.set(displacement, p);
+      else if (bearing) this.set(p.bearing, p);
+      else if (
+        Number.isFinite(this.value) &&
+        this.heldAt &&
+        t - this.heldSince <= 180000 &&
+        HC.distance(this.heldAt, [p.lat, p.lon]) <= 20
+      )
+        // À l'arrêt (feu, stop, bouchon) la voiture garde son cap : sans cela il expire au bout de
+        // 15 s et un recalcul part sans direction, d'où des demi-tours immédiats.
         this.measuredAt = t;
-      } else if (bearing) {
-        this.value = p.bearing;
-        this.measuredAt = t;
-      }
       if (!a || moved || dt > 15 || dt < 0) this.anchor = { ...p };
     }
     heading(time = Date.now()) {

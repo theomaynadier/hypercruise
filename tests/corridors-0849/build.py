@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,hashlib,json,argparse
 parser=argparse.ArgumentParser();parser.add_argument("--maps-dir",default="../../maps");args=parser.parse_args()
 out=Path('build/session-0849/classes');out.mkdir(parents=True,exist_ok=True)
-sources=[*Path('app/engine-src').rglob('*.java'),*[Path('app/src/fr/hypercruise')/n for n in ['MapStore.java','LocalEngine.java','LocalRouter.java','LocalSplice.java']],*Path('tests/corridors-0849/stubs').rglob('*.java'),*Path('tests/corridors-0849').glob('*.java')]
+sources=[*Path('app/engine-src').rglob('*.java'),*[Path('app/src/fr/hypercruise')/n for n in ['AppInfo.java','MapStore.java','LocalEngine.java','LocalRouter.java','LocalSplice.java']],*Path('tests/corridors-0849/stubs').rglob('*.java'),*Path('tests/corridors-0849').glob('*.java')]
 subprocess.run(['java','--module','jdk.compiler/com.sun.tools.javac.Main','--release','11','-cp','tests/traffic-native/lib/json-20240303.jar','-d',str(out),*map(str,sources)],check=True)
 maps=Path(args.maps_dir).resolve();paths=sorted(maps.glob('*.rd5'))
 subprocess.run(['java','-cp',str(out),'MapIntegrity0847',*map(str,paths)],check=True)
