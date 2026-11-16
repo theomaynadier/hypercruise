@@ -1,27 +1,742 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8faf8"><title>Hypercruise</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="preload" href="fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="design.css"></head><body>
-<div id="map"></div>
-<header class="floating-header"><button class="round-button" id="menuButton" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="bilanButton" class="bilan-pill"><img src="mascot.png" alt=""><span class="bilan-copy">Mon bilan<small id="homeSavings">0,00 €</small></span></button></header>
-<section id="homePanel" class="home-sheet"><div class="handle"></div><h1 class="home-title">On va où ?</h1><button id="openSearch" class="home-search"><span data-icon="search"></span><span>Rechercher une destination</span></button><div class="quick-places"><button id="homePlace"><span data-icon="home"></span>Maison</button><button id="workPlace"><span data-icon="work"></span>Travail</button><button id="recentPlaces"><span data-icon="history"></span>Récents</button></div><button id="resumeRoutes" hidden><span class="resume-symbol" data-icon="route"></span>Revoir mes itinéraires<span class="resume-tail" data-icon="chevron"></span></button><p class="home-caption"><img src="mascot.png" alt="">Moins de carburant. Plus de route.</p></section>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f8faf8" />
+    <title>Hypercruise</title>
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="vendor/maplibre-gl.css" />
+    <link rel="preload" href="fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <div id="map"></div>
+    <header class="floating-header">
+      <button class="round-button" id="menuButton" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button
+      ><button id="bilanButton" class="bilan-pill">
+        <img src="mascot.png" alt="" /><span class="bilan-copy"
+          >Mon bilan<small id="homeSavings">0,00 €</small></span
+        >
+      </button>
+    </header>
+    <section id="homePanel" class="home-sheet">
+      <div class="handle"></div>
+      <h1 class="home-title">On va où ?</h1>
+      <button id="openSearch" class="home-search">
+        <span data-icon="search"></span><span>Rechercher une destination</span>
+      </button>
+      <div class="quick-places">
+        <button id="homePlace"><span data-icon="home"></span>Maison</button
+        ><button id="workPlace"><span data-icon="work"></span>Travail</button
+        ><button id="recentPlaces"><span data-icon="history"></span>Récents</button>
+      </div>
+      <button id="resumeRoutes" hidden>
+        <span class="resume-symbol" data-icon="route"></span>Revoir mes itinéraires<span
+          class="resume-tail"
+          data-icon="chevron"
+        ></span>
+      </button>
+      <p class="home-caption"><img src="mascot.png" alt="" />Moins de carburant. Plus de route.</p>
+    </section>
 
-<section id="searchPanel" class="search-panel"><button id="editTrip" class="trip-summary" aria-label="Modifier le départ, la destination et les options"><span class="trip-points"><span><i class="dot start"></i><strong id="summaryOrigin">Départ</strong></span><span><i class="dot finish"></i><strong id="summaryDestination">Destination</strong></span></span><span id="summaryMode">Éco</span><span class="summary-edit" data-icon="edit"></span></button><div class="search-heading"><button id="closePlanner" aria-label="Revenir à la carte">←</button><strong>Ton prochain trajet</strong><button id="settingsShortcut" aria-label="Options du trajet">⚙</button></div><div class="search-line"><span class="dot start"></span><input id="origin" aria-label="Départ" value="Pau · Place Royale" autocomplete="off"><button id="locateOrigin" class="mini" aria-label="Utiliser ma position">◎</button></div><div class="search-line"><span class="dot finish"></span><input id="destination" aria-label="Destination" value="Bayonne · Centre" autocomplete="off"><button id="swap" class="mini" aria-label="Inverser le trajet">⇅</button></div><div id="results" hidden></div><div class="search-footer"><div class="route-mode"><button id="modeToggle" type="button">Éco · 75</button><span id="routeHint">306 1.9 TD · temps hors trafic</span></div><button id="calculate" class="primary">Comparer →</button></div></section>
-<div id="mapControls"><button id="perspective" class="map-button" aria-label="Incliner la carte" aria-pressed="false">3D</button><button id="recenter" class="map-button" aria-label="Centrer sur ma position">◎</button><button id="heading" class="map-button" aria-label="Basculer entre cap et nord" title="Cap / Nord">↑</button><button id="fit" class="map-button" aria-label="Voir le trajet entier"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3V8M16 3H21V8M3 16V21H8M21 16V21H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<div id="mapPick" hidden><span id="pickText">Choisis un point sur la carte</span><button id="cancelPick">Annuler</button></div>
-<section id="routePanel" class="sheet" data-sheet-state="collapsed"><button id="routeSheetHandle" class="sheet-grip" type="button" aria-label="Déplier les itinéraires" aria-expanded="false" aria-controls="routeSheetContent"><span></span></button><div class="sheet-heading"><div><h1 id="panelTitle">Choisis ta route</h1></div><span class="pill" id="routeCount">—</span><button id="moreRoute" class="sheet-options" aria-label="Options du trajet" title="Options du trajet"><span data-icon="settings"></span></button></div><div id="routePeek" class="route-peek" aria-live="polite"></div><div id="routeSheetContent"><p id="routeStatus" class="subtle">Moteur local · installe les données dans les réglages, puis compare.</p><p id="referenceNote" class="reference-note" hidden></p><div id="routeCards"></div><div id="selectedDetail"></div><button id="tollDetails" class="details-link">Péages et portions gratuites <span data-icon="chevron"></span></button><button id="routeDetails" class="details-link">Détail du trajet <span data-icon="chevron"></span></button><button id="elevationButton" class="elevation-button" disabled>Profil d’altitude</button></div><div id="routeSheetFooter"><button class="primary" id="navigate" disabled>C’est parti <span>→</span></button></div></section>
-<section id="navTop" hidden aria-label="Prochaine instruction"><div class="instruction"><span id="turnIcon" aria-hidden="true"></span><div class="instruction-copy"><strong id="turnDistance">—</strong><p id="instruction">En attente de ta position…</p></div></div><button id="voice" aria-label="Activer ou désactiver la voix"></button><div class="nav-label"><span class="nav-brand">hypercruise<span></span></span><span id="navMode">GPS · EN ATTENTE</span></div><div id="navTip" hidden></div></section>
-<aside id="dangerNotice" hidden role="status" aria-live="polite"><span class="danger-symbol" data-icon="radar" aria-hidden="true"></span><span><strong>Zone radar</strong><small id="dangerContext">Contrôles possibles</small></span><b id="dangerRemaining"></b></aside>
-<div id="navRoad" hidden><span id="navRoadRef" hidden></span><span id="navRoadName"></span></div>
-<div id="navSpeedBubble" hidden role="group" data-speed-state="neutral" aria-label="Vitesse GPS"><div id="speedReading"><strong id="speed">—</strong><span id="speedUnit">km/h</span></div><span id="speedLimit" hidden role="img" aria-label="Limitation cartographiée"></span><small id="speedAdvice" hidden></small></div>
-<section id="navBottom" hidden aria-label="Ton arrivée"><div class="nav-bottom-main"><div class="nav-arrival"><span class="nav-eyebrow">TON ARRIVÉE</span><strong id="arrival">Arrivée —</strong><div class="nav-trip-meta"><span id="remainingTime">—</span><i></i><span id="remainingKm">—</span></div></div><button id="stopNav" aria-label="Terminer la navigation"></button></div><div class="nav-bottom-actions"><button id="stepsButton"><span data-icon="list"></span>Le trajet</button><button id="navMore"><span data-icon="settings"></span>Options</button><span class="nav-eco-chip"><span data-icon="leaf"></span><span id="navDriveMode">Éco</span></span></div><div id="navTrafficNotice" hidden role="status"><span id="navTrafficMessage"></span><button id="navTrafficRecalculate" type="button">Recalculer</button><button id="navTrafficDismiss" type="button" aria-label="Ignorer cette actualisation">×</button></div><div id="navWarning" hidden role="status"></div></section>
-<dialog id="tollDialog"><div class="modal-heading"><h2>Péages du trajet</h2><button class="close" data-close="tollDialog" aria-label="Fermer">×</button></div><p id="tollTotal"></p><div id="tollCharges"></div><h3>Portions rapides du parcours</h3><div id="tollSections"></div><p class="subtle">Sans péage cartographié : le moteur autorise ces portions même avec « éviter les péages ». Les sections payantes restent exclues dans ce mode. Les tarifs concernent une voiture de classe 1 sans abonnement ; couverture nationale encore partielle. L’absence d’un tarif ne signifie pas que le trajet est gratuit.</p><p id="tollCoverage" class="subtle"></p></dialog>
-<dialog id="navOptions"><div class="modal-heading"><h2>Navigation</h2><button class="close" data-close="navOptions" aria-label="Fermer">×</button></div><button id="voicePreview" class="menu-row" type="button"><span data-icon="sound"></span>Écouter la voix française<span data-icon="chevron"></span></button><p class="subtle">Compteur : anneau vert sous le conseil, orange au-dessus du conseil ou de la limitation, rouge à plus de 5 km/h au-dessus de la limitation cartographiée. Sans limitation fiable, l’anneau reste neutre.</p><p class="subtle">Voix synthétique préenregistrée · disponible hors ligne · sans noms de rues ni de villes.</p><button id="trafficRecalculate" class="menu-row" type="button"><span data-icon="route"></span>Recalculer avec le trafic actuel<span data-icon="chevron"></span></button><button id="navSettings" class="menu-row" type="button"><span data-icon="settings"></span>Paramètres<span data-icon="chevron"></span></button><button id="navDiagnostic" class="menu-row"><span data-icon="info"></span>Diagnostic du trajet<span data-icon="chevron"></span></button><p class="subtle">Les économies restent des estimations de carburant. Le trafic mesuré peut actualiser l’arrivée. Une modification du trajet due au trafic demande ton action sur Recalculer. Hors trajet, le recalcul GPS habituel reste actif.</p><button id="navTollDetails" class="secondary" type="button">Péages et portions gratuites du trajet</button><label class="traffic-switch"><span>Alertes de zones radar</span><input id="dangerEnabled" type="checkbox" checked></label><p class="subtle">Base nationale · métropole, Corse et territoires ultramarins présents dans la publication du ministère du 30 décembre 2025. Proximité acceptée jusqu’à 250 m du tracé, avec la mention « Localisation approximative » si nécessaire. Sens de contrôle non fourni, contrôles mobiles non couverts. La distance vise la fin de la zone, jamais un appareil précis.</p></dialog>
-<dialog id="mainMenu"><div class="modal-heading"><div class="menu-brand"><img src="mascot.png" alt="Éclair Hypercruise"><strong>hypercruise</strong></div><button class="close" data-close="mainMenu" aria-label="Fermer">×</button></div><p class="subtle">Ta route, moins de carburant.</p><button id="menuPlan" class="menu-row"><span class="menu-icon blue">↗</span>Planifier un trajet<span>›</span></button><button id="menuBilan" class="menu-row"><span class="menu-icon mint">€</span>Mon bilan<span>›</span></button><button id="settingsButton" class="menu-row"><span class="menu-icon blue">▰</span>Paramètres<span>›</span></button><button id="menuHistory" class="menu-row"><span class="menu-icon mint">↶</span>Mes destinations<span>›</span></button><button id="menuDiagnostics" class="menu-row"><span class="menu-icon orange">≡</span>Traces et exports<span>›</span></button><button id="menuAbout" class="menu-row"><span class="menu-icon pale">?</span>Le moteur et les estimations<span>›</span></button><div class="menu-footer">Hypercruise 0.8.29 · calcul local</div></dialog>
-<dialog id="bilanDialog"><div class="modal-heading"><h2>Mon bilan</h2><button class="close" data-close="bilanDialog" aria-label="Fermer">×</button></div><div class="bilan-hero"><img src="mascot.png" alt="Éclair souriant"><h3 id="driverDisplay">Tes économies, simplement.</h3><span id="bilanVehicle" class="vehicle-chip"></span><strong id="bilanTotal">0,00 €</strong><p>économies de trajet estimées ce mois-ci</p></div><div class="goal-heading"><strong>Objectif du mois</strong><button id="editGoal">Modifier</button></div><div class="goal-progress"><div id="goalProgress"></div></div><p id="goalLabel" class="subtle"></p><h3>Mes badges</h3><div id="badges" class="badges"></div><p class="subtle">Les trajets GPS arrivés à destination alimentent ce bilan. Les démos sont exclues. Économies estimées, non mesurées. Nouveaux trajets : carburant + péages connus ; anciens trajets : carburant seul.</p><button id="bilanSettings" class="menu-row"><span class="menu-icon blue">▰</span>Paramètres<span>›</span></button><button id="bilanTrips" class="menu-row"><span class="menu-icon mint">↶</span>Mes derniers trajets<span>›</span></button></dialog>
-<dialog id="historyDialog"><div class="modal-heading"><h2 id="historyTitle">Mes destinations</h2><button class="close" data-close="historyDialog" aria-label="Fermer">×</button></div><div id="historyBody"></div></dialog>
-<dialog id="placeDialog"><div class="modal-heading"><h2 id="placeTitle">Enregistrer ce lieu</h2><button class="close" data-close="placeDialog" aria-label="Fermer">×</button></div><p id="placeDescription"></p><button id="savePlace" class="primary">Enregistrer la destination actuelle</button><button id="choosePlace" class="secondary">Choisir une autre destination</button></dialog>
-<dialog id="goalDialog"><div class="modal-heading"><h2>Ton objectif</h2><button class="close" data-close="goalDialog" aria-label="Fermer">×</button></div><form id="goalForm"><label>Objectif mensuel estimé<input id="goalAmount" type="number" min="1" max="10000" step="1" required><small>euros de carburant économisés</small></label><button class="primary">Enregistrer</button></form></dialog>
-<dialog id="routeOptions"><div class="modal-heading"><h2>Options du trajet</h2><button class="close" data-close="routeOptions" aria-label="Fermer">×</button></div><button id="demo" class="menu-row"><span class="menu-icon blue" data-icon="nav"></span>Essayer le guidage<span data-icon="chevron"></span></button><button id="diagnosticButton" class="menu-row"><span class="menu-icon mint" data-icon="export"></span>Diagnostic et exports<span data-icon="chevron"></span></button><button id="model" class="menu-row"><span class="menu-icon pale" data-icon="info"></span>Comprendre les estimations<span data-icon="chevron"></span></button></dialog><dialog id="routeDetailDialog"><div class="modal-heading"><h2>Ton trajet en détail</h2><button class="close" data-close="routeDetailDialog" aria-label="Fermer">×</button></div><div id="routeDetailBody"></div><button id="detailChoose" class="primary">C’est parti <span data-icon="arrow"></span></button><button id="detailRelief" class="secondary"><span data-icon="mountain"></span>Relief et données routières<span data-icon="chevron"></span></button></dialog>
-<dialog id="settings"><div class="modal-heading"><div><p class="eyebrow">TA CONDUITE, TON PROFIL</p><h2><span data-icon="settings"></span>Paramètres</h2></div><button class="close" data-close="settings">×</button></div><section class="appearance-settings"><h3 class="section-heading">Affichage</h3><label for="appearanceMode">Thème de la carte</label><select id="appearanceMode"><option value="auto">Cycle jour / nuit · selon le soleil</option><option value="day">Jour permanent</option><option value="night">Nuit permanente</option></select><label class="traffic-switch"><span>Mode nuit dans les tunnels</span><input id="tunnelTheme" type="checkbox" checked></label><p id="appearanceStatus" class="subtle" role="status"></p></section><details id="trafficSettings" class="settings-traffic"><summary><span data-icon="car"></span><span>Trafic<small id="trafficSettingsState">Affichage et calcul des trajets</small></span><span class="traffic-settings-chevron" data-icon="chevron"></span></summary><div class="settings-traffic-body"><label class="traffic-switch"><span>Utiliser le trafic dans les calculs</span><input id="trafficRoutingEnabled" type="checkbox" checked></label><label class="traffic-switch"><span>Afficher les ralentissements</span><input id="trafficEnabled" type="checkbox" checked></label><p id="trafficStatus" role="status">En attente</p><p id="trafficSelected" class="traffic-selected" hidden></p><div class="traffic-legend"><span><i class="slow"></i>Ralentissement marqué</span><span><i class="jam"></i>Bouchon</span></div><p id="trafficCount"></p><p class="subtle">Orange : vitesse mesurée entre 35 et 50 % de la vitesse fluide. Rouge : vitesse inférieure à 35 % ou route fermée. Quand la source ne précise pas l’intensité, seuls les bouchons sont affichés. La couleur suit le tronçon mesuré dans le sens concerné ; sa longueur n’est pas une mesure exacte de la file. Un point reste affiché lorsque les limites du tronçon sont indisponibles.</p><details class="traffic-extended"><summary>Trafic étendu · TomTom</summary><p class="subtle">La clé du projet est intégrée et utilisée automatiquement. Tu peux la remplacer avec une clé de ton compte <a href="https://my.tomtom.com/" target="_blank" rel="noopener">TomTom</a> avec l’accès Traffic Orbis. Le trafic TomTom est chargé uniquement pour la zone affichée, lorsque la largeur de l’écran représente 50 km ou moins. Les nouvelles tuiles sont chargées après le geste ; les tuiles récentes sont réutilisées. La couverture dépend des routes et des mesures disponibles.</p><p class="subtle">Une fois activé, la zone de carte affichée est envoyée à TomTom. Pour le calcul, quelques points le long des corridors peuvent aussi être interrogés, indépendamment du zoom. Le profil automobile et le trajet complet ne sont pas transmis. Des quotas et frais peuvent s’appliquer selon ton compte.</p><label for="tomtomKey">Clé API TomTom</label><input id="tomtomKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" placeholder="Coller la clé API"><p id="tomtomError" role="alert"></p><button id="tomtomSave" class="menu-row" type="button">Enregistrer et connecter</button><button id="tomtomRemove" class="menu-row" type="button" hidden>Supprimer la clé</button><p id="tomtomStatus" role="status">Vérification…</p><p class="subtle">La clé du projet est intégrée à cette version. Une clé personnelle est enregistrée sur ce téléphone. Le trafic public reste disponible sans clé.</p></details><button id="trafficRefresh" class="menu-row" type="button">Actualiser le trafic</button><p class="subtle">Bison Futé / DIR · couverture partielle des grands axes autour de Toulouse, Lyon, Marseille, Caen, Rouen, Grenoble, Saint-Étienne et du Centre. Pas de couverture exploitable ici pour Pau ni pour l’ensemble de l’A64.</p><p class="subtle">Mesures publiées toutes les 1 à 6 minutes. Les mesures de plus de 15 minutes sont masquées. L’absence de point ne garantit pas une route fluide.</p><p class="subtle">Les vitesses TomTom exploitables corrigent le temps et la consommation estimés et servent à comparer des variantes. Les observations sont partielles : les zones non mesurées restent inconnues. Le poids du trafic actuel diminue avec l’heure prévue de passage et devient nul après une heure ; cela ne prédit pas la disparition des bouchons. Les alertes publiques sans vitesse restent visuelles. Source : Bison Futé / DIR · Licence Ouverte Etalab. Géométrie © OpenStreetMap contributors · ODbL.</p></div></details><form id="profileForm"><h3 class="section-heading">Ma voiture</h3><label>Véhicule<input id="vehicleName" maxlength="70" required></label><div class="form-grid"><label>Conso de référence sur le plat à 75 km/h<input id="baseConsumption" type="number" min="1" max="30" step="0.1" required><small>L / 100 km · route fluide</small></label><label>Prix du carburant<input id="fuelPrice" type="number" min="0.1" max="5" step="0.01" required><small>€ / litre</small></label></div><label>Masse totale en roulant<input id="vehicleMass" type="number" min="500" max="5000" step="10" required><small>kg · voiture + occupants + chargement</small></label><details class="advanced"><summary>Calibration avancée</summary><label>Masse lors de la mesure de référence<input id="referenceMass" type="number" min="500" max="5000" step="10" required><small>kg · charge présente lors de ta mesure à 75 km/h</small></label></details><label>Classe au péage<select id="tollClass"><option value="1">Classe 1 · voiture, hauteur ≤ 2 m</option><option value="2">Autre classe · tarifs à confirmer</option></select><small>Tarifs intégrés : classe 1. Certains réseaux et ouvrages restent à confirmer. Vérifie la classe de ton véhicule.</small></label><h3 class="section-heading">Préférences de trajet</h3><div class="preference-list"><label class="check"><span class="preference-icon" data-icon="motorway"></span><span class="check-copy"><strong>Éviter les autoroutes</strong><small>Voies rapides gratuites conservées</small></span><input id="avoidHighways" type="checkbox" role="switch"></label><label class="check"><span class="preference-icon" data-icon="toll"></span><span class="check-copy"><strong>Éviter les péages</strong><small>Exclure les sections payantes</small></span><input id="avoidTolls" type="checkbox" role="switch"></label><label class="check"><span class="preference-icon" data-icon="road"></span><span class="check-copy"><strong>Forcer au maximum les gros axes</strong><small>Routes principales et contournements prioritaires</small></span><input id="forceMainAxes" type="checkbox" role="switch"></label><label class="check"><span class="preference-icon mint-icon" data-icon="leaf"></span><span class="check-copy"><strong>Extremiling</strong><small>Chercher plus sobre qu’Éco · allure adaptée</small></span><input id="extremeOption" type="checkbox" role="switch"></label></div><p class="notice"><span data-icon="info"></span>Autoroutes et péages sont deux choix indépendants, y compris en Extremiling. L’option gros axes conserve les accès aux adresses ; elle peut augmenter la durée ou le coût.</p><details class="advanced"><summary>Comprendre ces préférences</summary><div class="routing-preferences"><p class="subtle">Éco adapte son allure : 80 sur 80, 85 sur 90, 100 sur 110 et 110 sur 130. Extremiling teste une allure jusqu’à 70 sur les routes adaptées et conserve l’allure Éco sur les voies rapides. Il garde la solution Éco si aucun gain de coût et de carburant n’est vérifié. Le modèle recherche directement le carburant et limite les chemins identifiés. Aucune garantie de rester uniquement sur des départementales.</p></div><p>Extremiling favorise les routes fluides et revêtues, le plat et les faibles relances. Une portion de nationale ou de ville peut gagner si elle réduit les litres du trajet complet.</p></details><button class="primary">Enregistrer</button></form><div class="model-note">Calcul sur le téléphone après installation des données. La recherche d’adresses utilise IGN Géoplateforme et Photon ; le fond de carte utilise OpenFreeMap et OpenStreetMap. Aucun trajet ni profil automobile n’est envoyé à une API de routage.</div><div class="data-section"><h3>Données routières</h3><p id="dataStatus">Vérification des données…</p><button id="installData" type="button"><span data-icon="download"></span>Télécharger la France · ≈ 1,13 Go</button><button id="importMaps" type="button"><span data-icon="map2d"></span>Importer un ZIP de cartes RD5</button><p class="subtle">Téléchargement depuis les adresses fixes du serveur officiel BRouter. Reprend les cartes manquantes après une interruption. Tu peux aussi importer les ZIP fournis, un par un, sans les décompresser.</p><p class="subtle">France métropolitaine et Corse. Prévois 1,7 Go libres, de préférence en Wi-Fi. Les données comprennent des zones frontalières. Garde l’app ouverte pendant l’installation. Le fond de carte affiché reste en ligne.</p></div></dialog>
-<dialog id="info"><div class="modal-heading"><h2>Le moteur local</h2><button class="close" data-close="info">×</button></div><p>Le graphe routier et le calcul de carburant tournent sur le téléphone. Le moteur explore les grands axes gratuits, les portions payantes et plusieurs mélanges. Il teste notamment les alternatives entre échangeurs, recalcule intégralement chaque géométrie et compare carburant + péages. Il peut donc y avoir moins de trois propositions.</p><p>Le plus rapide vise le temps de parcours. Compromis cherche un tracé différent qui réduit le coût carburant + péages avec une durée intermédiaire. Quand les péages du Rapide sont connus, Équilibré vise souplement environ la moitié de ces péages, tout en comparant durée, coût total et confort. Un appui sur Compromis déplie plusieurs choix et recherche d’autres tracés ; les montants et durées affichés sont les estimations calculées, pas des quotas garantis. Le recalcul conserve le compromis choisi. Éco privilégie le coût total, avec des vitesses conseillées adaptées aux limitations. Le moteur explore des mélanges de routes gratuites et payantes, sans plafond fixe de détour pour sélectionner ces propositions. Il écarte les copies de tracé qui ne diffèrent que par la vitesse. Lorsque les trois objectifs ne peuvent pas être réunis, une autre route peut apparaître en « Variante », avec sa durée et son coût visibles. L’option éviter les péages reste prioritaire. Extremiling part des solutions Éco et teste une conduite plus sobre ; les options autoroutes et péages restent respectées.</p><p>Le coût total additionne carburant estimé et péages identifiés. Le rapide sert de référence à +0 €. Les tarifs intégrés concernent la classe 1 et plusieurs exploitants : ASF, Escota, Cofiroute, APRR, AREA, Sanef et réseaux indépendants. Les sources et dates sont consultables dans le détail des péages. Les portions sans péage du graphe routier restent utilisables, y compris avec « éviter les péages ». La base rassemble des grilles nationales de classe 1, des réseaux indépendants, des ponts et tunnels ; sa couverture exhaustive n’est pas garantie. Un couple entrée/sortie inconnu, une gare non reconnue ou une classe différente affiche « péages à confirmer », sans économie totale inventée. Les cartes, tarifs et consommations restent des estimations.</p><p>Les grands axes sont favorisés. Les voies de service, rues résidentielles et routes étroites sont pénalisées ; les raccordements aux adresses restent possibles. Les chemins impropres sont exclus. Virages, arrêts, revêtement et puissance peuvent réduire la vitesse. Le rendement constant reste calibré sur la consommation de référence à 75 km/h.</p><p>Trafic : comparaison locale à partir de vitesses actuelles échantillonnées. Le poids des observations baisse avec l’heure prévue de passage ; aucune prévision certaine à une heure. La surconsommation provisoire additionne le temps supplémentaire à bas régime et des relances estimées, sans recalibrage aérodynamique complet. La couverture et les économies restent incertaines. Le choix conserve les péages et les préférences routières.</p><p>La recherche totale est bornée à environ 150 secondes. Si une variante échoue, seules les routes complètes obtenues sont affichées. La meilleure route parmi les résultats ne garantit pas un optimum global.</p><p>Navigation orientée avec carte inclinée, triangle et voix au premier plan. Un recalcul local se déclenche après confirmation d’un écart et reprend depuis une position GPS suffisamment précise. La trace GPS reste locale et peut être exportée ; elle ne mesure pas le carburant.</p><p class="subtle">Hypercruise 0.8.71 · prototype de test · BRouter sous GPL-3.0 · Leaflet sous MIT · MapLibre GL JS sous BSD-3-Clause · fond OpenFreeMap · données © OpenStreetMap · police Plus Jakarta Sans sous SIL OFL. Altitudes, classes routières et phases des feux restent imparfaites.</p></dialog>
-<dialog id="diagnostic"><div class="modal-heading"><h2>Pourquoi ce trajet ?</h2><button class="close" data-close="diagnostic">×</button></div><div id="diagnosticBody"></div><h3 class="section-heading">Traces et exports</h3><p id="traceStatus" class="subtle"></p><div class="export-grid"><button id="exportGpx"><span data-icon="download"></span><strong>GPX</strong><small>Dernière trace</small></button><button id="exportTrace"><span data-icon="download"></span><strong>Trace JSON</strong><small>Positions GPS</small></button><button id="exportPlan"><span data-icon="download"></span><strong>Plan JSON</strong><small>Propositions</small></button></div></dialog>
-<dialog id="elevationDialog"><div class="modal-heading"><div><p class="eyebrow">RELIEF DU TRAJET</p><h2>Chaque montée compte.</h2></div><button class="close" data-close="elevationDialog">×</button></div><div id="elevationSummary"></div><div id="elevationChart"></div><p id="elevationImpact"></p><p class="subtle">Altitude du terrain filtrée à 5 m ; ponts et tunnels approximés. Le relief net tient compte des montées et de l’effort réduit en descente. Aucune récupération électrique. Les arrêts équivalents sont une hypothèse, pas un comptage du trafic.</p></dialog><dialog id="stepsDialog"><div class="modal-heading"><h2>Feuille de route</h2><button class="close" data-close="stepsDialog">×</button></div><div id="stepsList"></div></dialog><div id="toast" role="status" hidden></div>
-<script src="vendor/leaflet.js"></script><script src="vendor/leaflet-rotate.js"></script><script src="vendor/maplibre-gl-csp.js"></script><script src="hyper-map-style.js"></script><script src="nav-arrows.js"></script><script src="appearance.js"></script><script src="map-adapter.js"></script><script src="core.js"></script><script src="nav-policy.js"></script><script src="danger-data.js"></script><script src="danger-zones.js"></script><script src="danger-map.js"></script><script src="toll-data.js"></script><script src="toll-rules.js"></script><script src="toll-cost.js"></script><script src="toll-report.js"></script><script src="main-axes.js"></script><script src="compromise-options.js"></script><script src="route-selector.js"></script><script src="speed-limit.js"></script><script src="mix-seeds.js"></script><script src="traffic-engine.js"></script><script src="route-traffic.js"></script><script src="extreme-optimizer.js"></script><script src="reroute-policy.js"></script><script src="local-planner.js"></script><script src="recorder.js"></script><script src="icons.js"></script><script src="reroute.js"></script><script src="nav-motion.js"></script><script src="nav-camera.js"></script><script src="guidance-voice.js"></script><script src="traffic.js"></script><script src="traffic-tomtom.js"></script><script src="app.js"></script><script src="chrome.js"></script></body></html>
+    <section id="searchPanel" class="search-panel">
+      <button
+        id="editTrip"
+        class="trip-summary"
+        aria-label="Modifier le départ, la destination et les options"
+      >
+        <span class="trip-points"
+          ><span><i class="dot start"></i><strong id="summaryOrigin">Départ</strong></span
+          ><span><i class="dot finish"></i><strong id="summaryDestination">Destination</strong></span></span
+        ><span id="summaryMode">Éco</span><span class="summary-edit" data-icon="edit"></span>
+      </button>
+      <div class="search-heading">
+        <button id="closePlanner" aria-label="Revenir à la carte">←</button
+        ><strong>Ton prochain trajet</strong
+        ><button id="settingsShortcut" aria-label="Options du trajet">⚙</button>
+      </div>
+      <div class="search-line">
+        <span class="dot start"></span
+        ><input id="origin" aria-label="Départ" value="Pau · Place Royale" autocomplete="off" /><button
+          id="locateOrigin"
+          class="mini"
+          aria-label="Utiliser ma position"
+        >
+          ◎
+        </button>
+      </div>
+      <div class="search-line">
+        <span class="dot finish"></span
+        ><input
+          id="destination"
+          aria-label="Destination"
+          value="Bayonne · Centre"
+          autocomplete="off"
+        /><button id="swap" class="mini" aria-label="Inverser le trajet">⇅</button>
+      </div>
+      <div id="results" hidden></div>
+      <div class="search-footer">
+        <div class="route-mode">
+          <button id="modeToggle" type="button">Éco · 75</button
+          ><span id="routeHint">306 1.9 TD · temps hors trafic</span>
+        </div>
+        <button id="calculate" class="primary">Comparer →</button>
+      </div>
+    </section>
+    <div id="mapControls">
+      <button id="perspective" class="map-button" aria-label="Incliner la carte" aria-pressed="false">
+        3D</button
+      ><button id="recenter" class="map-button" aria-label="Centrer sur ma position">◎</button
+      ><button id="heading" class="map-button" aria-label="Basculer entre cap et nord" title="Cap / Nord">
+        ↑</button
+      ><button id="fit" class="map-button" aria-label="Voir le trajet entier">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M8 3H3V8M16 3H21V8M3 16V21H8M21 16V21H16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <div id="mapPick" hidden>
+      <span id="pickText">Choisis un point sur la carte</span><button id="cancelPick">Annuler</button>
+    </div>
+    <section id="routePanel" class="sheet" data-sheet-state="collapsed">
+      <button
+        id="routeSheetHandle"
+        class="sheet-grip"
+        type="button"
+        aria-label="Déplier les itinéraires"
+        aria-expanded="false"
+        aria-controls="routeSheetContent"
+      >
+        <span></span>
+      </button>
+      <div class="sheet-heading">
+        <div><h1 id="panelTitle">Choisis ta route</h1></div>
+        <span class="pill" id="routeCount">—</span
+        ><button
+          id="moreRoute"
+          class="sheet-options"
+          aria-label="Options du trajet"
+          title="Options du trajet"
+        >
+          <span data-icon="settings"></span>
+        </button>
+      </div>
+      <div id="routePeek" class="route-peek" aria-live="polite"></div>
+      <div id="routeSheetContent">
+        <p id="routeStatus" class="subtle">
+          Moteur local · installe les données dans les réglages, puis compare.
+        </p>
+        <p id="referenceNote" class="reference-note" hidden></p>
+        <div id="routeCards"></div>
+        <div id="selectedDetail"></div>
+        <button id="tollDetails" class="details-link">
+          Péages et portions gratuites <span data-icon="chevron"></span></button
+        ><button id="routeDetails" class="details-link">
+          Détail du trajet <span data-icon="chevron"></span></button
+        ><button id="elevationButton" class="elevation-button" disabled>Profil d’altitude</button>
+      </div>
+      <div id="routeSheetFooter">
+        <button class="primary" id="navigate" disabled>C’est parti <span>→</span></button>
+      </div>
+    </section>
+    <section id="navTop" hidden aria-label="Prochaine instruction">
+      <div class="instruction">
+        <span id="turnIcon" aria-hidden="true"></span>
+        <div class="instruction-copy">
+          <strong id="turnDistance">—</strong>
+          <p id="instruction">En attente de ta position…</p>
+        </div>
+      </div>
+      <button id="voice" aria-label="Activer ou désactiver la voix"></button>
+      <div class="nav-label">
+        <span class="nav-brand">hypercruise<span></span></span><span id="navMode">GPS · EN ATTENTE</span>
+      </div>
+      <div id="navTip" hidden></div>
+    </section>
+    <aside id="dangerNotice" hidden role="status" aria-live="polite">
+      <span class="danger-symbol" data-icon="radar" aria-hidden="true"></span
+      ><span><strong>Zone radar</strong><small id="dangerContext">Contrôles possibles</small></span
+      ><b id="dangerRemaining"></b>
+    </aside>
+    <div id="navRoad" hidden><span id="navRoadRef" hidden></span><span id="navRoadName"></span></div>
+    <div id="navSpeedBubble" hidden role="group" data-speed-state="neutral" aria-label="Vitesse GPS">
+      <div id="speedReading"><strong id="speed">—</strong><span id="speedUnit">km/h</span></div>
+      <span id="speedLimit" hidden role="img" aria-label="Limitation cartographiée"></span
+      ><small id="speedAdvice" hidden></small>
+    </div>
+    <section id="navBottom" hidden aria-label="Ton arrivée">
+      <div class="nav-bottom-main">
+        <div class="nav-arrival">
+          <span class="nav-eyebrow">TON ARRIVÉE</span><strong id="arrival">Arrivée —</strong>
+          <div class="nav-trip-meta">
+            <span id="remainingTime">—</span><i></i><span id="remainingKm">—</span>
+          </div>
+        </div>
+        <button id="stopNav" aria-label="Terminer la navigation"></button>
+      </div>
+      <div class="nav-bottom-actions">
+        <button id="stepsButton"><span data-icon="list"></span>Le trajet</button
+        ><button id="navMore"><span data-icon="settings"></span>Options</button
+        ><span class="nav-eco-chip"><span data-icon="leaf"></span><span id="navDriveMode">Éco</span></span>
+      </div>
+      <div id="navTrafficNotice" hidden role="status">
+        <span id="navTrafficMessage"></span
+        ><button id="navTrafficRecalculate" type="button">Recalculer</button
+        ><button id="navTrafficDismiss" type="button" aria-label="Ignorer cette actualisation">×</button>
+      </div>
+      <div id="navWarning" hidden role="status"></div>
+    </section>
+    <dialog id="tollDialog">
+      <div class="modal-heading">
+        <h2>Péages du trajet</h2>
+        <button class="close" data-close="tollDialog" aria-label="Fermer">×</button>
+      </div>
+      <p id="tollTotal"></p>
+      <div id="tollCharges"></div>
+      <h3>Portions rapides du parcours</h3>
+      <div id="tollSections"></div>
+      <p class="subtle">
+        Sans péage cartographié : le moteur autorise ces portions même avec « éviter les péages ». Les
+        sections payantes restent exclues dans ce mode. Les tarifs concernent une voiture de classe 1 sans
+        abonnement ; couverture nationale encore partielle. L’absence d’un tarif ne signifie pas que le trajet
+        est gratuit.
+      </p>
+      <p id="tollCoverage" class="subtle"></p>
+    </dialog>
+    <dialog id="navOptions">
+      <div class="modal-heading">
+        <h2>Navigation</h2>
+        <button class="close" data-close="navOptions" aria-label="Fermer">×</button>
+      </div>
+      <button id="voicePreview" class="menu-row" type="button">
+        <span data-icon="sound"></span>Écouter la voix française<span data-icon="chevron"></span>
+      </button>
+      <p class="subtle">
+        Compteur : anneau vert sous le conseil, orange au-dessus du conseil ou de la limitation, rouge à plus
+        de 5 km/h au-dessus de la limitation cartographiée. Sans limitation fiable, l’anneau reste neutre.
+      </p>
+      <p class="subtle">
+        Voix synthétique préenregistrée · disponible hors ligne · sans noms de rues ni de villes.
+      </p>
+      <button id="trafficRecalculate" class="menu-row" type="button">
+        <span data-icon="route"></span>Recalculer avec le trafic actuel<span
+          data-icon="chevron"
+        ></span></button
+      ><button id="navSettings" class="menu-row" type="button">
+        <span data-icon="settings"></span>Paramètres<span data-icon="chevron"></span></button
+      ><button id="navDiagnostic" class="menu-row">
+        <span data-icon="info"></span>Diagnostic du trajet<span data-icon="chevron"></span>
+      </button>
+      <p class="subtle">
+        Les économies restent des estimations de carburant. Le trafic mesuré peut actualiser l’arrivée. Une
+        modification du trajet due au trafic demande ton action sur Recalculer. Hors trajet, le recalcul GPS
+        habituel reste actif.
+      </p>
+      <button id="navTollDetails" class="secondary" type="button">
+        Péages et portions gratuites du trajet</button
+      ><label class="traffic-switch"
+        ><span>Alertes de zones radar</span><input id="dangerEnabled" type="checkbox" checked
+      /></label>
+      <p class="subtle">
+        Base nationale · métropole, Corse et territoires ultramarins présents dans la publication du ministère
+        du 30 décembre 2025. Proximité acceptée jusqu’à 250 m du tracé, avec la mention « Localisation
+        approximative » si nécessaire. Sens de contrôle non fourni, contrôles mobiles non couverts. La
+        distance vise la fin de la zone, jamais un appareil précis.
+      </p>
+    </dialog>
+    <dialog id="mainMenu">
+      <div class="modal-heading">
+        <div class="menu-brand">
+          <img src="mascot.png" alt="Éclair Hypercruise" /><strong>hypercruise</strong>
+        </div>
+        <button class="close" data-close="mainMenu" aria-label="Fermer">×</button>
+      </div>
+      <p class="subtle">Ta route, moins de carburant.</p>
+      <button id="menuPlan" class="menu-row">
+        <span class="menu-icon blue">↗</span>Planifier un trajet<span>›</span></button
+      ><button id="menuBilan" class="menu-row">
+        <span class="menu-icon mint">€</span>Mon bilan<span>›</span></button
+      ><button id="settingsButton" class="menu-row">
+        <span class="menu-icon blue">▰</span>Paramètres<span>›</span></button
+      ><button id="menuHistory" class="menu-row">
+        <span class="menu-icon mint">↶</span>Mes destinations<span>›</span></button
+      ><button id="menuDiagnostics" class="menu-row">
+        <span class="menu-icon orange">≡</span>Traces et exports<span>›</span></button
+      ><button id="menuAbout" class="menu-row">
+        <span class="menu-icon pale">?</span>Le moteur et les estimations<span>›</span>
+      </button>
+      <div class="menu-footer">Hypercruise 0.8.29 · calcul local</div>
+    </dialog>
+    <dialog id="bilanDialog">
+      <div class="modal-heading">
+        <h2>Mon bilan</h2>
+        <button class="close" data-close="bilanDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="bilan-hero">
+        <img src="mascot.png" alt="Éclair souriant" />
+        <h3 id="driverDisplay">Tes économies, simplement.</h3>
+        <span id="bilanVehicle" class="vehicle-chip"></span><strong id="bilanTotal">0,00 €</strong>
+        <p>économies de trajet estimées ce mois-ci</p>
+      </div>
+      <div class="goal-heading"><strong>Objectif du mois</strong><button id="editGoal">Modifier</button></div>
+      <div class="goal-progress"><div id="goalProgress"></div></div>
+      <p id="goalLabel" class="subtle"></p>
+      <h3>Mes badges</h3>
+      <div id="badges" class="badges"></div>
+      <p class="subtle">
+        Les trajets GPS arrivés à destination alimentent ce bilan. Les démos sont exclues. Économies estimées,
+        non mesurées. Nouveaux trajets : carburant + péages connus ; anciens trajets : carburant seul.
+      </p>
+      <button id="bilanSettings" class="menu-row">
+        <span class="menu-icon blue">▰</span>Paramètres<span>›</span></button
+      ><button id="bilanTrips" class="menu-row">
+        <span class="menu-icon mint">↶</span>Mes derniers trajets<span>›</span>
+      </button>
+    </dialog>
+    <dialog id="historyDialog">
+      <div class="modal-heading">
+        <h2 id="historyTitle">Mes destinations</h2>
+        <button class="close" data-close="historyDialog" aria-label="Fermer">×</button>
+      </div>
+      <div id="historyBody"></div>
+    </dialog>
+    <dialog id="placeDialog">
+      <div class="modal-heading">
+        <h2 id="placeTitle">Enregistrer ce lieu</h2>
+        <button class="close" data-close="placeDialog" aria-label="Fermer">×</button>
+      </div>
+      <p id="placeDescription"></p>
+      <button id="savePlace" class="primary">Enregistrer la destination actuelle</button
+      ><button id="choosePlace" class="secondary">Choisir une autre destination</button>
+    </dialog>
+    <dialog id="goalDialog">
+      <div class="modal-heading">
+        <h2>Ton objectif</h2>
+        <button class="close" data-close="goalDialog" aria-label="Fermer">×</button>
+      </div>
+      <form id="goalForm">
+        <label
+          >Objectif mensuel estimé<input
+            id="goalAmount"
+            type="number"
+            min="1"
+            max="10000"
+            step="1"
+            required
+          /><small>euros de carburant économisés</small></label
+        ><button class="primary">Enregistrer</button>
+      </form>
+    </dialog>
+    <dialog id="routeOptions">
+      <div class="modal-heading">
+        <h2>Options du trajet</h2>
+        <button class="close" data-close="routeOptions" aria-label="Fermer">×</button>
+      </div>
+      <button id="demo" class="menu-row">
+        <span class="menu-icon blue" data-icon="nav"></span>Essayer le guidage<span
+          data-icon="chevron"
+        ></span></button
+      ><button id="diagnosticButton" class="menu-row">
+        <span class="menu-icon mint" data-icon="export"></span>Diagnostic et exports<span
+          data-icon="chevron"
+        ></span></button
+      ><button id="model" class="menu-row">
+        <span class="menu-icon pale" data-icon="info"></span>Comprendre les estimations<span
+          data-icon="chevron"
+        ></span>
+      </button>
+    </dialog>
+    <dialog id="routeDetailDialog">
+      <div class="modal-heading">
+        <h2>Ton trajet en détail</h2>
+        <button class="close" data-close="routeDetailDialog" aria-label="Fermer">×</button>
+      </div>
+      <div id="routeDetailBody"></div>
+      <button id="detailChoose" class="primary">C’est parti <span data-icon="arrow"></span></button
+      ><button id="detailRelief" class="secondary">
+        <span data-icon="mountain"></span>Relief et données routières<span data-icon="chevron"></span>
+      </button>
+    </dialog>
+    <dialog id="settings">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">TA CONDUITE, TON PROFIL</p>
+          <h2><span data-icon="settings"></span>Paramètres</h2>
+        </div>
+        <button class="close" data-close="settings">×</button>
+      </div>
+      <section class="appearance-settings">
+        <h3 class="section-heading">Affichage</h3>
+        <label for="appearanceMode">Thème de la carte</label
+        ><select id="appearanceMode">
+          <option value="auto">Cycle jour / nuit · selon le soleil</option>
+          <option value="day">Jour permanent</option>
+          <option value="night">Nuit permanente</option></select
+        ><label class="traffic-switch"
+          ><span>Mode nuit dans les tunnels</span><input id="tunnelTheme" type="checkbox" checked
+        /></label>
+        <p id="appearanceStatus" class="subtle" role="status"></p>
+      </section>
+      <details id="trafficSettings" class="settings-traffic">
+        <summary>
+          <span data-icon="car"></span
+          ><span>Trafic<small id="trafficSettingsState">Affichage et calcul des trajets</small></span
+          ><span class="traffic-settings-chevron" data-icon="chevron"></span>
+        </summary>
+        <div class="settings-traffic-body">
+          <label class="traffic-switch"
+            ><span>Utiliser le trafic dans les calculs</span
+            ><input id="trafficRoutingEnabled" type="checkbox" checked /></label
+          ><label class="traffic-switch"
+            ><span>Afficher les ralentissements</span><input id="trafficEnabled" type="checkbox" checked
+          /></label>
+          <p id="trafficStatus" role="status">En attente</p>
+          <p id="trafficSelected" class="traffic-selected" hidden></p>
+          <div class="traffic-legend">
+            <span><i class="slow"></i>Ralentissement marqué</span><span><i class="jam"></i>Bouchon</span>
+          </div>
+          <p id="trafficCount"></p>
+          <p class="subtle">
+            Orange : vitesse mesurée entre 35 et 50 % de la vitesse fluide. Rouge : vitesse inférieure à 35 %
+            ou route fermée. Quand la source ne précise pas l’intensité, seuls les bouchons sont affichés. La
+            couleur suit le tronçon mesuré dans le sens concerné ; sa longueur n’est pas une mesure exacte de
+            la file. Un point reste affiché lorsque les limites du tronçon sont indisponibles.
+          </p>
+          <details class="traffic-extended">
+            <summary>Trafic étendu · TomTom</summary>
+            <p class="subtle">
+              La clé du projet est intégrée et utilisée automatiquement. Tu peux la remplacer avec une clé de
+              ton compte <a href="https://my.tomtom.com/" target="_blank" rel="noopener">TomTom</a> avec
+              l’accès Traffic Orbis. Le trafic TomTom est chargé uniquement pour la zone affichée, lorsque la
+              largeur de l’écran représente 50 km ou moins. Les nouvelles tuiles sont chargées après le geste
+              ; les tuiles récentes sont réutilisées. La couverture dépend des routes et des mesures
+              disponibles.
+            </p>
+            <p class="subtle">
+              Une fois activé, la zone de carte affichée est envoyée à TomTom. Pour le calcul, quelques points
+              le long des corridors peuvent aussi être interrogés, indépendamment du zoom. Le profil
+              automobile et le trajet complet ne sont pas transmis. Des quotas et frais peuvent s’appliquer
+              selon ton compte.
+            </p>
+            <label for="tomtomKey">Clé API TomTom</label
+            ><input
+              id="tomtomKey"
+              type="password"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="128"
+              placeholder="Coller la clé API"
+            />
+            <p id="tomtomError" role="alert"></p>
+            <button id="tomtomSave" class="menu-row" type="button">Enregistrer et connecter</button
+            ><button id="tomtomRemove" class="menu-row" type="button" hidden>Supprimer la clé</button>
+            <p id="tomtomStatus" role="status">Vérification…</p>
+            <p class="subtle">
+              La clé du projet est intégrée à cette version. Une clé personnelle est enregistrée sur ce
+              téléphone. Le trafic public reste disponible sans clé.
+            </p>
+          </details>
+          <button id="trafficRefresh" class="menu-row" type="button">Actualiser le trafic</button>
+          <p class="subtle">
+            Bison Futé / DIR · couverture partielle des grands axes autour de Toulouse, Lyon, Marseille, Caen,
+            Rouen, Grenoble, Saint-Étienne et du Centre. Pas de couverture exploitable ici pour Pau ni pour
+            l’ensemble de l’A64.
+          </p>
+          <p class="subtle">
+            Mesures publiées toutes les 1 à 6 minutes. Les mesures de plus de 15 minutes sont masquées.
+            L’absence de point ne garantit pas une route fluide.
+          </p>
+          <p class="subtle">
+            Les vitesses TomTom exploitables corrigent le temps et la consommation estimés et servent à
+            comparer des variantes. Les observations sont partielles : les zones non mesurées restent
+            inconnues. Le poids du trafic actuel diminue avec l’heure prévue de passage et devient nul après
+            une heure ; cela ne prédit pas la disparition des bouchons. Les alertes publiques sans vitesse
+            restent visuelles. Source : Bison Futé / DIR · Licence Ouverte Etalab. Géométrie © OpenStreetMap
+            contributors · ODbL.
+          </p>
+        </div>
+      </details>
+      <form id="profileForm">
+        <h3 class="section-heading">Ma voiture</h3>
+        <label>Véhicule<input id="vehicleName" maxlength="70" required /></label>
+        <div class="form-grid">
+          <label
+            >Conso de référence sur le plat à 75 km/h<input
+              id="baseConsumption"
+              type="number"
+              min="1"
+              max="30"
+              step="0.1"
+              required
+            /><small>L / 100 km · route fluide</small></label
+          ><label
+            >Prix du carburant<input
+              id="fuelPrice"
+              type="number"
+              min="0.1"
+              max="5"
+              step="0.01"
+              required
+            /><small>€ / litre</small></label
+          >
+        </div>
+        <label
+          >Masse totale en roulant<input
+            id="vehicleMass"
+            type="number"
+            min="500"
+            max="5000"
+            step="10"
+            required
+          /><small>kg · voiture + occupants + chargement</small></label
+        >
+        <details class="advanced">
+          <summary>Calibration avancée</summary>
+          <label
+            >Masse lors de la mesure de référence<input
+              id="referenceMass"
+              type="number"
+              min="500"
+              max="5000"
+              step="10"
+              required
+            /><small>kg · charge présente lors de ta mesure à 75 km/h</small></label
+          >
+        </details>
+        <label
+          >Classe au péage<select id="tollClass">
+            <option value="1">Classe 1 · voiture, hauteur ≤ 2 m</option>
+            <option value="2">Autre classe · tarifs à confirmer</option></select
+          ><small
+            >Tarifs intégrés : classe 1. Certains réseaux et ouvrages restent à confirmer. Vérifie la classe
+            de ton véhicule.</small
+          ></label
+        >
+        <h3 class="section-heading">Préférences de trajet</h3>
+        <div class="preference-list">
+          <label class="check"
+            ><span class="preference-icon" data-icon="motorway"></span
+            ><span class="check-copy"
+              ><strong>Éviter les autoroutes</strong><small>Voies rapides gratuites conservées</small></span
+            ><input id="avoidHighways" type="checkbox" role="switch" /></label
+          ><label class="check"
+            ><span class="preference-icon" data-icon="toll"></span
+            ><span class="check-copy"
+              ><strong>Éviter les péages</strong><small>Exclure les sections payantes</small></span
+            ><input id="avoidTolls" type="checkbox" role="switch" /></label
+          ><label class="check"
+            ><span class="preference-icon" data-icon="road"></span
+            ><span class="check-copy"
+              ><strong>Forcer au maximum les gros axes</strong
+              ><small>Routes principales et contournements prioritaires</small></span
+            ><input id="forceMainAxes" type="checkbox" role="switch" /></label
+          ><label class="check"
+            ><span class="preference-icon mint-icon" data-icon="leaf"></span
+            ><span class="check-copy"
+              ><strong>Extremiling</strong><small>Chercher plus sobre qu’Éco · allure adaptée</small></span
+            ><input id="extremeOption" type="checkbox" role="switch"
+          /></label>
+        </div>
+        <p class="notice">
+          <span data-icon="info"></span>Autoroutes et péages sont deux choix indépendants, y compris en
+          Extremiling. L’option gros axes conserve les accès aux adresses ; elle peut augmenter la durée ou le
+          coût.
+        </p>
+        <details class="advanced">
+          <summary>Comprendre ces préférences</summary>
+          <div class="routing-preferences">
+            <p class="subtle">
+              Éco adapte son allure : 80 sur 80, 85 sur 90, 100 sur 110 et 110 sur 130. Extremiling teste une
+              allure jusqu’à 70 sur les routes adaptées et conserve l’allure Éco sur les voies rapides. Il
+              garde la solution Éco si aucun gain de coût et de carburant n’est vérifié. Le modèle recherche
+              directement le carburant et limite les chemins identifiés. Aucune garantie de rester uniquement
+              sur des départementales.
+            </p>
+          </div>
+          <p>
+            Extremiling favorise les routes fluides et revêtues, le plat et les faibles relances. Une portion
+            de nationale ou de ville peut gagner si elle réduit les litres du trajet complet.
+          </p>
+        </details>
+        <button class="primary">Enregistrer</button>
+      </form>
+      <div class="model-note">
+        Calcul sur le téléphone après installation des données. La recherche d’adresses utilise IGN
+        Géoplateforme et Photon ; le fond de carte utilise OpenFreeMap et OpenStreetMap. Aucun trajet ni
+        profil automobile n’est envoyé à une API de routage.
+      </div>
+      <div class="data-section">
+        <h3>Données routières</h3>
+        <p id="dataStatus">Vérification des données…</p>
+        <button id="installData" type="button">
+          <span data-icon="download"></span>Télécharger la France · ≈ 1,13 Go</button
+        ><button id="importMaps" type="button">
+          <span data-icon="map2d"></span>Importer un ZIP de cartes RD5
+        </button>
+        <p class="subtle">
+          Téléchargement depuis les adresses fixes du serveur officiel BRouter. Reprend les cartes manquantes
+          après une interruption. Tu peux aussi importer les ZIP fournis, un par un, sans les décompresser.
+        </p>
+        <p class="subtle">
+          France métropolitaine et Corse. Prévois 1,7 Go libres, de préférence en Wi-Fi. Les données
+          comprennent des zones frontalières. Garde l’app ouverte pendant l’installation. Le fond de carte
+          affiché reste en ligne.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="info">
+      <div class="modal-heading">
+        <h2>Le moteur local</h2>
+        <button class="close" data-close="info">×</button>
+      </div>
+      <p>
+        Le graphe routier et le calcul de carburant tournent sur le téléphone. Le moteur explore les grands
+        axes gratuits, les portions payantes et plusieurs mélanges. Il teste notamment les alternatives entre
+        échangeurs, recalcule intégralement chaque géométrie et compare carburant + péages. Il peut donc y
+        avoir moins de trois propositions.
+      </p>
+      <p>
+        Le plus rapide vise le temps de parcours. Compromis cherche un tracé différent qui réduit le coût
+        carburant + péages avec une durée intermédiaire. Quand les péages du Rapide sont connus, Équilibré
+        vise souplement environ la moitié de ces péages, tout en comparant durée, coût total et confort. Un
+        appui sur Compromis déplie plusieurs choix et recherche d’autres tracés ; les montants et durées
+        affichés sont les estimations calculées, pas des quotas garantis. Le recalcul conserve le compromis
+        choisi. Éco privilégie le coût total, avec des vitesses conseillées adaptées aux limitations. Le
+        moteur explore des mélanges de routes gratuites et payantes, sans plafond fixe de détour pour
+        sélectionner ces propositions. Il écarte les copies de tracé qui ne diffèrent que par la vitesse.
+        Lorsque les trois objectifs ne peuvent pas être réunis, une autre route peut apparaître en « Variante
+        », avec sa durée et son coût visibles. L’option éviter les péages reste prioritaire. Extremiling part
+        des solutions Éco et teste une conduite plus sobre ; les options autoroutes et péages restent
+        respectées.
+      </p>
+      <p>
+        Le coût total additionne carburant estimé et péages identifiés. Le rapide sert de référence à +0 €.
+        Les tarifs intégrés concernent la classe 1 et plusieurs exploitants : ASF, Escota, Cofiroute, APRR,
+        AREA, Sanef et réseaux indépendants. Les sources et dates sont consultables dans le détail des péages.
+        Les portions sans péage du graphe routier restent utilisables, y compris avec « éviter les péages ».
+        La base rassemble des grilles nationales de classe 1, des réseaux indépendants, des ponts et tunnels ;
+        sa couverture exhaustive n’est pas garantie. Un couple entrée/sortie inconnu, une gare non reconnue ou
+        une classe différente affiche « péages à confirmer », sans économie totale inventée. Les cartes,
+        tarifs et consommations restent des estimations.
+      </p>
+      <p>
+        Les grands axes sont favorisés. Les voies de service, rues résidentielles et routes étroites sont
+        pénalisées ; les raccordements aux adresses restent possibles. Les chemins impropres sont exclus.
+        Virages, arrêts, revêtement et puissance peuvent réduire la vitesse. Le rendement constant reste
+        calibré sur la consommation de référence à 75 km/h.
+      </p>
+      <p>
+        Trafic : comparaison locale à partir de vitesses actuelles échantillonnées. Le poids des observations
+        baisse avec l’heure prévue de passage ; aucune prévision certaine à une heure. La surconsommation
+        provisoire additionne le temps supplémentaire à bas régime et des relances estimées, sans recalibrage
+        aérodynamique complet. La couverture et les économies restent incertaines. Le choix conserve les
+        péages et les préférences routières.
+      </p>
+      <p>
+        La recherche totale est bornée à environ 150 secondes. Si une variante échoue, seules les routes
+        complètes obtenues sont affichées. La meilleure route parmi les résultats ne garantit pas un optimum
+        global.
+      </p>
+      <p>
+        Navigation orientée avec carte inclinée, triangle et voix au premier plan. Un recalcul local se
+        déclenche après confirmation d’un écart et reprend depuis une position GPS suffisamment précise. La
+        trace GPS reste locale et peut être exportée ; elle ne mesure pas le carburant.
+      </p>
+      <p class="subtle">
+        Hypercruise 0.8.71 · prototype de test · BRouter sous GPL-3.0 · Leaflet sous MIT · MapLibre GL JS sous
+        BSD-3-Clause · fond OpenFreeMap · données © OpenStreetMap · police Plus Jakarta Sans sous SIL OFL.
+        Altitudes, classes routières et phases des feux restent imparfaites.
+      </p>
+    </dialog>
+    <dialog id="diagnostic">
+      <div class="modal-heading">
+        <h2>Pourquoi ce trajet ?</h2>
+        <button class="close" data-close="diagnostic">×</button>
+      </div>
+      <div id="diagnosticBody"></div>
+      <h3 class="section-heading">Traces et exports</h3>
+      <p id="traceStatus" class="subtle"></p>
+      <div class="export-grid">
+        <button id="exportGpx">
+          <span data-icon="download"></span><strong>GPX</strong><small>Dernière trace</small></button
+        ><button id="exportTrace">
+          <span data-icon="download"></span><strong>Trace JSON</strong><small>Positions GPS</small></button
+        ><button id="exportPlan">
+          <span data-icon="download"></span><strong>Plan JSON</strong><small>Propositions</small>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="elevationDialog">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">RELIEF DU TRAJET</p>
+          <h2>Chaque montée compte.</h2>
+        </div>
+        <button class="close" data-close="elevationDialog">×</button>
+      </div>
+      <div id="elevationSummary"></div>
+      <div id="elevationChart"></div>
+      <p id="elevationImpact"></p>
+      <p class="subtle">
+        Altitude du terrain filtrée à 5 m ; ponts et tunnels approximés. Le relief net tient compte des
+        montées et de l’effort réduit en descente. Aucune récupération électrique. Les arrêts équivalents sont
+        une hypothèse, pas un comptage du trafic.
+      </p>
+    </dialog>
+    <dialog id="stepsDialog">
+      <div class="modal-heading">
+        <h2>Feuille de route</h2>
+        <button class="close" data-close="stepsDialog">×</button>
+      </div>
+      <div id="stepsList"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="vendor/leaflet.js"></script>
+    <script src="vendor/leaflet-rotate.js"></script>
+    <script src="vendor/maplibre-gl-csp.js"></script>
+    <script src="hyper-map-style.js"></script>
+    <script src="nav-arrows.js"></script>
+    <script src="appearance.js"></script>
+    <script src="map-adapter.js"></script>
+    <script src="core.js"></script>
+    <script src="nav-policy.js"></script>
+    <script src="danger-data.js"></script>
+    <script src="danger-zones.js"></script>
+    <script src="danger-map.js"></script>
+    <script src="toll-data.js"></script>
+    <script src="toll-rules.js"></script>
+    <script src="toll-cost.js"></script>
+    <script src="toll-report.js"></script>
+    <script src="main-axes.js"></script>
+    <script src="compromise-options.js"></script>
+    <script src="route-selector.js"></script>
+    <script src="speed-limit.js"></script>
+    <script src="mix-seeds.js"></script>
+    <script src="traffic-engine.js"></script>
+    <script src="route-traffic.js"></script>
+    <script src="extreme-optimizer.js"></script>
+    <script src="reroute-policy.js"></script>
+    <script src="local-planner.js"></script>
+    <script src="recorder.js"></script>
+    <script src="icons.js"></script>
+    <script src="reroute.js"></script>
+    <script src="nav-motion.js"></script>
+    <script src="nav-camera.js"></script>
+    <script src="guidance-voice.js"></script>
+    <script src="traffic.js"></script>
+    <script src="traffic-tomtom.js"></script>
+    <script src="app.js"></script>
+    <script src="chrome.js"></script>
+  </body>
+</html>
