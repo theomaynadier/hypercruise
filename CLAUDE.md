@@ -13,3 +13,4 @@ Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul)
 - Un coût inconnu (péage, limitation, trafic) reste inconnu : jamais 0, jamais un chiffre assuré.
 - Dire ce qui a été vérifié et comment. « Les tests passent » ne vaut pas « ça marche sur la route » :
   aucun essai téléphone n'est possible depuis cette machine.
+- Feuille de route et méthode : `docs/PLAN.md` (par où continuer, dans quel ordre, comment mesurer).
