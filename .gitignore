@@ -37,3 +37,6 @@ tools/traffic-geometry/
 
 # Outils locaux
 .claude/
+
+# Fichier régénéré par tests/navigation-0814.cjs
+/tests/navigation-ui-0814.cjs

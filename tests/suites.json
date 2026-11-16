@@ -34,12 +34,19 @@
     "map-polish-0818.cjs",
     "map-style-0816.cjs"
   ],
-  "ui": [],
+  "ui": [
+    "compromise-browser-0871.cjs",
+    "navigation-browser-0869.cjs",
+    "navigation-focused-0869.cjs",
+    "toll-browser-0839.cjs",
+    "maps-ui-0838.cjs",
+    "place-browser-0840.cjs"
+  ],
   "native": [
     "reroute-native-0867.cjs",
     "main-axes-reroute-0868.cjs",
-    { "file": "native-missing-middle-0871.cjs", "env": { "SIMULATE_SINGLE_FAILURE": "1" } },
-    { "file": "native-missing-middle-0871.cjs", "env": { "SIMULATE_SINGLE_FAILURE": "1", "REVERSE": "1" } },
-    { "file": "native-missing-middle-0871.cjs", "env": { "SIMULATE_SINGLE_FAILURE": "1", "FORCE_AXES": "1" } }
+    {"file": "native-missing-middle-0871.cjs", "env": {"SIMULATE_SINGLE_FAILURE": "1"}},
+    {"file": "native-missing-middle-0871.cjs", "env": {"SIMULATE_SINGLE_FAILURE": "1", "REVERSE": "1"}},
+    {"file": "native-missing-middle-0871.cjs", "env": {"SIMULATE_SINGLE_FAILURE": "1", "FORCE_AXES": "1"}}
   ]
 }

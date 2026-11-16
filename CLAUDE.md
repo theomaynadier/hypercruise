@@ -1,0 +1,15 @@
+# Hypercruise — repères pour un agent
+
+Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul) et `docs/AUDIT.md`
+(défauts connus, ce qui est vérifié ou non). Ne pas recopier ces documents ici.
+
+- Tests : `npm test` avant et après tout changement ; `node tests/run.cjs --ui` si l'interface change ;
+  `--native` si la recherche d'itinéraire ou le recalcul change. Les suites sont dans `tests/suites.json`.
+- Voir l'interface : `npm run preview` (pont natif simulé, trajets de fixture — pas un calcul routier).
+- Build : `./build.sh dev`. Ne jamais lancer `./build.sh release` ni lire `signing/` sans demande explicite.
+- Format : `npm run format` (Prettier, largeur 110). Le code doit rester lisible : pas de lignes denses.
+- Version : `node tools/set-version.cjs`. Ne pas incrémenter `HC.VERSION` (modèle physique) pour de l'UI.
+- `chrome.js` réécrit des fonctions d'`app.js` : lire les deux avant de modifier l'un.
+- Un coût inconnu (péage, limitation, trafic) reste inconnu : jamais 0, jamais un chiffre assuré.
+- Dire ce qui a été vérifié et comment. « Les tests passent » ne vaut pas « ça marche sur la route » :
+  aucun essai téléphone n'est possible depuis cette machine.
