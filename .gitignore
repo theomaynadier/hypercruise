@@ -25,3 +25,7 @@ releases/*.apk
 
 # Environnement local
 .env.local
+
+# Sorties du benchmark
+tests/benchmark-results/
+tests/comparison.json
