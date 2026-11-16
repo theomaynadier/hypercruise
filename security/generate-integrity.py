@@ -3,6 +3,8 @@
 from pathlib import Path
 import hashlib,json,re,subprocess,sys
 assets=Path(sys.argv[1]);sdk=Path(sys.argv[2]);java=sys.argv[3]
+# La classe épinglée est écrite hors des sources (build/generated) : app/src garde la version de développement.
+target=Path(sys.argv[4] if len(sys.argv)>4 else 'build/generated/BuildIntegrity.java')
 # Verify the existing keystore's public certificate against the stable certificate pin.
 subprocess.run([java,'--module','java.base/sun.security.tools.keytool.Main','-exportcert','-keystore','signing/hypercruise.p12','-storepass:file','signing/password.txt','-alias','hypercruise','-file','build/signature-certificate.der'],capture_output=True,text=True,check=True)
 fingerprint=hashlib.sha256(Path('build/signature-certificate.der').read_bytes()).hexdigest()
@@ -40,6 +42,6 @@ final class BuildIntegrity {
  }
 }
 '''
-Path('app/src/fr/hypercruise/BuildIntegrity.java').write_text(source)
+target.parent.mkdir(parents=True,exist_ok=True);target.write_text(source)
 Path('evidence/integrity.json').write_text(json.dumps({'signerCertificateSha256':m[1],'assets':files},indent=2))
 print('Generated local integrity checks for',len(files),'resources; public certificate pinned')

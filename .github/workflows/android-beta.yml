@@ -28,17 +28,8 @@ jobs:
         run: |
           bash security/check-build-env.sh
           bash security/beta-check.sh
-      - name: Verify routing API exports and unit tests
-        run: |
-          node - <<'NODE'
-          global.HC = require('./app/assets/core.js');
-          global.HCTolls = require('./app/assets/toll-cost.js');
-          for (const key of ['costBreakdown','savings','rules','allowed']) {
-            if (typeof HC[key] !== 'function') throw Error('Missing HC API: ' + key);
-          }
-          console.log('Core routing exports OK');
-          NODE
-          node tests/mixed-routing-0825.cjs
+      - name: Unit tests
+        run: node tests/run.cjs
       - name: Restore persistent signing key from GitHub Secrets
         env:
           HYPER_KEYSTORE_B64: ${{ secrets.HYPER_KEYSTORE_B64 }}
@@ -52,13 +43,11 @@ jobs:
       - name: Build hardened APK and enforce release gate
         env:
           HYPER_SDK: ${{ env.ANDROID_HOME }}
-          HYPER_HARDENED: '1'
-          HYPER_REQUIRE_SIGNING_KEY: '1'
-        run: bash build.sh
+        run: ./build.sh release
       - name: Publish APK only (never upload signing files or sources)
         uses: actions/upload-artifact@v4
         with:
-          name: Hypercruise-0.8.25-protected-beta
-          path: output/Hypercruise-0.8.25.apk
+          name: Hypercruise-protected-beta
+          path: output/Hypercruise-*-HARDENED.apk
           if-no-files-found: error
           retention-days: 7

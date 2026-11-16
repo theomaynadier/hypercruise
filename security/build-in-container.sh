@@ -6,4 +6,4 @@ if [[ ! -s signing/hypercruise.p12 || ! -s signing/password.txt ]]; then
   echo 'Missing persistent signing key in mounted signing directory.' >&2
   exit 2
 fi
-bash build.sh
+bash build.sh release

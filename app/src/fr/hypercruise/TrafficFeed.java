@@ -274,7 +274,7 @@ final class TrafficFeed {
         c.setInstanceFollowRedirects(false);
         c.setConnectTimeout(8000);
         c.setReadTimeout(8000);
-        c.setRequestProperty("User-Agent", "Hypercruise/0.8.29");
+        c.setRequestProperty("User-Agent", AppInfo.USER_AGENT);
         try {
             if (c.getResponseCode() != 200) throw new IOException("Trafic indisponible");
             try (InputStream in = c.getInputStream()) {

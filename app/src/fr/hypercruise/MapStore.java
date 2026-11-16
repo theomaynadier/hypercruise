@@ -200,7 +200,7 @@ public final class MapStore {
             HttpURLConnection c = (HttpURLConnection) new URL(BASE + n).openConnection();
             c.setConnectTimeout(15000);
             c.setReadTimeout(45000);
-            c.setRequestProperty("User-Agent", "Hypercruise/0.8.38 map download");
+            c.setRequestProperty("User-Agent", AppInfo.USER_AGENT + " map download");
             c.setRequestProperty("Accept-Encoding", "identity");
             try {
                 if (c.getResponseCode() != 200) throw new IOException(

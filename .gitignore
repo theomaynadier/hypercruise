@@ -34,3 +34,6 @@ tests/comparison.json
 evidence/
 tools/traffic-geometry/
 /*.log
+
+# Outils locaux
+.claude/

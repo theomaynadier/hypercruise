@@ -125,7 +125,7 @@ public final class LocalEngine {
         return new JSONObject()
             .put("session", current.id)
             .put("budgetMs", 150000)
-            .put("engine", "Hypercruise local 0.8.68 · modèle 13");
+            .put("engine", "Hypercruise local " + AppInfo.VERSION + " · modèle 13");
     }
 
     private Session session(JSONObject input) throws Exception {

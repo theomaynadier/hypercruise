@@ -80,7 +80,7 @@ final class PlaceSearch {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(5000);
         c.setReadTimeout(8000);
-        c.setRequestProperty("User-Agent", "Hypercruise/0.8.57");
+        c.setRequestProperty("User-Agent", AppInfo.USER_AGENT);
         c.setRequestProperty("Accept", "application/geo+json, application/json");
         try {
             if (c.getResponseCode() != 200) throw new IOException("Service de recherche indisponible");

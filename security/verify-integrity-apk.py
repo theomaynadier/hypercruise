@@ -1,7 +1,7 @@
 """Verify packaged bytes against the exact integrity table compiled into the DEX."""
 from pathlib import Path
 import re,sys,zipfile,hashlib,json
-root=Path(__file__).resolve().parents[1];apk=Path(sys.argv[1]);source=(root/'app/src/fr/hypercruise/BuildIntegrity.java').read_text()
+root=Path(__file__).resolve().parents[1];apk=Path(sys.argv[1]);source=(root/'build/generated/BuildIntegrity.java').read_text()
 pins=dict(re.findall(r'EXPECTED\.put\("([^"]+)","([a-f0-9]{64})"\)',source));assert len(pins)>180,'Missing integrity table'
 errors=[]
 with zipfile.ZipFile(apk) as z:

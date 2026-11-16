@@ -84,7 +84,7 @@ public class MainActivity extends Activity implements LocationListener {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " Hypercruise/0.8.57");
+        s.setUserAgentString(s.getUserAgentString() + " " + AppInfo.USER_AGENT);
         web.addJavascriptInterface(new Bridge(), "Native");
         web.setWebViewClient(
             new WebViewClient() {

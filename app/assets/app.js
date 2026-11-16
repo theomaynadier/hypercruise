@@ -1,4 +1,6 @@
 'use strict';
+// Version du cache de planification : un plan enregistré par une autre version est recalculé.
+const PLANNER_CACHE_VERSION = '0.8.72';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -90,7 +92,7 @@ function save() {
         reference,
         endpoints,
         example,
-        plannerVersion: '0.8.71',
+        plannerVersion: PLANNER_CACHE_VERSION,
         planKey: HC.rules(profile).key,
         modelVersion: HC.VERSION,
         compromiseOptions: compromiseState.options.slice(),
@@ -1655,7 +1657,7 @@ async function init() {
       endpoints = stored.endpoints;
       example = !!stored.example;
       if (
-        stored.plannerVersion === '0.8.71' &&
+        stored.plannerVersion === PLANNER_CACHE_VERSION &&
         stored.modelVersion === HC.VERSION &&
         stored.planKey === HC.rules(profile).key
       ) {
@@ -1963,7 +1965,7 @@ $('exportPlan').onclick = () => {
         endpoints,
         routes,
         reference,
-        engine: 'local-0.8.7',
+        engine: 'local-' + PLANNER_CACHE_VERSION,
         fuelIsEstimated: true,
       },
       (key, value) => (key.startsWith('_') ? undefined : value),

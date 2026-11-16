@@ -1,57 +1,46 @@
 SHELL := /bin/bash
-SDK ?= $(HOME)/Android/Sdk
-export HYPER_SDK ?= $(SDK)
+export HYPER_SDK ?= $(HOME)/Android/Sdk
 export HC_GRAPH ?= $(CURDIR)/data/maps/benchmark-data
+export HC_CHROME ?= $(shell command -v google-chrome chromium chromium-browser 2>/dev/null | head -1)
 
-JS_TESTS := mixed-routing-0825.cjs ui-local-vm-test.js reroute-089.cjs reroute-ui-089.cjs \
-            nav-camera-0815.cjs nav-motion-088.cjs speed-limit-0819.cjs speed-limit-ui-0819.cjs \
-            navigation-hud-0820.cjs
-
-.PHONY: help setup sdk deps check test test-native benchmark build build-hardened docker clean
+.PHONY: help setup test test-ui test-all format preview dev release version-check clean
 
 help:
-	@echo "make setup          SDK Android + dépendances npm (security/)"
-	@echo "make check          vérifie l'environnement de build"
-	@echo "make test           tests JS (routage, UI, navigation)"
-	@echo "make build          APK de dev (D8, assets non obfusqués)"
-	@echo "make build-hardened APK renforcé (R8 + Terser), exige signing/"
-	@echo "make test-native    contrôles natifs d'allure/accès (après build)"
-	@echo "make benchmark      benchmark moteur réel (cartes RD5 requises)"
-	@echo "make docker         build renforcé reproductible via Docker"
+	@echo "make setup      dépendances npm (outils de dev + transformateurs JS épinglés)"
+	@echo "make test       suites unitaires JS (sans clé, sans SDK, sans réseau)"
+	@echo "make test-ui    suites navigateur (Chrome requis, voir HC_CHROME)"
+	@echo "make preview    interface dans un navigateur : http://localhost:8765"
+	@echo "make dev        APK de développement (paquet .dev, clé jetable)"
+	@echo "make release    APK HARDENED distribuable (clé historique exigée dans signing/)"
+	@echo "make format     formate JS/CSS/HTML/Java avec Prettier"
 
-setup: sdk deps
-
-sdk:
-	@test -f $(SDK)/build-tools/35.0.0/aapt2 && test -f $(SDK)/platforms/android-35/android.jar \
-	  || { echo "SDK absent dans $(SDK) : voir docs/ENVIRONNEMENT.md"; exit 1; }
-
-deps:
+setup:
+	PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
 	cd security && npm install --ignore-scripts --no-audit --no-fund
 
-check:
-	bash security/check-build-env.sh
-
 test:
-	@fail=0; for t in $(JS_TESTS); do \
-	  if node tests/$$t >/tmp/hc-test.log 2>&1; then echo "PASS $$t"; \
-	  else echo "FAIL $$t"; tail -5 /tmp/hc-test.log; fail=1; fi; done; exit $$fail
+	node tests/run.cjs
 
-build: sdk
-	bash build.sh
+test-ui:
+	node tests/run.cjs --ui
 
-build-hardened: sdk deps
-	HYPER_HARDENED=1 HYPER_REQUIRE_SIGNING_KEY=1 bash build.sh
+test-all:
+	node tests/run.cjs --all
 
-test-native:
-	java --module jdk.compiler/com.sun.tools.javac.Main --release 11 -classpath build/classes -d build/classes \
-	  tests/ProfilePolicy0824.java tests/BenchmarkRouter0825.java
-	java -cp build/classes btools.router.ProfilePolicy0824 app/assets/routing
+format:
+	npx prettier --write app/assets "app/src/**/*.java"
 
-benchmark:
-	node tests/benchmark-0825.cjs
+preview:
+	node tools/preview/serve.cjs
 
-docker:
-	bash compile-docker.sh
+version-check:
+	node tools/set-version.cjs --check
+
+dev:
+	./build.sh dev
+
+release:
+	./build.sh release
 
 clean:
-	rm -rf build output
+	rm -rf build
