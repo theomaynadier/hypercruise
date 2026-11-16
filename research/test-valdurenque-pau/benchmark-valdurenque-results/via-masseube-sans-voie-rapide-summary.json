@@ -1,0 +1,42 @@
+{
+  "test": "via-masseube-sans-voie-rapide",
+  "success": true,
+  "wall_seconds": 7.408469982999577,
+  "distance_km": 277.879,
+  "fuel_liters": 13.179573333333334,
+  "l_per_100km": 4.742918080651411,
+  "ascent_displayed_m": 1753,
+  "ascent_modeled_m": 2513.9732703320083,
+  "ascent_raw_m": 2600.5,
+  "travel_seconds": 21737.0,
+  "roads_km": {
+    "unclassified": 17.457999999999995,
+    "secondary": 119.80600000000003,
+    "residential": 6.873000000000002,
+    "living_street": 0.35200000000000004,
+    "service": 0.124,
+    "tertiary": 28.07600000000001,
+    "primary": 105.0620000000001,
+    "primary_link": 0.128
+  },
+  "tagged_signal_rows": 21,
+  "tagged_stop_rows": 16,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    2.308998,
+    43.569792,
+    203.75
+  ],
+  "end": [
+    -0.370789,
+    43.294498,
+    208.0
+  ],
+  "points": [
+    "2.3091667,43.5697222",
+    "0.5797222,43.4308333",
+    "-0.3708,43.2944"
+  ],
+  "avoids_motorways": true
+}

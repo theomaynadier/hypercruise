@@ -1,0 +1,70 @@
+{
+  "test": "corridor-sud-d817-peripherique-gratuit",
+  "success": true,
+  "method": "Three sequential local runs; motorway allowance restricted to Toulouse connection only. Corridor approximation, not measured GPS trace.",
+  "parts": [
+    "sud-avec-peripherique-approche",
+    "sud-avec-peripherique-raccordement",
+    "sud-avec-peripherique-d817"
+  ],
+  "wall_seconds": 6.855158038999434,
+  "distance_km": 295.337,
+  "fuel_liters": 14.044002611111111,
+  "ascent_displayed_m": 1424,
+  "ascent_modeled_m": 2105.481534116996,
+  "ascent_raw_m": 2197.5,
+  "travel_seconds": 23321.0,
+  "tagged_signal_rows": 43,
+  "tagged_stop_rows": 12,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "roads_km": {
+    "unclassified": 15.475999999999999,
+    "secondary": 39.45399999999999,
+    "residential": 6.651999999999999,
+    "living_street": 0.352,
+    "service": 0.081,
+    "tertiary": 42.94899999999997,
+    "primary": 174.7520000000003,
+    "primary_link": 0.356,
+    "motorway_link": 3.918,
+    "motorway": 11.347
+  },
+  "start": [
+    2.308998,
+    43.569792,
+    203.75
+  ],
+  "end": [
+    -0.370789,
+    43.294498,
+    208.0
+  ],
+  "part_endpoint_matches": [
+    {
+      "a_end": [
+        1.49214,
+        43.557617,
+        150.0
+      ],
+      "b_start": [
+        1.49214,
+        43.557617,
+        150.0
+      ]
+    },
+    {
+      "a_end": [
+        1.370333,
+        43.51189,
+        157.25
+      ],
+      "b_start": [
+        1.370333,
+        43.51189,
+        157.25
+      ]
+    }
+  ],
+  "l_per_100km": 4.755246586479551
+}

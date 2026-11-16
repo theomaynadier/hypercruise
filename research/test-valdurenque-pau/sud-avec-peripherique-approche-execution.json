@@ -1,0 +1,19 @@
+{
+  "query": "lonlats=2.3091667,43.5697222|1.49214,43.557617&profile=hypercruise-306-thermal&alternativeidx=0&format=geojson&profile:avoid_toll=1&profile:avoid_motorways=1",
+  "command": [
+    "java",
+    "-Xmx1536m",
+    "-DmaxRunningTime=30",
+    "-cp",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/benchmark-thermal-classes",
+    "btools.server.BRouter",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/benchmark-data",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/misc/profiles2",
+    "lonlats=2.3091667,43.5697222|1.49214,43.557617&profile=hypercruise-306-thermal&alternativeidx=0&format=geojson&profile:avoid_toll=1&profile:avoid_motorways=1",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/benchmark-valdurenque-results/sud-avec-peripherique-approche"
+  ],
+  "wall_seconds": 2.29743961999975,
+  "returncode": 0,
+  "stdout": "parsed profile hypercruise-306-thermal cached=false\nwp=182309167,133569722,from,0.0\nwp=181492140,133557617,to,0.0\nread referenceTrack, found=false dirty=false \nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=0.0\nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=3.0\ncollected, nodes/paths before=40731/825 after=10058/677 maxTotalCost=1000000000\ncollected, nodes/paths before=39479/1280 after=24478/1023 maxTotalCost=1000000000\ncollected, nodes/paths before=50232/777 after=23476/676 maxTotalCost=1000000000\nfound track at cost 374486 nodesVisited = 166431\ntrack-length = 89659\nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=0.0\ncostCuttingTrack.cost=374486\ninitialMatch pe1.cost=803\nfirstMatchCost from initial match=0\nmaxcost 1000000000 -> 374486\ncollected, nodes/paths before=41138/607 after=7250/520 maxTotalCost=374486\ncollected, nodes/paths before=39978/1143 after=17881/919 maxTotalCost=374486\ncollected, nodes/paths before=39839/1089 after=14916/876 maxTotalCost=374486\ncollected, nodes/paths before=39689/1237 after=13857/1018 maxTotalCost=374486\ncollected, nodes/paths before=40171/999 after=19534/796 maxTotalCost=374486\ncollected, nodes/paths before=40928/661 after=18752/562 maxTotalCost=374486\ncollected, nodes/paths before=41374/551 after=8457/470 maxTotalCost=374486\nfound track at cost 374486 nodesVisited = 318001\ntrack-length = 89659\nsupplying new reference track, dirty=false\nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=0.0\nfound track at cost 383928 nodesVisited = 1004\ntrack-length = 89973\ntrack-length total = 89973\nfiltered ascend = 421\nexecution time = 2.149 seconds\nexpression cache stats=requests=1343744 requests2=1340399 cachemisses=3345\nNodesCache status before close=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\n",
+  "stderr": ""
+}

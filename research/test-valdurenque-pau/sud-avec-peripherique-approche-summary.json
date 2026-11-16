@@ -1,0 +1,41 @@
+{
+  "test": "sud-avec-peripherique-approche",
+  "success": true,
+  "wall_seconds": 2.29743961999975,
+  "distance_km": 89.973,
+  "fuel_liters": 4.11858,
+  "l_per_100km": 4.577573271981594,
+  "ascent_displayed_m": 421,
+  "ascent_modeled_m": 678.852170319547,
+  "ascent_raw_m": 692.75,
+  "travel_seconds": 7242.0,
+  "roads_km": {
+    "unclassified": 2.8979999999999997,
+    "secondary": 4.347999999999998,
+    "residential": 3.25,
+    "living_street": 0.252,
+    "service": 0.063,
+    "tertiary": 8.328,
+    "primary": 70.4780000000001,
+    "primary_link": 0.356
+  },
+  "tagged_signal_rows": 16,
+  "tagged_stop_rows": 3,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    2.308998,
+    43.569792,
+    203.75
+  ],
+  "end": [
+    1.49214,
+    43.557617,
+    150.0
+  ],
+  "points": [
+    "2.3091667,43.5697222",
+    "1.49214,43.557617"
+  ],
+  "avoids_motorways": true
+}

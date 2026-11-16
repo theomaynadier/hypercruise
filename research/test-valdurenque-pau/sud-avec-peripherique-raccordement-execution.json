@@ -1,0 +1,19 @@
+{
+  "query": "lonlats=1.49214,43.557617|1.370333,43.51189&profile=hypercruise-306-thermal&alternativeidx=0&format=geojson&profile:avoid_toll=1&profile:avoid_motorways=0",
+  "command": [
+    "java",
+    "-Xmx1536m",
+    "-DmaxRunningTime=30",
+    "-cp",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/benchmark-thermal-classes",
+    "btools.server.BRouter",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/benchmark-data",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/misc/profiles2",
+    "lonlats=1.49214,43.557617|1.370333,43.51189&profile=hypercruise-306-thermal&alternativeidx=0&format=geojson&profile:avoid_toll=1&profile:avoid_motorways=0",
+    "/workspace/scratch/8d43df8adc62/brouter-thermal-prototype/benchmark-valdurenque-results/sud-avec-peripherique-raccordement"
+  ],
+  "wall_seconds": 0.861328279999725,
+  "returncode": 0,
+  "stdout": "parsed profile hypercruise-306-thermal cached=false\nwp=181492140,133557617,from,0.0\nwp=181370333,133511890,to,0.0\nread referenceTrack, found=false dirty=false \nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=0.0\nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=3.0\nfound track at cost 54502 nodesVisited = 8555\ntrack-length = 15651\nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=0.0\ncostCuttingTrack.cost=54502\ninitialMatch pe2.cost=320\nfirstMatchCost from initial match=0\nmaxcost 1000000000 -> 54502\ncollected, nodes/paths before=41902/563 after=28375/507 maxTotalCost=54502\ncollected, nodes/paths before=50290/778 after=2996/683 maxTotalCost=54502\nfound track at cost 54502 nodesVisited = 71362\ntrack-length = 15651\nsupplying new reference track, dirty=false\nNodesCache status before reset=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\nfindtrack with airDistanceCostFactor=0.0\nfound track at cost 54502 nodesVisited = 102\ntrack-length = 15509\ntrack-length total = 15509\nfiltered ascend = 22\nexecution time = 0.671 seconds\nexpression cache stats=requests=266188 requests2=264353 cachemisses=1835\nNodesCache status before close=collecting=false noGhosts=false cacheSum=0 cacheSumClean=0 ghostSum=0 ghostWakeup=0\n",
+  "stderr": ""
+}

@@ -1,0 +1,27 @@
+# Secrets de signature : ne JAMAIS committer
+signing/
+*.p12
+*.jks
+*.keystore
+*.pem
+password.txt
+
+# Sorties de build
+build/
+output/
+*.apk
+!releases/README.md
+
+# Dépendances
+**/node_modules/
+**/__pycache__/
+
+# Données lourdes (cartes RD5, voir data/maps/map-pins.json)
+data/maps/benchmark-data/
+*.rd5
+
+# APK historiques (gardés localement dans releases/, hors git)
+releases/*.apk
+
+# Environnement local
+.env.local

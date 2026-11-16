@@ -1,0 +1,36 @@
+{
+  "test": "sud-avec-peripherique-raccordement",
+  "success": true,
+  "wall_seconds": 0.861328279999725,
+  "distance_km": 15.509,
+  "fuel_liters": 0.5868786111111111,
+  "l_per_100km": 3.7841163911993747,
+  "ascent_displayed_m": 22,
+  "ascent_modeled_m": 77.91841076068411,
+  "ascent_raw_m": 89.5,
+  "travel_seconds": 940.0,
+  "roads_km": {
+    "primary": 0.244,
+    "motorway_link": 3.918,
+    "motorway": 11.347
+  },
+  "tagged_signal_rows": 0,
+  "tagged_stop_rows": 0,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    1.49214,
+    43.557617,
+    150.0
+  ],
+  "end": [
+    1.370333,
+    43.51189,
+    157.25
+  ],
+  "points": [
+    "1.49214,43.557617",
+    "1.370333,43.51189"
+  ],
+  "avoids_motorways": false
+}

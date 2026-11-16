@@ -1,0 +1,44 @@
+{
+  "test": "corridor-sud-sans-voie-rapide",
+  "success": true,
+  "wall_seconds": 5.192058820000057,
+  "distance_km": 295.493,
+  "fuel_liters": 14.609,
+  "l_per_100km": 4.94394114242977,
+  "ascent_displayed_m": 1433,
+  "ascent_modeled_m": 2219.4586977022946,
+  "ascent_raw_m": 2308.5,
+  "travel_seconds": 24527.0,
+  "roads_km": {
+    "unclassified": 18.809,
+    "secondary": 49.22100000000001,
+    "residential": 9.994999999999996,
+    "living_street": 0.35200000000000004,
+    "service": 0.081,
+    "tertiary": 45.97199999999997,
+    "primary": 170.70699999999968,
+    "primary_link": 0.356
+  },
+  "tagged_signal_rows": 59,
+  "tagged_stop_rows": 11,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    2.308998,
+    43.569792,
+    203.75
+  ],
+  "end": [
+    -0.370789,
+    43.294498,
+    208.0
+  ],
+  "points": [
+    "2.3091667,43.5697222",
+    "1.491,43.5583",
+    "0.929444,43.142778",
+    "0.3175,43.1022",
+    "-0.3708,43.2944"
+  ],
+  "avoids_motorways": true
+}

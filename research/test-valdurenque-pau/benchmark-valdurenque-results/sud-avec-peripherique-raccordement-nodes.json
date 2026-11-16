@@ -1,0 +1,97 @@
+[
+  {
+    "lon": 1.484026,
+    "lat": 43.565877,
+    "tags": "highway=milestone"
+  },
+  {
+    "lon": 1.483211,
+    "lat": 43.566535,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.478805,
+    "lat": 43.569414,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.474821,
+    "lat": 43.571722,
+    "tags": "highway=milestone"
+  },
+  {
+    "lon": 1.464164,
+    "lat": 43.572708,
+    "tags": "highway=milestone"
+  },
+  {
+    "lon": 1.456789,
+    "lat": 43.572354,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.452141,
+    "lat": 43.572966,
+    "tags": "highway=milestone"
+  },
+  {
+    "lon": 1.451085,
+    "lat": 43.573343,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.442727,
+    "lat": 43.575998,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.429006,
+    "lat": 43.570404,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.422088,
+    "lat": 43.56908,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.41203,
+    "lat": 43.556876,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.410324,
+    "lat": 43.55504,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.403714,
+    "lat": 43.547717,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.395558,
+    "lat": 43.539958,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.39492,
+    "lat": 43.53931,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.38939,
+    "lat": 43.533291,
+    "tags": "highway=emergency_bay"
+  },
+  {
+    "lon": 1.384602,
+    "lat": 43.528431,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 1.377727,
+    "lat": 43.517854,
+    "tags": "highway=motorway_junction"
+  }
+]

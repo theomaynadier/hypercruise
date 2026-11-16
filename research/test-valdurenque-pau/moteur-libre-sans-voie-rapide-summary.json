@@ -1,0 +1,41 @@
+{
+  "test": "moteur-libre-sans-voie-rapide",
+  "success": true,
+  "wall_seconds": 11.69287691999989,
+  "distance_km": 281.342,
+  "fuel_liters": 13.089915555555555,
+  "l_per_100km": 4.652670257393335,
+  "ascent_displayed_m": 1555,
+  "ascent_modeled_m": 2256.9450376614864,
+  "ascent_raw_m": 2342.25,
+  "travel_seconds": 22086.0,
+  "roads_km": {
+    "unclassified": 8.737999999999998,
+    "secondary": 124.87100000000021,
+    "residential": 6.093000000000001,
+    "living_street": 0.35200000000000004,
+    "service": 0.081,
+    "tertiary": 48.78399999999999,
+    "primary": 92.29500000000017,
+    "primary_link": 0.128
+  },
+  "tagged_signal_rows": 25,
+  "tagged_stop_rows": 14,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    2.308998,
+    43.569792,
+    203.75
+  ],
+  "end": [
+    -0.370789,
+    43.294498,
+    208.0
+  ],
+  "points": [
+    "2.3091667,43.5697222",
+    "-0.3708,43.2944"
+  ],
+  "avoids_motorways": true
+}

@@ -1,0 +1,144 @@
+{
+  "date": "2026-10-13",
+  "engine_commit": "29898106b555e342ff3ade7ae3e9c1ae6644a43b",
+  "profile": "car-vario, stock upstream file, no source modifications",
+  "java": "17.0.20.1",
+  "heap_limit": "1536 MiB",
+  "per_test_engine_deadline_seconds": 30,
+  "per_process_deadline_seconds": 40,
+  "timing_scope": "wall clock including JVM startup; downloaded map data; no routing API; sequential execution; Linux OS cache may be warm",
+  "origin": [
+    -0.3708,
+    43.2944
+  ],
+  "ascain": [
+    -1.6204,
+    43.3451
+  ],
+  "montpellier_initial_failed_target": [
+    3.8767,
+    43.6119
+  ],
+  "montpellier_south_used_target": [
+    3.8906,
+    43.5841
+  ],
+  "tiles": [
+    {
+      "name": "E0_N40.rd5",
+      "bytes": 119742663,
+      "sha256": "3f89da18b2cc0687ed120559923f1f2c414ec664289d8cc12b483088d87a8e23",
+      "source": "https://brouter.de/brouter/segments4/E0_N40.rd5"
+    },
+    {
+      "name": "W5_N40.rd5",
+      "bytes": 91590083,
+      "sha256": "accbba6d749a46a90b84e24ad554dbb831425d367b674a13d791f3bd3f5212b7",
+      "source": "https://brouter.de/brouter/segments4/W5_N40.rd5"
+    }
+  ],
+  "results": [
+    {
+      "test": "pau-ascain-brut",
+      "wall_seconds": 1.6198035359998357,
+      "km": 135.521,
+      "ascent_m": 538,
+      "estimated_travel_seconds": 7412.0,
+      "internal_energy_mj": 60.484552,
+      "classes_km": {
+        "living_street": 0.65,
+        "residential": 1.173,
+        "tertiary": 0.911,
+        "secondary": 4.182,
+        "primary": 11.592,
+        "motorway_link": 2.612,
+        "motorway": 114.334,
+        "service": 0.067
+      },
+      "coordinate_count": 1922,
+      "end_coordinate": [
+        -1.620125,
+        43.344953,
+        20.25
+      ]
+    },
+    {
+      "test": "pau-ascain-options-sans-autoroute",
+      "wall_seconds": 2.1350745530003223,
+      "km": 132.776,
+      "ascent_m": 575,
+      "estimated_travel_seconds": 10362.0,
+      "internal_energy_mj": 49.491544,
+      "classes_km": {
+        "living_street": 0.65,
+        "residential": 1.126,
+        "tertiary": 32.375,
+        "secondary": 41.621,
+        "primary": 56.647,
+        "primary_link": 0.29,
+        "service": 0.067
+      },
+      "coordinate_count": 3199,
+      "end_coordinate": [
+        -1.620125,
+        43.344953,
+        20.25
+      ]
+    },
+    {
+      "test": "pau-montpellier-sud-brut",
+      "wall_seconds": 3.8932033930000216,
+      "km": 411.099,
+      "ascent_m": 1688,
+      "estimated_travel_seconds": 18943.0,
+      "internal_energy_mj": 191.023744,
+      "classes_km": {
+        "living_street": 0.15,
+        "residential": 0.685,
+        "secondary": 23.876,
+        "tertiary": 6.438,
+        "primary": 18.265,
+        "motorway_link": 4.594,
+        "motorway": 356.265,
+        "unclassified": 0.685,
+        "trunk": 0.046,
+        "secondary_link": 0.095
+      },
+      "coordinate_count": 4446,
+      "end_coordinate": [
+        3.89004,
+        43.584488,
+        10.0
+      ]
+    },
+    {
+      "test": "pau-montpellier-sud-options-sans-autoroute",
+      "wall_seconds": 9.39083938299973,
+      "km": 405.163,
+      "ascent_m": 2793,
+      "estimated_travel_seconds": 28154.0,
+      "internal_energy_mj": 166.188128,
+      "classes_km": {
+        "living_street": 0.15,
+        "residential": 1.685,
+        "secondary": 135.479,
+        "primary": 207.039,
+        "tertiary": 38.188,
+        "unclassified": 7.341,
+        "tertiary_link": 0.091,
+        "primary_link": 0.408,
+        "trunk": 12.126,
+        "trunk_link": 0.491,
+        "motorway_link": 0.843,
+        "motorway": 1.322
+      },
+      "coordinate_count": 8145,
+      "end_coordinate": [
+        3.89004,
+        43.584488,
+        10.0
+      ]
+    }
+  ],
+  "initial_failure": "Montpellier centre: target island detected for section 0; no route. Retry used a different destination in Montpellier south; this is not a success for the initial endpoint."
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "test": "moteur-libre-sans-voie-rapide",
+    "success": true,
+    "wall_seconds": 11.69287691999989,
+    "distance_km": 281.342,
+    "fuel_liters": 13.089915555555555,
+    "l_per_100km": 4.652670257393335,
+    "ascent_displayed_m": 1555,
+    "ascent_modeled_m": 2256.9450376614864,
+    "ascent_raw_m": 2342.25,
+    "travel_seconds": 22086.0,
+    "roads_km": {
+      "unclassified": 8.737999999999998,
+      "secondary": 124.87100000000021,
+      "residential": 6.093000000000001,
+      "living_street": 0.35200000000000004,
+      "service": 0.081,
+      "tertiary": 48.78399999999999,
+      "primary": 92.29500000000017,
+      "primary_link": 0.128
+    },
+    "tagged_signal_rows": 25,
+    "tagged_stop_rows": 14,
+    "toll_rows": 0,
+    "excluded_path_rows": 0,
+    "start": [
+      2.308998,
+      43.569792,
+      203.75
+    ],
+    "end": [
+      -0.370789,
+      43.294498,
+      208.0
+    ],
+    "points": [
+      "2.3091667,43.5697222",
+      "-0.3708,43.2944"
+    ],
+    "avoids_motorways": true
+  },
+  {
+    "test": "via-masseube-sans-voie-rapide",
+    "success": true,
+    "wall_seconds": 7.408469982999577,
+    "distance_km": 277.879,
+    "fuel_liters": 13.179573333333334,
+    "l_per_100km": 4.742918080651411,
+    "ascent_displayed_m": 1753,
+    "ascent_modeled_m": 2513.9732703320083,
+    "ascent_raw_m": 2600.5,
+    "travel_seconds": 21737.0,
+    "roads_km": {
+      "unclassified": 17.457999999999995,
+      "secondary": 119.80600000000003,
+      "residential": 6.873000000000002,
+      "living_street": 0.35200000000000004,
+      "service": 0.124,
+      "tertiary": 28.07600000000001,
+      "primary": 105.0620000000001,
+      "primary_link": 0.128
+    },
+    "tagged_signal_rows": 21,
+    "tagged_stop_rows": 16,
+    "toll_rows": 0,
+    "excluded_path_rows": 0,
+    "start": [
+      2.308998,
+      43.569792,
+      203.75
+    ],
+    "end": [
+      -0.370789,
+      43.294498,
+      208.0
+    ],
+    "points": [
+      "2.3091667,43.5697222",
+      "0.5797222,43.4308333",
+      "-0.3708,43.2944"
+    ],
+    "avoids_motorways": true
+  },
+  {
+    "test": "corridor-sud-sans-voie-rapide",
+    "success": true,
+    "wall_seconds": 5.192058820000057,
+    "distance_km": 295.493,
+    "fuel_liters": 14.609,
+    "l_per_100km": 4.94394114242977,
+    "ascent_displayed_m": 1433,
+    "ascent_modeled_m": 2219.4586977022946,
+    "ascent_raw_m": 2308.5,
+    "travel_seconds": 24527.0,
+    "roads_km": {
+      "unclassified": 18.809,
+      "secondary": 49.22100000000001,
+      "residential": 9.994999999999996,
+      "living_street": 0.35200000000000004,
+      "service": 0.081,
+      "tertiary": 45.97199999999997,
+      "primary": 170.70699999999968,
+      "primary_link": 0.356
+    },
+    "tagged_signal_rows": 59,
+    "tagged_stop_rows": 11,
+    "toll_rows": 0,
+    "excluded_path_rows": 0,
+    "start": [
+      2.308998,
+      43.569792,
+      203.75
+    ],
+    "end": [
+      -0.370789,
+      43.294498,
+      208.0
+    ],
+    "points": [
+      "2.3091667,43.5697222",
+      "1.491,43.5583",
+      "0.929444,43.142778",
+      "0.3175,43.1022",
+      "-0.3708,43.2944"
+    ],
+    "avoids_motorways": true
+  },
+  {
+    "test": "corridor-sud-gratuit-voies-rapides-libres",
+    "success": true,
+    "wall_seconds": 4.684033453000211,
+    "distance_km": 288.213,
+    "fuel_liters": 12.944264888888888,
+    "l_per_100km": 4.491214792146394,
+    "ascent_displayed_m": 1305,
+    "ascent_modeled_m": 2000.0540602978822,
+    "ascent_raw_m": 2080.0,
+    "travel_seconds": 21287.0,
+    "roads_km": {
+      "unclassified": 2.8979999999999997,
+      "secondary": 34.694,
+      "residential": 6.518,
+      "living_street": 0.44600000000000006,
+      "service": 0.081,
+      "tertiary": 12.215999999999998,
+      "primary": 170.05499999999972,
+      "primary_link": 0.128,
+      "trunk_link": 0.321,
+      "trunk": 0.82,
+      "motorway_link": 4.638,
+      "motorway": 55.39799999999999
+    },
+    "tagged_signal_rows": 29,
+    "tagged_stop_rows": 8,
+    "toll_rows": 0,
+    "excluded_path_rows": 0,
+    "start": [
+      2.308998,
+      43.569792,
+      203.75
+    ],
+    "end": [
+      -0.370789,
+      43.294498,
+      208.0
+    ],
+    "points": [
+      "2.3091667,43.5697222",
+      "1.491,43.5583",
+      "0.929444,43.142778",
+      "0.3175,43.1022",
+      "-0.3708,43.2944"
+    ],
+    "avoids_motorways": false
+  },
+  {
+    "test": "corridor-sud-d817-peripherique-gratuit",
+    "success": true,
+    "method": "Three sequential local runs; motorway allowance restricted to Toulouse connection only. Corridor approximation, not measured GPS trace.",
+    "parts": [
+      "sud-avec-peripherique-approche",
+      "sud-avec-peripherique-raccordement",
+      "sud-avec-peripherique-d817"
+    ],
+    "wall_seconds": 6.855158038999434,
+    "distance_km": 295.337,
+    "fuel_liters": 14.044002611111111,
+    "ascent_displayed_m": 1424,
+    "ascent_modeled_m": 2105.481534116996,
+    "ascent_raw_m": 2197.5,
+    "travel_seconds": 23321.0,
+    "tagged_signal_rows": 43,
+    "tagged_stop_rows": 12,
+    "toll_rows": 0,
+    "excluded_path_rows": 0,
+    "roads_km": {
+      "unclassified": 15.475999999999999,
+      "secondary": 39.45399999999999,
+      "residential": 6.651999999999999,
+      "living_street": 0.352,
+      "service": 0.081,
+      "tertiary": 42.94899999999997,
+      "primary": 174.7520000000003,
+      "primary_link": 0.356,
+      "motorway_link": 3.918,
+      "motorway": 11.347
+    },
+    "start": [
+      2.308998,
+      43.569792,
+      203.75
+    ],
+    "end": [
+      -0.370789,
+      43.294498,
+      208.0
+    ],
+    "part_endpoint_matches": [
+      {
+        "a_end": [
+          1.49214,
+          43.557617,
+          150.0
+        ],
+        "b_start": [
+          1.49214,
+          43.557617,
+          150.0
+        ]
+      },
+      {
+        "a_end": [
+          1.370333,
+          43.51189,
+          157.25
+        ],
+        "b_start": [
+          1.370333,
+          43.51189,
+          157.25
+        ]
+      }
+    ],
+    "l_per_100km": 4.755246586479551
+  },
+  {
+    "test": "temoin-temps-sans-voie-rapide",
+    "success": true,
+    "profile": "hypercruise-reference-temps",
+    "wall_seconds": 4.291996314999778,
+    "distance_km": 266.832,
+    "fuel_liters": null,
+    "l_per_100km": null,
+    "ascent_displayed_m": 2900,
+    "ascent_modeled_m": null,
+    "ascent_raw_m": 3705.25,
+    "travel_seconds": 21496.0,
+    "roads_km": {
+      "unclassified": 1.738,
+      "secondary": 158.59599999999986,
+      "primary": 52.47300000000002,
+      "primary_link": 0.731,
+      "tertiary": 50.775,
+      "service": 0.30900000000000005,
+      "residential": 2.1099999999999994,
+      "living_street": 0.1
+    },
+    "tagged_signal_rows": 6,
+    "tagged_stop_rows": 20,
+    "toll_rows": 0,
+    "excluded_path_rows": 0,
+    "start": [
+      2.308998,
+      43.569792,
+      203.75
+    ],
+    "end": [
+      -0.370789,
+      43.294498,
+      208.0
+    ],
+    "points": [
+      "2.3091667,43.5697222",
+      "-0.3708,43.2944"
+    ],
+    "avoids_motorways": true,
+    "static_objective_time_seconds": 12947.98153846154
+  }
+]

@@ -1,0 +1,7027 @@
+[
+  {
+    "lon": 2.308665,
+    "lat": 43.568659,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.308255,
+    "lat": 43.568783,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.30808,
+    "lat": 43.568831,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.307962,
+    "lat": 43.568863,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.307707,
+    "lat": 43.568954,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.305941,
+    "lat": 43.569127,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.305678,
+    "lat": 43.569116,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.301749,
+    "lat": 43.568972,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.301309,
+    "lat": 43.568962,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.30014,
+    "lat": 43.568939,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.290138,
+    "lat": 43.571891,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.285412,
+    "lat": 43.57449,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.28369,
+    "lat": 43.575598,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.281134,
+    "lat": 43.577182,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.279752,
+    "lat": 43.577984,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.276486,
+    "lat": 43.580767,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.275385,
+    "lat": 43.582513,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.275097,
+    "lat": 43.582922,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.274737,
+    "lat": 43.583389,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.273475,
+    "lat": 43.584825,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.259452,
+    "lat": 43.574715,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.259338,
+    "lat": 43.57461,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.25719,
+    "lat": 43.572363,
+    "tags": "highway=give_way"
+  },
+  {
+    "lon": 2.256756,
+    "lat": 43.572183,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.254669,
+    "lat": 43.572306,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 2.244531,
+    "lat": 43.576211,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 2.236056,
+    "lat": 43.579503,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 2.231281,
+    "lat": 43.581362,
+    "tags": "highway=motorway_junction"
+  },
+  {
+    "lon": 2.22867,
+    "lat": 43.58426,
+    "tags": "highway=give_way"
+  },
+  {
+    "lon": 2.227031,
+    "lat": 43.583827,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 2.225296,
+    "lat": 43.58209,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.225202,
+    "lat": 43.582004,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.223307,
+    "lat": 43.580196,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.223227,
+    "lat": 43.580018,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.222924,
+    "lat": 43.579198,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.223019,
+    "lat": 43.577567,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.222929,
+    "lat": 43.577397,
+    "tags": "railway=level_crossing"
+  },
+  {
+    "lon": 2.222845,
+    "lat": 43.577212,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.224013,
+    "lat": 43.574895,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.225317,
+    "lat": 43.57104,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.228227,
+    "lat": 43.5669,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.230396,
+    "lat": 43.561872,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.225009,
+    "lat": 43.561348,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.220037,
+    "lat": 43.559354,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.218453,
+    "lat": 43.557379,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.2166,
+    "lat": 43.555693,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.216275,
+    "lat": 43.555527,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.213655,
+    "lat": 43.554575,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.208336,
+    "lat": 43.549392,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.208929,
+    "lat": 43.545311,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.20896,
+    "lat": 43.545161,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.210024,
+    "lat": 43.541597,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.209871,
+    "lat": 43.541394,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.20868,
+    "lat": 43.540351,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.207317,
+    "lat": 43.537704,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.207313,
+    "lat": 43.537679,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.206494,
+    "lat": 43.535105,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.206437,
+    "lat": 43.535039,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.205507,
+    "lat": 43.534253,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.204801,
+    "lat": 43.533707,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.204604,
+    "lat": 43.533564,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 2.204168,
+    "lat": 43.533218,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 2.203737,
+    "lat": 43.532983,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 2.201096,
+    "lat": 43.531962,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.199941,
+    "lat": 43.531376,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.199443,
+    "lat": 43.531085,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.197994,
+    "lat": 43.530241,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.197752,
+    "lat": 43.530099,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.190552,
+    "lat": 43.525784,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.189251,
+    "lat": 43.523886,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.184195,
+    "lat": 43.519079,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.184142,
+    "lat": 43.519037,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.178576,
+    "lat": 43.516748,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.177423,
+    "lat": 43.516344,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.176451,
+    "lat": 43.516007,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.175325,
+    "lat": 43.515611,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.174432,
+    "lat": 43.515301,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.174083,
+    "lat": 43.515188,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.17345,
+    "lat": 43.514987,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.173182,
+    "lat": 43.514904,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.170297,
+    "lat": 43.514025,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.169042,
+    "lat": 43.513647,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.168348,
+    "lat": 43.513435,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.167368,
+    "lat": 43.513138,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.164519,
+    "lat": 43.512273,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.164425,
+    "lat": 43.512244,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.161685,
+    "lat": 43.511409,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.161643,
+    "lat": 43.511397,
+    "tags": "highway=crossing estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.161345,
+    "lat": 43.511307,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.161153,
+    "lat": 43.511249,
+    "tags": "highway=crossing estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.160879,
+    "lat": 43.511169,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.160223,
+    "lat": 43.510973,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.159849,
+    "lat": 43.510825,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.159271,
+    "lat": 43.510553,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.156274,
+    "lat": 43.506927,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.156062,
+    "lat": 43.506657,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.152633,
+    "lat": 43.502328,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.152743,
+    "lat": 43.496814,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.15203,
+    "lat": 43.496022,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.151831,
+    "lat": 43.495892,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.150998,
+    "lat": 43.49534,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.150869,
+    "lat": 43.495249,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.146726,
+    "lat": 43.492449,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.145909,
+    "lat": 43.491892,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.141924,
+    "lat": 43.489196,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.141811,
+    "lat": 43.48912,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.141686,
+    "lat": 43.489031,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.141567,
+    "lat": 43.488945,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.141039,
+    "lat": 43.488583,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.139436,
+    "lat": 43.487513,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.138691,
+    "lat": 43.487008,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.135998,
+    "lat": 43.485201,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.135924,
+    "lat": 43.485155,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.134258,
+    "lat": 43.484606,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.132921,
+    "lat": 43.484234,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.132702,
+    "lat": 43.484173,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.132455,
+    "lat": 43.484102,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.132139,
+    "lat": 43.484011,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.131443,
+    "lat": 43.483814,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.131098,
+    "lat": 43.483715,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.130712,
+    "lat": 43.483608,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.129302,
+    "lat": 43.483208,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.125421,
+    "lat": 43.48212,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.115894,
+    "lat": 43.481544,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.115433,
+    "lat": 43.481494,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.11528,
+    "lat": 43.481479,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.112942,
+    "lat": 43.481022,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.109519,
+    "lat": 43.478851,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.109187,
+    "lat": 43.477751,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.109119,
+    "lat": 43.476985,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.108809,
+    "lat": 43.475805,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.108213,
+    "lat": 43.475159,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.10486,
+    "lat": 43.472919,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.104708,
+    "lat": 43.472703,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.101762,
+    "lat": 43.470385,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.097182,
+    "lat": 43.467672,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.091149,
+    "lat": 43.465255,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.087488,
+    "lat": 43.464422,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.085877,
+    "lat": 43.464066,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.084924,
+    "lat": 43.463885,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.08133,
+    "lat": 43.463211,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.080912,
+    "lat": 43.463127,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.079847,
+    "lat": 43.462229,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.077511,
+    "lat": 43.458179,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.077439,
+    "lat": 43.458072,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.077001,
+    "lat": 43.457685,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.076768,
+    "lat": 43.457486,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.076544,
+    "lat": 43.457299,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.075861,
+    "lat": 43.456728,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.075261,
+    "lat": 43.456244,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.072891,
+    "lat": 43.454452,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.072681,
+    "lat": 43.454301,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.072626,
+    "lat": 43.454263,
+    "tags": "highway=crossing bicycle=yes"
+  },
+  {
+    "lon": 2.072551,
+    "lat": 43.45422,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.071574,
+    "lat": 43.453663,
+    "tags": "traffic_calming=hump"
+  },
+  {
+    "lon": 2.071415,
+    "lat": 43.453571,
+    "tags": "traffic_calming=hump"
+  },
+  {
+    "lon": 2.071379,
+    "lat": 43.453551,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.071211,
+    "lat": 43.453452,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.071018,
+    "lat": 43.453356,
+    "tags": "highway=crossing estimated_crossing_class=2 crossing=marked"
+  },
+  {
+    "lon": 2.070895,
+    "lat": 43.45331,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.070319,
+    "lat": 43.45324,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.069017,
+    "lat": 43.453562,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.067975,
+    "lat": 43.453882,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.065936,
+    "lat": 43.453344,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.065863,
+    "lat": 43.45327,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.065826,
+    "lat": 43.453231,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.065003,
+    "lat": 43.45222,
+    "tags": "highway=crossing estimated_crossing_class=2 crossing=marked"
+  },
+  {
+    "lon": 2.064905,
+    "lat": 43.451922,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.065048,
+    "lat": 43.451452,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.065049,
+    "lat": 43.451384,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.064901,
+    "lat": 43.451208,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.064625,
+    "lat": 43.451022,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.064074,
+    "lat": 43.450776,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 2.064037,
+    "lat": 43.45076,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 2.063737,
+    "lat": 43.450645,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 2.063688,
+    "lat": 43.450633,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 2.061375,
+    "lat": 43.450016,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.059917,
+    "lat": 43.450084,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.056508,
+    "lat": 43.450707,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.050523,
+    "lat": 43.4518,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.047585,
+    "lat": 43.451554,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.046454,
+    "lat": 43.451087,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.03721,
+    "lat": 43.452225,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.036618,
+    "lat": 43.452488,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.026401,
+    "lat": 43.453273,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.026326,
+    "lat": 43.453276,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 2.024691,
+    "lat": 43.453299,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.019951,
+    "lat": 43.453606,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.015915,
+    "lat": 43.454877,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 2.014851,
+    "lat": 43.455363,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.014579,
+    "lat": 43.455342,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.013933,
+    "lat": 43.455578,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.012493,
+    "lat": 43.456102,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.012467,
+    "lat": 43.456111,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.011004,
+    "lat": 43.456651,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.009704,
+    "lat": 43.457113,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.009599,
+    "lat": 43.457152,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.009447,
+    "lat": 43.457204,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.008205,
+    "lat": 43.457658,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.008097,
+    "lat": 43.457698,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 2.007505,
+    "lat": 43.457919,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.007233,
+    "lat": 43.458027,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.00702,
+    "lat": 43.458124,
+    "tags": "estimated_crossing_class=0"
+  },
+  {
+    "lon": 2.006948,
+    "lat": 43.458036,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.006555,
+    "lat": 43.457474,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 2.006527,
+    "lat": 43.457428,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 2.006494,
+    "lat": 43.45738,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 2.006224,
+    "lat": 43.457022,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 2.00611,
+    "lat": 43.456924,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 2.005443,
+    "lat": 43.456678,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 2.004993,
+    "lat": 43.456543,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 2.004321,
+    "lat": 43.456372,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 2.003774,
+    "lat": 43.4565,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 2.003682,
+    "lat": 43.456527,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 2.002704,
+    "lat": 43.45647,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 2.002241,
+    "lat": 43.456379,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 2.001596,
+    "lat": 43.456237,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 2.000684,
+    "lat": 43.456038,
+    "tags": "highway=crossing kerb=raised"
+  },
+  {
+    "lon": 1.998859,
+    "lat": 43.455655,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.998534,
+    "lat": 43.455584,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.998205,
+    "lat": 43.455509,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.998071,
+    "lat": 43.455475,
+    "tags": "highway=crossing kerb=raised"
+  },
+  {
+    "lon": 1.997764,
+    "lat": 43.455404,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.997589,
+    "lat": 43.455365,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.997291,
+    "lat": 43.455297,
+    "tags": "highway=crossing kerb=lowered"
+  },
+  {
+    "lon": 1.996649,
+    "lat": 43.455158,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.99638,
+    "lat": 43.455099,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.99547,
+    "lat": 43.454902,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.995107,
+    "lat": 43.454823,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.9937,
+    "lat": 43.454517,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 1.992931,
+    "lat": 43.454345,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 1.99119,
+    "lat": 43.453977,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.990017,
+    "lat": 43.453707,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.984118,
+    "lat": 43.452441,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.983847,
+    "lat": 43.452382,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.98345,
+    "lat": 43.452295,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.983092,
+    "lat": 43.452217,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.98255,
+    "lat": 43.452099,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.979994,
+    "lat": 43.451573,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.977085,
+    "lat": 43.450931,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.969986,
+    "lat": 43.449362,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.968639,
+    "lat": 43.44907,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.962192,
+    "lat": 43.447662,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.953537,
+    "lat": 43.445782,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.953084,
+    "lat": 43.445684,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.948935,
+    "lat": 43.445759,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.947951,
+    "lat": 43.44586,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.945848,
+    "lat": 43.446076,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.941879,
+    "lat": 43.446464,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.936701,
+    "lat": 43.446933,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.93354,
+    "lat": 43.447233,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.931143,
+    "lat": 43.447461,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.93028,
+    "lat": 43.447543,
+    "tags": "railway=level_crossing"
+  },
+  {
+    "lon": 1.930124,
+    "lat": 43.447547,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.929386,
+    "lat": 43.447614,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.929288,
+    "lat": 43.447623,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.926363,
+    "lat": 43.447918,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.926244,
+    "lat": 43.447929,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.923064,
+    "lat": 43.448227,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.916282,
+    "lat": 43.448886,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.910874,
+    "lat": 43.449393,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.907189,
+    "lat": 43.449746,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.90263,
+    "lat": 43.450096,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.89753,
+    "lat": 43.44971,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.885088,
+    "lat": 43.449595,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.884705,
+    "lat": 43.449746,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.883994,
+    "lat": 43.450028,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.883691,
+    "lat": 43.450154,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.883055,
+    "lat": 43.450414,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.881769,
+    "lat": 43.450949,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.88124,
+    "lat": 43.451172,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.880023,
+    "lat": 43.451723,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.876858,
+    "lat": 43.452955,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.87672,
+    "lat": 43.453,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.876378,
+    "lat": 43.453109,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.87624,
+    "lat": 43.453151,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.87601,
+    "lat": 43.453218,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.875847,
+    "lat": 43.453269,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.874731,
+    "lat": 43.453615,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.874212,
+    "lat": 43.453766,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.871944,
+    "lat": 43.45438,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.871429,
+    "lat": 43.454538,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.87082,
+    "lat": 43.454726,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.870274,
+    "lat": 43.454841,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.859545,
+    "lat": 43.460014,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.858679,
+    "lat": 43.461074,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.857044,
+    "lat": 43.461401,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.849614,
+    "lat": 43.459789,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.848895,
+    "lat": 43.459903,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.848151,
+    "lat": 43.46005,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.846327,
+    "lat": 43.460425,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.84476,
+    "lat": 43.460739,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.839266,
+    "lat": 43.461476,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.835201,
+    "lat": 43.461336,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.833926,
+    "lat": 43.461505,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.829968,
+    "lat": 43.461944,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.827182,
+    "lat": 43.461896,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.814875,
+    "lat": 43.463179,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.813367,
+    "lat": 43.463825,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.811319,
+    "lat": 43.464504,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.807784,
+    "lat": 43.465569,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.799302,
+    "lat": 43.467857,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.796047,
+    "lat": 43.468273,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.795056,
+    "lat": 43.468411,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.789168,
+    "lat": 43.469209,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.784799,
+    "lat": 43.469757,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.784775,
+    "lat": 43.46976,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.780768,
+    "lat": 43.469866,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.779318,
+    "lat": 43.469921,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.774877,
+    "lat": 43.469213,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.774366,
+    "lat": 43.468541,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.774266,
+    "lat": 43.468411,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.773312,
+    "lat": 43.467831,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.771204,
+    "lat": 43.467757,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.769319,
+    "lat": 43.467988,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.759562,
+    "lat": 43.469361,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.754201,
+    "lat": 43.469342,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.744,
+    "lat": 43.470531,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.741538,
+    "lat": 43.470911,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.7371,
+    "lat": 43.472182,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.735615,
+    "lat": 43.472495,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.734806,
+    "lat": 43.472663,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.733646,
+    "lat": 43.472898,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.727036,
+    "lat": 43.473959,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.721072,
+    "lat": 43.474377,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.717213,
+    "lat": 43.474627,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.715198,
+    "lat": 43.474796,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.7089,
+    "lat": 43.476259,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.707743,
+    "lat": 43.476531,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.7056,
+    "lat": 43.477054,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.700806,
+    "lat": 43.478226,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.699731,
+    "lat": 43.478506,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.691182,
+    "lat": 43.480143,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.691099,
+    "lat": 43.480156,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.685451,
+    "lat": 43.481151,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.681274,
+    "lat": 43.481831,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.680113,
+    "lat": 43.481839,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.675552,
+    "lat": 43.481837,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.674319,
+    "lat": 43.481842,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.67083,
+    "lat": 43.481835,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.669751,
+    "lat": 43.48185,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.668577,
+    "lat": 43.48185,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.668131,
+    "lat": 43.481848,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.667191,
+    "lat": 43.481815,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.667036,
+    "lat": 43.48182,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.666922,
+    "lat": 43.481842,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.665965,
+    "lat": 43.482086,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.665529,
+    "lat": 43.48222,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.665357,
+    "lat": 43.48231,
+    "tags": "highway=traffic_signals estimated_crossing_class=0 crossing=traffic_signals"
+  },
+  {
+    "lon": 1.665204,
+    "lat": 43.482367,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.665051,
+    "lat": 43.482423,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.664984,
+    "lat": 43.482447,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.664738,
+    "lat": 43.482544,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.663069,
+    "lat": 43.483156,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.662919,
+    "lat": 43.483192,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.660142,
+    "lat": 43.484249,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.660126,
+    "lat": 43.484209,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 1.659456,
+    "lat": 43.482877,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.658792,
+    "lat": 43.481435,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.658439,
+    "lat": 43.480763,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.65675,
+    "lat": 43.479205,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.656495,
+    "lat": 43.478994,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.655815,
+    "lat": 43.475284,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.655828,
+    "lat": 43.474232,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.655801,
+    "lat": 43.47337,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.654328,
+    "lat": 43.471243,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.651202,
+    "lat": 43.470634,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.649058,
+    "lat": 43.469702,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.643213,
+    "lat": 43.468176,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.642883,
+    "lat": 43.468111,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.642706,
+    "lat": 43.468056,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.64066,
+    "lat": 43.467365,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.639456,
+    "lat": 43.467145,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.639292,
+    "lat": 43.467149,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.634898,
+    "lat": 43.467546,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.630434,
+    "lat": 43.465947,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.628935,
+    "lat": 43.46537,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.62748,
+    "lat": 43.464822,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.625731,
+    "lat": 43.464194,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.625452,
+    "lat": 43.464153,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.624908,
+    "lat": 43.464072,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.62435,
+    "lat": 43.46396,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.622404,
+    "lat": 43.462819,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.621082,
+    "lat": 43.461123,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.620551,
+    "lat": 43.460196,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.620427,
+    "lat": 43.459941,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.61677,
+    "lat": 43.460165,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.615251,
+    "lat": 43.459433,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.615741,
+    "lat": 43.459012,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.616799,
+    "lat": 43.457647,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.617247,
+    "lat": 43.45698,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.617564,
+    "lat": 43.456194,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.617732,
+    "lat": 43.455778,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.617968,
+    "lat": 43.455146,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.617714,
+    "lat": 43.45508,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.617297,
+    "lat": 43.454768,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.616914,
+    "lat": 43.454749,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.616805,
+    "lat": 43.454766,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.616352,
+    "lat": 43.454838,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.616284,
+    "lat": 43.454849,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.615079,
+    "lat": 43.455007,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.613956,
+    "lat": 43.454972,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.6137,
+    "lat": 43.454636,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.613467,
+    "lat": 43.45419,
+    "tags": "highway=crossing crossing=marked kerb=raised"
+  },
+  {
+    "lon": 1.613403,
+    "lat": 43.454086,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.613347,
+    "lat": 43.454005,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.613247,
+    "lat": 43.453851,
+    "tags": "highway=crossing estimated_crossing_class=3 crossing=marked"
+  },
+  {
+    "lon": 1.613122,
+    "lat": 43.453643,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.612973,
+    "lat": 43.45339,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.612921,
+    "lat": 43.453302,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.612643,
+    "lat": 43.452825,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.612562,
+    "lat": 43.452681,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.612102,
+    "lat": 43.451977,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.611986,
+    "lat": 43.451846,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.611141,
+    "lat": 43.451158,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.611088,
+    "lat": 43.451116,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.610246,
+    "lat": 43.450546,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.609905,
+    "lat": 43.450395,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.609703,
+    "lat": 43.450306,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.60922,
+    "lat": 43.450078,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.608281,
+    "lat": 43.449621,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.60823,
+    "lat": 43.449596,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.607983,
+    "lat": 43.449476,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.606034,
+    "lat": 43.44873,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.605782,
+    "lat": 43.448564,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.605431,
+    "lat": 43.448188,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.603545,
+    "lat": 43.447799,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.601016,
+    "lat": 43.447591,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.600469,
+    "lat": 43.447574,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.59733,
+    "lat": 43.447621,
+    "tags": "highway=crossing estimated_crossing_class=1 crossing=marked"
+  },
+  {
+    "lon": 1.597261,
+    "lat": 43.447634,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.596726,
+    "lat": 43.447745,
+    "tags": "highway=crossing estimated_crossing_class=2 crossing=marked"
+  },
+  {
+    "lon": 1.596635,
+    "lat": 43.447767,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.595574,
+    "lat": 43.448127,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.59314,
+    "lat": 43.449299,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.59093,
+    "lat": 43.450551,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.588636,
+    "lat": 43.451718,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.587742,
+    "lat": 43.452246,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.58743,
+    "lat": 43.452428,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.587323,
+    "lat": 43.452492,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.584125,
+    "lat": 43.454404,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.583937,
+    "lat": 43.454633,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.582595,
+    "lat": 43.455301,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.580906,
+    "lat": 43.456282,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.580766,
+    "lat": 43.456415,
+    "tags": "highway=crossing estimated_crossing_class=3 crossing=marked"
+  },
+  {
+    "lon": 1.579864,
+    "lat": 43.456899,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.57983,
+    "lat": 43.456864,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.575311,
+    "lat": 43.458467,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.574514,
+    "lat": 43.457872,
+    "tags": "highway=crossing kerb=flush"
+  },
+  {
+    "lon": 1.573269,
+    "lat": 43.456533,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.572405,
+    "lat": 43.456942,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.571257,
+    "lat": 43.457582,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.570677,
+    "lat": 43.458029,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 1.566406,
+    "lat": 43.458998,
+    "tags": "highway=crossing kerb=lowered"
+  },
+  {
+    "lon": 1.565275,
+    "lat": 43.458586,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 1.564004,
+    "lat": 43.458334,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 1.521429,
+    "lat": 43.456928,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.52114,
+    "lat": 43.457556,
+    "tags": "highway=crossing crossing=uncontrolled kerb=raised"
+  },
+  {
+    "lon": 1.45256,
+    "lat": 43.466876,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 1.416029,
+    "lat": 43.457631,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.415003,
+    "lat": 43.457346,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.413242,
+    "lat": 43.455689,
+    "tags": "railway=level_crossing"
+  },
+  {
+    "lon": 1.407319,
+    "lat": 43.450901,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 1.407283,
+    "lat": 43.450884,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.404344,
+    "lat": 43.452388,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.403688,
+    "lat": 43.452532,
+    "tags": "traffic_calming=hump"
+  },
+  {
+    "lon": 1.403484,
+    "lat": 43.452565,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.403301,
+    "lat": 43.452592,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.403133,
+    "lat": 43.452614,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.403004,
+    "lat": 43.452626,
+    "tags": "traffic_calming=hump"
+  },
+  {
+    "lon": 1.402407,
+    "lat": 43.452644,
+    "tags": "highway=crossing crossing=traffic_signals"
+  },
+  {
+    "lon": 1.402326,
+    "lat": 43.452639,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.402177,
+    "lat": 43.452625,
+    "tags": "estimated_crossing_class=0"
+  },
+  {
+    "lon": 1.401784,
+    "lat": 43.452553,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.401592,
+    "lat": 43.452514,
+    "tags": "estimated_crossing_class=0"
+  },
+  {
+    "lon": 1.401486,
+    "lat": 43.452494,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.400892,
+    "lat": 43.452389,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.40054,
+    "lat": 43.45233,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.399896,
+    "lat": 43.452207,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.398994,
+    "lat": 43.452114,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.398248,
+    "lat": 43.451957,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.397597,
+    "lat": 43.452094,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.396923,
+    "lat": 43.452332,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.396829,
+    "lat": 43.452366,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.396801,
+    "lat": 43.452375,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.396312,
+    "lat": 43.45255,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.396228,
+    "lat": 43.452581,
+    "tags": "highway=crossing estimated_crossing_class=4 crossing=unmarked"
+  },
+  {
+    "lon": 1.396132,
+    "lat": 43.452615,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.396031,
+    "lat": 43.452651,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.395697,
+    "lat": 43.452768,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.395197,
+    "lat": 43.452941,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.394935,
+    "lat": 43.453033,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.394846,
+    "lat": 43.453065,
+    "tags": "highway=crossing estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.394211,
+    "lat": 43.45331,
+    "tags": "highway=crossing estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.394149,
+    "lat": 43.453362,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.393652,
+    "lat": 43.453552,
+    "tags": "highway=crossing estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.39247,
+    "lat": 43.45391,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.392331,
+    "lat": 43.453959,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.39229,
+    "lat": 43.453973,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.390673,
+    "lat": 43.454536,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.390554,
+    "lat": 43.454582,
+    "tags": "highway=crossing estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.389062,
+    "lat": 43.4551,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.388989,
+    "lat": 43.455126,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.388967,
+    "lat": 43.455133,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.388874,
+    "lat": 43.455167,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.387688,
+    "lat": 43.45558,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.385658,
+    "lat": 43.456289,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.384963,
+    "lat": 43.456549,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.384383,
+    "lat": 43.456765,
+    "tags": "highway=crossing estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.384258,
+    "lat": 43.456812,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.38395,
+    "lat": 43.456924,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.383225,
+    "lat": 43.457192,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.383165,
+    "lat": 43.457214,
+    "tags": "highway=crossing estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.381618,
+    "lat": 43.457788,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.381336,
+    "lat": 43.457891,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.381248,
+    "lat": 43.457925,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.381029,
+    "lat": 43.458006,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.380963,
+    "lat": 43.458032,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.380847,
+    "lat": 43.458076,
+    "tags": "highway=crossing estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.38043,
+    "lat": 43.458229,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.380044,
+    "lat": 43.458373,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.380028,
+    "lat": 43.458379,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.37967,
+    "lat": 43.458509,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.379588,
+    "lat": 43.458539,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.379479,
+    "lat": 43.458574,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.379234,
+    "lat": 43.45865,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.378753,
+    "lat": 43.458776,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.378674,
+    "lat": 43.458797,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.378417,
+    "lat": 43.458855,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.378173,
+    "lat": 43.458901,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.377968,
+    "lat": 43.458934,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377845,
+    "lat": 43.458952,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377783,
+    "lat": 43.458962,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377729,
+    "lat": 43.45897,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377639,
+    "lat": 43.458981,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377464,
+    "lat": 43.459003,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377343,
+    "lat": 43.459019,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377232,
+    "lat": 43.459033,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.377089,
+    "lat": 43.459051,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.376967,
+    "lat": 43.459067,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.37693,
+    "lat": 43.459071,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.376857,
+    "lat": 43.459081,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.376484,
+    "lat": 43.459127,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.376423,
+    "lat": 43.459135,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.375731,
+    "lat": 43.459222,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.37524,
+    "lat": 43.459283,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.375074,
+    "lat": 43.459303,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.374379,
+    "lat": 43.459394,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.374139,
+    "lat": 43.459424,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.373772,
+    "lat": 43.459469,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.373745,
+    "lat": 43.459473,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.373699,
+    "lat": 43.459479,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.373476,
+    "lat": 43.45951,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.373348,
+    "lat": 43.459527,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.37293,
+    "lat": 43.459577,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.372811,
+    "lat": 43.459589,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.372072,
+    "lat": 43.45965,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.371597,
+    "lat": 43.459679,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.366751,
+    "lat": 43.459948,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.366345,
+    "lat": 43.459964,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.364878,
+    "lat": 43.459761,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.363734,
+    "lat": 43.45953,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.361717,
+    "lat": 43.459122,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.361517,
+    "lat": 43.459081,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.361007,
+    "lat": 43.458974,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.358195,
+    "lat": 43.458437,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.358141,
+    "lat": 43.458434,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.35601,
+    "lat": 43.458978,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.355417,
+    "lat": 43.459195,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.355374,
+    "lat": 43.459211,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.353211,
+    "lat": 43.460034,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.352734,
+    "lat": 43.460225,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.35225,
+    "lat": 43.460394,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.35132,
+    "lat": 43.46072,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.350204,
+    "lat": 43.461137,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.349944,
+    "lat": 43.46123,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.348165,
+    "lat": 43.461865,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.346817,
+    "lat": 43.461773,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.345431,
+    "lat": 43.461237,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.344769,
+    "lat": 43.46097,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.344526,
+    "lat": 43.460872,
+    "tags": "highway=crossing estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.343929,
+    "lat": 43.460662,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.343498,
+    "lat": 43.460479,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.342355,
+    "lat": 43.460133,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.340941,
+    "lat": 43.46022,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.33994,
+    "lat": 43.460416,
+    "tags": "highway=crossing estimated_crossing_class=0 crossing=uncontrolled"
+  },
+  {
+    "lon": 1.338691,
+    "lat": 43.460678,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.33821,
+    "lat": 43.460758,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.33776,
+    "lat": 43.460714,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.337696,
+    "lat": 43.460713,
+    "tags": "highway=crossing estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.337055,
+    "lat": 43.460356,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.336742,
+    "lat": 43.460134,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.336643,
+    "lat": 43.460064,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.336374,
+    "lat": 43.459862,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.336337,
+    "lat": 43.459834,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.336071,
+    "lat": 43.459635,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.335328,
+    "lat": 43.459413,
+    "tags": "highway=crossing estimated_crossing_class=1 crossing=marked"
+  },
+  {
+    "lon": 1.334765,
+    "lat": 43.459046,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.334365,
+    "lat": 43.458327,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.334317,
+    "lat": 43.458291,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.334039,
+    "lat": 43.458086,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.33378,
+    "lat": 43.457872,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.333685,
+    "lat": 43.457804,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.333283,
+    "lat": 43.457511,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.332962,
+    "lat": 43.45725,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.33281,
+    "lat": 43.457152,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.332746,
+    "lat": 43.457102,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.332435,
+    "lat": 43.456859,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.332146,
+    "lat": 43.45661,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.331861,
+    "lat": 43.456415,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.331014,
+    "lat": 43.455907,
+    "tags": "highway=crossing estimated_crossing_class=0 crossing=uncontrolled"
+  },
+  {
+    "lon": 1.330341,
+    "lat": 43.455968,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.330204,
+    "lat": 43.456024,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.329903,
+    "lat": 43.456155,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.32971,
+    "lat": 43.456323,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.329629,
+    "lat": 43.45639,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.32957,
+    "lat": 43.456438,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.329324,
+    "lat": 43.456643,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.32837,
+    "lat": 43.457442,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.328296,
+    "lat": 43.457501,
+    "tags": "highway=crossing estimated_crossing_class=4 crossing=marked"
+  },
+  {
+    "lon": 1.326617,
+    "lat": 43.459021,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.326046,
+    "lat": 43.459198,
+    "tags": "highway=crossing estimated_crossing_class=3 crossing=marked"
+  },
+  {
+    "lon": 1.325137,
+    "lat": 43.459987,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.325046,
+    "lat": 43.460066,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 1.325032,
+    "lat": 43.460078,
+    "tags": "highway=crossing estimated_crossing_class=4 crossing=marked"
+  },
+  {
+    "lon": 1.324493,
+    "lat": 43.460555,
+    "tags": "highway=crossing estimated_crossing_class=3 crossing=marked"
+  },
+  {
+    "lon": 1.32449,
+    "lat": 43.46058,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.324585,
+    "lat": 43.460887,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.324544,
+    "lat": 43.461015,
+    "tags": "highway=crossing estimated_crossing_class=2 crossing=marked"
+  },
+  {
+    "lon": 1.324481,
+    "lat": 43.461133,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.324439,
+    "lat": 43.461633,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.324436,
+    "lat": 43.461771,
+    "tags": "highway=crossing estimated_crossing_class=0 crossing=uncontrolled"
+  },
+  {
+    "lon": 1.324428,
+    "lat": 43.461792,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.324219,
+    "lat": 43.461871,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.324193,
+    "lat": 43.461872,
+    "tags": "highway=crossing estimated_crossing_class=0 crossing=uncontrolled"
+  },
+  {
+    "lon": 1.323637,
+    "lat": 43.461975,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.323566,
+    "lat": 43.461975,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.323446,
+    "lat": 43.461979,
+    "tags": "highway=mini_roundabout estimated_crossing_class=5"
+  },
+  {
+    "lon": 1.323345,
+    "lat": 43.462012,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.321629,
+    "lat": 43.462661,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.321477,
+    "lat": 43.462615,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.321463,
+    "lat": 43.462584,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.320553,
+    "lat": 43.46206,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.318722,
+    "lat": 43.461592,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.311954,
+    "lat": 43.45987,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.28587,
+    "lat": 43.454917,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.272668,
+    "lat": 43.447228,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.26778,
+    "lat": 43.443559,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.26465,
+    "lat": 43.44204,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.259575,
+    "lat": 43.440909,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.25735,
+    "lat": 43.439424,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.256316,
+    "lat": 43.438583,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.249396,
+    "lat": 43.436369,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.244331,
+    "lat": 43.435245,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.236478,
+    "lat": 43.433652,
+    "tags": "highway=crossing estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.236018,
+    "lat": 43.433509,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.231207,
+    "lat": 43.432213,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.231014,
+    "lat": 43.432186,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.230804,
+    "lat": 43.432151,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 1.22966,
+    "lat": 43.431914,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.228445,
+    "lat": 43.431309,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.22832,
+    "lat": 43.431329,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.227531,
+    "lat": 43.431539,
+    "tags": "highway=crossing estimated_crossing_class=2 crossing=marked"
+  },
+  {
+    "lon": 1.22663,
+    "lat": 43.431624,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 1.226499,
+    "lat": 43.431644,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.225972,
+    "lat": 43.431681,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.225722,
+    "lat": 43.431665,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.224762,
+    "lat": 43.430916,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.224006,
+    "lat": 43.430143,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.223259,
+    "lat": 43.430215,
+    "tags": "highway=crossing estimated_crossing_class=0"
+  },
+  {
+    "lon": 1.222746,
+    "lat": 43.429894,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.222591,
+    "lat": 43.429831,
+    "tags": "highway=crossing estimated_crossing_class=3 crossing=marked"
+  },
+  {
+    "lon": 1.221805,
+    "lat": 43.429555,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.22148,
+    "lat": 43.42966,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.221418,
+    "lat": 43.42968,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.221281,
+    "lat": 43.429723,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.220904,
+    "lat": 43.429816,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.220224,
+    "lat": 43.429948,
+    "tags": "highway=crossing estimated_crossing_class=3 crossing=marked"
+  },
+  {
+    "lon": 1.219202,
+    "lat": 43.429507,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.219108,
+    "lat": 43.429463,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.217893,
+    "lat": 43.428836,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.215401,
+    "lat": 43.428233,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.174704,
+    "lat": 43.418179,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.173081,
+    "lat": 43.417081,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.173071,
+    "lat": 43.417028,
+    "tags": "highway=mini_roundabout"
+  },
+  {
+    "lon": 1.172986,
+    "lat": 43.417024,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.172541,
+    "lat": 43.416933,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.127236,
+    "lat": 43.412525,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 1.127209,
+    "lat": 43.412503,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.126135,
+    "lat": 43.41276,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.125067,
+    "lat": 43.412806,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.124074,
+    "lat": 43.412706,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.123891,
+    "lat": 43.412687,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.12319,
+    "lat": 43.412619,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.123122,
+    "lat": 43.412613,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 1.121313,
+    "lat": 43.412482,
+    "tags": "highway=crossing traffic_calming=choker"
+  },
+  {
+    "lon": 1.121213,
+    "lat": 43.412485,
+    "tags": "estimated_crossing_class=0"
+  },
+  {
+    "lon": 1.121161,
+    "lat": 43.412485,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.121014,
+    "lat": 43.412489,
+    "tags": "estimated_crossing_class=0"
+  },
+  {
+    "lon": 1.120758,
+    "lat": 43.412494,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.120609,
+    "lat": 43.412495,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.120241,
+    "lat": 43.412492,
+    "tags": "traffic_calming=choker"
+  },
+  {
+    "lon": 1.11987,
+    "lat": 43.412492,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.119572,
+    "lat": 43.412473,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.117741,
+    "lat": 43.41223,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.117666,
+    "lat": 43.412073,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 1.117546,
+    "lat": 43.41203,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.117442,
+    "lat": 43.411992,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.117338,
+    "lat": 43.411965,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.117277,
+    "lat": 43.411948,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 1.115803,
+    "lat": 43.41154,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.114688,
+    "lat": 43.411232,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.114569,
+    "lat": 43.411198,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 1.114415,
+    "lat": 43.411156,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.112588,
+    "lat": 43.410658,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.111049,
+    "lat": 43.410245,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 1.109112,
+    "lat": 43.409706,
+    "tags": "traffic_calming=island"
+  },
+  {
+    "lon": 1.108727,
+    "lat": 43.409598,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.106285,
+    "lat": 43.408835,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.105372,
+    "lat": 43.408534,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.104712,
+    "lat": 43.408335,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.10149,
+    "lat": 43.407199,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.096887,
+    "lat": 43.405607,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.096908,
+    "lat": 43.405582,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 1.03822,
+    "lat": 43.372421,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 1.021413,
+    "lat": 43.376752,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 1.021333,
+    "lat": 43.376753,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 1.006528,
+    "lat": 43.379638,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.004047,
+    "lat": 43.380495,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 1.000033,
+    "lat": 43.380532,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.999147,
+    "lat": 43.379572,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.995931,
+    "lat": 43.373466,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.980231,
+    "lat": 43.370564,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.978851,
+    "lat": 43.369766,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.973231,
+    "lat": 43.368824,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.968978,
+    "lat": 43.368543,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.965114,
+    "lat": 43.37187,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.964468,
+    "lat": 43.372512,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.853664,
+    "lat": 43.378126,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 0.85361,
+    "lat": 43.378073,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.853036,
+    "lat": 43.378101,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.847161,
+    "lat": 43.379193,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.842597,
+    "lat": 43.38033,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.841509,
+    "lat": 43.380285,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.841234,
+    "lat": 43.380281,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.841075,
+    "lat": 43.380287,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.840993,
+    "lat": 43.380287,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.839274,
+    "lat": 43.380522,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.839177,
+    "lat": 43.380528,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.839163,
+    "lat": 43.380529,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.838934,
+    "lat": 43.380518,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.838916,
+    "lat": 43.380517,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.838712,
+    "lat": 43.380506,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.838019,
+    "lat": 43.380478,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.83751,
+    "lat": 43.380439,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.837252,
+    "lat": 43.380429,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.837086,
+    "lat": 43.380438,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 0.836863,
+    "lat": 43.380419,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 0.836644,
+    "lat": 43.380384,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.835484,
+    "lat": 43.380547,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.83541,
+    "lat": 43.380628,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.835378,
+    "lat": 43.380673,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.835278,
+    "lat": 43.380966,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.835099,
+    "lat": 43.381261,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.834725,
+    "lat": 43.381308,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.834466,
+    "lat": 43.381343,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.834079,
+    "lat": 43.381411,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.833191,
+    "lat": 43.381607,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.832917,
+    "lat": 43.381683,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 0.832571,
+    "lat": 43.381699,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.830932,
+    "lat": 43.38246,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.83062,
+    "lat": 43.382583,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.830511,
+    "lat": 43.382621,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.825116,
+    "lat": 43.384864,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.821245,
+    "lat": 43.385786,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.821041,
+    "lat": 43.385841,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.819378,
+    "lat": 43.38647,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.814854,
+    "lat": 43.387743,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.81349,
+    "lat": 43.388299,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.813242,
+    "lat": 43.388499,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.80703,
+    "lat": 43.392248,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.80646,
+    "lat": 43.392169,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.804407,
+    "lat": 43.392198,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.804273,
+    "lat": 43.392515,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.803344,
+    "lat": 43.394141,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.803313,
+    "lat": 43.394157,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.802292,
+    "lat": 43.3946,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.796479,
+    "lat": 43.396919,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.795303,
+    "lat": 43.39768,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.794534,
+    "lat": 43.398122,
+    "tags": "highway=crossing estimated_crossing_class=0"
+  },
+  {
+    "lon": 0.794248,
+    "lat": 43.398283,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 0.794163,
+    "lat": 43.398344,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 0.793915,
+    "lat": 43.39852,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.793422,
+    "lat": 43.398776,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.785996,
+    "lat": 43.399075,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.785446,
+    "lat": 43.399266,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.785369,
+    "lat": 43.399296,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.784761,
+    "lat": 43.39947,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.783947,
+    "lat": 43.399637,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.782147,
+    "lat": 43.399673,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.7808,
+    "lat": 43.399678,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.776087,
+    "lat": 43.399815,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.774892,
+    "lat": 43.399948,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.746213,
+    "lat": 43.399688,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.744123,
+    "lat": 43.400114,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.742487,
+    "lat": 43.400539,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.739282,
+    "lat": 43.401852,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.734666,
+    "lat": 43.403134,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.731534,
+    "lat": 43.404111,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.728798,
+    "lat": 43.404866,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 0.728735,
+    "lat": 43.406151,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.728678,
+    "lat": 43.406151,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 0.723919,
+    "lat": 43.405614,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.723179,
+    "lat": 43.405872,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.715669,
+    "lat": 43.407248,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.706742,
+    "lat": 43.409495,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.705332,
+    "lat": 43.41058,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.699138,
+    "lat": 43.415107,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.69769,
+    "lat": 43.41569,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.688332,
+    "lat": 43.418491,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.688333,
+    "lat": 43.418529,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.688733,
+    "lat": 43.422396,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 0.688731,
+    "lat": 43.422433,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.687462,
+    "lat": 43.422572,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.683709,
+    "lat": 43.423058,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.682378,
+    "lat": 43.423072,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.682154,
+    "lat": 43.42307,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.677852,
+    "lat": 43.423468,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.671743,
+    "lat": 43.421194,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.666531,
+    "lat": 43.420272,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.652842,
+    "lat": 43.423212,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.65193,
+    "lat": 43.422449,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.639826,
+    "lat": 43.420895,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.630675,
+    "lat": 43.41957,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.628517,
+    "lat": 43.41974,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.626675,
+    "lat": 43.419907,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.620059,
+    "lat": 43.420447,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.619882,
+    "lat": 43.420441,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.615629,
+    "lat": 43.420241,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.614321,
+    "lat": 43.420602,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.612021,
+    "lat": 43.423729,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.611939,
+    "lat": 43.424026,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.597949,
+    "lat": 43.425974,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.594166,
+    "lat": 43.427314,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.590404,
+    "lat": 43.42859,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.588099,
+    "lat": 43.428824,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.58524,
+    "lat": 43.42908,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.584119,
+    "lat": 43.429186,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.58325,
+    "lat": 43.429268,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.58312,
+    "lat": 43.42928,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.583097,
+    "lat": 43.429282,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.582245,
+    "lat": 43.429362,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.581331,
+    "lat": 43.429448,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.580461,
+    "lat": 43.429522,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.580307,
+    "lat": 43.429531,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.579872,
+    "lat": 43.429572,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.579499,
+    "lat": 43.429606,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.57953,
+    "lat": 43.429838,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.579584,
+    "lat": 43.430057,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.579609,
+    "lat": 43.430141,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.579813,
+    "lat": 43.430791,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.579878,
+    "lat": 43.431073,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.579985,
+    "lat": 43.43152,
+    "tags": "highway=stop"
+  },
+  {
+    "lon": 0.579993,
+    "lat": 43.431556,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.579452,
+    "lat": 43.431513,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 0.579371,
+    "lat": 43.43144,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.579355,
+    "lat": 43.43138,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.579277,
+    "lat": 43.431076,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.579221,
+    "lat": 43.430863,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.579208,
+    "lat": 43.430822,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.579049,
+    "lat": 43.43021,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.579035,
+    "lat": 43.430165,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.579013,
+    "lat": 43.430074,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.578917,
+    "lat": 43.429698,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.578839,
+    "lat": 43.429659,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.578327,
+    "lat": 43.429709,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.577711,
+    "lat": 43.429764,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.577066,
+    "lat": 43.429847,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.576885,
+    "lat": 43.429863,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.576785,
+    "lat": 43.429876,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.576317,
+    "lat": 43.429924,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.576115,
+    "lat": 43.429943,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.576051,
+    "lat": 43.429951,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.569227,
+    "lat": 43.429993,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.556848,
+    "lat": 43.429126,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.555637,
+    "lat": 43.429168,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.542223,
+    "lat": 43.427972,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.536631,
+    "lat": 43.427591,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.534127,
+    "lat": 43.427704,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.533867,
+    "lat": 43.427729,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.522364,
+    "lat": 43.430468,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.51562,
+    "lat": 43.431043,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.495536,
+    "lat": 43.431625,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.491656,
+    "lat": 43.431529,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.4915,
+    "lat": 43.431525,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.479713,
+    "lat": 43.429013,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.477237,
+    "lat": 43.428535,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.472141,
+    "lat": 43.428552,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.469367,
+    "lat": 43.428606,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": 0.469282,
+    "lat": 43.428537,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 0.455551,
+    "lat": 43.426624,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.449628,
+    "lat": 43.426108,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.443327,
+    "lat": 43.425296,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.44264,
+    "lat": 43.425531,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.431401,
+    "lat": 43.426532,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.419418,
+    "lat": 43.425924,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.419231,
+    "lat": 43.425953,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.416229,
+    "lat": 43.42699,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.415102,
+    "lat": 43.427809,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.413961,
+    "lat": 43.427775,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.411909,
+    "lat": 43.427673,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.409206,
+    "lat": 43.426918,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.407412,
+    "lat": 43.425112,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.398798,
+    "lat": 43.421629,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.398762,
+    "lat": 43.421623,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.394454,
+    "lat": 43.420933,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.37546,
+    "lat": 43.418597,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.373067,
+    "lat": 43.418079,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.37085,
+    "lat": 43.4183,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.364464,
+    "lat": 43.419377,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.36389,
+    "lat": 43.419867,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.363275,
+    "lat": 43.420105,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.358643,
+    "lat": 43.421091,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.346264,
+    "lat": 43.421362,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.345711,
+    "lat": 43.421191,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.344271,
+    "lat": 43.417863,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.339685,
+    "lat": 43.417689,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.339213,
+    "lat": 43.416774,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.325436,
+    "lat": 43.423926,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.322413,
+    "lat": 43.424919,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.322167,
+    "lat": 43.424898,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.318349,
+    "lat": 43.424548,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.317994,
+    "lat": 43.424548,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.317709,
+    "lat": 43.424547,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.314497,
+    "lat": 43.424847,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.312543,
+    "lat": 43.425529,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.311522,
+    "lat": 43.426481,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.310325,
+    "lat": 43.426509,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.310007,
+    "lat": 43.426508,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.309002,
+    "lat": 43.426505,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.307435,
+    "lat": 43.426517,
+    "tags": "highway=stop direction=backward"
+  },
+  {
+    "lon": 0.307096,
+    "lat": 43.427029,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 0.305151,
+    "lat": 43.425736,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.294204,
+    "lat": 43.426382,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.293951,
+    "lat": 43.426422,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.293856,
+    "lat": 43.426425,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.291082,
+    "lat": 43.426047,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.289226,
+    "lat": 43.425715,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.285455,
+    "lat": 43.425055,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.284699,
+    "lat": 43.424924,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.281524,
+    "lat": 43.424361,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.271709,
+    "lat": 43.42264,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.268443,
+    "lat": 43.42207,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.26329,
+    "lat": 43.421162,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.258828,
+    "lat": 43.42038,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.258626,
+    "lat": 43.420344,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.258432,
+    "lat": 43.42031,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.258208,
+    "lat": 43.420269,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.256763,
+    "lat": 43.420012,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.256221,
+    "lat": 43.419917,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.252502,
+    "lat": 43.419257,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.244174,
+    "lat": 43.417836,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.243912,
+    "lat": 43.417836,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.241364,
+    "lat": 43.418261,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.239215,
+    "lat": 43.419153,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.222006,
+    "lat": 43.414095,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.220145,
+    "lat": 43.412569,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.218588,
+    "lat": 43.411292,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.211381,
+    "lat": 43.406473,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.207309,
+    "lat": 43.404477,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.206974,
+    "lat": 43.404307,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.205026,
+    "lat": 43.403448,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 0.202314,
+    "lat": 43.402307,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.201929,
+    "lat": 43.402147,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.200476,
+    "lat": 43.401888,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.200398,
+    "lat": 43.401875,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.20032,
+    "lat": 43.401862,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.199774,
+    "lat": 43.40176,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.199432,
+    "lat": 43.401699,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.199331,
+    "lat": 43.401682,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 0.198929,
+    "lat": 43.401615,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.198804,
+    "lat": 43.401592,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": 0.198242,
+    "lat": 43.401497,
+    "tags": "highway=crossing crossing=uncontrolled kerb=flush"
+  },
+  {
+    "lon": 0.198128,
+    "lat": 43.401478,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.197774,
+    "lat": 43.401413,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.194817,
+    "lat": 43.400796,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 0.194718,
+    "lat": 43.400768,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.194665,
+    "lat": 43.400754,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.194201,
+    "lat": 43.400612,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.193691,
+    "lat": 43.400456,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.193538,
+    "lat": 43.400409,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.193037,
+    "lat": 43.400256,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.192781,
+    "lat": 43.400178,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.192775,
+    "lat": 43.400176,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.192714,
+    "lat": 43.400157,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 0.192557,
+    "lat": 43.400112,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.192207,
+    "lat": 43.400007,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.191134,
+    "lat": 43.399678,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.190526,
+    "lat": 43.399494,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 0.189926,
+    "lat": 43.399311,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.188608,
+    "lat": 43.398907,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.187848,
+    "lat": 43.398675,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.187372,
+    "lat": 43.398529,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.187226,
+    "lat": 43.398484,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.18708,
+    "lat": 43.398441,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.186123,
+    "lat": 43.398148,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.186054,
+    "lat": 43.398128,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 0.185938,
+    "lat": 43.398095,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.184727,
+    "lat": 43.39772,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.181458,
+    "lat": 43.396735,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.174232,
+    "lat": 43.394543,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.166364,
+    "lat": 43.392489,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.161348,
+    "lat": 43.390838,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.161279,
+    "lat": 43.390752,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.161239,
+    "lat": 43.390685,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.160527,
+    "lat": 43.389313,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.158988,
+    "lat": 43.389049,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.158715,
+    "lat": 43.389019,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.157964,
+    "lat": 43.388933,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.156452,
+    "lat": 43.388757,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.155683,
+    "lat": 43.38867,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.155618,
+    "lat": 43.388663,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.155475,
+    "lat": 43.388647,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.155178,
+    "lat": 43.388613,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.154546,
+    "lat": 43.388539,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.153925,
+    "lat": 43.388467,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.153879,
+    "lat": 43.388462,
+    "tags": "highway=crossing crossing=marked kerb=raised"
+  },
+  {
+    "lon": 0.153686,
+    "lat": 43.38844,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.153534,
+    "lat": 43.388419,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.153468,
+    "lat": 43.388412,
+    "tags": "highway=crossing crossing=marked kerb=raised"
+  },
+  {
+    "lon": 0.152807,
+    "lat": 43.388336,
+    "tags": "highway=crossing crossing=marked kerb=raised"
+  },
+  {
+    "lon": 0.152722,
+    "lat": 43.388326,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.152504,
+    "lat": 43.388301,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.152028,
+    "lat": 43.388246,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": 0.151916,
+    "lat": 43.388233,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.151169,
+    "lat": 43.388144,
+    "tags": "highway=crossing crossing=marked traffic_calming=table kerb=flush"
+  },
+  {
+    "lon": 0.151092,
+    "lat": 43.38813,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.150859,
+    "lat": 43.388084,
+    "tags": "highway=crossing crossing=uncontrolled traffic_calming=table"
+  },
+  {
+    "lon": 0.150285,
+    "lat": 43.388014,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.150145,
+    "lat": 43.387996,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.149573,
+    "lat": 43.38795,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.149487,
+    "lat": 43.387948,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.14942,
+    "lat": 43.387946,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.14884,
+    "lat": 43.387874,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 0.148649,
+    "lat": 43.387855,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.147887,
+    "lat": 43.387771,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.146886,
+    "lat": 43.387696,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.146717,
+    "lat": 43.387688,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.146549,
+    "lat": 43.387681,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.146467,
+    "lat": 43.387677,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.146293,
+    "lat": 43.387669,
+    "tags": "traffic_calming=hump"
+  },
+  {
+    "lon": 0.146118,
+    "lat": 43.387661,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.145843,
+    "lat": 43.387649,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.145108,
+    "lat": 43.387616,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.145041,
+    "lat": 43.387613,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.144783,
+    "lat": 43.387603,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.143506,
+    "lat": 43.387544,
+    "tags": "traffic_calming=hump"
+  },
+  {
+    "lon": 0.141216,
+    "lat": 43.38744,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": 0.141155,
+    "lat": 43.387437,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": 0.140719,
+    "lat": 43.387412,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": 0.135217,
+    "lat": 43.387169,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.132382,
+    "lat": 43.387043,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.130897,
+    "lat": 43.386958,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.127401,
+    "lat": 43.38681,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.124563,
+    "lat": 43.386675,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.124295,
+    "lat": 43.386662,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.119275,
+    "lat": 43.386421,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.116153,
+    "lat": 43.38627,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.112126,
+    "lat": 43.386075,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.109772,
+    "lat": 43.385977,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.103996,
+    "lat": 43.385707,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.095831,
+    "lat": 43.385314,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.095022,
+    "lat": 43.385269,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.093082,
+    "lat": 43.38518,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.09051,
+    "lat": 43.385075,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.090422,
+    "lat": 43.385081,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.080852,
+    "lat": 43.386218,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.076894,
+    "lat": 43.386698,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.076143,
+    "lat": 43.386788,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.074383,
+    "lat": 43.386999,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.073773,
+    "lat": 43.387065,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.073715,
+    "lat": 43.38707,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.072906,
+    "lat": 43.387177,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.072758,
+    "lat": 43.387196,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.07202,
+    "lat": 43.387278,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.07131,
+    "lat": 43.387323,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.071257,
+    "lat": 43.387323,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.070707,
+    "lat": 43.387291,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.070465,
+    "lat": 43.38728,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.070385,
+    "lat": 43.387275,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.069291,
+    "lat": 43.38721,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.069223,
+    "lat": 43.387206,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.0684,
+    "lat": 43.387164,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.068183,
+    "lat": 43.387152,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.066108,
+    "lat": 43.387038,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.065896,
+    "lat": 43.387037,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.064499,
+    "lat": 43.387031,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.064141,
+    "lat": 43.387042,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.063809,
+    "lat": 43.387031,
+    "tags": "railway=level_crossing"
+  },
+  {
+    "lon": 0.063316,
+    "lat": 43.387,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.062378,
+    "lat": 43.386887,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.061543,
+    "lat": 43.386847,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.060382,
+    "lat": 43.386908,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.059883,
+    "lat": 43.386937,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.059616,
+    "lat": 43.386957,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.058948,
+    "lat": 43.387017,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.058331,
+    "lat": 43.387066,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.057987,
+    "lat": 43.387096,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.056809,
+    "lat": 43.387166,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": 0.056601,
+    "lat": 43.387174,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.056448,
+    "lat": 43.386825,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.054879,
+    "lat": 43.386611,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.054761,
+    "lat": 43.386526,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": 0.054729,
+    "lat": 43.386474,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.054302,
+    "lat": 43.386363,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": 0.054254,
+    "lat": 43.38635,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.054189,
+    "lat": 43.386332,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.054106,
+    "lat": 43.386311,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.052901,
+    "lat": 43.386019,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.052374,
+    "lat": 43.385885,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.051475,
+    "lat": 43.385657,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.051386,
+    "lat": 43.385571,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.051373,
+    "lat": 43.385555,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": 0.051278,
+    "lat": 43.385158,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.051253,
+    "lat": 43.385076,
+    "tags": "highway=crossing estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.051098,
+    "lat": 43.38495,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.050835,
+    "lat": 43.384885,
+    "tags": "highway=crossing kerb=lowered"
+  },
+  {
+    "lon": 0.04975,
+    "lat": 43.384879,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.048005,
+    "lat": 43.384986,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.045453,
+    "lat": 43.385753,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.044351,
+    "lat": 43.38611,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.043757,
+    "lat": 43.386313,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.042105,
+    "lat": 43.386859,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.039332,
+    "lat": 43.387759,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.039147,
+    "lat": 43.387822,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.037533,
+    "lat": 43.388349,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.03686,
+    "lat": 43.388585,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.03598,
+    "lat": 43.38887,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.035348,
+    "lat": 43.389074,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.032097,
+    "lat": 43.390127,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": 0.03108,
+    "lat": 43.390462,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.029965,
+    "lat": 43.390839,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.028563,
+    "lat": 43.391297,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.02843,
+    "lat": 43.39134,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.025461,
+    "lat": 43.392252,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.023747,
+    "lat": 43.392256,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.022381,
+    "lat": 43.391937,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.020651,
+    "lat": 43.391427,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.01652,
+    "lat": 43.390211,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.011449,
+    "lat": 43.388754,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.008858,
+    "lat": 43.387996,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.007994,
+    "lat": 43.387744,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.00622,
+    "lat": 43.387229,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.005127,
+    "lat": 43.386901,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": 0.001732,
+    "lat": 43.385916,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.006948,
+    "lat": 43.38337,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.009343,
+    "lat": 43.382663,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.014383,
+    "lat": 43.381205,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.015593,
+    "lat": 43.380789,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.023439,
+    "lat": 43.375242,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.030081,
+    "lat": 43.373824,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.032848,
+    "lat": 43.373215,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.038638,
+    "lat": 43.371884,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.045651,
+    "lat": 43.370645,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.045981,
+    "lat": 43.370619,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.053605,
+    "lat": 43.371546,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.055816,
+    "lat": 43.374282,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.060151,
+    "lat": 43.373618,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.061939,
+    "lat": 43.372801,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.062422,
+    "lat": 43.372642,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.065736,
+    "lat": 43.37139,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.069017,
+    "lat": 43.370325,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.073864,
+    "lat": 43.369647,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.074874,
+    "lat": 43.369809,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.076455,
+    "lat": 43.370061,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.076488,
+    "lat": 43.370069,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.079181,
+    "lat": 43.371041,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.082465,
+    "lat": 43.373615,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.093788,
+    "lat": 43.376273,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.097569,
+    "lat": 43.376654,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.098076,
+    "lat": 43.376705,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.102223,
+    "lat": 43.377138,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.103041,
+    "lat": 43.377202,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.113959,
+    "lat": 43.377089,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.119422,
+    "lat": 43.377413,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.124822,
+    "lat": 43.377738,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.127854,
+    "lat": 43.377922,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.128799,
+    "lat": 43.377976,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.129024,
+    "lat": 43.378005,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.129331,
+    "lat": 43.378073,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.129505,
+    "lat": 43.378048,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.129637,
+    "lat": 43.378025,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.129876,
+    "lat": 43.378015,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.130564,
+    "lat": 43.377856,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.130987,
+    "lat": 43.377725,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.131191,
+    "lat": 43.377661,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.131498,
+    "lat": 43.377566,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.131967,
+    "lat": 43.377561,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.132445,
+    "lat": 43.377697,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.133054,
+    "lat": 43.377882,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.13307,
+    "lat": 43.377886,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.134177,
+    "lat": 43.378198,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.134427,
+    "lat": 43.378201,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.134701,
+    "lat": 43.378109,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.134835,
+    "lat": 43.37804,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.135243,
+    "lat": 43.37784,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.135545,
+    "lat": 43.377716,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.13676,
+    "lat": 43.37758,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.140519,
+    "lat": 43.377315,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.141398,
+    "lat": 43.377407,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.141885,
+    "lat": 43.377441,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.143388,
+    "lat": 43.377457,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.143522,
+    "lat": 43.377431,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.144265,
+    "lat": 43.377301,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.147809,
+    "lat": 43.376701,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.151654,
+    "lat": 43.376054,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.155244,
+    "lat": 43.375454,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.162141,
+    "lat": 43.374283,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.167835,
+    "lat": 43.373384,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.170848,
+    "lat": 43.372893,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.1735,
+    "lat": 43.372473,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.176543,
+    "lat": 43.371366,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.177186,
+    "lat": 43.371175,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.193144,
+    "lat": 43.366905,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.194192,
+    "lat": 43.36571,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.195046,
+    "lat": 43.365606,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.198032,
+    "lat": 43.366493,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.199064,
+    "lat": 43.366919,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.199204,
+    "lat": 43.366926,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.20116,
+    "lat": 43.365333,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.207853,
+    "lat": 43.364613,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.210006,
+    "lat": 43.364178,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.212096,
+    "lat": 43.363984,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.218411,
+    "lat": 43.361383,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.21856,
+    "lat": 43.361342,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.223084,
+    "lat": 43.359951,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.226486,
+    "lat": 43.359054,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.231074,
+    "lat": 43.358469,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.232347,
+    "lat": 43.358514,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.232515,
+    "lat": 43.358518,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.236163,
+    "lat": 43.358673,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.236619,
+    "lat": 43.358686,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.236696,
+    "lat": 43.358689,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.239268,
+    "lat": 43.358785,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.240883,
+    "lat": 43.358841,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.244154,
+    "lat": 43.359027,
+    "tags": "highway=crossing estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.244205,
+    "lat": 43.359064,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": -0.244655,
+    "lat": 43.359092,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.244874,
+    "lat": 43.359037,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.244984,
+    "lat": 43.359001,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.245022,
+    "lat": 43.358989,
+    "tags": "highway=crossing estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.248844,
+    "lat": 43.357364,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.249053,
+    "lat": 43.357368,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.250368,
+    "lat": 43.357651,
+    "tags": "highway=crossing estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.250561,
+    "lat": 43.357693,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.251103,
+    "lat": 43.357869,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.251875,
+    "lat": 43.358113,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.252189,
+    "lat": 43.358071,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.252484,
+    "lat": 43.356767,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.254939,
+    "lat": 43.352545,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.256638,
+    "lat": 43.351207,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.254925,
+    "lat": 43.348115,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.254209,
+    "lat": 43.346604,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.25419,
+    "lat": 43.346568,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.254131,
+    "lat": 43.346456,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.252312,
+    "lat": 43.343719,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.250765,
+    "lat": 43.340826,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.250789,
+    "lat": 43.340453,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.250861,
+    "lat": 43.340112,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.258548,
+    "lat": 43.338153,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.262265,
+    "lat": 43.338442,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.268662,
+    "lat": 43.337053,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.269627,
+    "lat": 43.336965,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.27095,
+    "lat": 43.337116,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.271973,
+    "lat": 43.337423,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.272545,
+    "lat": 43.337542,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.273298,
+    "lat": 43.337419,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.275233,
+    "lat": 43.3362,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.275349,
+    "lat": 43.336217,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": -0.278175,
+    "lat": 43.333156,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.277519,
+    "lat": 43.332271,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.281565,
+    "lat": 43.332289,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.281914,
+    "lat": 43.332163,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.286602,
+    "lat": 43.328862,
+    "tags": "highway=crossing estimated_crossing_class=0"
+  },
+  {
+    "lon": -0.286778,
+    "lat": 43.328791,
+    "tags": "highway=traffic_signals estimated_crossing_class=0"
+  },
+  {
+    "lon": -0.289461,
+    "lat": 43.327662,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.290119,
+    "lat": 43.327338,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.29244,
+    "lat": 43.326244,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.29276,
+    "lat": 43.326094,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.297596,
+    "lat": 43.323764,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.298307,
+    "lat": 43.323391,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.298644,
+    "lat": 43.323246,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.302542,
+    "lat": 43.321569,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.30273,
+    "lat": 43.321442,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.303297,
+    "lat": 43.321065,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.303873,
+    "lat": 43.320768,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.30412,
+    "lat": 43.32065,
+    "tags": "highway=crossing estimated_crossing_class=0"
+  },
+  {
+    "lon": -0.304356,
+    "lat": 43.320537,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.304544,
+    "lat": 43.320447,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.304882,
+    "lat": 43.320286,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.305347,
+    "lat": 43.320063,
+    "tags": "highway=crossing estimated_crossing_class=0"
+  },
+  {
+    "lon": -0.305403,
+    "lat": 43.320038,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.305801,
+    "lat": 43.319843,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.306061,
+    "lat": 43.319702,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.305502,
+    "lat": 43.310769,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.308909,
+    "lat": 43.301809,
+    "tags": "highway=crossing crossing=unmarked"
+  },
+  {
+    "lon": -0.310517,
+    "lat": 43.30221,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.312667,
+    "lat": 43.302767,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.314528,
+    "lat": 43.303373,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.31568,
+    "lat": 43.303716,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.31611,
+    "lat": 43.303827,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.319009,
+    "lat": 43.304588,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.319766,
+    "lat": 43.304787,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.320408,
+    "lat": 43.304954,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": -0.320767,
+    "lat": 43.305038,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": -0.328017,
+    "lat": 43.305886,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.328387,
+    "lat": 43.305511,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.329246,
+    "lat": 43.305385,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.329596,
+    "lat": 43.305446,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.330556,
+    "lat": 43.305718,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.331098,
+    "lat": 43.305866,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.331526,
+    "lat": 43.30597,
+    "tags": "estimated_crossing_class=3"
+  },
+  {
+    "lon": -0.332853,
+    "lat": 43.306322,
+    "tags": "highway=crossing estimated_crossing_class=0 crossing=uncontrolled"
+  },
+  {
+    "lon": -0.334455,
+    "lat": 43.306791,
+    "tags": "highway=crossing estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.334751,
+    "lat": 43.306874,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.334875,
+    "lat": 43.306908,
+    "tags": "highway=crossing crossing=marked traffic_calming=table"
+  },
+  {
+    "lon": -0.335036,
+    "lat": 43.306951,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.335065,
+    "lat": 43.306959,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.33566,
+    "lat": 43.307118,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.335781,
+    "lat": 43.307151,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.335939,
+    "lat": 43.307191,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.336578,
+    "lat": 43.307365,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.33785,
+    "lat": 43.307711,
+    "tags": "estimated_crossing_class=4"
+  },
+  {
+    "lon": -0.338286,
+    "lat": 43.307831,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.338437,
+    "lat": 43.307873,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": -0.339486,
+    "lat": 43.30795,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.33983,
+    "lat": 43.307823,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.341848,
+    "lat": 43.307074,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.343607,
+    "lat": 43.306423,
+    "tags": "direction=forward"
+  },
+  {
+    "lon": -0.343634,
+    "lat": 43.306412,
+    "tags": "highway=traffic_signals traffic_signals:direction=forward traffic_signals=signal"
+  },
+  {
+    "lon": -0.343651,
+    "lat": 43.306406,
+    "tags": "highway=crossing crossing=traffic_signals"
+  },
+  {
+    "lon": -0.344234,
+    "lat": 43.306192,
+    "tags": "highway=crossing crossing=traffic_signals"
+  },
+  {
+    "lon": -0.345285,
+    "lat": 43.305799,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.347086,
+    "lat": 43.305151,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.348996,
+    "lat": 43.304451,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.350731,
+    "lat": 43.303821,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.351412,
+    "lat": 43.303557,
+    "tags": "highway=crossing crossing=uncontrolled bicycle=no"
+  },
+  {
+    "lon": -0.351994,
+    "lat": 43.303112,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.352166,
+    "lat": 43.303045,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": -0.352282,
+    "lat": 43.302934,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.353267,
+    "lat": 43.302537,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.353324,
+    "lat": 43.302457,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": -0.353322,
+    "lat": 43.302409,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.353533,
+    "lat": 43.302364,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.353997,
+    "lat": 43.30227,
+    "tags": "highway=crossing estimated_crossing_class=1 crossing=unmarked"
+  },
+  {
+    "lon": -0.354023,
+    "lat": 43.302264,
+    "tags": "highway=crossing estimated_crossing_class=1 crossing=uncontrolled"
+  },
+  {
+    "lon": -0.354201,
+    "lat": 43.302228,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.354457,
+    "lat": 43.302172,
+    "tags": "highway=crossing estimated_crossing_class=0 crossing=uncontrolled"
+  },
+  {
+    "lon": -0.354999,
+    "lat": 43.302062,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.355204,
+    "lat": 43.302019,
+    "tags": "highway=crossing estimated_crossing_class=1 crossing=unknown"
+  },
+  {
+    "lon": -0.355532,
+    "lat": 43.301949,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.356018,
+    "lat": 43.301851,
+    "tags": "estimated_crossing_class=1"
+  },
+  {
+    "lon": -0.356476,
+    "lat": 43.301744,
+    "tags": "highway=crossing estimated_crossing_class=1 crossing=unmarked"
+  },
+  {
+    "lon": -0.357086,
+    "lat": 43.301616,
+    "tags": "highway=crossing estimated_crossing_class=2 crossing=uncontrolled"
+  },
+  {
+    "lon": -0.357381,
+    "lat": 43.301598,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.357477,
+    "lat": 43.301609,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.357728,
+    "lat": 43.301562,
+    "tags": "estimated_crossing_class=2"
+  },
+  {
+    "lon": -0.357856,
+    "lat": 43.30149,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.357886,
+    "lat": 43.301473,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.358011,
+    "lat": 43.301427,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.358832,
+    "lat": 43.301244,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": -0.359465,
+    "lat": 43.301109,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.359558,
+    "lat": 43.301053,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": -0.359808,
+    "lat": 43.300846,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": -0.360256,
+    "lat": 43.300596,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": -0.360357,
+    "lat": 43.30048,
+    "tags": "highway=give_way direction=backward"
+  },
+  {
+    "lon": -0.360307,
+    "lat": 43.300381,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.360034,
+    "lat": 43.299554,
+    "tags": "highway=crossing crossing=marked traffic_calming=table kerb=lowered"
+  },
+  {
+    "lon": -0.359647,
+    "lat": 43.298381,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.359622,
+    "lat": 43.298302,
+    "tags": "highway=stop direction=forward"
+  },
+  {
+    "lon": -0.359581,
+    "lat": 43.298184,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.359504,
+    "lat": 43.297575,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.359678,
+    "lat": 43.297478,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.361331,
+    "lat": 43.297445,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.361416,
+    "lat": 43.297368,
+    "tags": "highway=give_way direction=forward"
+  },
+  {
+    "lon": -0.361321,
+    "lat": 43.297268,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.361652,
+    "lat": 43.296485,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.362134,
+    "lat": 43.295213,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.363028,
+    "lat": 43.294726,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.363055,
+    "lat": 43.294099,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.363974,
+    "lat": 43.293954,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.365588,
+    "lat": 43.29373,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.367349,
+    "lat": 43.29344,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.368021,
+    "lat": 43.293365,
+    "tags": "highway=crossing"
+  },
+  {
+    "lon": -0.368585,
+    "lat": 43.293332,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.369137,
+    "lat": 43.293319,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.370534,
+    "lat": 43.293361,
+    "tags": "highway=crossing crossing=marked"
+  },
+  {
+    "lon": -0.371224,
+    "lat": 43.293424,
+    "tags": "highway=crossing crossing=uncontrolled kerb=flush"
+  },
+  {
+    "lon": -0.371639,
+    "lat": 43.293445,
+    "tags": "traffic_calming=cushion direction=forward"
+  },
+  {
+    "lon": -0.371798,
+    "lat": 43.293453,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.372136,
+    "lat": 43.293471,
+    "tags": "highway=crossing crossing=marked kerb=lowered"
+  },
+  {
+    "lon": -0.372115,
+    "lat": 43.294532,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.371964,
+    "lat": 43.29461,
+    "tags": "highway=crossing crossing=uncontrolled"
+  },
+  {
+    "lon": -0.371158,
+    "lat": 43.294525,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  },
+  {
+    "lon": -0.370818,
+    "lat": 43.2945,
+    "tags": "highway=crossing crossing=uncontrolled kerb=lowered"
+  }
+]

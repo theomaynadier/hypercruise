@@ -1,0 +1,12 @@
+{
+  "E0_N40.rd5": {
+    "bytes": 119742663,
+    "sha256": "3f89da18b2cc0687ed120559923f1f2c414ec664289d8cc12b483088d87a8e23",
+    "source": "https://brouter.de/brouter/segments4/E0_N40.rd5"
+  },
+  "W5_N40.rd5": {
+    "bytes": 91590083,
+    "sha256": "accbba6d749a46a90b84e24ad554dbb831425d367b674a13d791f3bd3f5212b7",
+    "source": "https://brouter.de/brouter/segments4/W5_N40.rd5"
+  }
+}

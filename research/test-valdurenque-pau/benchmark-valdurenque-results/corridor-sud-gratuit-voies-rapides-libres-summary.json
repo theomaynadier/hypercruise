@@ -1,0 +1,48 @@
+{
+  "test": "corridor-sud-gratuit-voies-rapides-libres",
+  "success": true,
+  "wall_seconds": 4.684033453000211,
+  "distance_km": 288.213,
+  "fuel_liters": 12.944264888888888,
+  "l_per_100km": 4.491214792146394,
+  "ascent_displayed_m": 1305,
+  "ascent_modeled_m": 2000.0540602978822,
+  "ascent_raw_m": 2080.0,
+  "travel_seconds": 21287.0,
+  "roads_km": {
+    "unclassified": 2.8979999999999997,
+    "secondary": 34.694,
+    "residential": 6.518,
+    "living_street": 0.44600000000000006,
+    "service": 0.081,
+    "tertiary": 12.215999999999998,
+    "primary": 170.05499999999972,
+    "primary_link": 0.128,
+    "trunk_link": 0.321,
+    "trunk": 0.82,
+    "motorway_link": 4.638,
+    "motorway": 55.39799999999999
+  },
+  "tagged_signal_rows": 29,
+  "tagged_stop_rows": 8,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    2.308998,
+    43.569792,
+    203.75
+  ],
+  "end": [
+    -0.370789,
+    43.294498,
+    208.0
+  ],
+  "points": [
+    "2.3091667,43.5697222",
+    "1.491,43.5583",
+    "0.929444,43.142778",
+    "0.3175,43.1022",
+    "-0.3708,43.2944"
+  ],
+  "avoids_motorways": false
+}

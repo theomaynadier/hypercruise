@@ -1,0 +1,1283 @@
+{
+  "scope": "Previously computed full thermal-model results, default Peugeot 306. Routes from restricted searches remain legal candidates under default unrestricted options. Not a new route search.",
+  "sourceVersions": [
+    "perf-0842",
+    "perf-0843"
+  ],
+  "cases": [
+    {
+      "target": "arcachon",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 0,
+      "routes": [
+        {
+          "hash": "47241e3dbe5651a83cea",
+          "km": 241.503,
+          "localShare": 0.02062268767327351,
+          "normal": {
+            "seconds": 8466,
+            "liters": 15.423388444444445,
+            "cents": 6099
+          },
+          "eco": {
+            "seconds": 9499,
+            "liters": 12.589834666666667,
+            "cents": 5603
+          },
+          "source": "evidence/perf-0842/adaptive-arcachon/metrics.json",
+          "sourceName": "scout-fast",
+          "id": "arcachon-0"
+        },
+        {
+          "hash": "d95ebe5cb95f97394ab3",
+          "km": 186.628,
+          "localShare": 0.023915386199066448,
+          "normal": {
+            "seconds": 10354,
+            "liters": 9.253359111111111,
+            "cents": 1619
+          },
+          "eco": {
+            "seconds": 10548,
+            "liters": 8.752786666666667,
+            "cents": 1532
+          },
+          "source": "evidence/perf-0842/adaptive-arcachon/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "arcachon-1"
+        },
+        {
+          "hash": "8f0ccd6867762b9173d1",
+          "km": 241.524,
+          "localShare": 0.02065940899181588,
+          "normal": {
+            "seconds": 9617,
+            "liters": 14.460276444444444,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 10436,
+            "liters": 12.207978666666667,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/adaptive-arcachon/metrics.json",
+          "sourceName": "scout-adaptive-mix",
+          "id": "arcachon-2"
+        },
+        {
+          "hash": "db644ba239634bf1f734",
+          "km": 228.859,
+          "localShare": 0.021640711043177583,
+          "normal": {
+            "seconds": 8815,
+            "liters": 14.470882666666666,
+            "cents": 4582
+          },
+          "eco": {
+            "seconds": 9693,
+            "liters": 11.989318222222222,
+            "cents": 4148
+          },
+          "source": "evidence/perf-0842/adaptive-arcachon-h1/metrics.json",
+          "sourceName": "scout-adaptive-mix",
+          "id": "arcachon-3"
+        }
+      ],
+      "distinct": {
+        "arcachon-0:arcachon-1": true,
+        "arcachon-1:arcachon-0": true,
+        "arcachon-0:arcachon-2": true,
+        "arcachon-2:arcachon-0": true,
+        "arcachon-0:arcachon-3": true,
+        "arcachon-3:arcachon-0": true,
+        "arcachon-1:arcachon-2": true,
+        "arcachon-2:arcachon-1": true,
+        "arcachon-1:arcachon-3": true,
+        "arcachon-3:arcachon-1": true,
+        "arcachon-2:arcachon-3": true,
+        "arcachon-3:arcachon-2": true
+      }
+    },
+    {
+      "target": "bayonne",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 0,
+      "routes": [
+        {
+          "hash": "8fa12b523ba31c1175a7",
+          "km": 115.508,
+          "localShare": 0.012377461645144373,
+          "normal": {
+            "seconds": 4766,
+            "liters": 7.367273333333333,
+            "cents": 2259
+          },
+          "eco": {
+            "seconds": 5218,
+            "liters": 6.074486222222222,
+            "cents": 2033
+          },
+          "source": "evidence/perf-0842/adaptive-bayonne/metrics.json",
+          "sourceName": "scout-fast",
+          "id": "bayonne-0"
+        },
+        {
+          "hash": "8ef6b77978889ef698ce",
+          "km": 113.488,
+          "localShare": 0.02466437638730847,
+          "normal": {
+            "seconds": 5903,
+            "liters": 6.561299111111111,
+            "cents": 1718
+          },
+          "eco": {
+            "seconds": 6177,
+            "liters": 5.760099111111111,
+            "cents": 1578
+          },
+          "source": "evidence/perf-0842/adaptive-bayonne/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "bayonne-1"
+        },
+        {
+          "hash": "b4e05516b0419ec0b159",
+          "km": 112.952,
+          "localShare": 0.0068624844451587895,
+          "normal": {
+            "seconds": 4909,
+            "liters": 7.060644888888889,
+            "cents": 2166
+          },
+          "eco": {
+            "seconds": 5327,
+            "liters": 5.873115111111111,
+            "cents": 1958
+          },
+          "source": "evidence/perf-0842/adaptive-bayonne/metrics.json",
+          "sourceName": "scout-eco",
+          "id": "bayonne-2"
+        },
+        {
+          "hash": "7e5af251329b2f2dfc58",
+          "km": 118.359,
+          "localShare": 0.041803582077857386,
+          "normal": {
+            "seconds": 5677,
+            "liters": 7.351444444444445,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 6086,
+            "liters": 6.178268888888889,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/adaptive-bayonne/metrics.json",
+          "sourceName": "scout-adaptive-mix",
+          "id": "bayonne-3"
+        },
+        {
+          "hash": "415623535757a23092f9",
+          "km": 122.606,
+          "localShare": 0.011653258459893434,
+          "normal": {
+            "seconds": 6143,
+            "liters": 7.451176444444444,
+            "cents": 2044
+          },
+          "eco": {
+            "seconds": 6510,
+            "liters": 6.402307555555556,
+            "cents": 1860
+          },
+          "source": "evidence/perf-0843/adaptive-bayonne/metrics.json",
+          "sourceName": "refinement-2",
+          "id": "bayonne-4"
+        }
+      ],
+      "distinct": {
+        "bayonne-0:bayonne-1": true,
+        "bayonne-1:bayonne-0": true,
+        "bayonne-0:bayonne-2": true,
+        "bayonne-2:bayonne-0": true,
+        "bayonne-0:bayonne-3": true,
+        "bayonne-3:bayonne-0": true,
+        "bayonne-0:bayonne-4": true,
+        "bayonne-4:bayonne-0": true,
+        "bayonne-1:bayonne-2": true,
+        "bayonne-2:bayonne-1": true,
+        "bayonne-1:bayonne-3": true,
+        "bayonne-3:bayonne-1": true,
+        "bayonne-1:bayonne-4": true,
+        "bayonne-4:bayonne-1": true,
+        "bayonne-2:bayonne-3": true,
+        "bayonne-3:bayonne-2": true,
+        "bayonne-2:bayonne-4": true,
+        "bayonne-4:bayonne-2": true,
+        "bayonne-3:bayonne-4": true,
+        "bayonne-4:bayonne-3": true
+      }
+    },
+    {
+      "target": "brive",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 3,
+      "routes": [
+        {
+          "hash": "1152c01edbc8a59c42fa",
+          "km": 395.267,
+          "localShare": 0.003591424884303655,
+          "normal": {
+            "seconds": 13389,
+            "liters": 25.020460444444446,
+            "cents": 7669
+          },
+          "eco": {
+            "seconds": 15020,
+            "liters": 20.573450666666666,
+            "cents": 6890
+          },
+          "source": "evidence/perf-0842/adaptive-brive/metrics.json",
+          "sourceName": "scout-fast",
+          "id": "brive-0"
+        },
+        {
+          "hash": "6d28fd2bc7d75be8bd23",
+          "km": 340.439,
+          "localShare": 0.004337343007615613,
+          "normal": {
+            "seconds": 18451,
+            "liters": 17.557386666666666,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 18770,
+            "liters": 16.67817422222222,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/adaptive-brive/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "brive-1"
+        },
+        {
+          "hash": "303a97beb4cf1143086e",
+          "km": 340.542,
+          "localShare": 0.002924204111164096,
+          "normal": {
+            "seconds": 17280,
+            "liters": 18.930917333333333,
+            "cents": 4903
+          },
+          "eco": {
+            "seconds": 17956,
+            "liters": 17.033104,
+            "cents": 4571
+          },
+          "source": "evidence/perf-0842/adaptive-brive/metrics.json",
+          "sourceName": "scout-eco",
+          "id": "brive-2"
+        },
+        {
+          "hash": "18cfdc8ef089a4ed6b77",
+          "km": 324.678,
+          "localShare": 0.008094154294012454,
+          "normal": {
+            "seconds": 24897,
+            "liters": 17.151258666666667,
+            "cents": 3001
+          },
+          "eco": {
+            "seconds": 24908,
+            "liters": 17.10727111111111,
+            "cents": 2994
+          },
+          "source": "evidence/perf-0842/scout-v2/metrics.json",
+          "sourceName": "scout-free",
+          "id": "brive-3"
+        },
+        {
+          "hash": "7d7b151186b4e002be73",
+          "km": 361.305,
+          "localShare": 0.002572102250511821,
+          "normal": {
+            "seconds": 16187,
+            "liters": 22.40165688888889,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 17306,
+            "liters": 19.33796622222222,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/scout-v2/metrics.json",
+          "sourceName": "scout-mix0",
+          "id": "brive-4"
+        },
+        {
+          "hash": "4bc543643a57e39629c7",
+          "km": 314.683,
+          "localShare": 0.0053500872833464564,
+          "normal": {
+            "seconds": 23938,
+            "liters": 16.285006222222222,
+            "cents": 2850
+          },
+          "eco": {
+            "seconds": 23940,
+            "liters": 16.276801777777777,
+            "cents": 2848
+          },
+          "source": "evidence/perf-0842/scout-v2/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "brive-5"
+        },
+        {
+          "hash": "f32b70d6e0eade730378",
+          "km": 333.148,
+          "localShare": 0.006834121720318763,
+          "normal": {
+            "seconds": 26084,
+            "liters": 17.440588444444444,
+            "cents": 3052
+          },
+          "eco": {
+            "seconds": 26092,
+            "liters": 17.412056888888888,
+            "cents": 3047
+          },
+          "source": "evidence/perf-0842/scout-v2/metrics.json",
+          "sourceName": "scout-eco",
+          "id": "brive-6"
+        },
+        {
+          "hash": "9b2cd6aba4ae1553a196",
+          "km": 344.059,
+          "localShare": 0.09516862946985753,
+          "normal": {
+            "seconds": 27477,
+            "liters": 18.040675555555556,
+            "cents": 3157
+          },
+          "eco": {
+            "seconds": 27505,
+            "liters": 17.977185777777777,
+            "cents": 3146
+          },
+          "source": "evidence/perf-0842/scout-v2/metrics.json",
+          "sourceName": "scout-poolk1",
+          "id": "brive-7"
+        },
+        {
+          "hash": "e8f3eb40d659304c819b",
+          "km": 410.937,
+          "localShare": 0.002019759554335539,
+          "normal": {
+            "seconds": 14157,
+            "liters": 26.596448,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 15933,
+            "liters": 21.787964444444444,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/scout-v3/metrics.json",
+          "sourceName": "scout-mix0",
+          "id": "brive-8"
+        },
+        {
+          "hash": "f902b660296d069edf0d",
+          "km": 329.143,
+          "localShare": 0.0036539862038377194,
+          "normal": {
+            "seconds": 22322,
+            "liters": 16.07052088888889,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 22356,
+            "liters": 15.964458666666667,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/scout-v3/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "brive-9"
+        },
+        {
+          "hash": "fa1547ade341892e1178",
+          "km": 324.367,
+          "localShare": 0.009004784225140582,
+          "normal": {
+            "seconds": 24702,
+            "liters": 16.840833777777778,
+            "cents": 2947
+          },
+          "eco": {
+            "seconds": 24714,
+            "liters": 16.792595555555554,
+            "cents": 2939
+          },
+          "source": "evidence/perf-0842/scout-v3/metrics.json",
+          "sourceName": "scout-eco",
+          "id": "brive-10"
+        },
+        {
+          "hash": "51b1ff25a5db658b5556",
+          "km": 326.748,
+          "localShare": 0.006549376194557201,
+          "normal": {
+            "seconds": 25422,
+            "liters": 17.306995555555556,
+            "cents": 3029
+          },
+          "eco": {
+            "seconds": 25443,
+            "liters": 17.247136,
+            "cents": 3018
+          },
+          "source": "evidence/perf-0842/scout-v3/metrics.json",
+          "sourceName": "scout-poolk1",
+          "id": "brive-11"
+        },
+        {
+          "hash": "c2eadfeddb3f331dbad7",
+          "km": 333.613,
+          "localShare": 0.007727751199042758,
+          "normal": {
+            "seconds": 25483,
+            "liters": 17.426634666666665,
+            "cents": 3050
+          },
+          "eco": {
+            "seconds": 25490,
+            "liters": 17.404064,
+            "cents": 3046
+          },
+          "source": "evidence/perf-0842/scout-v3/metrics.json",
+          "sourceName": "scout-poolk2",
+          "id": "brive-12"
+        },
+        {
+          "hash": "0f42387cf3e1ca092a9b",
+          "km": 340.78,
+          "localShare": 0.0257453808282334,
+          "normal": {
+            "seconds": 21198,
+            "liters": 16.601091555555556,
+            "cents": 2905
+          },
+          "eco": {
+            "seconds": 21234,
+            "liters": 16.49956088888889,
+            "cents": 2887
+          },
+          "source": "evidence/perf-0842/weighted-no-tolls/metrics.json",
+          "sourceName": "scout-fast",
+          "id": "brive-13"
+        },
+        {
+          "hash": "e70da8e266ec72a1281d",
+          "km": 331.935,
+          "localShare": 0.004188285155054861,
+          "normal": {
+            "seconds": 21278,
+            "liters": 16.076805333333333,
+            "cents": 2813
+          },
+          "eco": {
+            "seconds": 21295,
+            "liters": 16.018078222222222,
+            "cents": 2803
+          },
+          "source": "evidence/perf-0842/weighted-no-tolls/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "brive-14"
+        },
+        {
+          "hash": "3c84dcb10ba9a362c5a6",
+          "km": 328.494,
+          "localShare": 0.0023251461316179407,
+          "normal": {
+            "seconds": 21558,
+            "liters": 15.893589333333333,
+            "cents": 2781
+          },
+          "eco": {
+            "seconds": 21578,
+            "liters": 15.823461333333332,
+            "cents": 2769
+          },
+          "source": "evidence/perf-0842/weighted-no-tolls/metrics.json",
+          "sourceName": "scout-eco",
+          "id": "brive-15"
+        },
+        {
+          "hash": "74fc021edf71c034798e",
+          "km": 338.27,
+          "localShare": 0.03348461204477748,
+          "normal": {
+            "seconds": 21205,
+            "liters": 16.399530666666667,
+            "cents": 2870
+          },
+          "eco": {
+            "seconds": 21226,
+            "liters": 16.334515555555555,
+            "cents": 2859
+          },
+          "source": "evidence/perf-0843/adaptive-brive-no-highways/metrics.json",
+          "sourceName": "reference",
+          "id": "brive-16"
+        }
+      ],
+      "distinct": {
+        "brive-0:brive-1": true,
+        "brive-1:brive-0": true,
+        "brive-0:brive-2": true,
+        "brive-2:brive-0": true,
+        "brive-0:brive-3": true,
+        "brive-3:brive-0": true,
+        "brive-0:brive-4": true,
+        "brive-4:brive-0": true,
+        "brive-0:brive-5": true,
+        "brive-5:brive-0": true,
+        "brive-0:brive-6": true,
+        "brive-6:brive-0": true,
+        "brive-0:brive-7": true,
+        "brive-7:brive-0": true,
+        "brive-0:brive-8": true,
+        "brive-8:brive-0": true,
+        "brive-0:brive-9": true,
+        "brive-9:brive-0": true,
+        "brive-0:brive-10": true,
+        "brive-10:brive-0": true,
+        "brive-0:brive-11": true,
+        "brive-11:brive-0": true,
+        "brive-0:brive-12": true,
+        "brive-12:brive-0": true,
+        "brive-0:brive-13": true,
+        "brive-13:brive-0": true,
+        "brive-0:brive-14": true,
+        "brive-14:brive-0": true,
+        "brive-0:brive-15": true,
+        "brive-15:brive-0": true,
+        "brive-0:brive-16": true,
+        "brive-16:brive-0": true,
+        "brive-1:brive-2": true,
+        "brive-2:brive-1": true,
+        "brive-1:brive-3": true,
+        "brive-3:brive-1": true,
+        "brive-1:brive-4": true,
+        "brive-4:brive-1": true,
+        "brive-1:brive-5": true,
+        "brive-5:brive-1": true,
+        "brive-1:brive-6": true,
+        "brive-6:brive-1": true,
+        "brive-1:brive-7": true,
+        "brive-7:brive-1": true,
+        "brive-1:brive-8": true,
+        "brive-8:brive-1": true,
+        "brive-1:brive-9": true,
+        "brive-9:brive-1": true,
+        "brive-1:brive-10": true,
+        "brive-10:brive-1": true,
+        "brive-1:brive-11": true,
+        "brive-11:brive-1": true,
+        "brive-1:brive-12": true,
+        "brive-12:brive-1": true,
+        "brive-1:brive-13": true,
+        "brive-13:brive-1": true,
+        "brive-1:brive-14": true,
+        "brive-14:brive-1": true,
+        "brive-1:brive-15": true,
+        "brive-15:brive-1": true,
+        "brive-1:brive-16": true,
+        "brive-16:brive-1": true,
+        "brive-2:brive-3": true,
+        "brive-3:brive-2": true,
+        "brive-2:brive-4": true,
+        "brive-4:brive-2": true,
+        "brive-2:brive-5": true,
+        "brive-5:brive-2": true,
+        "brive-2:brive-6": true,
+        "brive-6:brive-2": true,
+        "brive-2:brive-7": true,
+        "brive-7:brive-2": true,
+        "brive-2:brive-8": true,
+        "brive-8:brive-2": true,
+        "brive-2:brive-9": true,
+        "brive-9:brive-2": true,
+        "brive-2:brive-10": true,
+        "brive-10:brive-2": true,
+        "brive-2:brive-11": true,
+        "brive-11:brive-2": true,
+        "brive-2:brive-12": true,
+        "brive-12:brive-2": true,
+        "brive-2:brive-13": true,
+        "brive-13:brive-2": true,
+        "brive-2:brive-14": true,
+        "brive-14:brive-2": true,
+        "brive-2:brive-15": true,
+        "brive-15:brive-2": true,
+        "brive-2:brive-16": true,
+        "brive-16:brive-2": true,
+        "brive-3:brive-4": true,
+        "brive-4:brive-3": true,
+        "brive-3:brive-5": true,
+        "brive-5:brive-3": true,
+        "brive-3:brive-6": true,
+        "brive-6:brive-3": true,
+        "brive-3:brive-7": true,
+        "brive-7:brive-3": true,
+        "brive-3:brive-8": true,
+        "brive-8:brive-3": true,
+        "brive-3:brive-9": true,
+        "brive-9:brive-3": true,
+        "brive-3:brive-10": true,
+        "brive-10:brive-3": true,
+        "brive-3:brive-11": true,
+        "brive-11:brive-3": true,
+        "brive-3:brive-12": true,
+        "brive-12:brive-3": true,
+        "brive-3:brive-13": true,
+        "brive-13:brive-3": true,
+        "brive-3:brive-14": true,
+        "brive-14:brive-3": true,
+        "brive-3:brive-15": true,
+        "brive-15:brive-3": true,
+        "brive-3:brive-16": true,
+        "brive-16:brive-3": true,
+        "brive-4:brive-5": true,
+        "brive-5:brive-4": true,
+        "brive-4:brive-6": true,
+        "brive-6:brive-4": true,
+        "brive-4:brive-7": true,
+        "brive-7:brive-4": true,
+        "brive-4:brive-8": true,
+        "brive-8:brive-4": true,
+        "brive-4:brive-9": true,
+        "brive-9:brive-4": true,
+        "brive-4:brive-10": true,
+        "brive-10:brive-4": true,
+        "brive-4:brive-11": true,
+        "brive-11:brive-4": true,
+        "brive-4:brive-12": true,
+        "brive-12:brive-4": true,
+        "brive-4:brive-13": true,
+        "brive-13:brive-4": true,
+        "brive-4:brive-14": true,
+        "brive-14:brive-4": true,
+        "brive-4:brive-15": true,
+        "brive-15:brive-4": true,
+        "brive-4:brive-16": true,
+        "brive-16:brive-4": true,
+        "brive-5:brive-6": true,
+        "brive-6:brive-5": true,
+        "brive-5:brive-7": true,
+        "brive-7:brive-5": true,
+        "brive-5:brive-8": true,
+        "brive-8:brive-5": true,
+        "brive-5:brive-9": true,
+        "brive-9:brive-5": true,
+        "brive-5:brive-10": true,
+        "brive-10:brive-5": true,
+        "brive-5:brive-11": true,
+        "brive-11:brive-5": true,
+        "brive-5:brive-12": true,
+        "brive-12:brive-5": true,
+        "brive-5:brive-13": true,
+        "brive-13:brive-5": true,
+        "brive-5:brive-14": true,
+        "brive-14:brive-5": true,
+        "brive-5:brive-15": true,
+        "brive-15:brive-5": true,
+        "brive-5:brive-16": true,
+        "brive-16:brive-5": true,
+        "brive-6:brive-7": true,
+        "brive-7:brive-6": true,
+        "brive-6:brive-8": true,
+        "brive-8:brive-6": true,
+        "brive-6:brive-9": true,
+        "brive-9:brive-6": true,
+        "brive-6:brive-10": true,
+        "brive-10:brive-6": true,
+        "brive-6:brive-11": true,
+        "brive-11:brive-6": true,
+        "brive-6:brive-12": true,
+        "brive-12:brive-6": true,
+        "brive-6:brive-13": true,
+        "brive-13:brive-6": true,
+        "brive-6:brive-14": true,
+        "brive-14:brive-6": true,
+        "brive-6:brive-15": true,
+        "brive-15:brive-6": true,
+        "brive-6:brive-16": true,
+        "brive-16:brive-6": true,
+        "brive-7:brive-8": true,
+        "brive-8:brive-7": true,
+        "brive-7:brive-9": true,
+        "brive-9:brive-7": true,
+        "brive-7:brive-10": true,
+        "brive-10:brive-7": true,
+        "brive-7:brive-11": true,
+        "brive-11:brive-7": true,
+        "brive-7:brive-12": true,
+        "brive-12:brive-7": true,
+        "brive-7:brive-13": true,
+        "brive-13:brive-7": true,
+        "brive-7:brive-14": true,
+        "brive-14:brive-7": true,
+        "brive-7:brive-15": true,
+        "brive-15:brive-7": true,
+        "brive-7:brive-16": true,
+        "brive-16:brive-7": true,
+        "brive-8:brive-9": true,
+        "brive-9:brive-8": true,
+        "brive-8:brive-10": true,
+        "brive-10:brive-8": true,
+        "brive-8:brive-11": true,
+        "brive-11:brive-8": true,
+        "brive-8:brive-12": true,
+        "brive-12:brive-8": true,
+        "brive-8:brive-13": true,
+        "brive-13:brive-8": true,
+        "brive-8:brive-14": true,
+        "brive-14:brive-8": true,
+        "brive-8:brive-15": true,
+        "brive-15:brive-8": true,
+        "brive-8:brive-16": true,
+        "brive-16:brive-8": true,
+        "brive-9:brive-10": true,
+        "brive-10:brive-9": true,
+        "brive-9:brive-11": true,
+        "brive-11:brive-9": true,
+        "brive-9:brive-12": true,
+        "brive-12:brive-9": true,
+        "brive-9:brive-13": true,
+        "brive-13:brive-9": true,
+        "brive-9:brive-14": true,
+        "brive-14:brive-9": true,
+        "brive-9:brive-15": true,
+        "brive-15:brive-9": true,
+        "brive-9:brive-16": true,
+        "brive-16:brive-9": true,
+        "brive-10:brive-11": true,
+        "brive-11:brive-10": true,
+        "brive-10:brive-12": true,
+        "brive-12:brive-10": true,
+        "brive-10:brive-13": true,
+        "brive-13:brive-10": true,
+        "brive-10:brive-14": true,
+        "brive-14:brive-10": true,
+        "brive-10:brive-15": true,
+        "brive-15:brive-10": true,
+        "brive-10:brive-16": true,
+        "brive-16:brive-10": true,
+        "brive-11:brive-12": true,
+        "brive-12:brive-11": true,
+        "brive-11:brive-13": true,
+        "brive-13:brive-11": true,
+        "brive-11:brive-14": true,
+        "brive-14:brive-11": true,
+        "brive-11:brive-15": true,
+        "brive-15:brive-11": true,
+        "brive-11:brive-16": true,
+        "brive-16:brive-11": true,
+        "brive-12:brive-13": true,
+        "brive-13:brive-12": true,
+        "brive-12:brive-14": true,
+        "brive-14:brive-12": true,
+        "brive-12:brive-15": true,
+        "brive-15:brive-12": true,
+        "brive-12:brive-16": true,
+        "brive-16:brive-12": true,
+        "brive-13:brive-14": true,
+        "brive-14:brive-13": true,
+        "brive-13:brive-15": true,
+        "brive-15:brive-13": true,
+        "brive-13:brive-16": false,
+        "brive-16:brive-13": false,
+        "brive-14:brive-15": true,
+        "brive-15:brive-14": true,
+        "brive-14:brive-16": true,
+        "brive-16:brive-14": true,
+        "brive-15:brive-16": true,
+        "brive-16:brive-15": true
+      }
+    },
+    {
+      "target": "clermont",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 0,
+      "routes": [
+        {
+          "hash": "b832ff87ba2c4d58d29f",
+          "km": 600.425,
+          "localShare": 0.003195802877980331,
+          "normal": {
+            "seconds": 19764,
+            "liters": 38.23052088888889,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 22284,
+            "liters": 31.49784177777778,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/weighted-clermont/metrics.json",
+          "sourceName": "scout-fast",
+          "id": "clermont-0"
+        },
+        {
+          "hash": "b76bada50467e54749e6",
+          "km": 509.817,
+          "localShare": 0.006142675111952044,
+          "normal": {
+            "seconds": 25011,
+            "liters": 29.718608,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 26151,
+            "liters": 26.623882666666667,
+            "cents": null
+          },
+          "source": "evidence/perf-0842/weighted-clermont/metrics.json",
+          "sourceName": "scout-balance",
+          "id": "clermont-1"
+        },
+        {
+          "hash": "db394ec146377a0873f9",
+          "km": 510.105,
+          "localShare": 0.0036374336505413485,
+          "normal": {
+            "seconds": 31366,
+            "liters": 27.902259555555556,
+            "cents": 5793
+          },
+          "eco": {
+            "seconds": 31869,
+            "liters": 26.616924444444443,
+            "cents": 5568
+          },
+          "source": "evidence/perf-0842/weighted-clermont-h30/metrics.json",
+          "sourceName": "scout-eco",
+          "id": "clermont-2"
+        },
+        {
+          "hash": "60645a72b7d0a0318604",
+          "km": 515.408,
+          "localShare": 0.002103595823820893,
+          "normal": {
+            "seconds": 23885,
+            "liters": 30.47706311111111,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 25230,
+            "liters": 26.852867555555555,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-clermont-v1/metrics.json",
+          "sourceName": "economy",
+          "id": "clermont-3"
+        },
+        {
+          "hash": "d2fed2869dfbef9e0e3d",
+          "km": 509.889,
+          "localShare": 0.007251386653783548,
+          "normal": {
+            "seconds": 25728,
+            "liters": 29.254508444444443,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 26710,
+            "liters": 26.63754488888889,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-clermont-v2/metrics.json",
+          "sourceName": "balance",
+          "id": "clermont-4"
+        },
+        {
+          "hash": "099e9f3c8c2d7953fc1e",
+          "km": 508.077,
+          "localShare": 0.005952641819131897,
+          "normal": {
+            "seconds": 28945,
+            "liters": 29.114074666666667,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 29749,
+            "liters": 26.98630222222222,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-clermont-v4/metrics.json",
+          "sourceName": "economy",
+          "id": "clermont-5"
+        }
+      ],
+      "distinct": {
+        "clermont-0:clermont-1": true,
+        "clermont-1:clermont-0": true,
+        "clermont-0:clermont-2": true,
+        "clermont-2:clermont-0": true,
+        "clermont-0:clermont-3": true,
+        "clermont-3:clermont-0": true,
+        "clermont-0:clermont-4": true,
+        "clermont-4:clermont-0": true,
+        "clermont-0:clermont-5": true,
+        "clermont-5:clermont-0": true,
+        "clermont-1:clermont-2": true,
+        "clermont-2:clermont-1": true,
+        "clermont-1:clermont-3": true,
+        "clermont-3:clermont-1": true,
+        "clermont-1:clermont-4": true,
+        "clermont-4:clermont-1": true,
+        "clermont-1:clermont-5": true,
+        "clermont-5:clermont-1": true,
+        "clermont-2:clermont-3": true,
+        "clermont-3:clermont-2": true,
+        "clermont-2:clermont-4": true,
+        "clermont-4:clermont-2": true,
+        "clermont-2:clermont-5": true,
+        "clermont-5:clermont-2": true,
+        "clermont-3:clermont-4": true,
+        "clermont-4:clermont-3": true,
+        "clermont-3:clermont-5": true,
+        "clermont-5:clermont-3": true,
+        "clermont-4:clermont-5": true,
+        "clermont-5:clermont-4": true
+      }
+    },
+    {
+      "target": "city",
+      "comfortLimit": 0.1982671819505033,
+      "excludedByFrozenComfortRule": 1,
+      "routes": [
+        {
+          "hash": "2eb2f13cb6e432465b23",
+          "km": 5.904,
+          "localShare": 0.14826718195050329,
+          "normal": {
+            "seconds": 915,
+            "liters": 0.4043288611111111,
+            "cents": 71
+          },
+          "eco": {
+            "seconds": 915,
+            "liters": 0.4043288611111111,
+            "cents": 71
+          },
+          "source": "evidence/perf-0843/adaptive-city-v1/metrics.json",
+          "sourceName": "balance",
+          "id": "city-0"
+        }
+      ],
+      "distinct": {}
+    },
+    {
+      "target": "gueret",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 0,
+      "routes": [
+        {
+          "hash": "504f50709c2b0b7b284f",
+          "km": 520.248,
+          "localShare": 0.0029876127009772395,
+          "normal": {
+            "seconds": 18390,
+            "liters": 30.65106488888889,
+            "cents": 8764
+          },
+          "eco": {
+            "seconds": 20194,
+            "liters": 26.378631111111112,
+            "cents": 8016
+          },
+          "source": "evidence/perf-0843/adaptive-gueret/metrics.json",
+          "sourceName": "reference",
+          "id": "gueret-0"
+        },
+        {
+          "hash": "96e707258c8ae3d8de38",
+          "km": 469.953,
+          "localShare": 0.0035590292116917176,
+          "normal": {
+            "seconds": 25635,
+            "liters": 26.021717333333335,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 26294,
+            "liters": 24.239735111111113,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-gueret/metrics.json",
+          "sourceName": "economy",
+          "id": "gueret-1"
+        },
+        {
+          "hash": "c979fd0da5054b974637",
+          "km": 469.699,
+          "localShare": 0.003430674578369308,
+          "normal": {
+            "seconds": 24997,
+            "liters": 25.96455288888889,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 25695,
+            "liters": 24.124467555555555,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-gueret/metrics.json",
+          "sourceName": "balance",
+          "id": "gueret-2"
+        },
+        {
+          "hash": "f6293c102c33010eb0f3",
+          "km": 520.269,
+          "localShare": 0.0029874373263487405,
+          "normal": {
+            "seconds": 19542,
+            "liters": 29.68795377777778,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 21131,
+            "liters": 25.996775111111113,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/final-gueret/metrics.json",
+          "sourceName": "corridor-mix",
+          "id": "gueret-3"
+        }
+      ],
+      "distinct": {
+        "gueret-0:gueret-1": true,
+        "gueret-1:gueret-0": true,
+        "gueret-0:gueret-2": true,
+        "gueret-2:gueret-0": true,
+        "gueret-0:gueret-3": true,
+        "gueret-3:gueret-0": true,
+        "gueret-1:gueret-2": true,
+        "gueret-2:gueret-1": true,
+        "gueret-1:gueret-3": true,
+        "gueret-3:gueret-1": true,
+        "gueret-2:gueret-3": true,
+        "gueret-3:gueret-2": true
+      }
+    },
+    {
+      "target": "limoges",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 0,
+      "routes": [
+        {
+          "hash": "f4d7725427c776f4754e",
+          "km": 434.733,
+          "localShare": 0.0032648644629822204,
+          "normal": {
+            "seconds": 15641,
+            "liters": 26.047043555555554,
+            "cents": 7958
+          },
+          "eco": {
+            "seconds": 17232,
+            "liters": 22.214330666666665,
+            "cents": 7288
+          },
+          "source": "evidence/perf-0843/adaptive-limoges/metrics.json",
+          "sourceName": "reference",
+          "id": "limoges-0"
+        },
+        {
+          "hash": "058bf02f1db3cbe5b89c",
+          "km": 420.844,
+          "localShare": 0.00179465612142487,
+          "normal": {
+            "seconds": 16779,
+            "liters": 24.610380444444445,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 18136,
+            "liters": 21.397770666666666,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-limoges/metrics.json",
+          "sourceName": "economy",
+          "id": "limoges-1"
+        },
+        {
+          "hash": "010d45d3abc000934c7a",
+          "km": 377.898,
+          "localShare": 0.0039519021877791344,
+          "normal": {
+            "seconds": 21681,
+            "liters": 20.339788444444444,
+            "cents": null
+          },
+          "eco": {
+            "seconds": 22116,
+            "liters": 19.214933333333335,
+            "cents": null
+          },
+          "source": "evidence/perf-0843/adaptive-limoges/metrics.json",
+          "sourceName": "balance",
+          "id": "limoges-2"
+        }
+      ],
+      "distinct": {
+        "limoges-0:limoges-1": true,
+        "limoges-1:limoges-0": true,
+        "limoges-0:limoges-2": true,
+        "limoges-2:limoges-0": true,
+        "limoges-1:limoges-2": true,
+        "limoges-2:limoges-1": true
+      }
+    },
+    {
+      "target": "tarbes",
+      "comfortLimit": 0.1,
+      "excludedByFrozenComfortRule": 0,
+      "routes": [
+        {
+          "hash": "505315818219d4514282",
+          "km": 48.312,
+          "localShare": 0.0348893798106506,
+          "normal": {
+            "seconds": 3029,
+            "liters": 3.2308606666666666,
+            "cents": 875
+          },
+          "eco": {
+            "seconds": 3185,
+            "liters": 2.8058764444444444,
+            "cents": 801
+          },
+          "source": "evidence/perf-0843/adaptive-tarbes/metrics.json",
+          "sourceName": "reference",
+          "id": "tarbes-0"
+        },
+        {
+          "hash": "81192bfdc173df488e57",
+          "km": 42.519,
+          "localShare": 0.013996504350529945,
+          "normal": {
+            "seconds": 3125,
+            "liters": 2.7575528888888887,
+            "cents": 683
+          },
+          "eco": {
+            "seconds": 3214,
+            "liters": 2.5113577777777776,
+            "cents": 639
+          },
+          "source": "evidence/perf-0843/adaptive-tarbes/metrics.json",
+          "sourceName": "balance",
+          "id": "tarbes-1"
+        },
+        {
+          "hash": "0e68535a3fa87147d915",
+          "km": 41.424,
+          "localShare": 0.011489934518435208,
+          "normal": {
+            "seconds": 3696,
+            "liters": 2.450181111111111,
+            "cents": 429
+          },
+          "eco": {
+            "seconds": 3703,
+            "liters": 2.4120673333333333,
+            "cents": 422
+          },
+          "source": "evidence/perf-0843/adaptive-tarbes/metrics.json",
+          "sourceName": "refinement-0",
+          "id": "tarbes-2"
+        },
+        {
+          "hash": "ea9c3a7ba010a1d42a4e",
+          "km": 42.531,
+          "localShare": 0.01400619177754103,
+          "normal": {
+            "seconds": 3133,
+            "liters": 2.759485333333333,
+            "cents": 683
+          },
+          "eco": {
+            "seconds": 3222,
+            "liters": 2.5132904444444444,
+            "cents": 640
+          },
+          "source": "evidence/perf-0843/adaptive-tarbes/metrics.json",
+          "sourceName": "refinement-1",
+          "id": "tarbes-3"
+        },
+        {
+          "hash": "a51890e43ba2ea908a29",
+          "km": 41.123,
+          "localShare": 0.01153229517418208,
+          "normal": {
+            "seconds": 3677,
+            "liters": 2.4461424444444444,
+            "cents": 428
+          },
+          "eco": {
+            "seconds": 3684,
+            "liters": 2.4080284444444446,
+            "cents": 421
+          },
+          "source": "evidence/perf-0843/adaptive-tarbes/metrics.json",
+          "sourceName": "refinement-2",
+          "id": "tarbes-4"
+        }
+      ],
+      "distinct": {
+        "tarbes-0:tarbes-1": true,
+        "tarbes-1:tarbes-0": true,
+        "tarbes-0:tarbes-2": true,
+        "tarbes-2:tarbes-0": true,
+        "tarbes-0:tarbes-3": true,
+        "tarbes-3:tarbes-0": true,
+        "tarbes-0:tarbes-4": true,
+        "tarbes-4:tarbes-0": true,
+        "tarbes-1:tarbes-2": true,
+        "tarbes-2:tarbes-1": true,
+        "tarbes-1:tarbes-3": false,
+        "tarbes-3:tarbes-1": false,
+        "tarbes-1:tarbes-4": true,
+        "tarbes-4:tarbes-1": true,
+        "tarbes-2:tarbes-3": true,
+        "tarbes-3:tarbes-2": true,
+        "tarbes-2:tarbes-4": true,
+        "tarbes-4:tarbes-2": true,
+        "tarbes-3:tarbes-4": true,
+        "tarbes-4:tarbes-3": true
+      }
+    }
+  ],
+  "importDiagnostics": {
+    "pairCount": 186,
+    "skipped": [
+      "evidence/perf-0842/fast-h1/metrics.json:scout-fast",
+      "evidence/perf-0842/physical-fast-h15/metrics.json:scout-fast",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-fast",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-free",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-mix0",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-mix1",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-balance",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-eco",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-poolk1",
+      "evidence/perf-0842/scout-v1/metrics.json:scout-poolk2"
+    ],
+    "conflicts": []
+  },
+  "limitations": [
+    "Geometric diversity and road comfort are frozen legacy rules, not newly validated criteria",
+    "Unknown toll totals remain null",
+    "No routes not previously measured can appear"
+  ]
+}

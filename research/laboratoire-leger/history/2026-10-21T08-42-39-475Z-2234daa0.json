@@ -1,0 +1,2127 @@
+{
+  "scope": "Abstract additive research graph with turns, closed toll tickets and named corridor families; NOT the production thermal model",
+  "synthetic": {
+    "cases": 504,
+    "oracleMatched": 504,
+    "independentSelectionOracleMatched": 504,
+    "tripleFeasible": 33,
+    "tripleRecovered": 33,
+    "oraclePaths": 9418,
+    "totalLabels": 17941,
+    "ms": 54.317452
+  },
+  "labelBudgetSweep": {
+    "ms": 124.30675099999999,
+    "variants": [
+      {
+        "maxLabels": 8,
+        "cases": 504,
+        "completed": 3,
+        "threeOffersRecovered": 2,
+        "threeOffersPossible": 33,
+        "matchingOracle": 92,
+        "ms": 10.765566000000007
+      },
+      {
+        "maxLabels": 16,
+        "cases": 504,
+        "completed": 4,
+        "threeOffersRecovered": 7,
+        "threeOffersPossible": 33,
+        "matchingOracle": 308,
+        "ms": 16.073178999999982
+      },
+      {
+        "maxLabels": 32,
+        "cases": 504,
+        "completed": 479,
+        "threeOffersRecovered": 32,
+        "threeOffersPossible": 33,
+        "matchingOracle": 492,
+        "ms": 19.784909
+      },
+      {
+        "maxLabels": 64,
+        "cases": 504,
+        "completed": 504,
+        "threeOffersRecovered": 33,
+        "threeOffersPossible": 33,
+        "matchingOracle": 504,
+        "ms": 19.73294200000001
+      },
+      {
+        "maxLabels": 128,
+        "cases": 504,
+        "completed": 504,
+        "threeOffersRecovered": 33,
+        "threeOffersPossible": 33,
+        "matchingOracle": 504,
+        "ms": 20.707769000000013
+      },
+      {
+        "maxLabels": 1024,
+        "cases": 504,
+        "completed": 504,
+        "threeOffersRecovered": 33,
+        "threeOffersPossible": 33,
+        "matchingOracle": 504,
+        "ms": 18.61922100000001
+      },
+      {
+        "maxLabels": 100000,
+        "cases": 504,
+        "completed": 504,
+        "threeOffersRecovered": 33,
+        "threeOffersPossible": 33,
+        "matchingOracle": 504,
+        "ms": 18.545502
+      }
+    ]
+  },
+  "counterexample": {
+    "weightedWinners": [
+      "C",
+      "A"
+    ],
+    "newOffers": [
+      [
+        "eco",
+        "C",
+        240,
+        2000
+      ],
+      [
+        "compromise",
+        "B",
+        150,
+        3700
+      ],
+      [
+        "fast",
+        "A",
+        120,
+        4000
+      ]
+    ]
+  },
+  "frozenReplay": {
+    "variants": 96,
+    "cases": [
+      {
+        "target": "arcachon",
+        "uniqueRoutes": 4,
+        "unknownPrices": 1,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ],
+        "status": "three-offers-on-frozen-pool"
+      },
+      {
+        "target": "bayonne",
+        "uniqueRoutes": 5,
+        "unknownPrices": 1,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ],
+        "status": "three-offers-on-frozen-pool"
+      },
+      {
+        "target": "brive",
+        "uniqueRoutes": 17,
+        "unknownPrices": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ],
+        "status": "missing-candidates-or-prices-in-frozen-pool"
+      },
+      {
+        "target": "clermont",
+        "uniqueRoutes": 6,
+        "unknownPrices": 5,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ],
+        "status": "missing-candidates-or-prices-in-frozen-pool"
+      },
+      {
+        "target": "city",
+        "uniqueRoutes": 1,
+        "unknownPrices": 0,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ],
+        "status": "missing-candidates-or-prices-in-frozen-pool"
+      },
+      {
+        "target": "gueret",
+        "uniqueRoutes": 4,
+        "unknownPrices": 3,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ],
+        "status": "missing-candidates-or-prices-in-frozen-pool"
+      },
+      {
+        "target": "limoges",
+        "uniqueRoutes": 3,
+        "unknownPrices": 2,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ],
+        "status": "missing-candidates-or-prices-in-frozen-pool"
+      },
+      {
+        "target": "tarbes",
+        "uniqueRoutes": 5,
+        "unknownPrices": 0,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ],
+        "status": "three-offers-on-frozen-pool"
+      }
+    ],
+    "experiments": [
+      {
+        "target": "arcachon",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-13",
+            "time": 21234,
+            "costCents": 2887
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "fastest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-1",
+            "time": 3214,
+            "costCents": 639
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 6,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "fastest",
+        "limit": 6,
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 12,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "fastest",
+        "limit": 12,
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 13,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "fastest",
+        "limit": "all",
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-14",
+            "time": 21278,
+            "costCents": 2813
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "cheapest",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 6,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "compromise",
+            "id": "brive-14",
+            "time": 21278,
+            "costCents": 2813
+          },
+          {
+            "role": "fast",
+            "id": "brive-13",
+            "time": 21198,
+            "costCents": 2905
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "cheapest",
+        "limit": 6,
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 12,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "compromise",
+            "id": "brive-14",
+            "time": 21278,
+            "costCents": 2813
+          },
+          {
+            "role": "fast",
+            "id": "brive-2",
+            "time": 17280,
+            "costCents": 4903
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "cheapest",
+        "limit": 12,
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 13,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "cheapest",
+        "limit": "all",
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "mixed",
+        "limit": 3,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 6,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "mixed",
+        "limit": 6,
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 12,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "mixed",
+        "limit": 12,
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      },
+      {
+        "target": "arcachon",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 3,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "arcachon-1",
+            "time": 10548,
+            "costCents": 1532
+          },
+          {
+            "role": "compromise",
+            "id": "arcachon-3",
+            "time": 8815,
+            "costCents": 4582
+          },
+          {
+            "role": "fast",
+            "id": "arcachon-0",
+            "time": 8466,
+            "costCents": 6099
+          }
+        ]
+      },
+      {
+        "target": "bayonne",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 4,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "bayonne-1",
+            "time": 6177,
+            "costCents": 1578
+          },
+          {
+            "role": "compromise",
+            "id": "bayonne-2",
+            "time": 4909,
+            "costCents": 2166
+          },
+          {
+            "role": "fast",
+            "id": "bayonne-0",
+            "time": 4766,
+            "costCents": 2259
+          }
+        ]
+      },
+      {
+        "target": "brive",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 13,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "brive-15",
+            "time": 21578,
+            "costCents": 2769
+          },
+          {
+            "role": "fast",
+            "id": "brive-0",
+            "time": 13389,
+            "costCents": 7669
+          }
+        ]
+      },
+      {
+        "target": "clermont",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "clermont-2",
+            "time": 31366,
+            "costCents": 5793
+          }
+        ]
+      },
+      {
+        "target": "city",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "city-0",
+            "time": 915,
+            "costCents": 71
+          }
+        ]
+      },
+      {
+        "target": "gueret",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "gueret-0",
+            "time": 18390,
+            "costCents": 8764
+          }
+        ]
+      },
+      {
+        "target": "limoges",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 1,
+        "offers": [
+          {
+            "role": "fast",
+            "id": "limoges-0",
+            "time": 15641,
+            "costCents": 7958
+          }
+        ]
+      },
+      {
+        "target": "tarbes",
+        "order": "mixed",
+        "limit": "all",
+        "retained": 5,
+        "offers": [
+          {
+            "role": "eco",
+            "id": "tarbes-4",
+            "time": 3684,
+            "costCents": 421
+          },
+          {
+            "role": "compromise",
+            "id": "tarbes-1",
+            "time": 3125,
+            "costCents": 683
+          },
+          {
+            "role": "fast",
+            "id": "tarbes-0",
+            "time": 3029,
+            "costCents": 875
+          }
+        ]
+      }
+    ],
+    "ms": 1.6684290000000033
+  },
+  "limitations": [
+    "Real replay cannot discover routes absent from its frozen pool",
+    "Synthetic correctness does not prove full-physics optimality or France-scale speed",
+    "Unknown toll prices are not assumed free",
+    "No APK or native routing calculation executed"
+  ],
+  "reproducibility": {
+    "seed": 20261021,
+    "node": "v24.19.0",
+    "searchSha256": "2234daa08c1f11b1d4dc9464a0763dadde301d4783c158561da7dc36927399fd",
+    "frozenSha256": "613c4b9a56b080eaaf4171971c12d79ff9af21517059a194d3142d3e5cc97270"
+  },
+  "process": {
+    "totalMs": 181.854193,
+    "rssMiB": 55.52734375
+  }
+}

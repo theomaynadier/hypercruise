@@ -1,0 +1,63 @@
+HYPERCRUISE - LABORATOIRE LEGER - 21 OCTOBRE 2026
+Ce dossier est autonome pour la recherche logique. Aucun APK ni SDK Android requis.
+Dependances : Node 18+ ; aucune dependance npm ; aucune API reseau.
+
+UTILISATION
+Depuis le dossier decompresse : node bench.cjs
+Depuis le projet : node lab/light-routing/bench.cjs
+La commande execute 504 cas avec oracle exhaustif, 7 budgets de labels, puis
+12 configurations de retention sur 8 stocks reels figes (96 configurations-cas).
+results.json est le dernier bilan. history/ conserve chaque execution avec
+empreintes du code, du banc, des donnees et graine aleatoire. failures/ conserve
+le petit graphe qui fait echouer une assertion, avant l'arret en erreur.
+Les tableaux CSV sont destines a comparer les experiences, pas a l'application.
+
+CYCLE ESSAI-ERREUR
+1. Modifier une seule idee dans search.cjs ; garder les budgets produit +25 % / x2.
+2. Lancer bench.cjs. Corriger tout desaccord avec les chemins enumeres.
+3. Comparer couverture des trois offres, solutions retenues, recherche incomplete
+   et temps de calcul. Un resultat incomplet n'est pas un optimum.
+4. Ajouter un contre-exemple minimal si l'on decouvre une nouvelle erreur.
+5. Seulement apres ces controles, verifier quelques gagnants avec la vraie physique
+   et de nouvelles geometries routieres ; ces calculs lourds ne sont pas lances ici.
+6. Reutiliser ensuite ces mesures dans le stock fige pour les iterations suivantes.
+
+MODELE REDUIT
+Les petits graphes ont des couts additifs non negatifs, deux politiques d'allure,
+une famille de corridor explicitement indiquee, des interdictions de virage et des
+peages fermes entree-sortie. Les chemins n'ont pas de sommet repete. La dominance
+compare des etats compatibles et tient compte des sommets deja visites.
+La comparaison exhaustive et un oracle distinct de selection verifient les cas.
+Les variantes avec un plafond de labels trop bas signalent leur inachevement.
+Le seuil 64 constate sur ces minuscules graphes ne doit PAS devenir une limite
+pour la France. Ces tests ne prouvent pas une garantie universelle.
+La priorite Rapide garde le chemin de temps minimal meme si son prix est inconnu.
+Une inconnue de prix n'est jamais convertie en zero.
+
+DONNEES REELLES FIGEES
+45 geometries precedemment simulees, 8 destinations, modele thermique existant,
+profil Peugeot 306, trafic absent. Les itineraires issus de recherches sans peage
+ou sans autoroute restent des candidats legaux pour la comparaison sans restriction.
+Geometries dedoublonnees et distinctions geographiques calculees une seule fois.
+Les regles de confort/diversite sont celles du laboratoire precedent, pas de
+nouveaux criteres valides. 10 mesures sans geometrie accessible ont ete ecartees.
+16 geometries conservent un tarif incomplet. Les prix sont figes en centimes.
+Le seuil de gain de 25 centimes dans les rejeux est une convention experimentale.
+Il n'est pas deploye comme une nouvelle regle du produit.
+freeze.cjs peut reconstruire ce fichier uniquement dans le projet d'origine,
+avec evidence/perf-0842, evidence/perf-0843 et les modules app/assets disponibles.
+Une iteration de selection ne decouvre aucun chemin absent de ce stock.
+Les cas reduits et figes ne constituent pas une validation du moteur France.
+
+CACHE ET PREUVES A CONSERVER POUR LA SUITE
+Separons la consommation physique du classement : modifier un prix de carburant
+ne demande pas de resimuler les litres. Une nouvelle geometrie demande sa mesure.
+Un futur cache physique doit identifier geometrie orientee et altitude, version
+modele, vehicule, allure, conditions initiales et trafic/horaire. Les tarifs ont
+leur propre version. Ce cache de production n'est pas implemente dans cette etape.
+Les resultats Google/Waze que l'utilisateur fournira pourront enrichir le stock
+avec depart, arrivee, heure, options, duree, distance, peages et geometrie si connue.
+Conserver les observations originales ; ne pas les ecraser par nos reestimations.
+
+Aucun nouveau calcul BRouter, aucun appel de trafic et aucune modification de
+la production 0.8.40 ou de sa signature dans cette etape.

@@ -1,0 +1,42 @@
+{
+  "test": "sud-avec-peripherique-d817",
+  "success": true,
+  "wall_seconds": 3.696390138999959,
+  "distance_km": 189.855,
+  "fuel_liters": 9.338544,
+  "l_per_100km": 4.9187769613652526,
+  "ascent_displayed_m": 981,
+  "ascent_modeled_m": 1348.710953036765,
+  "ascent_raw_m": 1415.25,
+  "travel_seconds": 15139.0,
+  "roads_km": {
+    "primary": 104.03000000000019,
+    "secondary": 35.105999999999995,
+    "tertiary": 34.62099999999997,
+    "unclassified": 12.578,
+    "residential": 3.401999999999999,
+    "service": 0.018,
+    "living_street": 0.1
+  },
+  "tagged_signal_rows": 27,
+  "tagged_stop_rows": 9,
+  "toll_rows": 0,
+  "excluded_path_rows": 0,
+  "start": [
+    1.370333,
+    43.51189,
+    157.25
+  ],
+  "end": [
+    -0.370789,
+    43.294498,
+    208.0
+  ],
+  "points": [
+    "1.370333,43.51189",
+    "0.929444,43.142778",
+    "0.3175,43.1022",
+    "-0.3708,43.2944"
+  ],
+  "avoids_motorways": true
+}
