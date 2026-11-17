@@ -504,7 +504,11 @@
             } catch (_) {}
         }
       },
-      async plan(from, to, profile, progress) {
+      /**
+       * @param onPartial facultatif : appelé une fois, dès que la référence Rapide est rejouée,
+       *   avec ({ routes: [rapide], reference }) — pour l'afficher sans attendre les recherches Éco.
+       */
+      async plan(from, to, profile, progress, onPartial = null) {
         const extremeRequested = !!profile.extreme,
           searchProfile = extremeRequested ? { ...profile, extreme: false } : profile;
         const S = root.HCSelector,
@@ -735,6 +739,26 @@
               p.extreme ? {} : { scout: true, heuristic: cfg.fastH },
             );
           let result = await evaluate(q.names);
+          if (onPartial && result.reference && !extremeRequested)
+            try {
+              const fast = { ...result.reference.normal, isBaseline: true };
+              onPartial({
+                routes: [
+                  {
+                    ...fast,
+                    label: 'Le plus rapide',
+                    selectionVersion: C.VERSION,
+                    selectionRole: 'fast',
+                    selectionName: result.reference.name,
+                    estimateOnly: true,
+                    partial: true,
+                  },
+                ],
+                reference: { route: fast, planKey: C.rules(profile).key, version: C.VERSION },
+              });
+            } catch (_) {
+              // L'affichage partiel est un confort : il ne doit jamais interrompre le calcul.
+            }
           if (traffic && load().length) {
             progress('Mesures de trafic sur les corridors…');
             await traffic.refresh(

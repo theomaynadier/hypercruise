@@ -519,7 +519,7 @@ calculate = async function () {
   document.body.classList.remove('home');
   setPlannerCollapsed(false);
   await calculateClassic();
-  if (routes.length) {
+  if (routes.length && !nav) {
     setPlannerCollapsed(true);
     setRouteSheetState(false);
     $('routeSheetContent').scrollTop = 0;
@@ -528,8 +528,16 @@ calculate = async function () {
       if (!nav && !document.body.classList.contains('home')) fitRoutes();
     }, 0);
   }
-  if (routes.length && !example && !calculationError && endpoints.destination) rememberDestination();
+  if (routes.length && !nav && !example && !calculationError && endpoints.destination) rememberDestination();
   measureOverlays();
+};
+// Affichage partiel (Rapide seul) pendant le calcul : montrer la carte et la liste.
+window.onPartialRoutes = () => {
+  setPlannerCollapsed(true);
+  setRouteSheetState(false);
+  setTimeout(() => {
+    if (!nav && !document.body.classList.contains('home')) fitRoutes();
+  }, 0);
 };
 const startClassic = startNavigation;
 startNavigation = function (demo) {

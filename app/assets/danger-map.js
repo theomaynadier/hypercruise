@@ -21,7 +21,7 @@
         placed = [],
         blocked = [
           ...document.querySelectorAll(
-            '#searchPanel,#routePanel,#navTop,#navBottom,#mapControls,#dangerNotice,.floating-header',
+            '#searchPanel,#routePanel,#navTop,#navBottom,#mapControls,#dangerNotice,#menuButton,#bilanButton',
           ),
         ]
           .filter((e) => !e.hidden && getComputedStyle(e).display !== 'none')
@@ -37,13 +37,23 @@
         let hit = null;
         for (const d of anchors) {
           const p = project(root.HC.pointAt(route, d));
+          // La bulle est posée au-dessus de sa pointe (translate -50 %, -100 %) : on teste tout son
+          // rectangle, pas seulement la pointe, sinon elle peut passer sous le menu ou un panneau.
+          const w = node._w || 200,
+            h = node._h || 56,
+            box = {
+              left: p.x + size.left - w / 2,
+              right: p.x + size.left + w / 2,
+              top: p.y + size.top - h,
+              bottom: p.y + size.top,
+            };
           if (
             blocked.some(
               (b) =>
-                p.x + size.left > b.left - 22 &&
-                p.x + size.left < b.right + 22 &&
-                p.y + size.top > b.top - 8 &&
-                p.y + size.top < b.bottom + 42,
+                box.left < b.right + 6 &&
+                box.right > b.left - 6 &&
+                box.top < b.bottom + 6 &&
+                box.bottom > b.top - 6,
             ) ||
             p.x < 26 ||
             p.x > size.width - 26 ||
@@ -59,6 +69,9 @@
         placed.push(hit);
         node.hidden = false;
         node.style.transform = 'translate(' + hit.x + 'px,' + hit.y + 'px) translate(-50%,-100%)';
+        // Taille réelle mémorisée pour les prochains placements (une bulle cachée mesure 0).
+        node._w = node.offsetWidth || node._w;
+        node._h = node.offsetHeight || node._h;
         const distance =
             progress == null ? z.to - z.from : Math.max(0, (progress >= z.from ? z.to : z.from) - progress),
           km = (Math.ceil(distance / 100) / 10).toLocaleString('fr-FR');

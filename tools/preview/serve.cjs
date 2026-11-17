@@ -44,6 +44,10 @@ function native(kind, p) {
     case 'localEnd':
       return {};
     case 'localJob': {
+      // PREVIEW_SLOW=<ms> (1 = 4000) : les recherches autres que Rapide sont ralenties d'autant,
+      // pour voir l'affichage progressif. Bloque volontairement le serveur pendant ce temps.
+      const slow = Number(process.env.PREVIEW_SLOW) === 1 ? 4000 : Number(process.env.PREVIEW_SLOW) || 0;
+      if (slow && p.mode !== 'fast') Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, slow);
       const routes = [];
       if (p.tag && p.tag.startsWith('nav-')) {
         const data = fixture('hc-fast' + (p.mode === 'fast' ? '-v130' : '-v110'));

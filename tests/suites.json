@@ -36,6 +36,7 @@
     "map-style-0816.cjs"
   ],
   "ui": [
+    "progressive-browser.cjs",
     "compromise-browser-0871.cjs",
     "navigation-browser-0869.cjs",
     "navigation-focused-0869.cjs",

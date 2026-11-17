@@ -628,10 +628,31 @@ async function calculate() {
   $('demo').disabled = true;
   $('elevationButton').disabled = true;
   try {
-    let result = await planner.plan(from, to, profile, (text) => {
-      if (serial === calculationSerial) $('routeStatus').textContent = text;
-    });
+    let result = await planner.plan(
+      from,
+      to,
+      profile,
+      (text) => {
+        if (serial === calculationSerial && !routes[0]?.partial) $('routeStatus').textContent = text;
+      },
+      // Rapide est connu en quelques secondes : on l'affiche, et on peut déjà partir avec,
+      // pendant que les itinéraires économes sont cherchés. Aucun gain affiché à ce stade.
+      (partial) => {
+        if (serial !== calculationSerial || nav) return;
+        routes = partial.routes;
+        reference = partial.reference;
+        resetCompromiseChoices();
+        chosen = 0;
+        example = false;
+        render();
+        $('routeStatus').textContent = 'Le plus rapide est prêt · recherche des itinéraires économes…';
+        $('navigate').disabled = false;
+        window.onPartialRoutes?.();
+      },
+    );
     if (serial !== calculationSerial) return;
+    // Guidage lancé sur l'affichage partiel : on garde ce trajet, le résultat final est ignoré.
+    if (nav) return;
     routes = result.routes;
     reference = result.reference;
     resetCompromiseChoices(result.compromiseOptions || []);
