@@ -1024,6 +1024,24 @@ function playVoice(id, preview = false) {
 function speak(t) {
   playVoice(HCGuidanceVoice.status(t));
 }
+/**
+ * Vitesse de la démo à cette distance du départ : la vitesse conseillée par le guidage pour la
+ * limitation du tronçon (comme un conducteur qui suit les conseils). Limitation inconnue : vitesse
+ * moyenne du trajet, plafonnée comme avant.
+ */
+function demoSpeed(route, progress) {
+  const average = Math.min(route.plan?.extreme ? 65 : 90, (route.km / route.seconds) * 3600),
+    row = route.speedLimits?.find((s) => progress >= s.from && progress < s.to);
+  if (!(row?.value >= 5 && row.value <= 150) || !window.HCNavPolicy) return average;
+  const expressway = !!route.roads?.segments?.find((s) => progress >= s.from && progress < s.to)?.expressway,
+    advice = HCNavPolicy.target(
+      row.value,
+      route,
+      Number.isFinite(row.comfortCap) ? row.comfortCap : Infinity,
+      expressway,
+    );
+  return advice > 0 ? Math.min(advice, row.value) : average;
+}
 function startNavigation(demo) {
   if (!routes.length) return;
   // Départ sur la carte Rapide pendant la recherche des économes : cette recherche ne servira plus,
@@ -1117,8 +1135,8 @@ function startNavigation(demo) {
     let progress = 0;
     nav.timer = setInterval(() => {
       if (!nav) return;
-      progress +=
-        (Math.min(nav.route.plan?.extreme ? 65 : 90, (nav.route.km / nav.route.seconds) * 3600) / 3.6) * 0.9;
+      const speed = demoSpeed(nav.route, progress);
+      progress += (speed / 3.6) * 0.9;
       let c = nav.route.cumulative,
         i = c.findIndex((x) => x >= progress);
       if (i < 1) i = c.length - 1;
@@ -1128,7 +1146,7 @@ function startNavigation(demo) {
           lat: p[0],
           lon: p[1],
           accuracy: 3,
-          speed: Math.min(nav.route.plan?.extreme ? 65 : 90, (nav.route.km / nav.route.seconds) * 3600),
+          speed,
           time: Date.now(),
         },
         true,
