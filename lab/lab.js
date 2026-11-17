@@ -93,6 +93,8 @@
     const hints = f.properties.voicehints.map((h) => ({ index: h[0], command: h[1], exit: h[2] }));
     route = { coords, times, cum, tags, hints, total: cum.at(-1), duration: times.at(-1) };
     route.a64 = times[tags.findIndex((t) => t.highway === 'motorway')] || 0;
+    // Voie rapide (N126 près de Castres) : pour juger la couleur des voies rapides.
+    route.trunk = times[Math.max(0, tags.findIndex((t) => t.highway === 'trunk') - 3)] || 0;
   }
   // Position simulée au temps t : interpolation entre deux points du tracé selon les temps BRouter.
   function at(t) {
@@ -797,7 +799,7 @@
     };
     for (const b of document.querySelectorAll('[data-place]'))
       b.onclick = () => {
-        state.t = b.dataset.place === 'a64' ? route.a64 : 0;
+        state.t = route[b.dataset.place] ?? 0;
         if (state.screen !== 'nav') segmentedClick('screen', 'nav');
         placeCamera(true);
         updateNavUi(true);
