@@ -1,4 +1,4 @@
-# Audit Hypercruise 0.8.71 et refonte 0.8.72 (branche `test`)
+# Audit Hypercruise 0.8.71 et refonte 0.8.72–0.8.73 (branche `test`)
 
 Audit mené sur la base 0.8.71 importée, lu contre le [cahier des charges](CAHIER-DES-CHARGES.md).
 Chaque point a été vérifié dans le code. **Corrigé** = modifié sur cette branche et couvert par les
@@ -50,6 +50,14 @@ Aussi : quand la voiture a déjà dépassé le départ du nouveau tracé, la ten
 - **Doublon Extremiling** : le tracé de Rapide roulé à 70 km/h pouvait devenir l'itinéraire Extremiling
   alors qu'Éco passe ailleurs → écarté.
 
+### Guidage écran éteint (0.8.73)
+
+Le guidage s'arrêtait dès que l'écran s'éteignait ou qu'une autre app passait devant : `onPause`
+coupait le GPS et la voix. *Corrigé* : service Android de premier plan (`NavigationService`, type
+localisation, notification « guidage en cours ») démarré au début d'un guidage réel et arrêté à la
+fin ; `configChanges` élargi pour qu'un changement de thème système ne détruise plus la WebView.
+**Vérifié sur émulateur Android 14** (voir §5), pas sur téléphone.
+
 ### États bloqués et robustesse
 
 - « Comparer » restait bloqué sur « Attends la position GPS » après un refus de permission.
@@ -65,18 +73,20 @@ Aussi : quand la voiture a déjà dépassé le départ du nouveau tracé, la ten
 
 | # | Défaut | Pourquoi pas maintenant |
 |---|---|---|
-| 1 | **Le guidage s'arrête quand l'écran s'éteint ou que l'app passe en arrière-plan** : pas de service de premier plan ; `onPause` coupe le GPS et la voix | Demande un service Android, une notification et une permission ; impossible à valider sans téléphone |
 | 2 | **Clé TomTom en clair dans l'APK** (`TrafficTomTom.java`), active par défaut | Décision à prendre : serveur relais, ou clé restreinte ; la retirer coupe le trafic |
 | 3 | **Un calcul lancé ne peut pas être annulé** : relancer « Comparer » attend la fin de l'ancien (jusqu'à 150 s) | Touche `LocalEngine` et le moteur ; à mesurer sur téléphone |
 | 4 | Éco et Extremiling viennent de **deux recherches indépendantes** (budgets 110 s / 150 s, non déterministes) : aucune garantie croisée, d'où « Éco plus cher et plus lent » sur Pau–Valdurenque | Refonte du planificateur : partager le même ensemble de candidats ; à faire avec le banc natif comme référence |
 | 5 | Éco doit emprunter un tracé différent de Rapide, Extremiling non : Extremiling peut battre Éco « par construction » | Règle produit à trancher avant de coder |
-| 6 | Recalcul hors route : le seuil (4 fix en 4 s) est bas et ne mesure pas l'écart au tracé | À régler avec des traces GPS réelles, pas à l'aveugle |
+| 6 | Recalcul hors route trop sensible : **mesuré** avec `npm run replay -- --synthetic` (`JUMP_METERS=30 JUMP_SECONDS=6`) : 6 s de positions sur la chaussée voisine déclenchent un recalcul. Le cap envoyé est juste (pas de demi-tour), mais le recalcul est inutile | À régler avec des traces GPS réelles, pas à l'aveugle |
 | 7 | « Forcer les gros axes » n'est pas appliqué au choix final lors d'un recalcul | Dépend du profil natif ; à vérifier sur banc |
 | 8 | Trafic : une section sans observation compte comme fluide dans les comparaisons de durée | Demande une notion de couverture dans `traffic-engine.js` |
 | 9 | Annonces vocales : une annonce coupe la précédente, pas de file | Java + JS, à écouter sur téléphone |
 | 10 | Profils de routage copiés une seule fois sur le téléphone (`routing-policy-0868`) : un profil corrigé n'est jamais mis à jour | À traiter au prochain changement réel des `.brf` |
 | 11 | Performance en guidage : mesures de mise en page à chaque image, `currentRoadAt` et `roadMatch` à chaque fix, trace GPS entière re-sérialisée toutes les 15 s | À mesurer sur téléphone avant d'optimiser |
 | 12 | Téléchargement des cartes sans reprise : une dalle de 450 Mo repart de zéro | Fonctionnalité à part |
+| 13 | Cartes « Variante » **plus lentes et plus chères que Rapide** affichées quand même (banc, trajet urbain Pau) | Règle de sélection à ajouter : ne pas montrer une carte dominée |
+| 14 | Bulle « Zone radar » affichée sous le bouton menu, en haut à gauche, sur l'écran de choix d'itinéraire (vu sur émulateur) | Retouche d'interface |
+| 15 | Voix écran éteint non entendue (émulateur lancé sans audio) | À écouter sur téléphone |
 
 ## 4. Dette de structure
 
@@ -90,8 +100,8 @@ Aussi : quand la voiture a déjà dépassé le départ du nouveau tracé, la ten
   sélecteur à côté du nouveau. Non supprimé ici : ces fichiers sont comptés par la chaîne de
   protection et référencés par d'anciens tests ; à retirer dans un changement dédié.
 - **CSS** : 179 des 301 sélecteurs de `style.css` sont redéfinis dans `design.css`.
-- **Tests** : les 70 fichiers absents de `tests/suites.json` sont des essais d'anciennes versions,
-  conservés pour mémoire.
+- **Tests** : les essais d'anciennes versions sont rangés dans `tests/archive/` ; les suites qui font foi
+  sont dans `tests/suites.json`, leurs données dans `tests/fixtures/evidence/`.
 
 ## 5. Ce qui est vérifié, et ce qui ne l'est pas
 
@@ -102,7 +112,9 @@ Aussi : quand la voiture a déjà dépassé le départ du nouveau tracé, la ten
 | Chaîne de protection release sur les sources formatées (Terser, obfuscation, export du cœur) | Passe, 34/34 fichiers |
 | Moteur BRouter réel sur cartes RD5 (`--native`, 5 bancs : recalcul, gros axes, Pau↔Valdurenque dans les deux sens) | 5/5 |
 | Suites navigateur des dernières versions (`--ui`, Chrome) | 6/6 |
-| `./build.sh dev` | APK `fr.hypercruise.app.dev` 0.8.72 (code 81) produit et signé |
+| Suites sans le dossier local `evidence/` (clone neuf) | 33/33 unitaires, 6/6 navigateur |
+| `./build.sh dev` | APK `fr.hypercruise.app.dev` 0.8.73 (code 82) produit, signé, débogable |
+| Émulateur Android 14 (`hc34`), trajet Pau → Biarritz injecté | Service au premier plan et notification au départ ; écran éteint 60 s : 21 positions livrées et traitées (trace à jour) ; passage sur l'accueil puis retour, deux bascules jour/nuit : guidage conservé ; à l'arrêt, service, notification et GPS libérés |
 | Aperçu navigateur : calcul, cartes, guidage en démonstration | Fonctionne, aucune erreur console |
 | `./build.sh release` | **Non exécuté** (clé de production non manipulée) |
-| Téléphone | **Aucun essai** : GPS réel, voix, recalcul sur route, installation |
+| Téléphone | **Aucun essai** : GPS réel, voix, recalcul sur route, installation. L'émulateur n'a ni cartes de routage ni audio |

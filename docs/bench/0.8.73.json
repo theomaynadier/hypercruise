@@ -1,0 +1,2015 @@
+{
+  "version": "0.8.73",
+  "date": "2026-11-17 03:37",
+  "passes": 2,
+  "maps": "E0_N40.rd5, W5_N40.rd5",
+  "trips": [
+    {
+      "name": "pau-biarritz",
+      "options": {},
+      "passes": [
+        {
+          "normal": {
+            "seconds": 22.8,
+            "firstFastSeconds": 1.4,
+            "jobs": 42,
+            "jobsFailed": 2,
+            "candidates": 13,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 115.5,
+                "minutes": 150.7,
+                "liters": 5.462,
+                "complete": true,
+                "totalEuros": 9.56,
+                "tollEuros": 0,
+                "fuelEuros": 9.56,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.415,-0.627 43.550,-1.006 43.491,-1.375 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 128,
+                "minutes": 120,
+                "liters": 7.412,
+                "complete": true,
+                "totalEuros": 18.17,
+                "tollEuros": 5.2,
+                "fuelEuros": 12.97,
+                "recommended": true,
+                "signature": "43.318,-0.356 43.421,-0.646 43.519,-1.104 43.467,-1.289 43.483,-1.559"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 121.4,
+                "minutes": 75.5,
+                "liters": 7.759,
+                "complete": true,
+                "totalEuros": 24.48,
+                "tollEuros": 10.9,
+                "fuelEuros": 13.58,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.478,-0.767 43.526,-1.205 43.465,-1.429 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "balance",
+              "km": 121.4,
+              "minutes": 75.5,
+              "liters": 7.759,
+              "complete": true,
+              "totalEuros": 24.48,
+              "tollEuros": 10.9,
+              "fuelEuros": 13.58,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.478,-0.767 43.526,-1.205 43.465,-1.429 43.483,-1.559"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 131.2,
+                "minutes": 135.7,
+                "liters": 7.229,
+                "complete": true,
+                "totalEuros": 15.85,
+                "tollEuros": 3.2,
+                "fuelEuros": 12.65,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.447,-0.689 43.519,-0.959 43.466,-1.263 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 128,
+                "minutes": 120,
+                "liters": 7.412,
+                "complete": true,
+                "totalEuros": 18.17,
+                "tollEuros": 5.2,
+                "fuelEuros": 12.97,
+                "recommended": true,
+                "signature": "43.318,-0.356 43.421,-0.646 43.519,-1.104 43.467,-1.289 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 123.2,
+                "minutes": 91.5,
+                "liters": 7.583,
+                "complete": true,
+                "totalEuros": 21.77,
+                "tollEuros": 8.5,
+                "fuelEuros": 13.27,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.509,-0.902 43.481,-1.176 43.449,-1.377 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 127,
+                "minutes": 106.3,
+                "liters": 7.631,
+                "complete": true,
+                "totalEuros": 20.15,
+                "tollEuros": 6.8,
+                "fuelEuros": 13.35,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.439,-0.646 43.484,-1.141 43.451,-1.328 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 129.3,
+                "minutes": 146.1,
+                "liters": 6.535,
+                "complete": true,
+                "totalEuros": 11.44,
+                "tollEuros": 0,
+                "fuelEuros": 11.44,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 121.9,
+                "minutes": 147.4,
+                "liters": 5.659,
+                "complete": true,
+                "totalEuros": 9.9,
+                "tollEuros": 0,
+                "fuelEuros": 9.9,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.545,-0.676 43.544,-1.103 43.495,-1.410 43.483,-1.559"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 31.6,
+            "firstFastSeconds": 0.5,
+            "jobs": 53,
+            "jobsFailed": 2,
+            "candidates": 13,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 115.3,
+                "minutes": 161.8,
+                "liters": 5.08,
+                "complete": true,
+                "totalEuros": 8.89,
+                "tollEuros": 0,
+                "fuelEuros": 8.89,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.412,-0.616 43.551,-0.987 43.501,-1.354 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "balance",
+              "km": 121.4,
+              "minutes": 75.5,
+              "liters": 7.759,
+              "complete": true,
+              "totalEuros": 24.48,
+              "tollEuros": 10.9,
+              "fuelEuros": 13.58,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.478,-0.767 43.526,-1.205 43.465,-1.429 43.483,-1.559"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 21.4,
+            "firstFastSeconds": 1.3,
+            "jobs": 42,
+            "jobsFailed": 2,
+            "candidates": 13,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 115.5,
+                "minutes": 150.7,
+                "liters": 5.462,
+                "complete": true,
+                "totalEuros": 9.56,
+                "tollEuros": 0,
+                "fuelEuros": 9.56,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.415,-0.627 43.550,-1.006 43.491,-1.375 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 128,
+                "minutes": 120,
+                "liters": 7.412,
+                "complete": true,
+                "totalEuros": 18.17,
+                "tollEuros": 5.2,
+                "fuelEuros": 12.97,
+                "recommended": true,
+                "signature": "43.318,-0.356 43.421,-0.646 43.519,-1.104 43.467,-1.289 43.483,-1.559"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 121.4,
+                "minutes": 75.5,
+                "liters": 7.759,
+                "complete": true,
+                "totalEuros": 24.48,
+                "tollEuros": 10.9,
+                "fuelEuros": 13.58,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.478,-0.767 43.526,-1.205 43.465,-1.429 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "balance",
+              "km": 121.4,
+              "minutes": 75.5,
+              "liters": 7.759,
+              "complete": true,
+              "totalEuros": 24.48,
+              "tollEuros": 10.9,
+              "fuelEuros": 13.58,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.478,-0.767 43.526,-1.205 43.465,-1.429 43.483,-1.559"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 131.2,
+                "minutes": 135.7,
+                "liters": 7.229,
+                "complete": true,
+                "totalEuros": 15.85,
+                "tollEuros": 3.2,
+                "fuelEuros": 12.65,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.447,-0.689 43.519,-0.959 43.466,-1.263 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 128,
+                "minutes": 120,
+                "liters": 7.412,
+                "complete": true,
+                "totalEuros": 18.17,
+                "tollEuros": 5.2,
+                "fuelEuros": 12.97,
+                "recommended": true,
+                "signature": "43.318,-0.356 43.421,-0.646 43.519,-1.104 43.467,-1.289 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 123.2,
+                "minutes": 91.5,
+                "liters": 7.583,
+                "complete": true,
+                "totalEuros": 21.77,
+                "tollEuros": 8.5,
+                "fuelEuros": 13.27,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.509,-0.902 43.481,-1.176 43.449,-1.377 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 127,
+                "minutes": 106.3,
+                "liters": 7.631,
+                "complete": true,
+                "totalEuros": 20.15,
+                "tollEuros": 6.8,
+                "fuelEuros": 13.35,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.439,-0.646 43.484,-1.141 43.451,-1.328 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 129.3,
+                "minutes": 146.1,
+                "liters": 6.535,
+                "complete": true,
+                "totalEuros": 11.44,
+                "tollEuros": 0,
+                "fuelEuros": 11.44,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 121.9,
+                "minutes": 147.4,
+                "liters": 5.659,
+                "complete": true,
+                "totalEuros": 9.9,
+                "tollEuros": 0,
+                "fuelEuros": 9.9,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.545,-0.676 43.544,-1.103 43.495,-1.410 43.483,-1.559"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 30.2,
+            "firstFastSeconds": 0.5,
+            "jobs": 53,
+            "jobsFailed": 2,
+            "candidates": 13,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 115.3,
+                "minutes": 161.8,
+                "liters": 5.08,
+                "complete": true,
+                "totalEuros": 8.89,
+                "tollEuros": 0,
+                "fuelEuros": 8.89,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.412,-0.616 43.551,-0.987 43.501,-1.354 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "balance",
+              "km": 121.4,
+              "minutes": 75.5,
+              "liters": 7.759,
+              "complete": true,
+              "totalEuros": 24.48,
+              "tollEuros": 10.9,
+              "fuelEuros": 13.58,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.478,-0.767 43.526,-1.205 43.465,-1.429 43.483,-1.559"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [],
+      "stable": true
+    },
+    {
+      "name": "pau-biarritz-sans-peage",
+      "options": {
+        "noTolls": true
+      },
+      "passes": [
+        {
+          "normal": {
+            "seconds": 9,
+            "firstFastSeconds": 3,
+            "jobs": 10,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 115.5,
+                "minutes": 150.7,
+                "liters": 5.462,
+                "complete": true,
+                "totalEuros": 9.56,
+                "tollEuros": 0,
+                "fuelEuros": 9.56,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.415,-0.627 43.550,-1.006 43.491,-1.375 43.483,-1.559"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 121.9,
+                "minutes": 147.4,
+                "liters": 5.659,
+                "complete": true,
+                "totalEuros": 9.9,
+                "tollEuros": 0,
+                "fuelEuros": 9.9,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.545,-0.676 43.544,-1.103 43.495,-1.410 43.483,-1.559"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 129.3,
+                "minutes": 146.1,
+                "liters": 6.535,
+                "complete": true,
+                "totalEuros": 11.44,
+                "tollEuros": 0,
+                "fuelEuros": 11.44,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 129.3,
+              "minutes": 146.1,
+              "liters": 6.535,
+              "complete": true,
+              "totalEuros": 11.44,
+              "tollEuros": 0,
+              "fuelEuros": 11.44,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 121.9,
+                "minutes": 147.4,
+                "liters": 5.659,
+                "complete": true,
+                "totalEuros": 9.9,
+                "tollEuros": 0,
+                "fuelEuros": 9.9,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.545,-0.676 43.544,-1.103 43.495,-1.410 43.483,-1.559"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 10.4,
+            "firstFastSeconds": 1.9,
+            "jobs": 15,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 115.3,
+                "minutes": 161.8,
+                "liters": 5.08,
+                "complete": true,
+                "totalEuros": 8.89,
+                "tollEuros": 0,
+                "fuelEuros": 8.89,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.412,-0.616 43.551,-0.987 43.501,-1.354 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 129.3,
+              "minutes": 146.1,
+              "liters": 6.535,
+              "complete": true,
+              "totalEuros": 11.44,
+              "tollEuros": 0,
+              "fuelEuros": 11.44,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 9.1,
+            "firstFastSeconds": 3.1,
+            "jobs": 10,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 115.5,
+                "minutes": 150.7,
+                "liters": 5.462,
+                "complete": true,
+                "totalEuros": 9.56,
+                "tollEuros": 0,
+                "fuelEuros": 9.56,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.415,-0.627 43.550,-1.006 43.491,-1.375 43.483,-1.559"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 121.9,
+                "minutes": 147.4,
+                "liters": 5.659,
+                "complete": true,
+                "totalEuros": 9.9,
+                "tollEuros": 0,
+                "fuelEuros": 9.9,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.545,-0.676 43.544,-1.103 43.495,-1.410 43.483,-1.559"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 129.3,
+                "minutes": 146.1,
+                "liters": 6.535,
+                "complete": true,
+                "totalEuros": 11.44,
+                "tollEuros": 0,
+                "fuelEuros": 11.44,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 129.3,
+              "minutes": 146.1,
+              "liters": 6.535,
+              "complete": true,
+              "totalEuros": 11.44,
+              "tollEuros": 0,
+              "fuelEuros": 11.44,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 121.9,
+                "minutes": 147.4,
+                "liters": 5.659,
+                "complete": true,
+                "totalEuros": 9.9,
+                "tollEuros": 0,
+                "fuelEuros": 9.9,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.545,-0.676 43.544,-1.103 43.495,-1.410 43.483,-1.559"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 10.4,
+            "firstFastSeconds": 1.9,
+            "jobs": 15,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 115.3,
+                "minutes": 161.8,
+                "liters": 5.08,
+                "complete": true,
+                "totalEuros": 8.89,
+                "tollEuros": 0,
+                "fuelEuros": 8.89,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.412,-0.616 43.551,-0.987 43.501,-1.354 43.483,-1.559"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 129.3,
+              "minutes": 146.1,
+              "liters": 6.535,
+              "complete": true,
+              "totalEuros": 11.44,
+              "tollEuros": 0,
+              "fuelEuros": 11.44,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.527,-0.703 43.513,-1.110 43.448,-1.315 43.483,-1.559"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [],
+      "stable": true
+    },
+    {
+      "name": "pau-valdurenque",
+      "options": {},
+      "passes": [
+        {
+          "normal": {
+            "seconds": 48,
+            "firstFastSeconds": 4.9,
+            "jobs": 28,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 269.4,
+                "minutes": 268.4,
+                "liters": 13.155,
+                "complete": true,
+                "totalEuros": 23.02,
+                "tollEuros": 0,
+                "fuelEuros": 23.02,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.424,0.296 43.611,0.875 43.609,1.612 43.570,2.309"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 272.7,
+                "minutes": 191.4,
+                "liters": 16.269,
+                "complete": true,
+                "totalEuros": 42.27,
+                "tollEuros": 13.8,
+                "fuelEuros": 28.47,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.117,0.691 43.571,1.499 43.582,1.831 43.570,2.309"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 290.1,
+                "minutes": 184.3,
+                "liters": 17.511,
+                "complete": true,
+                "totalEuros": 46.14,
+                "tollEuros": 15.5,
+                "fuelEuros": 30.64,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.097,0.564 43.591,1.399 43.699,1.810 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290.1,
+              "minutes": 184.3,
+              "liters": 17.511,
+              "complete": true,
+              "totalEuros": 46.14,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.64,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.564 43.591,1.399 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 264.9,
+                "minutes": 263.7,
+                "liters": 13.325,
+                "complete": true,
+                "totalEuros": 25.02,
+                "tollEuros": 1.7,
+                "fuelEuros": 23.32,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.426,0.293 43.491,0.943 43.631,1.693 43.570,2.309"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 272.7,
+                "minutes": 191.4,
+                "liters": 16.269,
+                "complete": true,
+                "totalEuros": 42.27,
+                "tollEuros": 13.8,
+                "fuelEuros": 28.47,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.117,0.691 43.571,1.499 43.582,1.831 43.570,2.309"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 95.1,
+            "firstFastSeconds": 3.8,
+            "jobs": 40,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 264.1,
+                "minutes": 318.1,
+                "liters": 12.045,
+                "complete": true,
+                "totalEuros": 21.08,
+                "tollEuros": 0,
+                "fuelEuros": 21.08,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.418,0.344 43.494,1.148 43.540,1.650 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290.1,
+              "minutes": 184.3,
+              "liters": 17.511,
+              "complete": true,
+              "totalEuros": 46.14,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.64,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.564 43.591,1.399 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 47.1,
+            "firstFastSeconds": 4.9,
+            "jobs": 28,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 269.4,
+                "minutes": 268.4,
+                "liters": 13.155,
+                "complete": true,
+                "totalEuros": 23.02,
+                "tollEuros": 0,
+                "fuelEuros": 23.02,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.424,0.296 43.611,0.875 43.609,1.612 43.570,2.309"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 272.7,
+                "minutes": 191.4,
+                "liters": 16.269,
+                "complete": true,
+                "totalEuros": 42.27,
+                "tollEuros": 13.8,
+                "fuelEuros": 28.47,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.117,0.691 43.571,1.499 43.582,1.831 43.570,2.309"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 290.1,
+                "minutes": 184.3,
+                "liters": 17.511,
+                "complete": true,
+                "totalEuros": 46.14,
+                "tollEuros": 15.5,
+                "fuelEuros": 30.64,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.097,0.564 43.591,1.399 43.699,1.810 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290.1,
+              "minutes": 184.3,
+              "liters": 17.511,
+              "complete": true,
+              "totalEuros": 46.14,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.64,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.564 43.591,1.399 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 264.9,
+                "minutes": 263.7,
+                "liters": 13.325,
+                "complete": true,
+                "totalEuros": 25.02,
+                "tollEuros": 1.7,
+                "fuelEuros": 23.32,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.426,0.293 43.491,0.943 43.631,1.693 43.570,2.309"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 272.7,
+                "minutes": 191.4,
+                "liters": 16.269,
+                "complete": true,
+                "totalEuros": 42.27,
+                "tollEuros": 13.8,
+                "fuelEuros": 28.47,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.117,0.691 43.571,1.499 43.582,1.831 43.570,2.309"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 93.3,
+            "firstFastSeconds": 3.7,
+            "jobs": 40,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 264.1,
+                "minutes": 318.1,
+                "liters": 12.045,
+                "complete": true,
+                "totalEuros": 21.08,
+                "tollEuros": 0,
+                "fuelEuros": 21.08,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.418,0.344 43.494,1.148 43.540,1.650 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290.1,
+              "minutes": 184.3,
+              "liters": 17.511,
+              "complete": true,
+              "totalEuros": 46.14,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.64,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.564 43.591,1.399 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [],
+      "stable": true
+    },
+    {
+      "name": "pau-valdurenque-gros-axes",
+      "options": {
+        "forceMainAxes": true
+      },
+      "passes": [
+        {
+          "normal": {
+            "seconds": 45.3,
+            "firstFastSeconds": 4.6,
+            "jobs": 28,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 286.3,
+                "minutes": 306.8,
+                "liters": 14.522,
+                "complete": true,
+                "totalEuros": 29.21,
+                "tollEuros": 3.8,
+                "fuelEuros": 25.41,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.431,0.485 43.512,1.174 43.497,1.628 43.570,2.309"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 291.5,
+                "minutes": 194,
+                "liters": 17.408,
+                "complete": false,
+                "totalEuros": null,
+                "tollEuros": null,
+                "fuelEuros": 30.46,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.106,0.604 43.569,1.419 43.702,1.807 43.570,2.309"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 290,
+                "minutes": 184.4,
+                "liters": 17.5,
+                "complete": true,
+                "totalEuros": 46.12,
+                "tollEuros": 15.5,
+                "fuelEuros": 30.62,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.097,0.565 43.595,1.398 43.699,1.810 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290,
+              "minutes": 184.4,
+              "liters": 17.5,
+              "complete": true,
+              "totalEuros": 46.12,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.62,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.565 43.595,1.398 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 86.7,
+            "firstFastSeconds": 3.6,
+            "jobs": 36,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 286.3,
+                "minutes": 315.7,
+                "liters": 13.734,
+                "complete": true,
+                "totalEuros": 27.83,
+                "tollEuros": 3.8,
+                "fuelEuros": 24.03,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.431,0.485 43.512,1.174 43.497,1.628 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290,
+              "minutes": 184.4,
+              "liters": 17.5,
+              "complete": true,
+              "totalEuros": 46.12,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.62,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.565 43.595,1.398 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 45.2,
+            "firstFastSeconds": 4.6,
+            "jobs": 28,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 286.3,
+                "minutes": 306.8,
+                "liters": 14.522,
+                "complete": true,
+                "totalEuros": 29.21,
+                "tollEuros": 3.8,
+                "fuelEuros": 25.41,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.431,0.485 43.512,1.174 43.497,1.628 43.570,2.309"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 291.5,
+                "minutes": 194,
+                "liters": 17.408,
+                "complete": false,
+                "totalEuros": null,
+                "tollEuros": null,
+                "fuelEuros": 30.46,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.106,0.604 43.569,1.419 43.702,1.807 43.570,2.309"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 290,
+                "minutes": 184.4,
+                "liters": 17.5,
+                "complete": true,
+                "totalEuros": 46.12,
+                "tollEuros": 15.5,
+                "fuelEuros": 30.62,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.097,0.565 43.595,1.398 43.699,1.810 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290,
+              "minutes": 184.4,
+              "liters": 17.5,
+              "complete": true,
+              "totalEuros": 46.12,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.62,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.565 43.595,1.398 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 87.8,
+            "firstFastSeconds": 3.7,
+            "jobs": 36,
+            "jobsFailed": 0,
+            "candidates": 9,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 286.3,
+                "minutes": 315.7,
+                "liters": 13.734,
+                "complete": true,
+                "totalEuros": 27.83,
+                "tollEuros": 3.8,
+                "fuelEuros": 24.03,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.431,0.485 43.512,1.174 43.497,1.628 43.570,2.309"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 290,
+              "minutes": 184.4,
+              "liters": 17.5,
+              "complete": true,
+              "totalEuros": 46.12,
+              "tollEuros": 15.5,
+              "fuelEuros": 30.62,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.097,0.565 43.595,1.398 43.699,1.810 43.570,2.309"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [
+        "Variante : coût incomplet"
+      ],
+      "stable": true
+    },
+    {
+      "name": "valdurenque-pau",
+      "options": {},
+      "passes": [
+        {
+          "normal": {
+            "seconds": 41.4,
+            "firstFastSeconds": 3.2,
+            "jobs": 25,
+            "jobsFailed": 0,
+            "candidates": 8,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 268.3,
+                "minutes": 266.9,
+                "liters": 13.419,
+                "complete": true,
+                "totalEuros": 23.48,
+                "tollEuros": 0,
+                "fuelEuros": 23.48,
+                "recommended": false,
+                "signature": "43.570,2.309 43.609,1.613 43.608,0.887 43.424,0.296 43.318,-0.356"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 269.1,
+                "minutes": 254.1,
+                "liters": 13.943,
+                "complete": true,
+                "totalEuros": 26.1,
+                "tollEuros": 1.7,
+                "fuelEuros": 24.4,
+                "recommended": false,
+                "signature": "43.570,2.309 43.673,1.607 43.641,0.815 43.418,0.244 43.318,-0.356"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 284.2,
+                "minutes": 185.8,
+                "liters": 16.911,
+                "complete": true,
+                "totalEuros": 45.09,
+                "tollEuros": 15.5,
+                "fuelEuros": 29.59,
+                "recommended": false,
+                "signature": "43.570,2.309 43.568,1.888 43.594,1.398 43.091,0.516 43.318,-0.356"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 284.2,
+              "minutes": 185.8,
+              "liters": 16.911,
+              "complete": true,
+              "totalEuros": 45.09,
+              "tollEuros": 15.5,
+              "fuelEuros": 29.59,
+              "recommended": false,
+              "signature": "43.570,2.309 43.568,1.888 43.594,1.398 43.091,0.516 43.318,-0.356"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 269.1,
+                "minutes": 254.1,
+                "liters": 13.943,
+                "complete": true,
+                "totalEuros": 26.1,
+                "tollEuros": 1.7,
+                "fuelEuros": 24.4,
+                "recommended": false,
+                "signature": "43.570,2.309 43.673,1.607 43.641,0.815 43.418,0.244 43.318,-0.356"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 272.8,
+                "minutes": 194.7,
+                "liters": 16.294,
+                "complete": true,
+                "totalEuros": 42.31,
+                "tollEuros": 13.8,
+                "fuelEuros": 28.51,
+                "recommended": false,
+                "signature": "43.570,2.309 43.584,1.812 43.572,1.496 43.115,0.647 43.318,-0.356"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 90.8,
+            "firstFastSeconds": 1.8,
+            "jobs": 37,
+            "jobsFailed": 0,
+            "candidates": 8,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 257.7,
+                "minutes": 314.1,
+                "liters": 12.185,
+                "complete": true,
+                "totalEuros": 21.32,
+                "tollEuros": 0,
+                "fuelEuros": 21.32,
+                "recommended": false,
+                "signature": "43.570,2.309 43.597,1.606 43.514,1.176 43.420,0.384 43.318,-0.356"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 284.2,
+              "minutes": 185.8,
+              "liters": 16.911,
+              "complete": true,
+              "totalEuros": 45.09,
+              "tollEuros": 15.5,
+              "fuelEuros": 29.59,
+              "recommended": false,
+              "signature": "43.570,2.309 43.568,1.888 43.594,1.398 43.091,0.516 43.318,-0.356"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 41.5,
+            "firstFastSeconds": 3.1,
+            "jobs": 25,
+            "jobsFailed": 0,
+            "candidates": 8,
+            "errors": [],
+            "cards": [
+              {
+                "role": "economy",
+                "label": "Éco",
+                "km": 268.3,
+                "minutes": 266.9,
+                "liters": 13.419,
+                "complete": true,
+                "totalEuros": 23.48,
+                "tollEuros": 0,
+                "fuelEuros": 23.48,
+                "recommended": false,
+                "signature": "43.570,2.309 43.609,1.613 43.608,0.887 43.424,0.296 43.318,-0.356"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 269.1,
+                "minutes": 254.1,
+                "liters": 13.943,
+                "complete": true,
+                "totalEuros": 26.1,
+                "tollEuros": 1.7,
+                "fuelEuros": 24.4,
+                "recommended": false,
+                "signature": "43.570,2.309 43.673,1.607 43.641,0.815 43.418,0.244 43.318,-0.356"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 284.2,
+                "minutes": 185.8,
+                "liters": 16.911,
+                "complete": true,
+                "totalEuros": 45.09,
+                "tollEuros": 15.5,
+                "fuelEuros": 29.59,
+                "recommended": false,
+                "signature": "43.570,2.309 43.568,1.888 43.594,1.398 43.091,0.516 43.318,-0.356"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 284.2,
+              "minutes": 185.8,
+              "liters": 16.911,
+              "complete": true,
+              "totalEuros": 45.09,
+              "tollEuros": 15.5,
+              "fuelEuros": 29.59,
+              "recommended": false,
+              "signature": "43.570,2.309 43.568,1.888 43.594,1.398 43.091,0.516 43.318,-0.356"
+            },
+            "compromiseOptions": [
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 269.1,
+                "minutes": 254.1,
+                "liters": 13.943,
+                "complete": true,
+                "totalEuros": 26.1,
+                "tollEuros": 1.7,
+                "fuelEuros": 24.4,
+                "recommended": false,
+                "signature": "43.570,2.309 43.673,1.607 43.641,0.815 43.418,0.244 43.318,-0.356"
+              },
+              {
+                "role": "compromise",
+                "label": "Compromis",
+                "km": 272.8,
+                "minutes": 194.7,
+                "liters": 16.294,
+                "complete": true,
+                "totalEuros": 42.31,
+                "tollEuros": 13.8,
+                "fuelEuros": 28.51,
+                "recommended": false,
+                "signature": "43.570,2.309 43.584,1.812 43.572,1.496 43.115,0.647 43.318,-0.356"
+              }
+            ]
+          },
+          "extreme": {
+            "seconds": 91.4,
+            "firstFastSeconds": 1.9,
+            "jobs": 37,
+            "jobsFailed": 0,
+            "candidates": 8,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 257.7,
+                "minutes": 314.1,
+                "liters": 12.185,
+                "complete": true,
+                "totalEuros": 21.32,
+                "tollEuros": 0,
+                "fuelEuros": 21.32,
+                "recommended": false,
+                "signature": "43.570,2.309 43.597,1.606 43.514,1.176 43.420,0.384 43.318,-0.356"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 284.2,
+              "minutes": 185.8,
+              "liters": 16.911,
+              "complete": true,
+              "totalEuros": 45.09,
+              "tollEuros": 15.5,
+              "fuelEuros": 29.59,
+              "recommended": false,
+              "signature": "43.570,2.309 43.568,1.888 43.594,1.398 43.091,0.516 43.318,-0.356"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [],
+      "stable": true
+    },
+    {
+      "name": "orthez",
+      "options": {},
+      "passes": [
+        {
+          "normal": {
+            "seconds": 1.8,
+            "firstFastSeconds": 0.5,
+            "jobs": 14,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 16.1,
+                "minutes": 18.7,
+                "liters": 0.732,
+                "complete": true,
+                "totalEuros": 1.28,
+                "tollEuros": 0,
+                "fuelEuros": 1.28,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.478,-0.752 43.484,-0.775 43.489,-0.796 43.507,-0.859"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 14.9,
+                "minutes": 18.9,
+                "liters": 0.78,
+                "complete": true,
+                "totalEuros": 1.37,
+                "tollEuros": 0,
+                "fuelEuros": 1.37,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.481,-0.751 43.488,-0.769 43.504,-0.812 43.507,-0.859"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 15.3,
+                "minutes": 17.6,
+                "liters": 0.723,
+                "complete": true,
+                "totalEuros": 1.27,
+                "tollEuros": 0,
+                "fuelEuros": 1.27,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 1.6,
+            "firstFastSeconds": 0.1,
+            "jobs": 21,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 15.3,
+                "minutes": 18.2,
+                "liters": 0.663,
+                "complete": true,
+                "totalEuros": 1.16,
+                "tollEuros": 0,
+                "fuelEuros": 1.16,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 1.9,
+            "firstFastSeconds": 0.5,
+            "jobs": 14,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 16.1,
+                "minutes": 18.7,
+                "liters": 0.732,
+                "complete": true,
+                "totalEuros": 1.28,
+                "tollEuros": 0,
+                "fuelEuros": 1.28,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.478,-0.752 43.484,-0.775 43.489,-0.796 43.507,-0.859"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 14.9,
+                "minutes": 18.9,
+                "liters": 0.78,
+                "complete": true,
+                "totalEuros": 1.37,
+                "tollEuros": 0,
+                "fuelEuros": 1.37,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.481,-0.751 43.488,-0.769 43.504,-0.812 43.507,-0.859"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 15.3,
+                "minutes": 17.6,
+                "liters": 0.723,
+                "complete": true,
+                "totalEuros": 1.27,
+                "tollEuros": 0,
+                "fuelEuros": 1.27,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 1.7,
+            "firstFastSeconds": 0.1,
+            "jobs": 21,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 15.3,
+                "minutes": 18.2,
+                "liters": 0.663,
+                "complete": true,
+                "totalEuros": 1.16,
+                "tollEuros": 0,
+                "fuelEuros": 1.16,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [
+        "Variante dominée : plus lente et pas moins chère que Rapide",
+        "Variante dominée : plus lente et pas moins chère que Rapide"
+      ],
+      "stable": true
+    },
+    {
+      "name": "orthez-gros-axes",
+      "options": {
+        "forceMainAxes": true
+      },
+      "passes": [
+        {
+          "normal": {
+            "seconds": 1.9,
+            "firstFastSeconds": 0.5,
+            "jobs": 14,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 16.1,
+                "minutes": 18.7,
+                "liters": 0.732,
+                "complete": true,
+                "totalEuros": 1.28,
+                "tollEuros": 0,
+                "fuelEuros": 1.28,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.478,-0.752 43.484,-0.775 43.489,-0.796 43.507,-0.859"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 33.5,
+                "minutes": 28.4,
+                "liters": 1.886,
+                "complete": true,
+                "totalEuros": 4.6,
+                "tollEuros": 1.3,
+                "fuelEuros": 3.3,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.466,-0.750 43.477,-0.796 43.518,-0.922 43.507,-0.859"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 15.3,
+                "minutes": 17.6,
+                "liters": 0.723,
+                "complete": true,
+                "totalEuros": 1.27,
+                "tollEuros": 0,
+                "fuelEuros": 1.27,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 1.8,
+            "firstFastSeconds": 0.1,
+            "jobs": 21,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 15.3,
+                "minutes": 18.2,
+                "liters": 0.663,
+                "complete": true,
+                "totalEuros": 1.16,
+                "tollEuros": 0,
+                "fuelEuros": 1.16,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 1.9,
+            "firstFastSeconds": 0.5,
+            "jobs": 14,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 16.1,
+                "minutes": 18.7,
+                "liters": 0.732,
+                "complete": true,
+                "totalEuros": 1.28,
+                "tollEuros": 0,
+                "fuelEuros": 1.28,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.478,-0.752 43.484,-0.775 43.489,-0.796 43.507,-0.859"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 33.5,
+                "minutes": 28.4,
+                "liters": 1.886,
+                "complete": true,
+                "totalEuros": 4.6,
+                "tollEuros": 1.3,
+                "fuelEuros": 3.3,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.466,-0.750 43.477,-0.796 43.518,-0.922 43.507,-0.859"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 15.3,
+                "minutes": 17.6,
+                "liters": 0.723,
+                "complete": true,
+                "totalEuros": 1.27,
+                "tollEuros": 0,
+                "fuelEuros": 1.27,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 1.6,
+            "firstFastSeconds": 0.1,
+            "jobs": 21,
+            "jobsFailed": 0,
+            "candidates": 3,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 15.3,
+                "minutes": 18.2,
+                "liters": 0.663,
+                "complete": true,
+                "totalEuros": 1.16,
+                "tollEuros": 0,
+                "fuelEuros": 1.16,
+                "recommended": false,
+                "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "fast",
+              "km": 15.3,
+              "minutes": 17.6,
+              "liters": 0.723,
+              "complete": true,
+              "totalEuros": 1.27,
+              "tollEuros": 0,
+              "fuelEuros": 1.27,
+              "recommended": false,
+              "signature": "43.463,-0.700 43.482,-0.753 43.487,-0.773 43.489,-0.803 43.507,-0.859"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [
+        "Variante dominée : plus lente et pas moins chère que Rapide",
+        "Variante dominée : plus lente et pas moins chère que Rapide"
+      ],
+      "stable": true
+    },
+    {
+      "name": "pau-urbain",
+      "options": {},
+      "passes": [
+        {
+          "normal": {
+            "seconds": 2.9,
+            "firstFastSeconds": 0.7,
+            "jobs": 16,
+            "jobsFailed": 0,
+            "candidates": 5,
+            "errors": [],
+            "cards": [
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 4.7,
+                "minutes": 21,
+                "liters": 0.378,
+                "complete": true,
+                "totalEuros": 0.66,
+                "tollEuros": 0,
+                "fuelEuros": 0.66,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.312,-0.365 43.306,-0.376 43.300,-0.377 43.295,-0.371"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 4.5,
+                "minutes": 15.7,
+                "liters": 0.324,
+                "complete": true,
+                "totalEuros": 0.57,
+                "tollEuros": 0,
+                "fuelEuros": 0.57,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.313,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 4.5,
+                "minutes": 15,
+                "liters": 0.294,
+                "complete": true,
+                "totalEuros": 0.52,
+                "tollEuros": 0,
+                "fuelEuros": 0.52,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "economy",
+              "km": 4.5,
+              "minutes": 15,
+              "liters": 0.294,
+              "complete": true,
+              "totalEuros": 0.52,
+              "tollEuros": 0,
+              "fuelEuros": 0.52,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 2.6,
+            "firstFastSeconds": 0.1,
+            "jobs": 25,
+            "jobsFailed": 0,
+            "candidates": 5,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 4.5,
+                "minutes": 15,
+                "liters": 0.294,
+                "complete": true,
+                "totalEuros": 0.52,
+                "tollEuros": 0,
+                "fuelEuros": 0.52,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "economy",
+              "km": 4.5,
+              "minutes": 15,
+              "liters": 0.294,
+              "complete": true,
+              "totalEuros": 0.52,
+              "tollEuros": 0,
+              "fuelEuros": 0.52,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+            },
+            "compromiseOptions": []
+          }
+        },
+        {
+          "normal": {
+            "seconds": 2.9,
+            "firstFastSeconds": 0.6,
+            "jobs": 16,
+            "jobsFailed": 0,
+            "candidates": 5,
+            "errors": [],
+            "cards": [
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 4.7,
+                "minutes": 21,
+                "liters": 0.378,
+                "complete": true,
+                "totalEuros": 0.66,
+                "tollEuros": 0,
+                "fuelEuros": 0.66,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.312,-0.365 43.306,-0.376 43.300,-0.377 43.295,-0.371"
+              },
+              {
+                "role": "variant",
+                "label": "Variante",
+                "km": 4.5,
+                "minutes": 15.7,
+                "liters": 0.324,
+                "complete": true,
+                "totalEuros": 0.57,
+                "tollEuros": 0,
+                "fuelEuros": 0.57,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.313,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+              },
+              {
+                "role": "rapide",
+                "label": "Le plus rapide",
+                "km": 4.5,
+                "minutes": 15,
+                "liters": 0.294,
+                "complete": true,
+                "totalEuros": 0.52,
+                "tollEuros": 0,
+                "fuelEuros": 0.52,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "economy",
+              "km": 4.5,
+              "minutes": 15,
+              "liters": 0.294,
+              "complete": true,
+              "totalEuros": 0.52,
+              "tollEuros": 0,
+              "fuelEuros": 0.52,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+            },
+            "compromiseOptions": []
+          },
+          "extreme": {
+            "seconds": 2.8,
+            "firstFastSeconds": 0.2,
+            "jobs": 25,
+            "jobsFailed": 0,
+            "candidates": 5,
+            "errors": [],
+            "cards": [
+              {
+                "role": "extremiling",
+                "label": "Extremiling",
+                "km": 4.5,
+                "minutes": 15,
+                "liters": 0.294,
+                "complete": true,
+                "totalEuros": 0.52,
+                "tollEuros": 0,
+                "fuelEuros": 0.52,
+                "recommended": false,
+                "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+              }
+            ],
+            "reference": {
+              "role": "rapide",
+              "label": "economy",
+              "km": 4.5,
+              "minutes": 15,
+              "liters": 0.294,
+              "complete": true,
+              "totalEuros": 0.52,
+              "tollEuros": 0,
+              "fuelEuros": 0.52,
+              "recommended": false,
+              "signature": "43.318,-0.356 43.312,-0.356 43.303,-0.357 43.297,-0.361 43.295,-0.371"
+            },
+            "compromiseOptions": []
+          }
+        }
+      ],
+      "anomalies": [
+        "Variante dominée : plus lente et pas moins chère que Rapide",
+        "Variante dominée : plus lente et pas moins chère que Rapide"
+      ],
+      "stable": true
+    }
+  ]
+}

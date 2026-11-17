@@ -1,152 +1,97 @@
 # Prochaine session — quoi faire, dans l'ordre
 
-Pour le modèle qui reprend (Opus 5.5). Contexte et raisons : [PLAN.md](PLAN.md). Défauts connus :
-[AUDIT.md](AUDIT.md). Ce fichier ne répète pas le pourquoi : il donne les gestes.
+Pour le modèle qui reprend. Contexte et raisons : [PLAN.md](PLAN.md). Défauts connus et ce qui est
+vérifié : [AUDIT.md](AUDIT.md). Mesure de référence : [bench/0.8.73.md](bench/0.8.73.md).
 
-**Objectif de la session** : remettre la base au vert, construire le banc de mesure, livrer à Théo un
-APK où le guidage continue écran éteint. **Pas** de réécriture du planificateur cette fois (étapes B
-et C du plan) : elle exige le banc, qui n'existe pas encore.
+## Où en est le projet (fin de session du 2026-11-17, version 0.8.73)
+
+Fait et vérifié dans la session précédente :
+
+- [x] Les trois passes de tests sont vertes : unitaires 33/33, navigateur 6/6, moteur réel 5/5.
+- [x] Les tests ne dépendent plus du dossier local `evidence/` (vérifié en le masquant).
+- [x] Banc de planification `npm run bench` : photo de la 0.8.73 dans `docs/bench/0.8.73.md`.
+- [x] Guidage écran éteint (service Android de premier plan), vérifié sur émulateur Android 14.
+- [x] Outil de rejeu de traces `npm run replay` ; les traces enregistrent maintenant le cap GPS.
+
+Ce que le banc a appris (à garder en tête) :
+
+- Cartes identiques d'une passe à l'autre sur PC ; Extremiling moins cher qu'Éco partout.
+- **Pas de carte Compromis d'office sur Pau↔Valdurenque.**
+- **Trajets courts (Orthez, Pau urbain) : deux « Variantes » plus lentes et pas moins chères que Rapide.**
+- Rapide est connu en 0,5 à 5 s ; le calcul complet prend jusqu'à 48 s (95 s avec Extremiling) sur PC.
+
+## Objectif de cette session
+
+Rendre l'écran de choix d'itinéraire **utile et rapide** : ne plus montrer de cartes inutiles, afficher
+Rapide tout de suite. Ce sont les deux défauts que le banc mesure ; le banc dira si c'est mieux.
 
 Règle de session : commencer par dire à Théo en 5 lignes ce que tu vas faire et attendre son accord.
-Un bloc = un ou plusieurs commits sur la branche `test`, `npm test` vert avant chaque commit.
-Si un bloc bloque plus de 30 minutes, l'écrire dans le compte rendu et passer au suivant.
+Un bloc = un ou plusieurs commits sur `test`, `npm test` vert avant chaque commit, banc avant/après
+pour tout changement du planificateur. Si un bloc bloque plus de 30 minutes, le noter et passer au suivant.
 
-## Bloc 1 — Vérifier l'état de départ (15 min)
+## Bloc 1 — État de départ (15 min)
 
-```bash
-git checkout test && git status          # doit être propre
-make setup
-npm test                                  # attendu : 33/33
-python3 tests/corridors-0849/build.py --maps-dir "$PWD/data/maps/benchmark-data"
-node tests/run.cjs --native               # attendu : 5/5, ~5 min, ne rien lancer en parallèle
-node tests/run.cjs --ui                   # attendu : 6/6
-```
+- [ ] `git checkout test && git status` propre ; `make setup` ; `npm test` (33/33).
+- [ ] `python3 tests/corridors-0849/build.py --maps-dir "$PWD/data/maps/benchmark-data"` puis
+      `node tests/run.cjs --native` (5/5). Ne rien lancer en parallèle.
+- [ ] Demander à Théo : a-t-il essayé l'APK 0.8.73 sur son téléphone (écran éteint, voix) ? A-t-il
+      exporté des traces ? A-t-il tranché « Éco doit-il rester sur un tracé différent de Rapide » ?
+      Noter ses réponses dans AUDIT.md.
 
-- Après chaque passe : `git status`. Si des fichiers de `tests/` apparaissent modifiés, c'est un test
-  qui écrit dans le dépôt : `git checkout -- <fichier>` (jamais `git checkout -- tests` en bloc, cela
-  efface le travail non validé).
-- **Si `--native` échoue** : la passe n'a jamais été rejouée après le commit `e7ff10e`. Tester en
-  annulant un à un, dans `app/assets/local-planner.js` : (1) le filtre `offFast` d'Extremiling,
-  (2) le `try/catch` autour de `nativeRequest('localJob')`, puis dans `route-selector.js` et
-  `compromise-options.js` (3) la tolérance `EPS`. Garder ce qui est innocent, corriger ou retirer le
-  coupable, écrire lequel dans AUDIT.md.
-- Mettre à jour le tableau « Ce qui est vérifié » d'AUDIT.md avec les trois résultats réels.
+## Bloc 2 — Ne plus montrer de cartes dominées (1 h)
 
-Fini quand : les trois passes sont vertes, ou l'échec est expliqué et consigné.
+Une carte non Rapide **plus lente et pas moins chère** que Rapide n'apporte rien (AUDIT §3 n° 13).
 
-## Bloc 2 — Tests autonomes (30 min)
+- [ ] Écrire d'abord un test unitaire qui échoue : sélection avec un Rapide et une Variante dominée →
+      la Variante ne doit pas être une carte. Partir des fixtures de `tests/compromise-0871.cjs`.
+- [ ] Trouver où les « Variantes » grises sont ajoutées dans `app/assets/route-selector.js` (second
+      bloc, celui qui s'applique) et les écarter si `cost >= fast.cost && time > fast.time`. Coût
+      inconnu → la carte reste (on ne sait pas qu'elle est dominée), conformément au cahier.
+- [ ] Ne pas toucher aux cartes Éco, Compromis, Extremiling : leurs règles sont dans le cahier §4.3.
+- [ ] `npm test`, `node tests/run.cjs --ui`, `node tests/run.cjs --native`, puis `npm run bench`.
+      Attendu : Orthez et Pau urbain sans anomalie « dominée », les autres trajets inchangés.
+      Comparer `docs/bench/0.8.74.md` à `0.8.73.md` et l'écrire dans le commit.
 
-Les suites lisent `evidence/`, qui est hors git : un clone neuf échoue.
+## Bloc 3 — Afficher Rapide tout de suite (2 h)
 
-```bash
-grep -lE "evidence/" $(node -e "const s=require('./tests/suites.json');console.log(Object.values(s).flat().map(e=>'tests/'+(e.file||e)).join(' '))")
-grep -ohE "evidence/[A-Za-z0-9_./-]+" tests/*.cjs | sort -u
-```
+Étape D du plan, première moitié seulement : affichage progressif, pas d'annulation native.
 
-- Copier **seulement** les fichiers lus par les suites de `suites.json` vers `tests/fixtures/` (même
-  sous-arborescence), remplacer les chemins dans les tests, `git add`.
-- Les tests qui **écrivent** dans `evidence/` (captures d'écran des suites navigateur) : les faire
-  écrire dans `build/test-output/`.
-- Ne pas copier `evidence/` en entier (306 Mo).
+- [ ] Dans `local-planner.js`, ajouter à `plan()` un rappel facultatif `onPartial(routes, reference)`
+      appelé dès que la référence Rapide est rejouée et évaluée (avant les recherches Éco).
+- [ ] Dans `app.js` (lire aussi `chrome.js`, qui réécrit `calculate` et `render`) : à réception,
+      afficher la carte Rapide avec un statut « Recherche des itinéraires économes… » ; le bouton
+      « C'est parti » reste actif sur Rapide. Le résultat final remplace l'affichage partiel, sauf si
+      l'utilisateur a déjà lancé le guidage. Le jeton `calculationSerial` protège déjà contre les
+      réponses périmées : l'utiliser aussi pour `onPartial`.
+- [ ] Aucun montant de gain sur l'affichage partiel (pas encore d'Éco pour comparer).
+- [ ] Test navigateur : copier le harnais de `tests/compromise-browser-0871.cjs`, retarder les jobs Éco
+      du faux pont, vérifier que la carte Rapide apparaît avant, puis que la liste finale la remplace.
+      L'ajouter à `tests/suites.json` (groupe `ui`).
+- [ ] Ajouter au banc la colonne « première carte affichée » (temps d'`onPartial`).
+- [ ] Vérifier dans l'aperçu (`npm run preview`) et sur l'émulateur (recette dans PLAN.md §0).
 
-Fini quand : `mv evidence evidence.off && npm test && node tests/run.cjs --ui ; mv evidence.off evidence`
-donne 33/33 et 6/6.
+## Bloc 4 — S'il reste du temps
 
-## Bloc 3 — Banc de planification et tableau de référence (1 h 30)
-
-Créer `tools/bench/plan.cjs`. Partir du harnais de `tests/native-missing-middle-0871.cjs` : il lance
-le vrai moteur JVM (`build/session-0849`) derrière `HCLocalPlanner.create(native)`.
-
-Trajets (coordonnées à reprendre des fixtures et tests existants, ne pas en inventer) :
-
-| Nom | Variantes |
-|---|---|
-| Pau (rue Ronsard) → Biarritz | normal, sans péage |
-| Pau → Valdurenque | normal, gros axes forcés |
-| Valdurenque → Pau | normal |
-| Pau → Brive-la-Gaillarde | normal (vérifier que les dalles RD5 présentes couvrent Brive ; sinon l'écarter et le noter) |
-| Orthez, trajet court passant par la petite route du cahier §6 | gros axes oui / non |
-| Un trajet urbain de ~5 km dans Pau | normal |
-
-Chaque trajet deux fois : mode normal et `extreme: true`.
-
-Sortie : `docs/bench/<version>.json` et un `docs/bench/<version>.md` lisible. Par trajet :
-
-- par carte affichée : rôle, coût total, péages, litres, durée, km ; `null` si inconnu, jamais 0 ;
-- nombre de jobs natifs, de candidats découverts, rejoués, retenus ; liste `errors` du plan ;
-- temps jusqu'à la référence Rapide, temps total ;
-- **anomalies** calculées par le banc : Extremiling plus cher ou plus gourmand qu'Éco (comparer les
-  deux passes) ; deux cartes non distinctes (`HCSelector.distinct`) ; Compromis hors de l'intervalle
-  Éco–Rapide en coût ou en durée ; badge recommandé sans milieu qualifié.
-
-Deux passes complètes pour mesurer la **stabilité** : noter les trajets dont les cartes changent d'une
-passe à l'autre (c'est la mesure du non-déterminisme, critique 1.1 du plan).
-
-Ne rien corriger dans ce bloc : il produit la photo de la 0.8.72. Ajouter `npm run bench`.
-Ne pas mettre le banc dans `npm test` (trop long, dépend des cartes).
-
-Fini quand : `docs/bench/0.8.72.md` existe, validé dans git, avec la liste des anomalies réelles.
-
-## Bloc 4 — Guidage écran éteint (2 h)
-
-Conception volontairement minimale : un service de premier plan qui **maintient le processus et le
-droit à la localisation** ; `MainActivity` garde le `LocationListener` et la WebView.
-
-1. `app/src/fr/hypercruise/NavigationService.java` : `Service` qui appelle `startForeground` avec une
-   notification permanente (« Guidage en cours », canal de faible importance, clic = retour à l'app)
-   et le type `ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION`. `onStartCommand` renvoie `START_NOT_STICKY`.
-2. `app/AndroidManifest.xml` : permissions `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`,
-   `POST_NOTIFICATIONS` ; `<service android:name="fr.hypercruise.NavigationService"
-   android:foregroundServiceType="location" android:exported="false"/>` ; ajouter
-   `uiMode|screenLayout|smallestScreenSize|locale|layoutDirection|density` à `configChanges`.
-3. Pont : nouvelle méthode `@JavascriptInterface setNavigating(boolean)` dans `MainActivity.Bridge`,
-   qui démarre ou arrête le service et mémorise l'état. Demander `POST_NOTIFICATIONS` à l'exécution
-   sur Android 13+ ; si refusée, le service démarre quand même.
-4. `MainActivity.onPause` : si un guidage est actif, **ne pas** retirer les mises à jour GPS, ne pas
-   couper l'audio, ne pas envoyer `onBackground`. `onDestroy` arrête le service.
-5. JS : dans `startNavigation` et `stopNavigation` (lire `app.js` **et** `chrome.js`), appeler
-   `N.setNavigating?.(true/false)` hors mode démo. Le `?.` est obligatoire : les faux ponts des tests
-   n'ont pas cette méthode. L'ajouter à `tools/preview/serve.cjs`.
-6. `security/r8-rules.pro` : `-keep class fr.hypercruise.NavigationService { *; }` (le build release
-   n'a pas de règles générées depuis le manifest).
-7. Point à vérifier et à écrire : en arrière-plan, `requestAnimationFrame` s'arrête. Le suivi doit
-   continuer par `onPosition` (appelé depuis Java) : confirmer en lisant `positionForNav` que
-   progression, annonces vocales et recalcul ne dépendent pas de la boucle d'animation.
-
-Vérifications possibles ici : `./build.sh dev` compile ; `aapt dump permissions` et
-`aapt dump xmltree … AndroidManifest.xml` montrent le service ; `npm test` et `--ui` verts ;
-`python3 security/verify-release-config.py` tout en PASS. **Impossible ici** : le comportement réel.
-
-Fini quand : `output/Hypercruise-<version>-dev.apk` est produit et la liste d'essais ci-dessous est
-remise à Théo. Monter la version (`node tools/set-version.cjs 0.8.73 82`).
-
-## Bloc 5 — S'il reste du temps
-
-Dans l'ordre, s'arrêter proprement entre deux :
-
-1. Rejeu de traces (instrument 2.2 du plan) : `tools/replay/drive.cjs`, d'abord avec une trace
-   synthétique, prêt à recevoir les exports de Théo.
-2. Typage (instrument 2.3) : `// @ts-check` + `@typedef` sur `nav-motion.js`, `reroute.js`,
-   `reroute-policy.js` uniquement, `npx tsc --noEmit --allowJs --checkJs`.
+- [ ] Bulle « Zone radar » sous le bouton menu (AUDIT §3 n° 14) : la décaler sous l'en-tête.
+- [ ] Si Théo a fourni des traces : les rejouer (`npm run replay -- tests/fixtures/traces/*.json`),
+      consigner le nombre de recalculs par trajet dans AUDIT.md. Ne pas encore changer les seuils.
 
 Ne pas commencer les étapes B et C du plan dans cette session.
 
 ## Ce que Théo doit faire de son côté
 
-1. Installer `output/Hypercruise-…-dev.apk` (il s'installe à côté de l'app officielle ; y réinstaller
-   les cartes depuis les réglages).
-2. Essai écran éteint : lancer un guidage, verrouiller le téléphone 2 minutes en roulant ou en
-   marchant. Attendu : la voix continue, la notification reste, au déverrouillage la position est à jour.
-3. Essai changement d'app : passer sur une autre application 1 minute, revenir. Attendu : le trajet
-   est toujours là.
-4. Essai mode sombre : basculer le thème du téléphone pendant un guidage. Attendu : pas de retour à l'accueil.
-5. Exporter 5 à 10 trajets réels depuis « Traces et exports », dont si possible un où le demi-tour
-   absurde est apparu, et les déposer dans `tests/fixtures/traces/`.
-6. Trancher : Éco doit-il rester sur un tracé différent de Rapide ? (AUDIT §3 n° 5, bloque l'étape B.)
+- [ ] Installer `output/Hypercruise-0.8.73-dev.apk` (s'installe à côté de l'app officielle ; y installer
+      les cartes depuis les réglages).
+- [ ] Guidage, téléphone verrouillé 2 minutes : la voix continue ? la notification reste ? au
+      déverrouillage la position est à jour ?
+- [ ] Guidage, passer sur une autre app 1 minute puis revenir : le trajet est toujours là ?
+- [ ] Exporter 5 à 10 trajets réels depuis « Traces et exports » (ceux faits avec la 0.8.73 contiennent
+      le cap GPS, plus utiles), dont un avec le demi-tour absurde si possible.
+- [ ] Trancher : Éco doit-il rester sur un tracé différent de Rapide ?
+- [ ] Trancher : la clé TomTom en clair dans l'APK (la garder, la restreindre, passer par un serveur).
 
 ## Compte rendu de fin de session
 
-À écrire à Théo, court, sans jargon : ce qui est fait, ce qui est **vérifié et comment**, ce qui ne
-l'est pas, ce qu'il doit essayer sur son téléphone, les anomalies du banc en clair. Mettre à jour
-AUDIT.md (lignes passées de « non corrigé » à « corrigé, non essayé sur téléphone ») et remplacer ce
-fichier par le plan de la session suivante.
+Court, sans jargon : fait, **vérifié et comment**, non vérifié, à essayer sur le téléphone, et le
+tableau du banc avant/après. Mettre à jour AUDIT.md et PLAN.md, puis remplacer ce fichier par le plan
+de la session suivante, en gardant le format à cases à cocher.

@@ -44,17 +44,29 @@ du travail méthodique que cette feuille de route encadre.
 
 ## 0. Avant toute chose
 
-1. `npm test` doit donner 33/33. Puis `python3 tests/corridors-0849/build.py --maps-dir data/maps/benchmark-data`
-   et `node tests/run.cjs --native` : **la dernière passe native après mes retouches du planificateur
-   n'a pas abouti** (session interrompue). Si elle échoue, le suspect est le commit `e7ff10e`
-   (filtre Extremiling `offFast`, `try/catch` autour de `localJob`, tolérance `EPS`).
-2. Les suites unitaires lisent `evidence/` qui est **hors git** (vérifié : `compromise-0871`,
-   `extremiling-0869`, `main-axes-0868` ouvrent `evidence/corridors-0866/valdurenque/plan.json`).
-   Un clone neuf échoue donc. Première tâche utile : copier ces quelques fichiers dans
-   `tests/fixtures/` et corriger les chemins.
-3. Pièges d'outillage rencontrés : certains tests réécrivent des fichiers suivis par git
-   (`tests/*.log`, `tests/navigation-ui-0814.cjs`) ; `build/session-0849` disparaît et doit être
-   reconstruit ; les tests se lancent depuis la racine ; ne jamais lancer deux passes en parallèle.
+1. `npm test` (33/33), `node tests/run.cjs --ui` (6/6), et pour le moteur réel :
+   `python3 tests/corridors-0849/build.py --maps-dir data/maps/benchmark-data` puis
+   `node tests/run.cjs --native` (5/5). Les trois passaient au 2026-11-17 sur 0.8.73.
+2. Les tests ne dépendent plus du dossier local `evidence/` : entrées dans `tests/fixtures/evidence/`,
+   sorties dans `build/test-output/`.
+3. Pièges d'outillage : `build/session-0849` disparaît et doit être reconstruit ; les tests se lancent
+   depuis la racine ; ne jamais lancer deux passes moteur en parallèle (budgets en temps d'horloge).
+4. **Un émulateur Android existe** (`hc34`, Android 14) : c'est le seul moyen de vérifier du Java ici.
+   Recette qui a marché (0.8.73) :
+   ```bash
+   ~/Android/Sdk/emulator/emulator -avd hc34 -no-window -no-audio -gpu swiftshader_indirect -no-snapshot-save &
+   A=~/Android/Sdk/platform-tools/adb; $A wait-for-device
+   $A install -r -g output/Hypercruise-<version>-dev.apk
+   # Trajet sans cartes : écrire files/last-plan.json (format de save() dans app.js) via
+   # $A push … /data/local/tmp puis $A shell run-as fr.hypercruise.app.dev cp …
+   $A emu geo fix <lon> <lat>          # une position GPS
+   $A shell input tap <x> <y>          # appuis ; $A exec-out screencap -p > s.png pour voir
+   $A shell input keyevent KEYCODE_SLEEP
+   $A shell dumpsys activity services fr.hypercruise.app.dev   # services actifs
+   $A shell run-as fr.hypercruise.app.dev cat files/last-trace.json   # ce que l'app a reçu
+   $A emu kill
+   ```
+   Limites : pas de cartes de routage dans la copie `.dev` (pas de calcul ni de recalcul), pas d'audio.
 
 ## 1. La critique de fond
 
@@ -66,11 +78,19 @@ Vérifié : `HCLocalPlanner.plan` enchaîne une quinzaine de recherches ad hoc (
 d'exclusion de 150 m, graines de péage, raccordements locaux), chacune bornée en **temps d'horloge**,
 puis rejoue, filtre et nomme ce qui a survécu. Conséquences :
 
-- **Non déterministe** : le même trajet peut donner des cartes différentes selon la charge du téléphone.
-- **Les modes ne partagent rien** : Extremiling relance un `plan()` entier (150 s) de son côté. D'où
-  « Éco plus cher et plus lent qu'Extremiling » : ce n'est pas un bug local, c'est l'architecture.
-- **Le « vrai milieu » est trouvé par chance**, d'où les versions .70 et .71 passées à le récupérer.
-- **Lent** : jusqu'à 110 s avant d'afficher quoi que ce soit.
+- **Non déterministe en théorie** : budgets en temps d'horloge. *Mesuré au banc 0.8.73 sur PC* :
+  cartes identiques sur deux passes, 8 trajets sur 8. Le risque reste plausible sur un téléphone chargé,
+  mais ce n'est pas le problème prioritaire.
+- **Les modes ne partagent rien** : Extremiling relance un `plan()` entier de son côté. *Au banc 0.8.73*,
+  Extremiling est moins cher qu'Éco sur les 6 trajets où les deux existent : le bug « Éco plus cher et
+  plus lent qu'Extremiling » n'est pas reproduit sur ces cartes. L'architecture reste fragile.
+- **Le « vrai milieu » n'apparaît pas d'office** : *au banc*, aucune carte Compromis sur Pau↔Valdurenque
+  (il faut ouvrir « Chercher un compromis »), seulement sur Pau → Biarritz.
+- **Les trajets courts sont mal servis** : *au banc*, Orthez et Pau urbain n'ont pas de carte Éco (gain
+  < 0,25 €) mais affichent deux « Variantes » plus lentes et pas moins chères que Rapide.
+- **Lent sur long trajet** : 2 à 48 s sur PC selon le trajet, Extremiling jusqu'à 95 s ; plus lent sur
+  téléphone. Mais la référence Rapide est connue en 0,5 à 5 s : l'affichage progressif (étape D) est
+  à portée de main.
 
 ### 1.2 Le guidage n'a jamais vu une vraie route
 
@@ -90,7 +110,7 @@ sans lire les deux fichiers casse quelque chose. C'est ce qui rend chaque change
 Sans eux, toute amélioration est une opinion. Avec eux, un modèle moins puissant peut avancer sans
 se tromper, parce que la mesure décide à sa place.
 
-### 2.1 Banc de planification avec tableau de scores
+### 2.1 Banc de planification avec tableau de scores — FAIT (0.8.73) : `npm run bench`, résultats dans `docs/bench/`
 
 `tools/bench/plan.cjs` sur le moteur JVM (même base que `tests/native-missing-middle-0871.cjs`).
 Trajets fixes : Pau→Biarritz, Pau↔Valdurenque (deux sens), Pau→Brive, Orthez (petite route), un
@@ -104,7 +124,7 @@ cher qu'Éco, deux cartes sur le même tracé, coût inconnu affiché).
 Règle : **aucun changement du planificateur sans tableau avant/après** sur les mêmes cartes et la même
 grille de tarifs. Garder le tableau de la 0.8.72 comme référence.
 
-### 2.2 Rejeu de traces GPS réelles
+### 2.2 Rejeu de traces GPS réelles — FAIT (0.8.73) : `npm run replay`, en attente des traces de Théo
 
 `tools/replay/drive.cjs` : charge une trace exportée, rejoue les fix dans `positionForNav` (harnais de
 `tests/navigation-0814.cjs`), et compte les recalculs déclenchés, les demi-tours annoncés, les reculs
@@ -125,7 +145,7 @@ et les champs jamais posés (`e.private`, vérifié mort) qu'un modèle ne voit 
 
 Dans l'ordre. Chaque étape est un ou plusieurs petits commits, tests verts, tableau de scores joint.
 
-### Étape A — Guidage en arrière-plan (valeur immédiate, risque moyen)
+### Étape A — Guidage en arrière-plan — FAIT (0.8.73), vérifié sur émulateur, pas sur téléphone
 
 Service Android de premier plan de type `location`, propriétaire du `LocationListener` et de l'audio
 pendant la navigation ; notification persistante ; permissions `FOREGROUND_SERVICE` et
