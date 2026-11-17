@@ -1,31 +1,36 @@
 # Prochaine session — quoi faire, dans l'ordre
 
 Pour le modèle qui reprend. Contexte et raisons : [PLAN.md](PLAN.md). Défauts connus et ce qui est
-vérifié : [AUDIT.md](AUDIT.md). Mesures de référence : [bench/0.8.74.md](bench/0.8.74.md).
+vérifié : [AUDIT.md](AUDIT.md). Mesures de référence : [bench/0.8.75.md](bench/0.8.75.md).
 
-## Où en est le projet (fin de session du 2026-11-17, version 0.8.74)
+## Où en est le projet (fin de session du 2026-11-17, version 0.8.75)
 
 Fait et vérifié dans les sessions précédentes :
 
-- [x] Tests : unitaires 34/34, navigateur 7/7, moteur réel 5/5 ; autonomes (sans `evidence/`).
+- [x] Tests : unitaires 34/34, navigateur 7/7, moteur réel 7/7 ; autonomes (sans `evidence/`).
 - [x] Banc de planification `npm run bench` ; rejeu de traces `npm run replay`.
 - [x] Guidage écran éteint (service Android), vérifié sur émulateur Android 14.
-- [x] Variantes dominées masquées (banc : anomalies des trajets courts 2 → 0).
-- [x] Carte Rapide affichée dès qu'elle est connue ; on peut partir avec pendant le calcul.
-- [x] Bulles radar qui ne passent plus sous le menu.
+- [x] Variantes dominées masquées ; carte Rapide affichée dès qu'elle est connue.
+- [x] Calcul annulable (0.8.75) : nouveau calcul servi en 0,17 s ; départ sur Rapide arrête la
+      recherche en 2,5 s sur émulateur (0.8.74 : 77 s).
+- [x] Extremiling reprend les candidats du Comparer (0.8.75) : 93,5 → 47 s sur Pau→Valdurenque,
+      cartes identiques au banc.
+- [x] L'émulateur sait faire de vrais calculs (cartes du banc copiées, WebView pilotée) : recette dans
+      PLAN.md §0.
 
 Toujours en attente de Théo (ne pas bloquer dessus, mais demander au début) :
 
-- [ ] Essai de l'APK sur téléphone : écran verrouillé 2 min (voix, notification), changement d'app.
+- [ ] Essai de l'APK sur téléphone : écran verrouillé 2 min (voix, notification), changement d'app,
+      Comparer puis Extremiling (temps ressenti), départ sur Rapide pendant le calcul.
 - [ ] Traces GPS réelles exportées (« Traces et exports »), à déposer dans `tests/fixtures/traces/`.
 - [ ] Décision : Éco doit-il rester sur un tracé différent de Rapide ? (bloque l'étape B complète)
 - [ ] Décision : clé TomTom en clair dans l'APK.
 
 ## Objectif de cette session
 
-Rendre le calcul **annulable** et **moins coûteux** : relancer « Comparer » ne doit plus attendre
-l'ancien calcul, et Extremiling ne doit plus relancer une recherche complète (95 s au banc sur
-Pau↔Valdurenque). Le banc 0.8.74 sert de référence.
+Rendre Extremiling **borné** et la carte **lisible** : ses recherches propres tournent jusqu'à leur
+plafond même quand elles ne peuvent plus rien gagner (AUDIT §3 n° 18), et les bulles radar se
+chevauchent entre elles (n° 16). Puis le typage, s'il reste du temps.
 
 Règle de session : commencer par dire à Théo en 5 lignes ce que tu vas faire et attendre son accord
 (s'il dit « continue sans moi », avancer). Un bloc = un ou plusieurs commits sur `test`, `npm test`
@@ -35,40 +40,24 @@ vert avant chaque commit, banc avant/après pour tout changement du planificateu
 
 - [ ] `git checkout test && git status` propre ; `make setup` ; `npm test` (34/34).
 - [ ] `python3 tests/corridors-0849/build.py --maps-dir "$PWD/data/maps/benchmark-data"` puis
-      `node tests/run.cjs --native` (5/5), puis `node tests/run.cjs --ui` (7/7). Une passe à la fois.
+      `node tests/run.cjs --native` (7/7), puis `node tests/run.cjs --ui` (7/7). Une passe à la fois.
 
-## Bloc 2 — Annuler un calcul périmé (2 h)
+## Bloc 2 — Borner les recherches propres d'Extremiling (2 h)
 
-Constat (AUDIT §3 n° 3) : `killed` existe dans `local-planner.js` mais n'est jamais mis à vrai ; côté
-Java, `LocalEngine.begin` remplace la session sans arrêter le job BRouter en cours, et `localPool` est
-un seul fil : le nouveau calcul attend la fin de l'ancien (jusqu'à 150 s).
+- [ ] Lire la branche `if (extremeRequested)` de `local-planner.js` : `extremeSearch`, `extremeFree`,
+      `extremeHybrid0/1`, puis les rejeux `replayExtreme`. Mesurer au banc (fichier JSON, champ des jobs)
+      combien chacune apporte la carte retenue sur les 8 trajets.
+- [ ] Hypothèse à vérifier, pas à supposer : une recherche dont le meilleur résultat possible ne peut
+      pas battre la meilleure option connue (borne : carburant au plancher sur la distance à vol
+      d'oiseau) peut être sautée. Ne rien couper que le banc ne justifie.
+- [ ] Critère : coût Extremiling identique sur les 8 trajets, temps réduit sur les longs trajets.
 
-- [ ] Lire `LocalEngine.java` (`begin`, `job`, `end`, `session()`) et `LocalRouter.java` (le `Timer`
-      qui appelle `terminate()` sur le moteur).
-- [ ] Java : garder une référence au `RoutingEngine` actif ; dans `begin`, appeler `terminate()` sur
-      l'ancien et marquer l'ancienne session close ; un job d'une session close répond tout de suite
-      `{status:'cancelled'}`.
-- [ ] JS : `plan()` reçoit un `isCancelled()` (ou s'appuie sur `calculationSerial`) testé dans
-      `remaining()` ; un plan annulé lève une erreur ignorée par `calculate` (jeton déjà en place).
-- [ ] Test JVM : à partir du harnais `tests/native-missing-middle-0871.cjs`, lancer un plan
-      Pau→Valdurenque, ouvrir une nouvelle session au bout de 3 s, mesurer le temps jusqu'à la réponse
-      du premier job de la nouvelle session (attendu : quelques secondes, pas des dizaines).
-      L'ajouter au groupe `native` de `tests/suites.json`.
-- [ ] Vérifier que les 5 suites natives et le banc ne changent pas.
+## Bloc 3 — Bulles radar qui ne se chevauchent plus (1 h)
 
-## Bloc 3 — Extremiling sans seconde recherche complète (2 h)
-
-Première marche de l'étape B du plan, sans attendre la décision de Théo.
-
-- [ ] Constat à vérifier dans `local-planner.js` : avec `extreme`, `plan()` relance toute la
-      découverte puis rejoue des allures adaptatives (`replayExtreme`, `X.seeds`).
-- [ ] Changement : quand l'utilisateur active Extremiling, réutiliser l'ensemble de candidats du
-      dernier plan normal pour le même départ, la même arrivée et les mêmes règles (`C.rules(p).key`),
-      et ne lancer que les rejeux d'allure. Sans plan normal en mémoire, garder le comportement actuel.
-- [ ] Garde-fou du cahier §5 (0.8.69) : Extremiling ne doit jamais coûter plus ni consommer plus
-      qu'Éco. Le banc le vérifie déjà (anomalies).
-- [ ] Banc avant/après : attendu, temps Extremiling divisé au moins par deux sur les longs trajets,
-      coût Extremiling ≤ Éco partout, cartes normales identiques.
+- [ ] `danger-map.js` : le placement teste les panneaux (0.8.74) mais pas les autres bulles ni les
+      marqueurs A/B. Ajouter les rectangles des bulles déjà placées et des marqueurs aux obstacles.
+- [ ] Vérifier dans l'aperçu (`npm run preview`, trajet Pau → Bayonne) par balayage, comme en 0.8.74 :
+      compter les chevauchements avant/après. Puis capture sur émulateur.
 
 ## Bloc 4 — S'il reste du temps
 

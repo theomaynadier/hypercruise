@@ -1,4 +1,4 @@
-# Audit Hypercruise 0.8.71 et refonte 0.8.72–0.8.74 (branche `test`)
+# Audit Hypercruise 0.8.71 et refonte 0.8.72–0.8.75 (branche `test`)
 
 Audit mené sur la base 0.8.71 importée, lu contre le [cahier des charges](CAHIER-DES-CHARGES.md).
 Chaque point a été vérifié dans le code. **Corrigé** = modifié sur cette branche et couvert par les
@@ -67,6 +67,20 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 - **Bulles radar sous le menu** : le placement teste maintenant toute la bulle (balayage dans l'aperçu :
   8 bulles sous le menu par position avant, 0 après).
 
+### Calcul annulable et Extremiling plus rapide (0.8.75)
+
+- **Calcul annulable** : ouvrir une session arrête le moteur BRouter de l'ancienne ; l'ouverture et
+  l'annulation ne passent plus par le fil unique des calculs. Côté JS, `planner.cancel()` est appelé au
+  départ en guidage pendant le calcul et au changement de lieux ; un plan annulé finit en « Calcul
+  annulé », jamais affiché. Test natif `native-cancel-0875` : nouveau calcul servi en 0,17 s (pont
+  d'avant : 4,9 s, et l'ancien job n'était même pas arrêté). Émulateur : partir en guidage sur Rapide
+  arrête la recherche des économes en 2,5 s (0.8.74 : elle continuait 77 s).
+- **Extremiling sans seconde découverte** : il reprend les candidats du dernier plan normal (même
+  départ, arrivée, règles et véhicule, moins de 10 min ; le moteur garde leurs tracés bruts) et ne lance
+  que ses propres rejeux et recherches. Banc : cartes identiques sur 8 trajets, Extremiling 93,5 → 47 s
+  (Pau→Valdurenque), 30 → 12 s (Pau-Biarritz), 3,8 → 1,1 s (Pau urbain). Sans plan normal en mémoire,
+  découverte complète comme avant (test `native-extremiling-reuse-0875`).
+
 ### États bloqués et robustesse
 
 - « Comparer » restait bloqué sur « Attends la position GPS » après un refus de permission.
@@ -83,8 +97,7 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | # | Défaut | Pourquoi pas maintenant |
 |---|---|---|
 | 2 | **Clé TomTom en clair dans l'APK** (`TrafficTomTom.java`), active par défaut | Décision à prendre : serveur relais, ou clé restreinte ; la retirer coupe le trafic |
-| 3 | **Un calcul lancé ne peut pas être annulé** : relancer « Comparer » attend la fin de l'ancien (jusqu'à 150 s) | Touche `LocalEngine` et le moteur ; à mesurer sur téléphone |
-| 4 | Éco et Extremiling viennent de **deux recherches indépendantes** (budgets 110 s / 150 s, non déterministes) : aucune garantie croisée, d'où « Éco plus cher et plus lent » sur Pau–Valdurenque | Refonte du planificateur : partager le même ensemble de candidats ; à faire avec le banc natif comme référence |
+| 4 | Éco et Extremiling partagent maintenant les candidats **quand Extremiling suit un Comparer** (0.8.75) ; lancé seul, Extremiling refait sa propre découverte | Étape B du plan : un seul ensemble de candidats pour tous les rôles |
 | 5 | Éco doit emprunter un tracé différent de Rapide, Extremiling non : Extremiling peut battre Éco « par construction » | Règle produit à trancher avant de coder |
 | 6 | Recalcul hors route trop sensible : **mesuré** avec `npm run replay -- --synthetic` (`JUMP_METERS=30 JUMP_SECONDS=6`) : 6 s de positions sur la chaussée voisine déclenchent un recalcul. Le cap envoyé est juste (pas de demi-tour), mais le recalcul est inutile | À régler avec des traces GPS réelles, pas à l'aveugle |
 | 7 | « Forcer les gros axes » n'est pas appliqué au choix final lors d'un recalcul | Dépend du profil natif ; à vérifier sur banc |
@@ -96,6 +109,9 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | 13 | Trajets courts : masquer les variantes dominées fait faire un peu plus de recherches au planificateur (Pau urbain 16 → 25 jobs, 2,9 → 4,3 s sur PC) sans trouver mieux | Coût faible ; à revoir avec l'étape B du plan |
 | 14 | Pas de carte Compromis d'office sur Pau↔Valdurenque (banc) : il faut ouvrir « Chercher un compromis » | Étape C du plan |
 | 15 | Voix écran éteint non entendue (émulateur lancé sans audio) | À écouter sur téléphone |
+| 16 | Bulles radar : deux bulles voisines peuvent se chevaucher et cacher le marqueur d'arrivée (vu sur émulateur, Pau → Bayonne) | Le placement n'évite que les panneaux, pas les autres bulles ni les marqueurs |
+| 17 | Le moteur garde les tracés bruts du dernier plan normal 10 min (quelques Mo) pour Extremiling | Mémoire à surveiller sur téléphone à petit tas |
+| 18 | Extremiling reste long sur les longs trajets (47 s PC, ≈ 60 s émulateur) : ses recherches propres (sans péage, hybrides) tournent jusqu'à leur plafond | Étape B : les borner par le gain attendu |
 
 ## 4. Dette de structure
 
@@ -117,15 +133,16 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | Vérification | Résultat |
 |---|---|
 | Formatage sans changement de comportement | Sortie Terser identique (34 JS), bytecode `javac` identique |
-| `npm test` (33 suites unitaires) | 33/33 |
+| `npm test` (suites unitaires) | 34/34 |
 | Chaîne de protection release sur les sources formatées (Terser, obfuscation, export du cœur) | Passe, 34/34 fichiers |
-| Moteur BRouter réel sur cartes RD5 (`--native`, 5 bancs : recalcul, gros axes, Pau↔Valdurenque dans les deux sens) | 5/5 |
-| Suites navigateur des dernières versions (`--ui`, Chrome) | 6/6 |
+| Moteur BRouter réel sur cartes RD5 (`--native` : annulation, reprise Extremiling, recalcul, gros axes, Pau↔Valdurenque dans les deux sens) | 7/7 |
+| Suites navigateur des dernières versions (`--ui`, Chrome) | 7/7 |
 | Suites sans le dossier local `evidence/` (clone neuf) | 33/33 unitaires, 6/6 navigateur |
-| Banc de planification (`npm run bench`) | `docs/bench/0.8.73.md` (2 passes, stable) et `0.8.74.md` |
-| Affichage progressif (`progressive-browser`) et bulles radar (balayage dans l'aperçu) | Vérifiés en navigateur, pas sur émulateur |
-| `./build.sh dev` | APK `fr.hypercruise.app.dev` 0.8.74 (code 83) produit, signé, débogable |
+| Banc de planification (`npm run bench`) | `docs/bench/0.8.73.md`, `0.8.74.md`, `0.8.75.md` (2 passes, stable) |
+| Affichage progressif (`progressive-browser`) et bulles radar (balayage dans l'aperçu) | Vérifiés en navigateur ; affichage progressif aussi sur émulateur (Rapide à 5 s, « C'est parti » actif) |
+| `./build.sh dev` | APK `fr.hypercruise.app.dev` 0.8.75 (code 84) produit, signé, débogable |
+| Émulateur avec les cartes du banc (W5_N40, E0_N40 copiées dans `files/segments`, reconnues par leurs empreintes), WebView pilotée par le débogage Chrome (`adb forward` vers `webview_devtools_remote_*`) | Vrais calculs Pau → Bayonne : normal 90 s (≈ 4× le PC), Extremiling repris 63 s sans nouvelle recherche Rapide ; départ en guidage sur Rapide : calcul arrêté en 2,5 s (0.8.74 : 77 s) |
 | Émulateur Android 14 (`hc34`), trajet Pau → Biarritz injecté | Service au premier plan et notification au départ ; écran éteint 60 s : 21 positions livrées et traitées (trace à jour) ; passage sur l'accueil puis retour, deux bascules jour/nuit : guidage conservé ; à l'arrêt, service, notification et GPS libérés |
 | Aperçu navigateur : calcul, cartes, guidage en démonstration | Fonctionne, aucune erreur console |
 | `./build.sh release` | **Non exécuté** (clé de production non manipulée) |
-| Téléphone | **Aucun essai** : GPS réel, voix, recalcul sur route, installation. L'émulateur n'a ni cartes de routage ni audio |
+| Téléphone | **Aucun essai** : GPS réel, voix, recalcul sur route, installation. L'émulateur n'a pas d'audio ; il n'a de cartes que si on y copie celles du banc |

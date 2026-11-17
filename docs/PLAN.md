@@ -44,7 +44,7 @@ du travail méthodique que cette feuille de route encadre.
 
 ## 0. Avant toute chose
 
-1. `npm test` (33/33), `node tests/run.cjs --ui` (6/6), et pour le moteur réel :
+1. `npm test` (34/34), `node tests/run.cjs --ui` (7/7), et pour le moteur réel (7/7) :
    `python3 tests/corridors-0849/build.py --maps-dir data/maps/benchmark-data` puis
    `node tests/run.cjs --native` (5/5). Les trois passaient au 2026-11-17 sur 0.8.73.
 2. Les tests ne dépendent plus du dossier local `evidence/` : entrées dans `tests/fixtures/evidence/`,
@@ -66,7 +66,12 @@ du travail méthodique que cette feuille de route encadre.
    $A shell run-as fr.hypercruise.app.dev cat files/last-trace.json   # ce que l'app a reçu
    $A emu kill
    ```
-   Limites : pas de cartes de routage dans la copie `.dev` (pas de calcul ni de recalcul), pas d'audio.
+   Limites : pas d'audio. **Vrais calculs possibles** (0.8.75) : copier les deux cartes du banc
+   (`data/maps/benchmark-data/*.rd5`, sans les `.verified`) dans `files/segments` par
+   `$A push` puis `run-as … cp` ; l'app les reconnaît par leurs empreintes. Piloter le WebView :
+   `$A forward tcp:9333 localabstract:$(… /proc/net/unix | grep -ao 'webview_devtools_remote_[0-9]*')`,
+   puis `Runtime.evaluate` en CDP brut (Playwright `connectOverCDP` refuse le WebView) : `calculate()`,
+   `routes`, `profile`, `nav` sont accessibles. L'émulateur calcule ≈ 4× plus lentement que le PC.
 
 ## 1. La critique de fond
 
@@ -153,7 +158,11 @@ pendant la navigation ; notification persistante ; permissions `FOREGROUND_SERVI
 `uiMode|locale|…` à `configChanges` pour qu'un passage en mode sombre ne détruise pas la WebView.
 Critère : build dev, puis essai de Théo — écran verrouillé 2 min, la voix continue et la trace n'a pas de trou.
 
-### Étape B — Un seul ensemble de candidats, quatre vues
+### Étape B — Un seul ensemble de candidats, quatre vues — première marche FAITE (0.8.75)
+
+Fait : Extremiling lancé après un Comparer reprend les candidats du plan normal (moteur : tracés bruts
+gardés 10 min, `localEnd keep` / `localBegin reuse`). Banc : temps Extremiling divisé par 2 à 3,
+cartes identiques. Reste : Extremiling lancé seul refait encore une découverte complète.
 
 Sans changer la recherche : faire que `plan()` produise **un** ensemble de candidats rejoués, et que
 Rapide, Éco, Compromis et Extremiling soient quatre fonctions de sélection sur cet ensemble.
@@ -185,12 +194,12 @@ Critère : sur Pau↔Valdurenque, retrouver les milieux à 9,10 € et 7,80 € 
 en moins de jobs ; à défaut, garder l'ancienne méthode en secours et le noter. Ne pas supprimer
 l'ancien chemin avant que le banc montre égal ou mieux sur **tous** les trajets.
 
-### Étape D — Résultats progressifs et annulation — affichage de Rapide FAIT (0.8.74) ; annulation à faire
+### Étape D — Résultats progressifs et annulation — affichage de Rapide FAIT (0.8.74) ; annulation FAITE (0.8.75)
 
 - Afficher Rapide dès qu'il est rejoué (quelques secondes), puis Éco, puis Compromis à mesure. Le
   code sait déjà promouvoir un compromis en arrière-plan sans changer la sélection (.71).
-- Vrai signal d'annulation : `killed` existe mais n'est jamais mis à vrai ; côté Java, terminer le
-  `RoutingEngine` en cours quand une nouvelle session commence.
+- ~~Vrai signal d'annulation~~ FAIT 0.8.75 : `planner.cancel()`, `localCancel`, et `begin` termine le
+  `RoutingEngine` de la session précédente (test `native-cancel-0875`).
 - Budgets en nombre de nœuds explorés plutôt qu'en millisecondes là où c'est possible (déterminisme).
 - Rejeux Éco/Rapide d'un même candidat en parallèle ; mémoriser `distinct()` et les comparaisons de
   géométrie par empreinte au lieu de `JSON.stringify` répétés.
