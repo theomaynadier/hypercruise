@@ -1,4 +1,4 @@
-# Audit Hypercruise 0.8.71 et refonte 0.8.72–0.8.73 (branche `test`)
+# Audit Hypercruise 0.8.71 et refonte 0.8.72–0.8.74 (branche `test`)
 
 Audit mené sur la base 0.8.71 importée, lu contre le [cahier des charges](CAHIER-DES-CHARGES.md).
 Chaque point a été vérifié dans le code. **Corrigé** = modifié sur cette branche et couvert par les
@@ -58,6 +58,15 @@ localisation, notification « guidage en cours ») démarré au début d'un guid
 fin ; `configChanges` élargi pour qu'un changement de thème système ne détruise plus la WebView.
 **Vérifié sur émulateur Android 14** (voir §5), pas sur téléphone.
 
+### Écran de choix d'itinéraire (0.8.74)
+
+- **Variantes inutiles** : les cartes « Variante » plus lentes et pas moins chères que Rapide ne sont
+  plus montrées (banc : Orthez et Pau urbain, 2 anomalies → 0, autres trajets identiques).
+- **Attente** : la carte Rapide s'affiche dès qu'elle est connue (0,5 à 5 s au banc), avec « C'est
+  parti » actif, pendant la recherche des itinéraires économes.
+- **Bulles radar sous le menu** : le placement teste maintenant toute la bulle (balayage dans l'aperçu :
+  8 bulles sous le menu par position avant, 0 après).
+
 ### États bloqués et robustesse
 
 - « Comparer » restait bloqué sur « Attends la position GPS » après un refus de permission.
@@ -84,8 +93,8 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | 10 | Profils de routage copiés une seule fois sur le téléphone (`routing-policy-0868`) : un profil corrigé n'est jamais mis à jour | À traiter au prochain changement réel des `.brf` |
 | 11 | Performance en guidage : mesures de mise en page à chaque image, `currentRoadAt` et `roadMatch` à chaque fix, trace GPS entière re-sérialisée toutes les 15 s | À mesurer sur téléphone avant d'optimiser |
 | 12 | Téléchargement des cartes sans reprise : une dalle de 450 Mo repart de zéro | Fonctionnalité à part |
-| 13 | Cartes « Variante » **plus lentes et plus chères que Rapide** affichées quand même (banc, trajet urbain Pau) | Règle de sélection à ajouter : ne pas montrer une carte dominée |
-| 14 | Bulle « Zone radar » affichée sous le bouton menu, en haut à gauche, sur l'écran de choix d'itinéraire (vu sur émulateur) | Retouche d'interface |
+| 13 | Trajets courts : masquer les variantes dominées fait faire un peu plus de recherches au planificateur (Pau urbain 16 → 25 jobs, 2,9 → 4,3 s sur PC) sans trouver mieux | Coût faible ; à revoir avec l'étape B du plan |
+| 14 | Pas de carte Compromis d'office sur Pau↔Valdurenque (banc) : il faut ouvrir « Chercher un compromis » | Étape C du plan |
 | 15 | Voix écran éteint non entendue (émulateur lancé sans audio) | À écouter sur téléphone |
 
 ## 4. Dette de structure
@@ -113,7 +122,9 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | Moteur BRouter réel sur cartes RD5 (`--native`, 5 bancs : recalcul, gros axes, Pau↔Valdurenque dans les deux sens) | 5/5 |
 | Suites navigateur des dernières versions (`--ui`, Chrome) | 6/6 |
 | Suites sans le dossier local `evidence/` (clone neuf) | 33/33 unitaires, 6/6 navigateur |
-| `./build.sh dev` | APK `fr.hypercruise.app.dev` 0.8.73 (code 82) produit, signé, débogable |
+| Banc de planification (`npm run bench`) | `docs/bench/0.8.73.md` (2 passes, stable) et `0.8.74.md` |
+| Affichage progressif (`progressive-browser`) et bulles radar (balayage dans l'aperçu) | Vérifiés en navigateur, pas sur émulateur |
+| `./build.sh dev` | APK `fr.hypercruise.app.dev` 0.8.74 (code 83) produit, signé, débogable |
 | Émulateur Android 14 (`hc34`), trajet Pau → Biarritz injecté | Service au premier plan et notification au départ ; écran éteint 60 s : 21 positions livrées et traitées (trace à jour) ; passage sur l'accueil puis retour, deux bascules jour/nuit : guidage conservé ; à l'arrêt, service, notification et GPS libérés |
 | Aperçu navigateur : calcul, cartes, guidage en démonstration | Fonctionne, aucune erreur console |
 | `./build.sh release` | **Non exécuté** (clé de production non manipulée) |

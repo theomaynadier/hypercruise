@@ -185,7 +185,7 @@ Critère : sur Pau↔Valdurenque, retrouver les milieux à 9,10 € et 7,80 € 
 en moins de jobs ; à défaut, garder l'ancienne méthode en secours et le noter. Ne pas supprimer
 l'ancien chemin avant que le banc montre égal ou mieux sur **tous** les trajets.
 
-### Étape D — Résultats progressifs et annulation
+### Étape D — Résultats progressifs et annulation — affichage de Rapide FAIT (0.8.74) ; annulation à faire
 
 - Afficher Rapide dès qu'il est rejoué (quelques secondes), puis Éco, puis Compromis à mesure. Le
   code sait déjà promouvoir un compromis en arrière-plan sans changer la sélection (.71).

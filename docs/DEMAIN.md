@@ -1,94 +1,81 @@
 # Prochaine session — quoi faire, dans l'ordre
 
 Pour le modèle qui reprend. Contexte et raisons : [PLAN.md](PLAN.md). Défauts connus et ce qui est
-vérifié : [AUDIT.md](AUDIT.md). Mesure de référence : [bench/0.8.73.md](bench/0.8.73.md).
+vérifié : [AUDIT.md](AUDIT.md). Mesures de référence : [bench/0.8.74.md](bench/0.8.74.md).
 
-## Où en est le projet (fin de session du 2026-11-17, version 0.8.73)
+## Où en est le projet (fin de session du 2026-11-17, version 0.8.74)
 
-Fait et vérifié dans la session précédente :
+Fait et vérifié dans les sessions précédentes :
 
-- [x] Les trois passes de tests sont vertes : unitaires 33/33, navigateur 6/6, moteur réel 5/5.
-- [x] Les tests ne dépendent plus du dossier local `evidence/` (vérifié en le masquant).
-- [x] Banc de planification `npm run bench` : photo de la 0.8.73 dans `docs/bench/0.8.73.md`.
-- [x] Guidage écran éteint (service Android de premier plan), vérifié sur émulateur Android 14.
-- [x] Outil de rejeu de traces `npm run replay` ; les traces enregistrent maintenant le cap GPS.
+- [x] Tests : unitaires 34/34, navigateur 7/7, moteur réel 5/5 ; autonomes (sans `evidence/`).
+- [x] Banc de planification `npm run bench` ; rejeu de traces `npm run replay`.
+- [x] Guidage écran éteint (service Android), vérifié sur émulateur Android 14.
+- [x] Variantes dominées masquées (banc : anomalies des trajets courts 2 → 0).
+- [x] Carte Rapide affichée dès qu'elle est connue ; on peut partir avec pendant le calcul.
+- [x] Bulles radar qui ne passent plus sous le menu.
 
-Ce que le banc a appris (à garder en tête) :
+Toujours en attente de Théo (ne pas bloquer dessus, mais demander au début) :
 
-- Cartes identiques d'une passe à l'autre sur PC ; Extremiling moins cher qu'Éco partout.
-- **Pas de carte Compromis d'office sur Pau↔Valdurenque.**
-- **Trajets courts (Orthez, Pau urbain) : deux « Variantes » plus lentes et pas moins chères que Rapide.**
-- Rapide est connu en 0,5 à 5 s ; le calcul complet prend jusqu'à 48 s (95 s avec Extremiling) sur PC.
+- [ ] Essai de l'APK sur téléphone : écran verrouillé 2 min (voix, notification), changement d'app.
+- [ ] Traces GPS réelles exportées (« Traces et exports »), à déposer dans `tests/fixtures/traces/`.
+- [ ] Décision : Éco doit-il rester sur un tracé différent de Rapide ? (bloque l'étape B complète)
+- [ ] Décision : clé TomTom en clair dans l'APK.
 
 ## Objectif de cette session
 
-Rendre l'écran de choix d'itinéraire **utile et rapide** : ne plus montrer de cartes inutiles, afficher
-Rapide tout de suite. Ce sont les deux défauts que le banc mesure ; le banc dira si c'est mieux.
+Rendre le calcul **annulable** et **moins coûteux** : relancer « Comparer » ne doit plus attendre
+l'ancien calcul, et Extremiling ne doit plus relancer une recherche complète (95 s au banc sur
+Pau↔Valdurenque). Le banc 0.8.74 sert de référence.
 
-Règle de session : commencer par dire à Théo en 5 lignes ce que tu vas faire et attendre son accord.
-Un bloc = un ou plusieurs commits sur `test`, `npm test` vert avant chaque commit, banc avant/après
-pour tout changement du planificateur. Si un bloc bloque plus de 30 minutes, le noter et passer au suivant.
+Règle de session : commencer par dire à Théo en 5 lignes ce que tu vas faire et attendre son accord
+(s'il dit « continue sans moi », avancer). Un bloc = un ou plusieurs commits sur `test`, `npm test`
+vert avant chaque commit, banc avant/après pour tout changement du planificateur.
 
 ## Bloc 1 — État de départ (15 min)
 
-- [ ] `git checkout test && git status` propre ; `make setup` ; `npm test` (33/33).
+- [ ] `git checkout test && git status` propre ; `make setup` ; `npm test` (34/34).
 - [ ] `python3 tests/corridors-0849/build.py --maps-dir "$PWD/data/maps/benchmark-data"` puis
-      `node tests/run.cjs --native` (5/5). Ne rien lancer en parallèle.
-- [ ] Demander à Théo : a-t-il essayé l'APK 0.8.73 sur son téléphone (écran éteint, voix) ? A-t-il
-      exporté des traces ? A-t-il tranché « Éco doit-il rester sur un tracé différent de Rapide » ?
-      Noter ses réponses dans AUDIT.md.
+      `node tests/run.cjs --native` (5/5), puis `node tests/run.cjs --ui` (7/7). Une passe à la fois.
 
-## Bloc 2 — Ne plus montrer de cartes dominées (1 h)
+## Bloc 2 — Annuler un calcul périmé (2 h)
 
-Une carte non Rapide **plus lente et pas moins chère** que Rapide n'apporte rien (AUDIT §3 n° 13).
+Constat (AUDIT §3 n° 3) : `killed` existe dans `local-planner.js` mais n'est jamais mis à vrai ; côté
+Java, `LocalEngine.begin` remplace la session sans arrêter le job BRouter en cours, et `localPool` est
+un seul fil : le nouveau calcul attend la fin de l'ancien (jusqu'à 150 s).
 
-- [ ] Écrire d'abord un test unitaire qui échoue : sélection avec un Rapide et une Variante dominée →
-      la Variante ne doit pas être une carte. Partir des fixtures de `tests/compromise-0871.cjs`.
-- [ ] Trouver où les « Variantes » grises sont ajoutées dans `app/assets/route-selector.js` (second
-      bloc, celui qui s'applique) et les écarter si `cost >= fast.cost && time > fast.time`. Coût
-      inconnu → la carte reste (on ne sait pas qu'elle est dominée), conformément au cahier.
-- [ ] Ne pas toucher aux cartes Éco, Compromis, Extremiling : leurs règles sont dans le cahier §4.3.
-- [ ] `npm test`, `node tests/run.cjs --ui`, `node tests/run.cjs --native`, puis `npm run bench`.
-      Attendu : Orthez et Pau urbain sans anomalie « dominée », les autres trajets inchangés.
-      Comparer `docs/bench/0.8.74.md` à `0.8.73.md` et l'écrire dans le commit.
+- [ ] Lire `LocalEngine.java` (`begin`, `job`, `end`, `session()`) et `LocalRouter.java` (le `Timer`
+      qui appelle `terminate()` sur le moteur).
+- [ ] Java : garder une référence au `RoutingEngine` actif ; dans `begin`, appeler `terminate()` sur
+      l'ancien et marquer l'ancienne session close ; un job d'une session close répond tout de suite
+      `{status:'cancelled'}`.
+- [ ] JS : `plan()` reçoit un `isCancelled()` (ou s'appuie sur `calculationSerial`) testé dans
+      `remaining()` ; un plan annulé lève une erreur ignorée par `calculate` (jeton déjà en place).
+- [ ] Test JVM : à partir du harnais `tests/native-missing-middle-0871.cjs`, lancer un plan
+      Pau→Valdurenque, ouvrir une nouvelle session au bout de 3 s, mesurer le temps jusqu'à la réponse
+      du premier job de la nouvelle session (attendu : quelques secondes, pas des dizaines).
+      L'ajouter au groupe `native` de `tests/suites.json`.
+- [ ] Vérifier que les 5 suites natives et le banc ne changent pas.
 
-## Bloc 3 — Afficher Rapide tout de suite (2 h)
+## Bloc 3 — Extremiling sans seconde recherche complète (2 h)
 
-Étape D du plan, première moitié seulement : affichage progressif, pas d'annulation native.
+Première marche de l'étape B du plan, sans attendre la décision de Théo.
 
-- [ ] Dans `local-planner.js`, ajouter à `plan()` un rappel facultatif `onPartial(routes, reference)`
-      appelé dès que la référence Rapide est rejouée et évaluée (avant les recherches Éco).
-- [ ] Dans `app.js` (lire aussi `chrome.js`, qui réécrit `calculate` et `render`) : à réception,
-      afficher la carte Rapide avec un statut « Recherche des itinéraires économes… » ; le bouton
-      « C'est parti » reste actif sur Rapide. Le résultat final remplace l'affichage partiel, sauf si
-      l'utilisateur a déjà lancé le guidage. Le jeton `calculationSerial` protège déjà contre les
-      réponses périmées : l'utiliser aussi pour `onPartial`.
-- [ ] Aucun montant de gain sur l'affichage partiel (pas encore d'Éco pour comparer).
-- [ ] Test navigateur : copier le harnais de `tests/compromise-browser-0871.cjs`, retarder les jobs Éco
-      du faux pont, vérifier que la carte Rapide apparaît avant, puis que la liste finale la remplace.
-      L'ajouter à `tests/suites.json` (groupe `ui`).
-- [ ] Ajouter au banc la colonne « première carte affichée » (temps d'`onPartial`).
-- [ ] Vérifier dans l'aperçu (`npm run preview`) et sur l'émulateur (recette dans PLAN.md §0).
+- [ ] Constat à vérifier dans `local-planner.js` : avec `extreme`, `plan()` relance toute la
+      découverte puis rejoue des allures adaptatives (`replayExtreme`, `X.seeds`).
+- [ ] Changement : quand l'utilisateur active Extremiling, réutiliser l'ensemble de candidats du
+      dernier plan normal pour le même départ, la même arrivée et les mêmes règles (`C.rules(p).key`),
+      et ne lancer que les rejeux d'allure. Sans plan normal en mémoire, garder le comportement actuel.
+- [ ] Garde-fou du cahier §5 (0.8.69) : Extremiling ne doit jamais coûter plus ni consommer plus
+      qu'Éco. Le banc le vérifie déjà (anomalies).
+- [ ] Banc avant/après : attendu, temps Extremiling divisé au moins par deux sur les longs trajets,
+      coût Extremiling ≤ Éco partout, cartes normales identiques.
 
 ## Bloc 4 — S'il reste du temps
 
-- [ ] Bulle « Zone radar » sous le bouton menu (AUDIT §3 n° 14) : la décaler sous l'en-tête.
-- [ ] Si Théo a fourni des traces : les rejouer (`npm run replay -- tests/fixtures/traces/*.json`),
-      consigner le nombre de recalculs par trajet dans AUDIT.md. Ne pas encore changer les seuils.
-
-Ne pas commencer les étapes B et C du plan dans cette session.
-
-## Ce que Théo doit faire de son côté
-
-- [ ] Installer `output/Hypercruise-0.8.73-dev.apk` (s'installe à côté de l'app officielle ; y installer
-      les cartes depuis les réglages).
-- [ ] Guidage, téléphone verrouillé 2 minutes : la voix continue ? la notification reste ? au
-      déverrouillage la position est à jour ?
-- [ ] Guidage, passer sur une autre app 1 minute puis revenir : le trajet est toujours là ?
-- [ ] Exporter 5 à 10 trajets réels depuis « Traces et exports » (ceux faits avec la 0.8.73 contiennent
-      le cap GPS, plus utiles), dont un avec le demi-tour absurde si possible.
-- [ ] Trancher : Éco doit-il rester sur un tracé différent de Rapide ?
-- [ ] Trancher : la clé TomTom en clair dans l'APK (la garder, la restreindre, passer par un serveur).
+- [ ] Typage (instrument 2.3 du plan) : `// @ts-check` et `@typedef` sur `nav-motion.js`,
+      `reroute.js`, `reroute-policy.js`, `route-selector.js` ; `npx tsc --noEmit --allowJs --checkJs`.
+- [ ] Si des traces de Théo sont arrivées : `npm run replay -- tests/fixtures/traces/*.json`, consigner
+      les recalculs par trajet dans AUDIT.md. Ne pas changer les seuils de recalcul sans ces mesures.
 
 ## Compte rendu de fin de session
 
