@@ -24,77 +24,84 @@ Ce n'est pas un problème de goût : c'est l'absence de **règles**. Une équipe
 dessine pas mieux écran par écran ; elle s'impose un système (jetons de couleur, échelle de texte,
 grille, composants) et refuse tout ce qui en sort.
 
-## 2. Direction proposée
+## 2. Direction retenue après essais (2026-11-17, seconde passe)
 
-Principe : **un outil de conduite, pas une app de bien-être.** Lisible à un coup d'œil, à 1 m, en plein
-soleil, la main sur le volant. L'identité vient de la précision et de la couleur d'économie, pas des
-décorations.
+Théo aime la mascotte : elle reste la marque. Le problème n'est pas elle, c'est l'interface autour
+qui l'imite en pastel. Principe : **une interface sobre et précise, pour que la mascotte ressorte**
+(comme les apps à personnage fort et interface nette). Planche complète : `design/da.html` ; banc
+d'essai : `design/bench.html` (servir la racine du dépôt : `python3 -m http.server 8790`).
 
-### 2.1 Marque
+### 2.1 La D.A. vient de la mascotte
 
-- **Garder** l'éclair bleu + vert : c'est l'identité existante (énergie, économie).
-- **Redessiner** en marque géométrique : éclair plat, angles nets et constants, sans visage, sans
-  étincelles, sans reflet. Le vert devient une **trace** (la route économe) qui traverse ou borde
-  l'éclair, pas un relief 3D. Une version monochrome pour la notification Android, une version icône
-  adaptative (fond plein, marque centrée dans la zone sûre de 66 dp).
-- La mascotte à visage peut survivre **hors de la conduite** (badges du bilan, état vide), jamais dans
-  la barre du haut ni comme icône.
-- Mot-symbole : « Hypercruise » en capitales légèrement espacées, une seule graisse.
+Couleurs mesurées sur `mascot.png` : bleu électrique `#0850F8`, menthe `#08E090`, encre `#080808`,
+reflet blanc. Formes : éclair penché à angles arrondis, **relief décalé net** (sans flou), traits
+noirs épais à bouts ronds. Tout le reste en découle :
 
-### 2.2 Typographie
+- **Mascotte vectorielle** `design/mascot.svg` : mêmes formes, bords nets à toutes les tailles (le PNG
+  a des bords crénelés). Usages : icône d'app, écran de lancement, bilan, arrivée, états vides.
+  Jamais dans l'interface de conduite. Variantes : éclair blanc + relief menthe sur bleu ; éclair
+  seul monochrome pour la notification Android. Aux petites tailles (< 48 px), retirer les traits
+  d'étincelle.
+- **Mot-symbole** : HYPERCRUISE en Barlow 700 italique (l'italique reprend l'inclinaison de l'éclair).
+- **Signature** : le relief décalé net de la mascotte, réservé au bouton principal (relief bleu foncé
+  sous le bouton) et à la carte d'itinéraire choisie (ombre menthe décalée). Nulle part ailleurs.
+- **Icônes** : au trait, 2,2 px, bouts ronds, couleur du texte : les traits de la mascotte.
 
-- **Overpass** (libre, OFL) : dessinée d'après Highway Gothic, la police des panneaux routiers
-  américains. Cohérente avec le sujet, très lisible en chiffres, et elle n'a pas le « look IA ».
-  Chiffres tabulaires pour distances, heures, prix.
-- Embarquée dans l'APK (le guidage marche hors ligne), deux graisses : 400 et 700. Pas de 800.
-- Échelle fixe, 6 tailles : 12 · 14 · 16 · 20 · 28 · 44 (la dernière réservée à la distance de la
-  prochaine manœuvre et à la vitesse).
+### 2.2 Couleurs (9 jetons + 2 teintes de puce)
 
-### 2.3 Couleurs (jetons, ≈ 14 au total)
+Bleu `#0850F8` (action, tracé) · bleu foncé `#0636B0` (relief, texte sur bleu pâle) · menthe
+`#08E090` (fond d'économie, jamais en texte sur blanc : 1,7:1) · menthe foncé `#007A4D` (gains en
+texte) · encre `#0B0F17` · encre 2 `#4A5568` · ligne `#D5DBE3` · sol `#F2F4F7` · blanc · péage
+`#B45309` · danger `#D92D20`. Plus d'aplats pastel en fond de carte ou de bouton.
 
-- Neutres : encre `#0E1726`, texte secondaire `#4A5568` (contraste ≥ 7:1 sur blanc), ligne `#D9DEE5`,
-  fond `#FFFFFF`, fond secondaire `#F2F4F7`.
-- Action : bleu `#0057D9` (boutons, tracé choisi). Économie : vert `#00A86B` (gains, carte Éco).
-  Péage/attention : ambre `#B76E00`. Danger/limite dépassée : rouge `#D92D20`.
-- Bandeau de guidage : **fond encre `#0E1726`, texte blanc** (contraste maximal, comme Waze et
-  Google Maps), qui passe au vert quand la manœuvre est imminente.
-- Nuit : vraie palette sombre (fond `#0B111A`), pas une inversion.
-- Plus d'aplats pastel : les surfaces sont blanches avec une ligne de 1 px ; l'ombre est réservée à ce
-  qui flotte au-dessus de la carte.
+### 2.3 Bandeau de guidage : encre — mesuré
 
-### 2.4 Forme et mise en page
+Banc `design/bench.html`, même police, sur la vraie carte, trois conditions (normal ; soleil simulé
+par contraste 0,42 / luminosité 1,3 ; coup d'œil simulé par flou 1,6 px) :
 
-- 4 rayons seulement : 6 (puces), 12 (cartes, boutons), 20 (panneau du bas), cercle (boutons carte).
-- Grille de 8 px, marges latérales de 16 px, cibles tactiles ≥ 48 px.
-- Icônes : un seul jeu au trait, 2 px, coins arrondis, une couleur (celle du texte).
-- Textes : vouvoiement ou tutoiement **choisi une fois** (à trancher avec Théo), phrases courtes,
-  aucun terme interne (« moteur », « corridor », « session », « démo · position simulée »).
+| Bandeau | Texte | Ligne secondaire | Bandeau / carte | Au soleil |
+|---|---|---|---|---|
+| **Encre** | 19,2:1 | 9,3:1 | 18,3:1 | reste lisible, se détache |
+| Bleu électrique | 6,0:1 | 4,6:1 | 5,7:1 | devient bleu pâle, texte faible ; se confond avec le tracé bleu |
+| Clair | 19,2:1 | 7,5:1 | **1,0:1** | se fond dans la carte |
 
-### 2.5 Carte adaptée à la conduite
+Retenu : **encre**, qui passe en **menthe** (texte encre, 10,8:1) quand la manœuvre est proche.
+Constat commun : au flou, aucun texte de 13–14 px ne se lit, quelle que soit la police → **rien
+sous 16 px pendant la conduite** ; la ligne « puis à droite » passe à 16 px.
+Constat carte : au soleil, les rues grises disparaissent, seul le tracé reste → le style de carte
+doit être recontrasté (§2.5).
 
-- **Style propre à Hypercruise**, jour et nuit, construit sur les tuiles actuelles :
-  - routes plus contrastées et hiérarchisées (autoroute, nationale, départementale, rue) ;
-  - autoroutes à péage marquées discrètement (c'est le cœur du produit) ;
-  - tracé choisi épais avec liseré sombre ; alternatives grises, minces, sans liseré ;
-  - libellés plus grands en guidage, moins de points d'intérêt ; bâtiments et végétation estompés ;
-  - stations-service visibles (c'est une app d'économie de carburant).
-- En guidage : vue inclinée, zoom selon la vitesse (`nav-camera.js` le fait déjà), carte orientée
-  dans le sens de la marche, nom de la rue actuelle en pastille sous la flèche.
-- Attribution réduite à un « ⓘ » qui ouvre les mentions (conforme aux licences OSM/OpenMapTiles).
-- Bulles radar et péage : petites pastilles qui évitent les autres pastilles, les marqueurs et les
-  panneaux (AUDIT §3 n° 16).
+### 2.4 Police : Barlow — mesurée
 
-### 2.6 Écrans
+Cinq polices au banc, mêmes tailles, gras 700 :
 
-- **Guidage** (priorité 1) : bandeau sombre en haut (flèche 64 px, distance 44 px, rue 20 px, et la
-  manœuvre suivante en petit) ; en bas, une seule ligne : arrivée · durée · distance, et le gain estimé
-  en vert ; panneau de vitesse rond (convention de Vienne) avec la vitesse actuelle à côté ; deux
-  boutons sur la carte au plus (recentrer, son).
-- **Choix d'itinéraire** : liste de cartes alignées, même gabarit pour chaque rôle (Rapide, Éco,
-  Compromis, Extremiling) : durée en gros, écart de temps et gain en euros en second, une ligne
-  « carburant · péage » ; le rôle par une couleur et un libellé, pas par des badges différents.
-- **Accueil** : champ de recherche en haut (comme toute app de navigation), raccourcis Maison/Travail
-  en une ligne compacte, récents en liste ; le bilan devient un chiffre discret, pas un bouton-mascotte.
+| Police | Hauteur d'x | Largeur de « 15:05 · 4 h 34 · 270 km » à 24 px | Chiffres « 0123456789 1/7 3/8 » sur 300 px |
+|---|---|---|---|
+| Plus Jakarta (actuelle) | 72 % | 254 px | une ligne, juste |
+| Overpass | 73 % | 240 px | passe à la ligne |
+| Inter | 74 % | 264 px | passe à la ligne |
+| Roboto | 75 % | 248 px | une ligne |
+| **Barlow** | 74 % | **229 px** (−10 %) | une ligne |
+
+Retenue : **Barlow** (libre, OFL), inspirée de la signalisation routière californienne : la plus
+compacte (utile sur téléphone étroit), lettres hautes, caractère « tableau de bord ». Au flou, ses
+petits textes sont un peu moins nets que Roboto : d'où le minimum de 16 px. Graisses 400 et 700
+(600 pour les puces). Échelle : 14 (hors conduite) · 16 · 18 · 20 · 28 · 44. Fichiers TTF à
+embarquer dans l'APK (hors ligne).
+
+### 2.5 Forme, carte, écrans
+
+- Rayons : 6 (puces), 12 (cartes, boutons), 20 (panneau du bas), cercle (boutons carte, bordure
+  encre 2 px). Grille de 8 px, marges de 16 px, cibles ≥ 48 px.
+- Carte : style jour/nuit recontrasté (routes hiérarchisées et plus sombres, péages marqués,
+  stations-service visibles, moins de points d'intérêt, attribution réduite à « ⓘ »), tracé bleu à
+  liseré bleu foncé, alternatives grises. À valider au banc soleil.
+- Guidage : bandeau encre/menthe en haut ; en bas une ligne arrivée · durée · distance et le gain en
+  menthe foncé ; panneau de limitation + vitesse actuelle sur fond encre ; deux boutons carte au plus.
+- Choix d'itinéraire : même gabarit pour chaque rôle (puce de rôle, durée 28 px, gain 22 px, ligne
+  « +temps · carburant », péage en ambre) ; carte choisie avec bordure encre et relief menthe.
+- Textes : courts, sans jargon interne (« moteur », « corridor », « session », « démo · position
+  simulée »). Tutoiement ou vouvoiement : à trancher par Théo.
 
 ## 3. Comment le faire sans tout casser
 
@@ -124,10 +131,10 @@ Chaque étape : captures avant/après, `npm test` et `node tests/run.cjs --ui`, 
 - au plus 3 éléments flottants sur la carte en guidage ;
 - au plus 14 couleurs, 6 tailles de texte, 2 graisses, 4 rayons dans le CSS final.
 
-## 4. Décisions à prendre par Théo
+## 4. Décisions
 
-- [ ] Garder l'éclair bleu/vert comme base du logo (recommandé) ou repartir d'une autre idée ?
-- [ ] Mascotte : supprimée, ou gardée seulement dans le bilan ?
-- [ ] Police : Overpass (recommandé, esprit panneau routier) ou une police système neutre ?
+- [x] Mascotte : gardée comme marque (Théo), redessinée en vecteurs (`design/mascot.svg`).
+- [x] Bandeau de guidage : encre, menthe à l'approche (banc, §2.3).
+- [x] Police : Barlow (banc, §2.4).
+- [ ] Théo valide la planche `design/da.html` (couleurs, boutons, cartes, signature).
 - [ ] Tutoiement ou vouvoiement ?
-- [ ] Bandeau de guidage sombre en permanence (recommandé) ou clair le jour ?
