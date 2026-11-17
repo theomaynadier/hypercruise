@@ -25,8 +25,22 @@
       return { data: await response.arrayBuffer() };
     });
   // halo : px ajoutés au tracé pour son bord (1 = ancien bord fin ; hc-params : 2 × bord / 3 à z17).
+  // Couleurs et largeurs du trafic : paramètres validés au labo (HCParams.traffic), sinon anciennes valeurs.
+  const trafficStyle = () =>
+    root.HCTrafficStyle
+      ? root.HCTrafficStyle(root.HCParams)
+      : {
+          slow: '#f59e24',
+          jam: '#ed424d',
+          slowEdge: '#b16d0c',
+          jamEdge: '#a5202d',
+          line: null,
+          outline: null,
+        };
   const routeWidth = (weight, halo = false) => {
     const extra = halo === true ? 1 : halo || 0;
+    // Courbe partagée avec les routes élargies et le trafic (map-classes.js).
+    if (root.HCRouteWidthExpr) return root.HCRouteWidthExpr(weight, extra);
     return [
       'interpolate',
       ['exponential', 1.2],
@@ -189,7 +203,8 @@
           ['all', ['==', ['typeof', speed], 'number'], ['>=', speed, 0], ['<', speed, 0.5]],
         ],
         red = ['any', closed, ['<', ['to-number', speed, 1], 0.35]],
-        color = ['case', red, '#ed424d', '#f59e24'];
+        T = trafficStyle(),
+        color = ['case', red, T.jam, T.slow];
       const side = [
         'case',
         ['==', ['get', 'part_of_two_way_road'], true],
@@ -219,10 +234,10 @@
             filter,
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: {
-              'line-color': outline ? ['case', red, '#a5202d', '#b16d0c'] : color,
+              'line-color': outline ? ['case', red, T.jamEdge, T.slowEdge] : color,
               'line-width': outline
-                ? ['interpolate', ['linear'], ['zoom'], 8, 2.5, 12, 4, 15, 6, 18, 9]
-                : ['interpolate', ['linear'], ['zoom'], 8, 1.5, 12, 2.5, 15, 4.5, 18, 7.5],
+                ? T.outline || ['interpolate', ['linear'], ['zoom'], 8, 2.5, 12, 4, 15, 6, 18, 9]
+                : T.line || ['interpolate', ['linear'], ['zoom'], 8, 1.5, 12, 2.5, 15, 4.5, 18, 7.5],
               'line-offset': offset,
               'line-opacity': 0.95,
             },
@@ -344,11 +359,12 @@
         attribution:
           'Trafic : Bison Futé / DIR · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
       });
-      const before = this.labelLayer(),
-        color = ['match', ['get', 'status'], 'jam', '#ed424d', '#f59e24'],
+      const T = trafficStyle(),
+        before = this.labelLayer(),
+        color = ['match', ['get', 'status'], 'jam', T.jam, T.slow],
         points = ['==', ['geometry-type'], 'Point'],
         lines = ['==', ['geometry-type'], 'LineString'];
-      const width = [
+      const width = T.line || [
         'interpolate',
         ['exponential', 1.2],
         ['zoom'],
@@ -373,8 +389,8 @@
           filter: lines,
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: {
-            'line-color': ['match', ['get', 'status'], 'jam', '#a5202d', '#b16d0c'],
-            'line-width': [
+            'line-color': ['match', ['get', 'status'], 'jam', T.jamEdge, T.slowEdge],
+            'line-width': T.outline || [
               'interpolate',
               ['exponential', 1.2],
               ['zoom'],
@@ -459,6 +475,10 @@
         'hc-tomtom-line',
       ])
         if (this.m.getLayer(id)) this.m.moveLayer(id, before);
+      // Bande de trafic de chaque tracé juste au-dessus de son bord, sous le cœur du tracé.
+      for (const item of this.items)
+        if (!item.circle && this.m.getLayer(item.id + '-traffic') && this.m.getLayer(item.id))
+          this.m.moveLayer(item.id + '-traffic', item.id);
     }
 
     visibleWidthMeters(z, latitude) {
@@ -891,9 +911,10 @@
           type: 'geojson',
           data: { type: 'FeatureCollection', features: [] },
         });
-        const bandWidth = this.options.adaptiveWeight
-          ? routeWidth(weight, true).map((v, i) => (i >= 4 && i % 2 === 0 ? v + 6 : v))
-          : weight + 9;
+        // Trafic sur le tracé : il remplace le bord du tracé (orange ralenti, rouge bouchon) au lieu de
+        // dépasser dessous ; un peu plus large que le bord pour le couvrir. Posé au-dessus du bord (raiseTraffic).
+        const edge = this.options.haloExtra ?? 1,
+          bandWidth = this.options.adaptiveWeight ? routeWidth(weight, edge + 0.6) : weight + 9;
         m.addLayer(
           {
             id: this.id + '-traffic',
@@ -901,7 +922,7 @@
             type: 'line',
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: {
-              'line-color': ['match', ['get', 'status'], 'jam', '#ed424d', '#f59e24'],
+              'line-color': ['match', ['get', 'status'], 'jam', trafficStyle().jam, trafficStyle().slow],
               'line-width': bandWidth,
               'line-opacity': 1,
             },
@@ -1004,9 +1025,9 @@
           before = this.map.labelLayer();
         for (const id of [
           this.id + '-fill',
-          this.id + '-traffic',
           this.id + '-glow',
           this.id + '-halo',
+          this.id + '-traffic',
           this.id,
         ])
           if (m.getLayer(id)) m.moveLayer(id, before);

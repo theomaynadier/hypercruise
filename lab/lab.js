@@ -140,7 +140,8 @@
       colors = r[m] || r.day || { color: '#0850F8', casing: '#0B0F17' },
       w = r.width || 9,
       cw = r.casingWidth ?? 3,
-      width = (x) => ['interpolate', ['linear'], ['zoom'], 8, x * 0.45, 14, x * 0.8, 17, x, 19, x * 1.5];
+      // Même courbe que l'app (map-classes.js) : épaisseur w, bord en px ajoutés (× 3 à z17).
+      width = (core, edge = 0) => HCRouteWidthExpr(core, edge);
     style.sources['lab-route'] = { type: 'geojson', data: { type: 'LineString', coordinates: route.coords } };
     const firstSymbol = style.layers.findIndex((l) => l.type === 'symbol');
     style.layers.splice(
@@ -156,7 +157,7 @@
               layout: { 'line-join': 'round', 'line-cap': 'round' },
               paint: {
                 'line-color': r.glow.color,
-                'line-width': width(w + 2 * cw + 2 * r.glow.width),
+                'line-width': width(w, (2 * cw) / 3 + r.glow.width * 0.67),
                 'line-blur': r.glow.width,
               },
             },
@@ -167,7 +168,7 @@
         type: 'line',
         source: 'lab-route',
         layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: { 'line-color': colors.casing, 'line-width': width(w + 2 * cw) },
+        paint: { 'line-color': colors.casing, 'line-width': width(w, (2 * cw) / 3) },
       },
       {
         id: 'lab-route',

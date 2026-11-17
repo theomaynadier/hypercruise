@@ -103,7 +103,6 @@
     "buildingOpacity": 0.7,
     "laneDashes": true,
     "underRoute": {
-      "route": 25,
       "minzoom": 14,
       "margin": {
         "motorway": 0.32,
@@ -188,5 +187,11 @@
       "shape": "pastille3d",
       "size": 64
     }
+  },
+  "traffic": {
+    "slow": "#FF7A1A",
+    "jam": "#E5304A",
+    "slowEdge": "#E0640C",
+    "jamEdge": "#C21F3A"
   }
 }

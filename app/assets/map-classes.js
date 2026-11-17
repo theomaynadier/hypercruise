@@ -118,7 +118,30 @@
     }
     return stops.at(-1)[1];
   }
-  // Largeur du tracé de guidage au zoom z (même courbe que le labo : 8 → 0,45, 14 → 0,8, 17 → 1, 19 → 1,5).
+  // Courbe unique des largeurs liées au tracé (tracé de l'app, labo, routes élargies dessous, trafic) :
+  // [zoom, part de l'épaisseur, part du bord]. Interpolation exponentielle 1,2 comme MapLibre.
+  const ROUTE_CURVE = [
+    [5, 0.08, 0.7],
+    [9, 0.12, 0.9],
+    [11, 0.19, 1],
+    [12, 0.26, 1.2],
+    [13, 0.38, 1.5],
+    [14, 0.52, 1.8],
+    [15, 0.7, 2.2],
+    [16, 0.88, 2.7],
+    [17, 1, 3],
+    [20, 1.12, 3],
+  ];
+  // Largeur MapLibre d'un tracé d'épaisseur `weight` (px à z17) et de bord `extra` (px ajoutés : × 3 à z17).
+  function HCRouteWidthExpr(weight, extra = 0) {
+    const out = ['interpolate', ['exponential', 1.2], ['zoom']];
+    for (const [z, f, g] of ROUTE_CURVE) out.push(z, weight * f + extra * g);
+    return out;
+  }
+  function HCRouteWidthAt(weight, extra, z) {
+    return widthAt(HCRouteWidthExpr(weight, extra), z);
+  }
+  // Ancienne courbe linéaire du labo, gardée pour les paramètres sans `route`.
   function routeAt(total, z) {
     const pts = [
       [8, 0.45],
@@ -136,28 +159,44 @@
       }
     return total * pts.at(-1)[1];
   }
-  // params.map.underRoute = { route: largeur totale du tracé à z17, minzoom, margin: { groupe: part du tracé
-  // ajoutée de chaque côté } }. La largeur devient max(largeur de base, tracé × (1 + 2 × marge)).
-  function underRoute(expr, U, group) {
+  // params.map.underRoute = { minzoom, margin: { groupe: part du tracé ajoutée de chaque côté } }. Aux
+  // zooms de guidage, la route mesure tracé × (1 + 2 × marge), le tracé étant calculé avec la même courbe
+  // que dans l'app (params.route) : l'écart route / tracé reste le même à tous les zooms. On passe de la
+  // largeur de base à cette largeur sur un niveau de zoom, sans saut ; les rues un niveau plus tard.
+  function underRoute(expr, U, group, route) {
     const margin = U.margin?.[group] ?? 0;
     if (!(margin > 0) || (typeof expr !== 'number' && !Array.isArray(expr))) return expr;
-    // Seulement aux zooms de guidage : à partir de minzoom, avec une montée douce sur 0,6 niveau, pour que
-    // la vue d'ensemble garde des routes fines.
-    const out = ['interpolate', ['linear'], ['zoom']],
-      from = U.minzoom ?? 14,
-      zooms = [...new Set([10, 12, 13, from, from + 0.6, 15, 15.6, 16.2, 17, 18, 19, 20, 22])].sort(
-        (a, b) => a - b,
-      );
-    for (const z of zooms) {
-      // Les rues ne s'élargissent qu'en guidage urbain (zoom ≥ 16) : sur route ou autoroute, la caméra
-      // est plus haute et des rues élargies feraient des taches blanches.
-      const start = group === 'street' || group === 'service' ? Math.max(from, 15.6) : from,
-        ramp = Math.min(1, Math.max(0, (z - start) / 0.6)),
-        base = widthAt(expr, z),
-        target = ramp * routeAt(U.route, z) * (1 + 2 * margin);
-      out.push(z, Math.round(Math.max(base || 0, target) * 100) / 100);
+    const from = (U.minzoom ?? 14) + (group === 'street' || group === 'service' ? 1 : 0),
+      routeWidth = (z) =>
+        route?.width
+          ? HCRouteWidthAt(route.width, (2 * (route.casingWidth || 0)) / 3, z)
+          : routeAt(U.route || 25, z),
+      out = ['interpolate', ['linear'], ['zoom']];
+    const zooms = [10, 12, 13, 14, 14.5, 15, 15.5, 16, 16.5, 17, 18, 19, 20, 22];
+    for (const z of [...new Set([...zooms, from, from + 0.5, from + 1])].sort((a, b) => a - b)) {
+      const t = Math.min(1, Math.max(0, z - from)),
+        ramp = t * t * (3 - 2 * t),
+        base = widthAt(expr, z) || 0,
+        target = routeWidth(z) * (1 + 2 * margin);
+      out.push(z, Math.round((base + ramp * (target - base)) * 100) / 100);
     }
     return out;
+  }
+  // Couleurs et largeurs du trafic (TomTom, Bison Futé, bande sur le tracé), accordées au tracé : même
+  // courbe, épaisseur moitié de celle du tracé, bord de la même teinte (pas de noir).
+  function HCTrafficStyle(params) {
+    const T = params?.traffic || {},
+      w = params?.route?.width || 12;
+    return {
+      slow: T.slow || '#f59e24',
+      jam: T.jam || '#ed424d',
+      slowEdge: T.slowEdge || '#b16d0c',
+      jamEdge: T.jamEdge || '#a5202d',
+      // Trafic hors tracé : même courbe que le tracé, un peu plus de la moitié de son épaisseur, bord fin
+      // de la même teinte : il se lit comme une route colorée, pas comme un trait.
+      line: params?.traffic ? HCRouteWidthExpr(w * 0.6, 0) : null,
+      outline: params?.traffic ? HCRouteWidthExpr(w * 0.6, 0.5) : null,
+    };
   }
 
   function HCStyleFromParams(base, params, mode = 'day') {
@@ -188,7 +227,12 @@
           // Route visible sous le tracé de guidage : largeur au moins égale à celle du tracé à ce zoom,
           // plus une marge proportionnelle au tracé (plus grande pour les grands axes).
           if (M.underRoute)
-            paint['line-width'] = underRoute(paint['line-width'], M.underRoute, widthGroup(id));
+            paint['line-width'] = underRoute(
+              paint['line-width'],
+              M.underRoute,
+              widthGroup(id),
+              params?.route,
+            );
           // Les liserés du style de base font moins de 1 px : rien ne se détache sans cet ajout.
           if (casing) paint['line-width'] = widen(paint['line-width'], M.casing);
         }
@@ -307,6 +351,9 @@
     </svg>`;
   }
   root.HCVehicleSvg = HCVehicleSvg;
+  root.HCRouteWidthExpr = HCRouteWidthExpr;
+  root.HCRouteWidthAt = HCRouteWidthAt;
+  root.HCTrafficStyle = HCTrafficStyle;
   // Styles de l'app : paramètres validés au labo (hc-params.js, HCParams) ; à défaut, l'ancien style classé.
   if (root.HCMapStyle) {
     const P = root.HCParams;
@@ -318,5 +365,13 @@
       : HCClassedStyle(root.HCMapStyle, 'night');
   }
   if (typeof module !== 'undefined')
-    module.exports = { HCStyleFromParams, HCTokensFromParams, HCClassedStyle, LEGACY };
+    module.exports = {
+      HCStyleFromParams,
+      HCTokensFromParams,
+      HCClassedStyle,
+      HCRouteWidthExpr,
+      HCRouteWidthAt,
+      HCTrafficStyle,
+      LEGACY,
+    };
 })(typeof window !== 'undefined' ? window : globalThis);
