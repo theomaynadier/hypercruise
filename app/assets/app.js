@@ -425,20 +425,19 @@ function drawLines() {
   if (document.body.classList.contains('home')) return;
   routes.forEach((r, i) => {
     if (nav && i !== chosen) return;
+    // Tracé : réglages validés au labo (hc-params.js, route). En guidage : épaisseur, bord et halo de la
+    // variante ; à l'aperçu des itinéraires : tracé fin, alternatives grises.
+    const R = window.HCParams?.route || {},
+      night = document.body.dataset.theme === 'night',
+      look = (night && R.night) || R.day || {};
     let l = L.polyline(r.coordinates, {
-      color:
-        i === chosen
-          ? document.body.dataset.theme === 'night'
-            ? '#3d7bff'
-            : '#0850f8'
-          : document.body.dataset.theme === 'night'
-            ? '#74859b'
-            : '#929eae',
-      weight: i === chosen ? (nav ? 12 : 7) : 4,
+      color: i === chosen ? look.color || (night ? '#3d7bff' : '#0850f8') : night ? '#74859b' : '#929eae',
+      weight: i === chosen ? (nav ? R.width || 12 : 7) : 4,
       adaptiveWeight: !!nav,
+      haloExtra: nav && R.casingWidth ? (2 * R.casingWidth) / 3 : undefined,
+      glow: nav && i === chosen ? R.glow : null,
       routeTraffic: i === chosen,
-      // Liseré encre le jour, clair la nuit : le tracé domine les routes colorées par catégorie.
-      haloColor: document.body.dataset.theme === 'night' ? '#e8eef8' : '#0b0f17',
+      haloColor: look.casing || (night ? '#e8eef8' : '#ffffff'),
       opacity: i === chosen ? 1 : 0.55,
     }).addTo(map);
     l.on('click', () => {
@@ -1432,17 +1431,33 @@ window.onPosition = (p) => {
   else if (!nav) showUser(p);
 };
 function showUser(p) {
-  if (!userMarker)
+  if (!userMarker) {
+    // Position : pastille en relief (hc-params : ui.vehicle), debout face à l'écran et dessinée selon
+    // l'inclinaison de la carte ; elle tourne avec la carte.
+    const V = window.HCParams?.ui?.vehicle || {},
+      size = V.size || 64,
+      svg = () =>
+        window.HCVehicleSvg
+          ? HCVehicleSvg(
+              V.shape,
+              size,
+              Math.round((map.getPitch?.() ?? 0) / 2) * 2,
+              window.HCParams?.route?.day?.color,
+            )
+          : '';
     userMarker = L.marker([p.lat, p.lon], {
       rotateWithView: true,
+      pitchAlignment: 'viewport',
       icon: L.divIcon({
         className: 'vehicle-marker',
-        html: '<svg viewBox="0 0 60 64" aria-label="Position sur la route"><path d="M30 11 L52 47 Q55 53 49 53 L30 47 L11 53 Q5 53 8 47Z" fill="#1555a2" stroke="#d4e2ef" stroke-width="1" stroke-linejoin="round"/><path d="M30 6 Q32 6 34 10 L52 42 Q55 48 49 48 L30 42 L11 48 Q5 48 8 42 L26 10 Q28 6 30 6Z" fill="#1689ff" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 8 L30 41 L10 46Z" fill="#39b9ff"/><path d="M30 8 L50 43" fill="none" stroke="#9bddff" stroke-width="1" stroke-linecap="round"/></svg>',
-        iconSize: [60, 64],
-        iconAnchor: [30, 32],
+        html: svg(),
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
       }),
     }).addTo(map);
-  else userMarker.setLatLng([p.lat, p.lon]);
+    userMarker.redraw = () => userMarker.setHtml?.(svg());
+    map.m?.on?.('pitch', () => userMarker?.redraw?.());
+  } else userMarker.setLatLng([p.lat, p.lon]);
   if (!nav && Number.isFinite(p.bearing) && p.speed >= 8 && p.accuracy <= 35)
     userMarker.setRotation((p.bearing * Math.PI) / 180);
   if (nav) {

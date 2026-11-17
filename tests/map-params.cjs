@@ -22,11 +22,11 @@ const hash = (x) => crypto.createHash('sha256').update(JSON.stringify(x)).digest
 // Empreintes du style de l'app au commit e30a983 (avant la source unique).
 check(
   hash(M.HCClassedStyle(base, 'day')) === 'd072d3c712761ce3ca1457ab4358cbdfffdfea2df0e7d635120a2f2b846e4032',
-  'style jour de l’app inchangé',
+  'ancien style classé (LEGACY) inchangé, jour',
 );
 check(
   hash(M.HCClassedStyle(base, 'night')) === '7f90a6233039182c327fa6ab18decab3dfc1dc15617d3a3b97d0be67ff784950',
-  'style nuit de l’app inchangé',
+  'ancien style classé (LEGACY) inchangé, nuit',
 );
 
 const layer = (style, id) => style.layers.find((l) => l.id === id);
@@ -63,4 +63,16 @@ for (const file of variants) {
       check(typeof tokens[key] === 'string' && tokens[key].length > 0, file + ' : ' + key + ' (' + mode + ')');
   }
 }
-console.log(`PASS ${checks} contrôles : style de l’app inchangé, réglages actifs, ${variants.length} variante(s) du labo valides`);
+// L'app utilise exactement une variante du labo (copiée par tools/lab/to-app.cjs).
+{
+  const file = path.join(assets, 'hc-params.js');
+  if (fs.existsSync(file)) {
+    const ctx = {};
+    new Function('window', fs.readFileSync(file, 'utf8'))(ctx);
+    const app = ctx.HCParams,
+      lab = JSON.parse(fs.readFileSync(path.resolve(assets, '../..', app.source), 'utf8'));
+    const { source, ...rest } = app;
+    check(JSON.stringify(rest) === JSON.stringify(lab), 'app/assets/hc-params.js identique à ' + source);
+  }
+}
+console.log(`PASS ${checks} contrôles : ancien style figé, réglages actifs, ${variants.length} variante(s) du labo valides`);

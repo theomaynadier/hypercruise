@@ -286,10 +286,36 @@
   root.HCClassedStyle = HCClassedStyle;
   root.HCLegacyParams = LEGACY;
   root.HCClassedPalettes = { day: LEGACY.map.day, night: LEGACY.map.night };
-  // Styles de l'app : la carte prend le jour, et le mode nuit reprend les couleurs du style nuit.
+  // Véhicule (position) : flèche posée sur la route, ou pastille en relief vue en perspective selon
+  // l'inclinaison de la caméra (dessus aplati, tranche, ombre au sol, chevron couché). Partagé labo / app.
+  function HCVehicleSvg(shape = 'pastille3d', size = 64, pitch = 50, accent = '#1F5BFF') {
+    if (shape !== 'pastille3d')
+      return `<svg width="${size}" height="${size}" viewBox="0 0 44 44"><path d="M22 4 L37 38 L22 30 L7 38 Z" fill="#fff" stroke="#0b0f17" stroke-width="3" stroke-linejoin="round"/><path d="M22 10 L32 33 L22 27 L12 33 Z" fill="${accent}"/></svg>`;
+    const k = Math.cos((pitch * Math.PI) / 180),
+      r = 26,
+      ry = Math.max(8, r * k),
+      t = 7 * Math.sin((pitch * Math.PI) / 180),
+      cy = 30,
+      tip = cy - ry * 0.73,
+      base = cy + ry * 0.5,
+      notch = cy + ry * 0.2;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="overflow:visible" aria-label="Position sur la route">
+      <ellipse cx="32" cy="${cy + t + ry * 0.35}" rx="${r + 3}" ry="${ry * 0.8 + 3}" fill="rgba(8,16,32,.28)" style="filter:blur(3px)"/>
+      <path d="M${32 - r} ${cy} v${t} a${r} ${ry} 0 0 0 ${2 * r} 0 v${-t} z" fill="#C9D3E3"/>
+      <ellipse cx="32" cy="${cy}" rx="${r}" ry="${ry}" fill="#fff"/>
+      <path d="M32 ${tip} L45 ${base} L32 ${notch} L19 ${base} Z" fill="${accent}" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  root.HCVehicleSvg = HCVehicleSvg;
+  // Styles de l'app : paramètres validés au labo (hc-params.js, HCParams) ; à défaut, l'ancien style classé.
   if (root.HCMapStyle) {
-    root.HCMapStyleDay = HCClassedStyle(root.HCMapStyle, 'day');
-    root.HCMapStyleNight = HCClassedStyle(root.HCMapStyle, 'night');
+    const P = root.HCParams;
+    root.HCMapStyleDay = P
+      ? HCStyleFromParams(root.HCMapStyle, P, 'day')
+      : HCClassedStyle(root.HCMapStyle, 'day');
+    root.HCMapStyleNight = P
+      ? HCStyleFromParams(root.HCMapStyle, P, 'night')
+      : HCClassedStyle(root.HCMapStyle, 'night');
   }
   if (typeof module !== 'undefined')
     module.exports = { HCStyleFromParams, HCTokensFromParams, HCClassedStyle, LEGACY };

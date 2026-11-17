@@ -66,7 +66,12 @@ Chaque objet a été montré en 2 à 4 options dans le labo (`lab/variants/o1-�
 | 6. Interface, police | Verre clair (panneaux floutés, carte choisie liserée de menthe, boutons en pilule, grands arrondis) ; **Jakarta** | `o6-ui-verre` |
 | 7. Nuit | Bleutée, couleurs atténuées | `o7-nuit-bleutee` |
 
-Assemblage : **`lab/variants/hc-2027.json`**, affiché par défaut dans le labo face à « Actuel ». Prochaine
+Assemblage : **`lab/variants/hc-2027.json`**, affiché par défaut dans le labo face à « Actuel ».
+**Validé par Théo et intégré (2026-11-17)** : `node tools/lab/to-app.cjs hc-2027` écrit
+`app/assets/hc-params.js` (testé identique à la variante par `tests/map-params.cjs`) ; l'app en tire le
+style de carte (`HCStyleFromParams`), le tracé (épaisseur, bord, halo), la position en relief
+(`HCVehicleSvg`) et les variables `--hc-*` (`theme.css`, posées par `chrome.js` selon jour/nuit). Captures
+avant/après : `design/captures/integration-*`. Pour une évolution : labo → validation → `to-app.cjs`. Prochaine
 étape (méthode §0) : Théo valide `hc-2027` dans son navigateur (et si possible sur téléphone) ; alors
 seulement, intégration dans l'app en copiant ces paramètres (carte via `HCStyleFromParams`, interface via
 les variables `--hc-*`), avec tests et captures avant/après. Non vérifié à ce stade : Firefox, téléphone

@@ -24,8 +24,9 @@
       if (!response.ok) throw new Error('Traffic tile unavailable');
       return { data: await response.arrayBuffer() };
     });
+  // halo : px ajoutés au tracé pour son bord (1 = ancien bord fin ; hc-params : 2 × bord / 3 à z17).
   const routeWidth = (weight, halo = false) => {
-    const extra = halo ? 1 : 0;
+    const extra = halo === true ? 1 : halo || 0;
     return [
       'interpolate',
       ['exponential', 1.2],
@@ -83,6 +84,13 @@
             '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>',
         }),
         'bottom-right',
+      );
+      // Mentions repliées en « ⓘ » au départ (un appui les déplie) : ouvertes, elles couvrent la carte.
+      this.m.once?.('load', () =>
+        this.m
+          .getContainer?.()
+          ?.querySelector('.maplibregl-ctrl-attrib')
+          ?.classList.remove('maplibregl-compact-show'),
       );
       this.m.on('style.load', () => {
         this.ready = true;
@@ -436,6 +444,7 @@
       for (const item of this.items)
         if (!item.circle) {
           routeLayers.add(item.id + '-traffic');
+          routeLayers.add(item.id + '-glow');
           routeLayers.add(item.id + '-halo');
           routeLayers.add(item.id);
         }
@@ -787,8 +796,13 @@
         element: el,
         anchor: 'center',
         rotationAlignment: options.rotateWithView ? 'map' : 'viewport',
-        pitchAlignment: options.rotateWithView ? 'map' : 'viewport',
+        pitchAlignment: options.pitchAlignment || (options.rotateWithView ? 'map' : 'viewport'),
       }).setLngLat(xy(p));
+      this.element = el;
+    }
+    setHtml(html) {
+      if (this.element.innerHTML !== html) this.element.innerHTML = html;
+      return this;
     }
     addTo(map) {
       this.marker.addTo(map.m);
@@ -868,7 +882,9 @@
       const before = this.map.labelLayer(),
         weight = this.options.weight || 4,
         lineWidth = this.options.adaptiveWeight ? routeWidth(weight) : this.options.weight || 1,
-        haloWidth = this.options.adaptiveWeight ? routeWidth(weight, true) : weight + 3;
+        haloWidth = this.options.adaptiveWeight
+          ? routeWidth(weight, this.options.haloExtra ?? true)
+          : weight + 3;
       if (this.options.routeTraffic) {
         this.trafficKey = null;
         m.addSource(this.id + '-traffic', {
@@ -906,7 +922,26 @@
           },
           before,
         );
-      else
+      else {
+        // Halo lumineux diffus sous le bord (hc-params : route.glow).
+        if (this.options.glow)
+          m.addLayer(
+            {
+              id: this.id + '-glow',
+              source: this.id,
+              type: 'line',
+              layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: {
+                'line-color': this.options.glow.color,
+                'line-width': this.options.adaptiveWeight
+                  ? routeWidth(weight, (this.options.haloExtra ?? 1) + this.options.glow.width * 0.67)
+                  : weight + 3 + 2 * this.options.glow.width,
+                'line-blur': this.options.glow.width,
+                'line-opacity': this.options.opacity ?? 1,
+              },
+            },
+            before,
+          );
         m.addLayer(
           {
             id: this.id + '-halo',
@@ -921,6 +956,7 @@
           },
           before,
         );
+      }
       m.addLayer(
         {
           id: this.id,
@@ -966,7 +1002,13 @@
       if (this.map?.ready) {
         const m = this.map.m,
           before = this.map.labelLayer();
-        for (const id of [this.id + '-fill', this.id + '-traffic', this.id + '-halo', this.id])
+        for (const id of [
+          this.id + '-fill',
+          this.id + '-traffic',
+          this.id + '-glow',
+          this.id + '-halo',
+          this.id,
+        ])
           if (m.getLayer(id)) m.moveLayer(id, before);
         this.map.raiseTraffic();
       }
@@ -976,7 +1018,13 @@
       if (!this.map) return;
       const m = this.map.m;
       this.handlers.forEach(([e, f]) => m.off(e, this.id, f));
-      for (const id of [this.id, this.id + '-fill', this.id + '-halo', this.id + '-traffic'])
+      for (const id of [
+        this.id,
+        this.id + '-fill',
+        this.id + '-halo',
+        this.id + '-glow',
+        this.id + '-traffic',
+      ])
         if (m.getLayer(id)) m.removeLayer(id);
       if (m.getSource(this.id)) m.removeSource(this.id);
       if (m.getSource(this.id + '-traffic')) m.removeSource(this.id + '-traffic');

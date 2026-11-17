@@ -61,7 +61,7 @@
   function smooth(points) {
     const p = [];
     for (const q of points) if (!p.length || len(p.at(-1), q) > 0.25) p.push(q);
-    for (let i = 1; i < p.length - 1;) {
+    for (let i = 1; i < p.length - 1; ) {
       const a = p[i - 1],
         b = p[i],
         c = p[i + 1],

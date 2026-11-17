@@ -1,66 +1,44 @@
 /*
- * Direction artistique 2026 (docs/DESIGN.md §2) : tout part de la mascotte.
- * Bleu électrique, menthe, encre ; Barlow ; relief décalé net réservé au bouton principal et à la
- * carte choisie ; rien sous 16 px pendant la conduite.
+ * Direction artistique « Hypercruise 2027 », validée par Théo au laboratoire (docs/DESIGN.md §0 ter).
+ * Toutes les couleurs, formes et ombres viennent des variables --hc-* posées par chrome.js à partir de
+ * app/assets/hc-params.js (copie de lab/variants/hc-2027.json par tools/lab/to-app.cjs). Pour changer la
+ * D.A. : régler dans le labo, faire valider, recopier les paramètres ; ne pas retoucher ce fichier au cas
+ * par cas.
  *
- * Couche de transition, chargée après style.css et design.css : elle redéfinit les jetons et les
- * composants principaux. À fusionner dans une feuille unique quand les écrans seront migrés
- * (DESIGN.md §3) ; ne pas y ajouter de retouches écran par écran.
+ * Couche chargée après style.css et design.css (DESIGN.md §3 : à fusionner quand les écrans seront migrés).
  */
-@font-face {
-  font-family: Barlow;
-  src: url('fonts/Barlow-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Barlow;
-  src: url('fonts/Barlow-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: Barlow;
-  src: url('fonts/Barlow-Bold.ttf') format('truetype');
-  font-weight: 700 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Barlow;
-  src: url('fonts/Barlow-BoldItalic.ttf') format('truetype');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
 :root {
-  /* Jetons de la marque */
-  --hc-blue: #0850f8;
-  --hc-blue-deep: #0636b0;
-  --hc-mint: #08e090;
-  --hc-mint-ink: #007a4d;
-  --hc-ink: #0b0f17;
-  --hc-ink-2: #4a5568;
-  --hc-line: #d5dbe3;
-  --hc-ground: #f2f4f7;
-  --hc-paper: #ffffff;
-  --hc-amber: #b45309;
-  --hc-red: #d92d20;
-  /* Jetons hérités de design.css, ramenés à la marque */
-  --blue: var(--hc-blue);
-  --action: var(--hc-blue);
-  --mint: var(--hc-mint);
-  --mint-soft: var(--hc-ground);
-  --mint-ink: var(--hc-mint-ink);
-  --ink: var(--hc-ink);
-  --muted: var(--hc-ink-2);
-  --paper: var(--hc-paper);
-  --soft: var(--hc-ground);
+  /* Valeurs de secours si hc-params.js est absent. */
+  --hc-accent: #0068ed;
+  --hc-accent-deep: #0052bd;
+  --hc-accent-fg: #fff;
+  --hc-eco: #00d991;
+  --hc-eco-ink: #08795c;
+  --hc-text: #142337;
+  --hc-text2: #66758c;
+  --hc-line: #e9eef5;
+  --hc-surface: #fff;
+  --hc-surface2: #f3f6fa;
+  --hc-banner-bg: #0e1a2e;
+  --hc-banner-fg: #fff;
+  --hc-banner-sub: #9fb0c8;
+  --hc-radius: 20px;
+  --hc-radius-large: 32px;
+  /* Jetons hérités de design.css, ramenés à la D.A. */
+  --blue: var(--hc-accent);
+  --action: var(--hc-accent);
+  --mint: var(--hc-eco);
+  --mint-soft: var(--hc-surface2);
+  --mint-ink: var(--hc-eco-ink);
+  --ink: var(--hc-text);
+  --muted: var(--hc-text2);
+  --paper: #fff;
+  --soft: var(--hc-surface2);
   --line: var(--hc-line);
-  --shadow: 0 2px 8px #0b0f1714;
-  --icon-accent: var(--hc-blue);
-  --icon-secondary: var(--hc-ink);
-  --radius: 12px;
+  --shadow: var(--hc-shadow, 0 10px 30px rgba(20, 35, 55, 0.14));
+  --icon-accent: var(--hc-eco);
+  --icon-secondary: var(--hc-text);
+  --radius: var(--hc-radius);
 }
 
 body,
@@ -68,36 +46,18 @@ button,
 input,
 select,
 textarea {
-  font-family: Barlow, system-ui, sans-serif;
-}
-h1,
-h2,
-h3,
-strong {
-  font-weight: 700;
-  letter-spacing: 0;
-}
-h1,
-h2 {
-  letter-spacing: -0.2px;
+  font-family: Jakarta, system-ui, sans-serif;
 }
 
-/* Boutons : le principal porte la signature (relief décalé net, comme la mascotte). */
+/* Bouton principal : bleu de la marque, en pilule. */
 button.primary,
 #calculate,
 #navigate {
-  background: var(--hc-blue);
-  color: #fff;
-  border-radius: 12px;
+  background: var(--hc-accent);
+  color: var(--hc-accent-fg);
+  border-radius: var(--hc-button-radius, var(--hc-radius));
   font-weight: 700;
-  font-size: 19px;
-  box-shadow: 0 4px 0 var(--hc-blue-deep);
-}
-button.primary:active:not(:disabled),
-#calculate:active:not(:disabled),
-#navigate:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--hc-blue-deep);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--hc-accent) 30%, transparent);
 }
 button.primary:disabled,
 #calculate:disabled,
@@ -109,146 +69,164 @@ button.primary:disabled,
   opacity: 1;
 }
 
-/* Boutons posés sur la carte : cercle blanc, bord encre, pas d'ombre floue. */
+/* Boutons posés sur la carte : pastilles blanches ombrées. */
 #mapControls button,
-#menuButton {
-  background: var(--hc-paper);
-  border: 2px solid var(--hc-ink);
-  box-shadow: none;
-  border-radius: 50%;
-}
+#menuButton,
 #bilanButton {
-  background: var(--hc-paper);
-  border: 2px solid var(--hc-ink);
-  box-shadow: none;
-  border-radius: 999px;
+  background: var(--hc-surface);
+  border: 1px solid var(--hc-card-border, var(--hc-line));
+  box-shadow: var(--hc-shadow);
+  backdrop-filter: blur(var(--hc-surface-blur, 0px)) saturate(1.3);
 }
 
-/* Panneaux et cartes : surfaces blanches, ligne de 1 px, plus d'aplats pastel. */
+/* Panneaux : verre clair, grands arrondis. */
 .sheet,
 .home-sheet,
+.search-panel,
 #routePanel,
 #homePanel,
 #searchPanel {
-  box-shadow: 0 -2px 12px #0b0f1714;
+  background: var(--hc-surface);
+  backdrop-filter: blur(var(--hc-surface-blur, 0px)) saturate(1.3);
+  border-radius: var(--hc-radius-large) var(--hc-radius-large) 0 0;
+  box-shadow: var(--hc-shadow);
 }
-.route-card {
-  background: var(--hc-paper);
-  border: 1px solid var(--hc-line);
-  border-radius: 12px;
+.home-search,
+.quick-places button,
+#routeCards .compromise-more {
+  border-radius: var(--hc-button-radius, var(--hc-radius));
+  background: var(--hc-quick-bg, var(--hc-surface));
+  border: 1px solid var(--hc-card-border, var(--hc-line));
   box-shadow: none;
 }
-/* #routeCards en tête : passe devant les fonds pastel par rang de design.css (.route-card.rank-*.active). */
+
+/* Cartes d'itinéraire : la choisie est liserée de menthe sur fond menthe très léger. */
+.route-card {
+  background: var(--hc-surface);
+  border: 1px solid var(--hc-card-border, var(--hc-line));
+  border-radius: var(--hc-radius);
+  box-shadow: none;
+}
 #routeCards .route-card.active {
-  background: var(--paper);
-  border: 2px solid var(--hc-ink);
-  box-shadow: 4px 4px 0 var(--hc-mint);
+  background: var(--hc-card-selected-bg, var(--hc-surface));
+  border: var(--hc-card-selected-border, 2px solid var(--hc-eco));
+  box-shadow: var(--hc-card-selected-shadow, none);
 }
 
-/* Bandeau de guidage : encre, texte blanc, distance en très gros (banc : 19,2:1, seul lisible au soleil). */
+/* Bandeau de guidage : bleu nuit profond (dégradé, liseré lumineux, ombre portée). */
 #navTop,
 .navigation #navTop {
-  background: var(--hc-ink);
-  color: #fff;
+  background: linear-gradient(180deg, var(--hc-banner-bg2, var(--hc-banner-bg)), var(--hc-banner-bg));
+  color: var(--hc-banner-fg);
   border: 0;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px #0b0f1740;
+  border-radius: var(--hc-radius-large);
+  box-shadow:
+    var(--hc-banner-shadow, var(--hc-shadow)),
+    inset 0 1px 0 var(--hc-banner-edge, transparent);
+  backdrop-filter: blur(var(--hc-banner-blur, 0px)) saturate(1.4);
 }
-#navTop #turnDistance {
-  color: #fff;
-  font-size: 44px;
-  font-weight: 700;
+#navTop #turnDistance,
+.navigation #turnDistance {
+  color: var(--hc-banner-fg);
+  font-size: 40px;
+  font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-#navTop #instruction {
-  color: #fff;
-  font-size: 20px;
+#navTop #instruction,
+.navigation #instruction {
+  color: var(--hc-banner-fg);
+  font-size: 18px;
   font-weight: 700;
+  max-height: none;
 }
 #navTop #turnIcon {
-  color: #fff;
-  --icon-accent: #fff;
-  --icon-secondary: #fff;
+  color: var(--hc-banner-fg);
+  --icon-accent: var(--hc-banner-fg);
+  --icon-secondary: var(--hc-banner-fg);
   background: transparent;
 }
-#navTop .nav-label {
-  border-color: #ffffff26;
+#navTop .nav-label,
+.navigation #navTop .nav-label {
+  border-color: rgba(255, 255, 255, 0.12);
 }
 #navTop .nav-brand {
   display: none;
 }
-#navTop #navMode {
-  color: #aab6c8;
-  font-size: 14px;
+#navTop #navMode,
+.navigation #navMode {
+  color: var(--hc-banner-sub);
+  font-size: 13px;
 }
 #navTop #voice {
-  background: #ffffff1a;
-  color: #fff;
-  --icon-accent: #fff;
-  --icon-secondary: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--hc-banner-fg);
+  --icon-accent: var(--hc-banner-fg);
+  --icon-secondary: var(--hc-banner-fg);
 }
 
-/* Bas de l'écran de guidage : une ligne lisible, gain en menthe foncé. */
-#navBottom {
-  background: var(--hc-paper);
-  border: 1px solid var(--hc-line);
-  box-shadow: 0 -2px 12px #0b0f1714;
+/* Bas du guidage : verre clair, arrivée en grand, gain en menthe. */
+#navBottom,
+.navigation #navBottom {
+  background: var(--hc-surface);
+  backdrop-filter: blur(var(--hc-surface-blur, 0px)) saturate(1.3);
+  border: 1px solid var(--hc-card-border, var(--hc-line));
+  border-radius: var(--hc-radius-large);
+  box-shadow: var(--hc-shadow);
 }
 #navBottom #arrival {
-  font-size: 30px;
-  font-weight: 700;
-}
-#navBottom .nav-eyebrow {
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: var(--hc-ink-2);
-}
-#navBottom .nav-trip-meta {
-  font-size: 18px;
-  color: var(--hc-ink-2);
+  font-weight: 800;
 }
 .nav-eco-chip {
-  background: var(--hc-mint);
-  color: var(--hc-ink);
-  --icon-accent: var(--hc-ink);
-  --icon-secondary: var(--hc-ink);
-  border-radius: 6px;
+  background: var(--hc-eco);
+  color: #0b0f17;
+  --icon-accent: #0b0f17;
+  --icon-secondary: #0b0f17;
+  border-radius: 999px;
   font-weight: 700;
 }
 #navRoad,
 .navigation #navRoad {
-  background: var(--hc-ink);
-  color: #fff;
+  background: var(--hc-banner-bg);
+  color: var(--hc-banner-fg);
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
 }
 #navRoad #navRoadName {
-  color: #fff;
-  font-size: 16px;
+  color: var(--hc-banner-fg);
+  font-size: 15px;
   font-weight: 700;
 }
 
-/* Mentions de la carte : hors de la colonne de boutons (à gauche) et discrètes. */
+/* Position : la pastille en relief porte sa propre ombre. */
+.vehicle-marker,
+.maplibregl-marker.vehicle-marker {
+  filter: none;
+}
+
+/* Mentions de la carte : discrètes, hors des boutons. */
 body:not(.navigation) .maplibregl-ctrl-bottom-right {
   right: auto !important;
   left: 0;
 }
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;
-  background: #ffffffcc !important;
+  background: rgba(255, 255, 255, 0.8) !important;
   border-radius: 0 6px 6px 0 !important;
   max-width: calc(100vw - 96px);
 }
+body.route-sheet-expanded .maplibregl-ctrl-bottom-right {
+  display: none;
+}
 
-/* Nuit : vraie palette sombre ; le bandeau garde un bord pour se détacher de la carte sombre. */
+/* Nuit bleutée : mêmes formes, variables de nuit posées par chrome.js. */
 body[data-theme='night'] {
-  --ink: #edf2f8;
-  --muted: #a7b3c2;
-  --paper: #161d27;
-  --soft: #1e2733;
-  --line: #2a3442;
-  background: #10161f;
+  --ink: var(--hc-text);
+  --muted: var(--hc-text2);
+  --paper: #161e2a;
+  --soft: var(--hc-surface2);
+  --line: var(--hc-line);
+  background: #121a26;
 }
 body[data-theme='night']
   :is(
@@ -262,31 +240,11 @@ body[data-theme='night']
     #menuButton,
     #bilanButton
   ) {
-  background: #161d27;
-  color: #edf2f8;
-  border-color: #3a4555;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  border-color: var(--hc-card-border, var(--hc-line));
 }
 body[data-theme='night'] #routeCards .route-card.active {
-  border-color: #edf2f8;
-  box-shadow: 4px 4px 0 var(--hc-mint);
-}
-body[data-theme='night'] #navTop,
-body[data-theme='night'].navigation #navTop {
-  background: #05080d;
-  border: 1px solid #3a4555;
-}
-
-/* Bouton secondaire : blanc, bord encre (plus d'aplat beige). */
-#routeCards .compromise-more {
-  background: var(--paper);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 17px;
-  box-shadow: none;
-}
-/* Panneau d'itinéraires déplié : la carte est presque cachée, ses mentions passeraient sur le menu. */
-body.route-sheet-expanded .maplibregl-ctrl-bottom-right {
-  display: none;
+  background: var(--hc-card-selected-bg);
+  border: var(--hc-card-selected-border);
 }

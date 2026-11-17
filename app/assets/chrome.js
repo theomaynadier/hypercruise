@@ -783,6 +783,13 @@ $('navSettings').onclick = () => $('settingsButton').onclick();
 renderBilan();
 
 // Appearance is independent of route costs and is applied without reloading tiles.
+// Variables --hc-* de l'interface, produites par les paramètres validés au labo (hc-params.js).
+function applyThemeTokens(mode) {
+  if (!window.HCParams || !window.HCTokensFromParams) return;
+  const tokens = HCTokensFromParams(HCParams, mode === 'night' ? 'night' : 'day');
+  for (const [k, v] of Object.entries(tokens)) document.documentElement.style.setProperty(k, v);
+}
+applyThemeTokens(document.body.dataset.theme);
 let appearanceMode = UIStore.read('hc.appearance', 'auto'),
   tunnelTheme = UIStore.read('hc.tunnelTheme', true),
   appearanceTunnel = false;
@@ -825,6 +832,7 @@ window.updateAppearance = (p = null, match = null) => {
           (state.night ? 'nuit' : 'jour') +
           ' permanent' +
           (tunnelTheme ? ' · tunnels automatiques' : '');
+  applyThemeTokens(next);
   if (document.body.dataset.theme !== next) {
     document.body.dataset.theme = next;
     document.documentElement.style.colorScheme = next === 'night' ? 'dark' : 'light';
