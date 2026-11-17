@@ -146,6 +146,22 @@
     style.layers.splice(
       firstSymbol < 0 ? style.layers.length : firstSymbol,
       0,
+      // Halo lumineux autour du tracé (params.route.glow = { width, color }), sous le liseré.
+      ...(r.glow
+        ? [
+            {
+              id: 'lab-route-glow',
+              type: 'line',
+              source: 'lab-route',
+              layout: { 'line-join': 'round', 'line-cap': 'round' },
+              paint: {
+                'line-color': r.glow.color,
+                'line-width': width(w + 2 * cw + 2 * r.glow.width),
+                'line-blur': r.glow.width,
+              },
+            },
+          ]
+        : []),
       {
         id: 'lab-route-casing',
         type: 'line',
@@ -165,10 +181,24 @@
   }
 
   /* ---------------- cadres ---------------- */
+  // Véhicule : forme et taille réglables (params.ui.vehicle = { shape, size }).
+  const VEHICLES = {
+    fleche: (n) =>
+      `<svg width="${n}" height="${n}" viewBox="0 0 44 44"><path d="M22 4 L37 38 L22 30 L7 38 Z" fill="#fff" stroke="#0b0f17" stroke-width="3" stroke-linejoin="round"/><path d="M22 10 L32 33 L22 27 L12 33 Z" fill="var(--hc-accent,#0850F8)"/></svg>`,
+    // Pastille blanche ombrée, chevron bleu : lisible de loin, esprit des apps actuelles.
+    pastille: (n) =>
+      `<svg width="${n}" height="${n}" viewBox="0 0 64 64" style="filter:drop-shadow(0 4px 8px rgba(8,16,32,.35))"><circle cx="32" cy="32" r="26" fill="#fff"/><path d="M32 13 L46 45 L32 37 L18 45 Z" fill="var(--hc-accent,#0850F8)" stroke-linejoin="round"/></svg>`,
+    // Disque bleu de la marque, chevron blanc, anneau lumineux.
+    halo: (n) =>
+      `<svg width="${n}" height="${n}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--hc-accent,#0850F8)" opacity=".22"/><circle cx="32" cy="32" r="20" fill="var(--hc-accent,#0850F8)" stroke="#fff" stroke-width="4"/><path d="M32 20 L41 41 L32 36 L23 41 Z" fill="#fff"/></svg>`,
+  };
+  function vehicleHtml(p) {
+    const v = p?.ui?.vehicle || {};
+    return (VEHICLES[v.shape] || VEHICLES.fleche)(v.size || 44);
+  }
   function vehicleElement() {
     const el = document.createElement('div');
-    el.innerHTML =
-      '<svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 4 L37 38 L22 30 L7 38 Z" fill="#fff" stroke="#0b0f17" stroke-width="3" stroke-linejoin="round"/><path d="M22 10 L32 33 L22 27 L12 33 Z" fill="var(--hc-accent,#0850F8)"/></svg>';
+    el.innerHTML = VEHICLES.fleche(44);
     return el;
   }
   function createFrame(side) {
@@ -240,10 +270,17 @@
     frame.map.resize();
     frame.node.hidden = state.layout === 'single' && frame.side !== state.single;
     frame.marker.getElement().style.display = state.screen === 'nav' ? '' : 'none';
+    const vehicle = vehicleHtml(p);
+    if (frame.vehicle !== vehicle) frame.marker.getElement().innerHTML = frame.vehicle = vehicle;
+    // Pastille et disque restent face à l'écran (sinon la vue 3D les écrase en ovale) ; la flèche est
+    // posée sur la route. Le chevron tourne toujours avec la carte.
+    frame.marker.setPitchAlignment?.(
+      ['pastille', 'halo'].includes(p.ui?.vehicle?.shape) ? 'viewport' : 'map',
+    );
     // Tracé visible seulement en guidage et au choix d'itinéraire.
     const routeVisible = state.screen === 'nav' || state.screen === 'choice' ? 'visible' : 'none';
     const showRoute = () => {
-      for (const l of ['lab-route-casing', 'lab-route'])
+      for (const l of ['lab-route-glow', 'lab-route-casing', 'lab-route'])
         if (frame.map.getLayer(l)) frame.map.setLayoutProperty(l, 'visibility', routeVisible);
     };
     if (frame.map.isStyleLoaded()) showRoute();

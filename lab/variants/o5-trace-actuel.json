@@ -1,0 +1,167 @@
+{
+  "name": "Tracé 1 · Actuel, petite flèche",
+  "description": "Choix acquis (routes marque, Rues 4b, tirets, voie rapide turquoise, bandeau bleu nuit). Tracé bleu à bord blanc, petite flèche : point de départ.",
+  "map": {
+    "day": {
+      "ground": "#E8EBEF",
+      "water": "#A9D6F2",
+      "park": "#C9F0D1",
+      "building": "#DDE1E6",
+      "label": "#4A4F57",
+      "halo": "#FFFFFF",
+      "toll": [
+        "#A98BFF",
+        "#9677F2"
+      ],
+      "freeway": [
+        "#A98BFF",
+        "#9677F2"
+      ],
+      "trunk": [
+        "#19C3C3",
+        "#12B0B0"
+      ],
+      "primary": [
+        "#3FA9FF",
+        "#2E97EE"
+      ],
+      "secondary": [
+        "#2EE6A0",
+        "#22D190"
+      ],
+      "tertiary": [
+        "#FFD45C",
+        "#F0C24A"
+      ],
+      "street": [
+        "#F7F8FA",
+        "#C9CFD7"
+      ],
+      "service": [
+        "#F1F3F5",
+        "#D9DDE3"
+      ],
+      "ramp": [
+        "#F7F8FA",
+        "#C9CFD7"
+      ]
+    },
+    "night": {
+      "ground": "#121820",
+      "water": "#17304A",
+      "park": "#14241C",
+      "building": "#1A212B",
+      "label": "#BFC8D4",
+      "halo": "#121820",
+      "toll": [
+        "#A066C0",
+        "rgba(0,0,0,0.45)"
+      ],
+      "freeway": [
+        "#A066C0",
+        "rgba(0,0,0,0.45)"
+      ],
+      "trunk": [
+        "#3A9DB5",
+        "rgba(0,0,0,0.45)"
+      ],
+      "primary": [
+        "#3A9DB5",
+        "rgba(0,0,0,0.45)"
+      ],
+      "secondary": [
+        "#4FA06C",
+        "rgba(0,0,0,0.45)"
+      ],
+      "tertiary": [
+        "#9A953F",
+        "rgba(0,0,0,0.45)"
+      ],
+      "street": [
+        "#2E3846",
+        "rgba(0,0,0,0.5)"
+      ],
+      "service": [
+        "#252E3A",
+        "rgba(0,0,0,0.4)"
+      ],
+      "ramp": [
+        "#5C665C",
+        "rgba(0,0,0,0.45)"
+      ]
+    },
+    "width": {
+      "motorway": 1.5,
+      "primary": 1.35,
+      "secondary": 1.25,
+      "street": 1,
+      "service": 0.7
+    },
+    "casing": 1.2,
+    "labelScale": 1.15,
+    "pois": false,
+    "buildingOpacity": 0.7,
+    "laneDashes": true
+  },
+  "route": {
+    "day": {
+      "color": "#1F5BFF",
+      "casing": "#FFFFFF"
+    },
+    "night": {
+      "color": "#4D8BFF",
+      "casing": "#0E1626"
+    },
+    "width": 18,
+    "casingWidth": 3.5
+  },
+  "camera": {
+    "pitch": 52,
+    "zoomCity": 16.8,
+    "zoomRoad": 15.4,
+    "zoomMotorway": 14.2
+  },
+  "ui": {
+    "day": {
+      "bannerBg": "#0E1A2E",
+      "bannerBg2": "#1B2B45",
+      "bannerEdge": "rgba(255,255,255,0.12)",
+      "bannerShadow": "0 14px 34px rgba(8,16,32,0.35)",
+      "bannerFg": "#FFFFFF",
+      "bannerSub": "#9FB0C8",
+      "surface": "rgba(255,255,255,0.94)",
+      "surface2": "#F3F6FA",
+      "text": "#142337",
+      "text2": "#66758C",
+      "line": "#E9EEF5",
+      "accent": "#0068ED",
+      "accentDeep": "#0052BD",
+      "accentFg": "#FFFFFF",
+      "eco": "#00D991",
+      "ecoInk": "#08795C",
+      "toll": "#B26A00",
+      "danger": "#E5484D"
+    },
+    "night": {
+      "bannerBg": "#0A1322",
+      "bannerBg2": "#14223A",
+      "surface": "rgba(22,30,44,0.94)",
+      "surface2": "#1C2738",
+      "text": "#EEF3FA",
+      "text2": "#9AA8BC",
+      "line": "#2A3648",
+      "ecoInk": "#3BE3A6"
+    },
+    "font": "Jakarta",
+    "textScale": 1,
+    "radius": 18,
+    "radiusLarge": 26,
+    "shadow": "0 10px 30px rgba(20,35,55,0.14)",
+    "lift": "0 0 0",
+    "bannerBlur": 16,
+    "vehicle": {
+      "shape": "fleche",
+      "size": 44
+    }
+  }
+}
