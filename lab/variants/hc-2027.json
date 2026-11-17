@@ -1,6 +1,6 @@
 {
   "name": "Hypercruise 2027 · retenue",
-  "description": "Assemblage des choix de Théo objet par objet (2026-11-17) : routes aux couleurs de la marque façon éditeur Waze, rues blanches à contour fin sur fond gris doux (4b), tirets centraux, péage de la même couleur que l'autoroute, voie rapide turquoise, bandeau bleu nuit profond, tracé à halo et véhicule en pastille en relief (suit l'inclinaison), interface en verre clair, police Jakarta, nuit bleutée. À valider dans le labo avant toute intégration.",
+  "description": "Assemblage des choix de Théo objet par objet (2026-11-17) : routes aux couleurs de la marque façon éditeur Waze, rues blanches à contour fin sur fond gris doux (4b), tirets centraux, péage de la même couleur que l'autoroute, voie rapide turquoise, bandeau bleu nuit profond, tracé à halo et véhicule en pastille en relief (suit l'inclinaison), interface en verre clair, police Jakarta, nuit bleutée. À valider dans le labo avant toute intégration. Routes élargies sous le tracé proportionnellement à sa largeur (autoroute 32 %, nationale 26 %, départementale 20 %, rue 22 % de chaque côté), nationales bleu ciel, halo réduit.",
   "map": {
     "day": {
       "ground": "#E8EBEF",
@@ -22,8 +22,8 @@
         "#12B0B0"
       ],
       "primary": [
-        "#3FA9FF",
-        "#2E97EE"
+        "#62BEFF",
+        "#4AAAF0"
       ],
       "secondary": [
         "#2EE6A0",
@@ -101,7 +101,17 @@
     "labelScale": 1.15,
     "pois": false,
     "buildingOpacity": 0.7,
-    "laneDashes": true
+    "laneDashes": true,
+    "underRoute": {
+      "route": 25,
+      "minzoom": 14,
+      "margin": {
+        "motorway": 0.32,
+        "primary": 0.26,
+        "secondary": 0.2,
+        "street": 0.22
+      }
+    }
   },
   "route": {
     "day": {
@@ -115,8 +125,8 @@
     "width": 18,
     "casingWidth": 3.5,
     "glow": {
-      "color": "rgba(31,91,255,0.38)",
-      "width": 9
+      "color": "rgba(31,91,255,0.28)",
+      "width": 5
     }
   },
   "camera": {

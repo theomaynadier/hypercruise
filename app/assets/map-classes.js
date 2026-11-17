@@ -101,6 +101,65 @@
     return 'street';
   }
 
+  // Valeur d'une largeur au zoom z : nombre, ou « interpolate » linéaire / exponentiel sur le zoom.
+  function widthAt(expr, z) {
+    if (typeof expr === 'number') return expr;
+    if (!Array.isArray(expr) || expr[0] !== 'interpolate') return NaN;
+    const base = expr[1][0] === 'exponential' ? expr[1][1] : 1,
+      stops = [];
+    for (let i = 3; i < expr.length; i += 2) stops.push([expr[i], expr[i + 1]]);
+    if (z <= stops[0][0]) return stops[0][1];
+    for (let i = 1; i < stops.length; i++) {
+      const [z0, v0] = stops[i - 1],
+        [z1, v1] = stops[i];
+      if (z > z1) continue;
+      const t = base === 1 ? (z - z0) / (z1 - z0) : (base ** (z - z0) - 1) / (base ** (z1 - z0) - 1);
+      return v0 + (v1 - v0) * t;
+    }
+    return stops.at(-1)[1];
+  }
+  // Largeur du tracé de guidage au zoom z (même courbe que le labo : 8 → 0,45, 14 → 0,8, 17 → 1, 19 → 1,5).
+  function routeAt(total, z) {
+    const pts = [
+      [8, 0.45],
+      [14, 0.8],
+      [17, 1],
+      [19, 1.5],
+      [22, 2.4],
+    ];
+    if (z <= pts[0][0]) return total * pts[0][1];
+    for (let i = 1; i < pts.length; i++)
+      if (z <= pts[i][0]) {
+        const [z0, a] = pts[i - 1],
+          [z1, b] = pts[i];
+        return total * (a + ((b - a) * (z - z0)) / (z1 - z0));
+      }
+    return total * pts.at(-1)[1];
+  }
+  // params.map.underRoute = { route: largeur totale du tracé à z17, minzoom, margin: { groupe: part du tracé
+  // ajoutée de chaque côté } }. La largeur devient max(largeur de base, tracé × (1 + 2 × marge)).
+  function underRoute(expr, U, group) {
+    const margin = U.margin?.[group] ?? 0;
+    if (!(margin > 0) || (typeof expr !== 'number' && !Array.isArray(expr))) return expr;
+    // Seulement aux zooms de guidage : à partir de minzoom, avec une montée douce sur 0,6 niveau, pour que
+    // la vue d'ensemble garde des routes fines.
+    const out = ['interpolate', ['linear'], ['zoom']],
+      from = U.minzoom ?? 14,
+      zooms = [...new Set([10, 12, 13, from, from + 0.6, 15, 15.6, 16.2, 17, 18, 19, 20, 22])].sort(
+        (a, b) => a - b,
+      );
+    for (const z of zooms) {
+      // Les rues ne s'élargissent qu'en guidage urbain (zoom ≥ 16) : sur route ou autoroute, la caméra
+      // est plus haute et des rues élargies feraient des taches blanches.
+      const start = group === 'street' || group === 'service' ? Math.max(from, 15.6) : from,
+        ramp = Math.min(1, Math.max(0, (z - start) / 0.6)),
+        base = widthAt(expr, z),
+        target = ramp * routeAt(U.route, z) * (1 + 2 * margin);
+      out.push(z, Math.round(Math.max(base || 0, target) * 100) / 100);
+    }
+    return out;
+  }
+
   function HCStyleFromParams(base, params, mode = 'day') {
     const M = { ...LEGACY.map, ...(params?.map || {}) },
       P = M[mode] || M.day,
@@ -126,6 +185,10 @@
         paint['line-color'] = roadColor(P, casing ? 1 : 0);
         if (paint['line-width'] !== undefined) {
           if (factor !== 1) paint['line-width'] = mapStops(paint['line-width'], (v) => v * factor);
+          // Route visible sous le tracé de guidage : largeur au moins égale à celle du tracé à ce zoom,
+          // plus une marge proportionnelle au tracé (plus grande pour les grands axes).
+          if (M.underRoute)
+            paint['line-width'] = underRoute(paint['line-width'], M.underRoute, widthGroup(id));
           // Les liserés du style de base font moins de 1 px : rien ne se détache sans cet ajout.
           if (casing) paint['line-width'] = widen(paint['line-width'], M.casing);
         }
