@@ -62,7 +62,7 @@ Chaque objet a été montré en 2 à 4 options dans le labo (`lab/variants/o1-�
 | 2. Rues et fond | Hybride « 4b » demandé par Théo : rues `#F7F8FA` à contour fin `#C9CFD7`, fond gris doux `#E8EBEF` | `o2-rues-4b` |
 | 3. Marquage | Tirets blancs centraux gardés ; **péage = même couleur** que l'autoroute gratuite ; voie rapide **turquoise** `#19C3C3` | `o3-rapide-turquoise` |
 | 4. Bandeau | Bleu nuit profond (dégradé, liseré lumineux, ombre) | `o4-bandeau-nuit` |
-| 5. Tracé, véhicule | Tracé bleu à bord blanc et halo diffus ; véhicule en pastille blanche à chevron bleu, debout face à l'écran | `o5-trace-halo-pastille` |
+| 5. Tracé, véhicule | Tracé bleu à bord blanc et halo diffus ; véhicule en pastille blanche **en relief** (perspective selon l'inclinaison, tranche, ombre au sol, chevron couché) | `hc-2027-loc-3d` |
 | 6. Interface, police | Verre clair (panneaux floutés, carte choisie liserée de menthe, boutons en pilule, grands arrondis) ; **Jakarta** | `o6-ui-verre` |
 | 7. Nuit | Bleutée, couleurs atténuées | `o7-nuit-bleutee` |
 

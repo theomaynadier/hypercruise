@@ -1,6 +1,6 @@
 {
   "name": "Hypercruise 2027 · retenue",
-  "description": "Assemblage des choix de Théo objet par objet (2026-11-17) : routes aux couleurs de la marque façon éditeur Waze, rues blanches à contour fin sur fond gris doux (4b), tirets centraux, péage de la même couleur que l'autoroute, voie rapide turquoise, bandeau bleu nuit profond, tracé à halo et véhicule en pastille, interface en verre clair, police Jakarta, nuit bleutée. À valider dans le labo avant toute intégration.",
+  "description": "Assemblage des choix de Théo objet par objet (2026-11-17) : routes aux couleurs de la marque façon éditeur Waze, rues blanches à contour fin sur fond gris doux (4b), tirets centraux, péage de la même couleur que l'autoroute, voie rapide turquoise, bandeau bleu nuit profond, tracé à halo et véhicule en pastille en relief (suit l'inclinaison), interface en verre clair, police Jakarta, nuit bleutée. À valider dans le labo avant toute intégration.",
   "map": {
     "day": {
       "ground": "#E8EBEF",
@@ -175,8 +175,8 @@
     "lift": "0 0 0",
     "bannerBlur": 16,
     "vehicle": {
-      "shape": "pastille",
-      "size": 60
+      "shape": "pastille3d",
+      "size": 64
     }
   }
 }
