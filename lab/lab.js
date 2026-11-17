@@ -188,13 +188,34 @@
     // Pastille blanche ombrée, chevron bleu : lisible de loin, esprit des apps actuelles.
     pastille: (n) =>
       `<svg width="${n}" height="${n}" viewBox="0 0 64 64" style="filter:drop-shadow(0 4px 8px rgba(8,16,32,.35))"><circle cx="32" cy="32" r="26" fill="#fff"/><path d="M32 13 L46 45 L32 37 L18 45 Z" fill="var(--hc-accent,#0850F8)" stroke-linejoin="round"/></svg>`,
+    // Pastille en relief vue en perspective : ellipse aplatie selon l'inclinaison de la caméra,
+    // tranche visible, ombre au sol, chevron couché sur le dessus. Reste face à l'écran.
+    pastille3d: (n, pitch = 50) => {
+      const k = Math.cos((pitch * Math.PI) / 180),
+        r = 26,
+        ry = Math.max(8, r * k),
+        t = 7 * Math.sin((pitch * Math.PI) / 180), // épaisseur visible de la tranche
+        cy = 30,
+        tip = cy - ry * 0.73,
+        base = cy + ry * 0.5,
+        notch = cy + ry * 0.2;
+      return `<svg width="${n}" height="${n}" viewBox="0 0 64 64" style="overflow:visible">
+        <ellipse cx="32" cy="${cy + t + ry * 0.35}" rx="${r + 3}" ry="${ry * 0.8 + 3}" fill="rgba(8,16,32,.28)" style="filter:blur(3px)"/>
+        <path d="M${32 - r} ${cy} v${t} a${r} ${ry} 0 0 0 ${2 * r} 0 v${-t} z" fill="#C9D3E3"/>
+        <ellipse cx="32" cy="${cy}" rx="${r}" ry="${ry}" fill="#fff"/>
+        <path d="M32 ${tip} L45 ${base} L32 ${notch} L19 ${base} Z" fill="var(--hc-accent,#0850F8)" stroke-linejoin="round"/>
+      </svg>`;
+    },
+    // Pastille posée à plat sur la route : elle suit exactement l'inclinaison (et rétrécit au loin).
+    pastilleSol: (n) =>
+      `<svg width="${n}" height="${n}" viewBox="0 0 64 64" style="overflow:visible"><circle cx="32" cy="35" r="27" fill="rgba(8,16,32,.25)" style="filter:blur(3px)"/><circle cx="32" cy="32" r="26" fill="#fff" stroke="#C9D3E3" stroke-width="2"/><path d="M32 13 L46 45 L32 37 L18 45 Z" fill="var(--hc-accent,#0850F8)" stroke-linejoin="round"/></svg>`,
     // Disque bleu de la marque, chevron blanc, anneau lumineux.
     halo: (n) =>
       `<svg width="${n}" height="${n}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--hc-accent,#0850F8)" opacity=".22"/><circle cx="32" cy="32" r="20" fill="var(--hc-accent,#0850F8)" stroke="#fff" stroke-width="4"/><path d="M32 20 L41 41 L32 36 L23 41 Z" fill="#fff"/></svg>`,
   };
   function vehicleHtml(p) {
     const v = p?.ui?.vehicle || {};
-    return (VEHICLES[v.shape] || VEHICLES.fleche)(v.size || 44);
+    return (VEHICLES[v.shape] || VEHICLES.fleche)(v.size || 44, cameraParams().pitch);
   }
   function vehicleElement() {
     const el = document.createElement('div');
@@ -275,7 +296,7 @@
     // Pastille et disque restent face à l'écran (sinon la vue 3D les écrase en ovale) ; la flèche est
     // posée sur la route. Le chevron tourne toujours avec la carte.
     frame.marker.setPitchAlignment?.(
-      ['pastille', 'halo'].includes(p.ui?.vehicle?.shape) ? 'viewport' : 'map',
+      ['pastille', 'pastille3d', 'halo'].includes(p.ui?.vehicle?.shape) ? 'viewport' : 'map',
     );
     // Tracé visible seulement en guidage et au choix d'itinéraire.
     const routeVisible = state.screen === 'nav' || state.screen === 'choice' ? 'visible' : 'none';
