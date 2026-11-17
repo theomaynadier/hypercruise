@@ -406,6 +406,7 @@ public class MainActivity extends Activity implements LocationListener {
                     else if (kind.equals("localBegin")) value = engine.begin(p);
                     else if (kind.equals("localJob")) value = engine.job(p);
                     else if (kind.equals("localEnd")) value = engine.end(p);
+                    else if (kind.equals("localCancel")) value = engine.cancel(p);
                     else if (kind.equals("traceLoad") || kind.equals("planLoad")) {
                         synchronized (MainActivity.this) {
                             File traceFile = new File(
@@ -455,6 +456,9 @@ public class MainActivity extends Activity implements LocationListener {
                 }
             };
             if (kind.equals("search")) searchPool.submit(job);
+            // Ouvrir ou annuler une session ne doit pas attendre le job en cours sur le fil de calcul :
+            // c'est justement ce qui arrête ce job.
+            else if (kind.equals("localBegin") || kind.equals("localCancel")) pool.submit(job);
             else if (kind.startsWith("local")) localPool.submit(job);
             else pool.submit(job);
         }

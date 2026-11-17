@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.74';
+const PLANNER_CACHE_VERSION = '0.8.75';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -674,7 +674,7 @@ async function calculate() {
           '.',
       );
   } catch (e) {
-    if (serial !== calculationSerial) return;
+    if (serial !== calculationSerial || e.cancelled) return;
     calculationError = e.message;
     toast(e.message);
     if (routes.length) render();
@@ -698,6 +698,7 @@ async function calculate() {
 }
 function invalidateRoutes() {
   ++calculationSerial;
+  planner.cancel();
   resetCompromiseChoices();
   try {
     localStorage.removeItem('hc.last');
@@ -1025,6 +1026,9 @@ function speak(t) {
 }
 function startNavigation(demo) {
   if (!routes.length) return;
+  // Départ sur la carte Rapide pendant la recherche des économes : cette recherche ne servira plus,
+  // on libère le moteur pour un éventuel recalcul.
+  if (document.body.classList.contains('calculating')) planner.cancel();
   compromiseState.token++;
   compromiseState.busy = false;
   compromiseState.open = false;

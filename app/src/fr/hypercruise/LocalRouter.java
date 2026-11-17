@@ -18,6 +18,11 @@ public final class LocalRouter {
         }
     }
 
+    /** Reçoit chaque moteur créé, pour pouvoir l'arrêter depuis un autre fil (calcul annulé). */
+    public interface Watch {
+        void started(RoutingEngine engine);
+    }
+
     public static Result run(
         File segments,
         File profiles,
@@ -27,6 +32,20 @@ public final class LocalRouter {
         OsmTrack replay,
         long milliseconds,
         int memory
+    ) throws Exception {
+        return run(segments, profiles, profile, lonlats, params, replay, milliseconds, memory, null);
+    }
+
+    public static Result run(
+        File segments,
+        File profiles,
+        String profile,
+        String lonlats,
+        Map<String, String> params,
+        OsmTrack replay,
+        long milliseconds,
+        int memory,
+        Watch watch
     ) throws Exception {
         RoutingContext rc = new RoutingContext();
         rc.localFunction = new File(profiles, profile + ".brf").getAbsolutePath();
@@ -49,6 +68,7 @@ public final class LocalRouter {
             rc
         );
         engine.quite = true;
+        if (watch != null) watch.started(engine);
         // BRouter can reset its internal timer between passes: retain an external bound.
         Timer timer = new Timer(true);
         timer.schedule(
@@ -92,6 +112,19 @@ public final class LocalRouter {
         int memory,
         int alternatives
     ) throws Exception {
+        return pool(segments, profiles, coordinates, params, milliseconds, memory, alternatives, null);
+    }
+
+    public static Batch pool(
+        File segments,
+        File profiles,
+        String coordinates,
+        Map<String, String> params,
+        long milliseconds,
+        int memory,
+        int alternatives,
+        Watch watch
+    ) throws Exception {
         RoutingContext rc = context(profiles, "hypercruise-306-thermal", params, memory);
         rc.setAlternativeIdx(alternatives);
         RoutingEngine engine = new RoutingEngine(
@@ -102,6 +135,7 @@ public final class LocalRouter {
             rc
         );
         engine.quite = true;
+        if (watch != null) watch.started(engine);
         Timer timer = new Timer(true);
         timer.schedule(
             new TimerTask() {

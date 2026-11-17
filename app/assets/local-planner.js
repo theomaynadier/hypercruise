@@ -335,8 +335,21 @@
     // Keep expanding useful intermediate routes even before a full triplet exists.
     return intermediates[0] || selection.cards.find((c) => c.role === 'compromise') || ref;
   }
+  // Un seul moteur natif : un seul plan en cours à la fois. Le garder ici permet de l'annuler
+  // (nouveau calcul, départ en guidage sur la carte Rapide, changement de lieux).
+  let activePlan = null;
   function create(nativeRequest, traffic = null) {
     return {
+      /** Arrête le plan en cours : ses recherches facultatives s'arrêtent et le moteur rend la main. */
+      cancel() {
+        const control = activePlan;
+        if (!control || control.killed) return;
+        control.killed = true;
+        if (!control.session) return;
+        try {
+          Promise.resolve(nativeRequest('localCancel', { session: control.session })).catch(() => {});
+        } catch (_) {}
+      },
       async reroute(from, to, profile, habitual, heading, drivingMode, strategy, context = null) {
         if (profile.extreme) {
           const result = await create(nativeRequest, traffic).plan(
@@ -519,8 +532,10 @@
         let originalPoints = from.lon + ',' + from.lat + '|' + to.lon + ',' + to.lat,
           points = originalPoints,
           snapping = null,
-          killed = false,
           result;
+        const control = { killed: false, session: null };
+        if (activePlan) activePlan.killed = true;
+        activePlan = control;
         const cfg = policy(C.distance([from.lat, from.lon], [to.lat, to.lon]) / 1000, {
           ...p,
           budgetMs: 90000,
@@ -534,7 +549,8 @@
           seenGeometry = new Map(),
           strategies = new Map();
         let session;
-        const remaining = () => BUDGET - (performance.now() - start) - 500;
+        // Un plan annulé n'a plus de budget : chaque recherche facultative s'arrête d'elle-même.
+        const remaining = () => (control.killed ? -1 : BUDGET - (performance.now() - start) - 500);
         function load() {
           const trafficAt = Date.now();
           let pool = [];
@@ -650,6 +666,7 @@
             jobs.push({ tag, op, status: 'failed', ms: 0 });
             return { status: 'error', error: e.message, routes: [], names: [] };
           }
+          if (r.status === 'cancelled') control.killed = true;
           const fullnames = [];
           for (const value of r.routes || []) {
             data.set(value.name, value.data);
@@ -705,7 +722,8 @@
         }
         try {
           const opened = await nativeRequest('localBegin', { from, to, profile: p });
-          session = opened.session;
+          session = control.session = opened.session;
+          if (control.killed) throw cancelledError();
           let q = await request(
             'single',
             'fast',
@@ -784,7 +802,7 @@
               [120, -80],
               [-120, 80],
             ]) {
-              if (remaining() < 4000 || killed) break;
+              if (remaining() < 4000 || control.killed) break;
               attempts++;
               points =
                 original[0].join(',') + '|' + (lon + east / scales[0]) + ',' + (lat + north / scales[1]);
@@ -828,7 +846,7 @@
                 [120, 80],
                 [-120, -80],
               ]) {
-                if (remaining() < 4000 || killed) break;
+                if (remaining() < 4000 || control.killed) break;
                 attempts++;
                 points =
                   original[0][0] +
@@ -1432,6 +1450,7 @@
               adaptiveReplays: replayed.size,
             };
           }
+          if (control.killed) throw cancelledError();
           routes = C.comparisonRoutes(routes, reference, p);
           return {
             routes,
@@ -1465,16 +1484,25 @@
             elapsedMs: performance.now() - start,
             modelVersion: C.VERSION,
           };
+        } catch (e) {
+          // Un plan annulé échoue souvent faute de trajet : ce n'est pas une erreur à montrer.
+          throw control.killed ? cancelledError() : e;
         } finally {
           if (session)
             try {
               await nativeRequest('localEnd', { session });
             } catch (_) {}
+          if (activePlan === control) activePlan = null;
           data.clear();
           routeCache.clear();
         }
       },
     };
+  }
+  function cancelledError() {
+    const e = Error('Calcul annulé');
+    e.cancelled = true;
+    return e;
   }
   root.HCLocalPlanner = { create, route, physicalKey, windows };
   if (typeof module !== 'undefined') module.exports = root.HCLocalPlanner;

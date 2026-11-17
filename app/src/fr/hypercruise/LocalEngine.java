@@ -79,7 +79,9 @@ public final class LocalEngine {
         return heap >= 256 ? 96 : heap >= 192 ? 64 : 32;
     }
 
-    private Session current;
+    // Lu et remplacé depuis deux fils : celui des calculs et celui qui ouvre ou annule une session.
+    private volatile Session current;
+    private final Set<String> closed = Collections.synchronizedSet(new LinkedHashSet<>());
 
     private static final class Session {
 
@@ -88,6 +90,8 @@ public final class LocalEngine {
         final boolean extreme;
         final Map<String, String> params;
         final Map<String, LocalRouter.Result> raw = new HashMap<>();
+        private boolean cancelled;
+        private btools.router.RoutingEngine active;
 
         Session(Map<String, String> p, boolean e) {
             params = p;
@@ -97,6 +101,55 @@ public final class LocalEngine {
         long remaining() {
             return 150000 - (System.nanoTime() - start) / 1000000;
         }
+
+        synchronized boolean cancelled() {
+            return cancelled;
+        }
+
+        /** Arrête le moteur en cours : le job en cours rend la main en quelques instants. */
+        synchronized void cancel() {
+            cancelled = true;
+            if (active != null) active.terminate();
+        }
+
+        synchronized void started(btools.router.RoutingEngine engine) {
+            active = engine;
+            if (cancelled) engine.terminate();
+        }
+    }
+
+    private void close(Session s) {
+        if (s == null) return;
+        s.cancel();
+        closed.add(s.id);
+        // Quelques identifiants suffisent : seuls les jobs encore en file peuvent les citer.
+        synchronized (closed) {
+            Iterator<String> it = closed.iterator();
+            while (closed.size() > 16 && it.hasNext()) {
+                it.next();
+                it.remove();
+            }
+        }
+    }
+
+    private static JSONObject cancelled() throws Exception {
+        return new JSONObject()
+            .put("status", "cancelled")
+            .put("error", "Calcul annulé")
+            .put("routes", new JSONArray());
+    }
+
+    /** Annule la session nommée (ou la session en cours) sans attendre le job qui tourne. */
+    public JSONObject cancel(JSONObject input) throws Exception {
+        String id = input.optString("session");
+        synchronized (this) {
+            Session s = current;
+            if (s != null && (id.isEmpty() || s.id.equals(id))) {
+                current = null;
+                close(s);
+            }
+        }
+        return new JSONObject().put("cancelled", true);
     }
 
     public JSONObject begin(JSONObject input) throws Exception {
@@ -119,30 +172,42 @@ public final class LocalEngine {
         params.put("lab_snap_retries", "12");
         params.put("lab_alt_heuristic", "5");
         params.put("lab_alt_core_fraction", "0.6");
-        current = new Session(params, p.optBoolean("extreme", false));
+        Session next = new Session(params, p.optBoolean("extreme", false));
+        synchronized (this) {
+            // Un nouveau calcul remplace l'ancien : on arrête l'ancien au lieu d'attendre sa fin.
+            close(current);
+            current = next;
+        }
         return new JSONObject()
-            .put("session", current.id)
+            .put("session", next.id)
             .put("budgetMs", 150000)
             .put("engine", "Hypercruise local " + AppInfo.VERSION + " · modèle 13");
     }
 
     private Session session(JSONObject input) throws Exception {
-        if (current == null || !current.id.equals(input.getString("session"))) throw new IOException(
+        Session s = current;
+        if (s == null || !s.id.equals(input.getString("session"))) throw new IOException(
             "Calcul expiré : relance Comparer"
         );
-        return current;
+        return s;
     }
 
     public JSONObject end(JSONObject input) throws Exception {
+        String id = input.getString("session");
+        if (closed.contains(id)) return new JSONObject().put("elapsedMs", 0).put("cancelled", true);
         Session s = session(input);
         long elapsed = 150000 - s.remaining();
+        synchronized (this) {
+            if (current == s) current = null;
+        }
         s.raw.clear();
-        current = null;
         return new JSONObject().put("elapsedMs", elapsed);
     }
 
     public JSONObject job(JSONObject input) throws Exception {
+        if (closed.contains(input.getString("session"))) return cancelled();
         Session s = session(input);
+        LocalRouter.Watch watch = s::started;
         long ms = Math.min(input.getLong("maxMs"), s.remaining() - 500);
         if (ms < 150) return new JSONObject().put("status", "budget").put("routes", new JSONArray());
         String op = input.getString("op"), tag = input.getString("tag"), points = input.getString(
@@ -227,7 +292,8 @@ public final class LocalEngine {
                     params,
                     null,
                     ms,
-                    routingMemory()
+                    routingMemory(),
+                    watch
                 );
                 routes.put(new JSONObject().put("name", tag).put("data", new JSONObject(r.json)));
             } else if (op.equals("splice")) {
@@ -258,7 +324,8 @@ public final class LocalEngine {
                     local,
                     null,
                     Math.max(200, ms - 1800),
-                    routingMemory()
+                    routingMemory(),
+                    watch
                 );
                 btools.router.OsmTrack stitched = LocalSplice.join(prior.raw, bypass.raw, from, to);
                 Map<String, String> full = new HashMap<>(params);
@@ -275,7 +342,8 @@ public final class LocalEngine {
                     full,
                     stitched,
                     remaining,
-                    routingMemory()
+                    routingMemory(),
+                    watch
                 );
                 LocalRouter.Result result = new LocalRouter.Result(replay.json, stitched);
                 s.raw.put(tag, result);
@@ -302,7 +370,8 @@ public final class LocalEngine {
                     params,
                     ms,
                     routingMemory(),
-                    input.getInt("last")
+                    input.getInt("last"),
+                    watch
                 );
                 error = batch.error;
                 for (int i = 0; i < batch.routes.size(); i++) {
@@ -328,7 +397,8 @@ public final class LocalEngine {
                     params,
                     guide,
                     ms,
-                    routingMemory()
+                    routingMemory(),
+                    watch
                 );
                 if (!op.equals("fixed")) s.raw.put(tag, r);
                 routes.put(new JSONObject().put("name", tag).put("data", new JSONObject(r.json)));
@@ -336,6 +406,7 @@ public final class LocalEngine {
         } catch (Exception e) {
             error = e.getMessage();
         }
+        if (s.cancelled()) return cancelled().put("ms", (System.nanoTime() - start) / 1000000);
         return new JSONObject()
             .put("evaluation", op.equals("corridor") && error == null ? "native-complete-legs" : "standard")
             .put("status", error == null ? "ok" : routes.length() > 0 ? "partial" : "error")

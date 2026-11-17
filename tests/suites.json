@@ -45,10 +45,28 @@
     "place-browser-0840.cjs"
   ],
   "native": [
+    "native-cancel-0875.cjs",
     "reroute-native-0867.cjs",
     "main-axes-reroute-0868.cjs",
-    {"file": "native-missing-middle-0871.cjs", "env": {"SIMULATE_SINGLE_FAILURE": "1"}},
-    {"file": "native-missing-middle-0871.cjs", "env": {"SIMULATE_SINGLE_FAILURE": "1", "REVERSE": "1"}},
-    {"file": "native-missing-middle-0871.cjs", "env": {"SIMULATE_SINGLE_FAILURE": "1", "FORCE_AXES": "1"}}
+    {
+      "file": "native-missing-middle-0871.cjs",
+      "env": {
+        "SIMULATE_SINGLE_FAILURE": "1"
+      }
+    },
+    {
+      "file": "native-missing-middle-0871.cjs",
+      "env": {
+        "SIMULATE_SINGLE_FAILURE": "1",
+        "REVERSE": "1"
+      }
+    },
+    {
+      "file": "native-missing-middle-0871.cjs",
+      "env": {
+        "SIMULATE_SINGLE_FAILURE": "1",
+        "FORCE_AXES": "1"
+      }
+    }
   ]
 }
