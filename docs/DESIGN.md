@@ -37,11 +37,12 @@ Couleurs mesurées sur `mascot.png` : bleu électrique `#0850F8`, menthe `#08E09
 reflet blanc. Formes : éclair penché à angles arrondis, **relief décalé net** (sans flou), traits
 noirs épais à bouts ronds. Tout le reste en découle :
 
-- **Mascotte vectorielle** `design/mascot.svg` : mêmes formes, bords nets à toutes les tailles (le PNG
-  a des bords crénelés). Usages : icône d'app, écran de lancement, bilan, arrivée, états vides.
-  Jamais dans l'interface de conduite. Variantes : éclair blanc + relief menthe sur bleu ; éclair
-  seul monochrome pour la notification Android. Aux petites tailles (< 48 px), retirer les traits
-  d'étincelle.
+- **Mascotte : l'originale** (`app/assets/mascot.png`, 1254 px, assez pour toutes les densités
+  d'icône Android). Une version redessinée à la main en SVG a été essayée et **refusée par Théo** :
+  « fait vectorielle, pas graphiste, moins belle ». Ne pas la refaire ainsi ; s'il faut un jour un
+  vecteur, le faire vectoriser par un graphiste à partir de l'original. Usages : icône d'app, écran
+  de lancement, bilan, arrivée, états vides ; jamais dans l'interface de conduite. Seule exception
+  dessinée : la silhouette monochrome de l'éclair pour la notification Android (imposée par le système).
 - **Mot-symbole** : HYPERCRUISE en Barlow 700 italique (l'italique reprend l'inclinaison de l'éclair).
 - **Signature** : le relief décalé net de la mascotte, réservé au bouton principal (relief bleu foncé
   sous le bouton) et à la carte d'itinéraire choisie (ombre menthe décalée). Nulle part ailleurs.
@@ -93,15 +94,53 @@ embarquer dans l'APK (hors ligne).
 
 - Rayons : 6 (puces), 12 (cartes, boutons), 20 (panneau du bas), cercle (boutons carte, bordure
   encre 2 px). Grille de 8 px, marges de 16 px, cibles ≥ 48 px.
-- Carte : style jour/nuit recontrasté (routes hiérarchisées et plus sombres, péages marqués,
-  stations-service visibles, moins de points d'intérêt, attribution réduite à « ⓘ »), tracé bleu à
-  liseré bleu foncé, alternatives grises. À valider au banc soleil.
+- Carte : **routes classées par couleur** (demande de Théo, inspirée du mode éditeur de Waze, pas
+  copiée), `design/map-classes.js`, banc `design/map-bench.html`, captures `design/captures/` :
+  autoroute à péage **ambre** (les tuiles portent `toll=1`), autoroute gratuite et voie rapide
+  **violet**, nationale **rouge**, départementale **jaune**, petite départementale jaune pâle, rue
+  **blanche** à liseré gris, desserte gris clair ; liserés de la même teinte en plus sombre, élargis de
+  2,5 px (ceux du style actuel font moins de 1 px : rien ne se détache). Bleu électrique et menthe
+  réservés au tracé et à l'économie. Version nuit (fond `#10161F`). Au soleil simulé, les routes
+  classées restent visibles, celles du style actuel disparaissent presque. Reste : libellés de rue
+  plus grands en guidage, stations-service, attribution réduite à « ⓘ ».
 - Guidage : bandeau encre/menthe en haut ; en bas une ligne arrivée · durée · distance et le gain en
   menthe foncé ; panneau de limitation + vitesse actuelle sur fond encre ; deux boutons carte au plus.
 - Choix d'itinéraire : même gabarit pour chaque rôle (puce de rôle, durée 28 px, gain 22 px, ligne
   « +temps · carburant », péage en ambre) ; carte choisie avec bordure encre et relief menthe.
 - Textes : courts, sans jargon interne (« moteur », « corridor », « session », « démo · position
   simulée »). Tutoiement ou vouvoiement : à trancher par Théo.
+
+### 2.6 Carte « routes classées » — conditions avant validation
+
+Prototype : `design/map-classes.js` (recoloration seule, largeurs et ordre hérités du style de base) et
+`design/map-bench.html`. **Rien n'est encore mesuré.** Ordre de travail : d'abord une capture fiable du
+banc, puis des modifications une à une, chacune mesurée. Pas de gros système de style avant ça.
+
+1. **Largeurs** : une table classe × zoom dans une source lisible (le `hyper-map-style.js` actuel est
+   un JSON d'une ligne). Grands axes dès z8, départementales z10–11, rues z13–14, service/chemins
+   seulement de près et hors guidage ; facteur d'environ 1,3 en guidage incliné.
+2. **Niveaux et croisements** : l'ordre réel tunnel → sol → pont (attributs `brunnel`/`layer`) passe
+   **avant** le tri par importance ; une autoroute ne doit jamais paraître au-dessus d'un pont
+   secondaire réel. À l'intérieur d'un niveau : liserés puis chaussées, triés par classe (séparer les
+   couches regroupées ou `line-sort-key`). Vérifier sur captures zoomées de carrefours (Pau centre) et
+   d'échangeurs.
+3. **Péage** : l'attribut `toll` des tuiles est **purement indicatif** (présent sur les autoroutes,
+   vérifié sur l'A64). Son absence ne veut jamais dire « gratuit » : pas de couleur « gratuit » déduite.
+   Le coût reste calculé par `toll-data.js`. Couleur de classe forte en vue d'ensemble, désaturée en
+   guidage (le tracé domine) ; péage signalé par un liseré ou un motif discret.
+4. **3D et nuit** : inclinaison limitée vers 50–55°, horizon atténué, libellés réduits et plus grands
+   en guidage, contraste nuit calibré sans éblouir. Banc à 0°, 45° et 60°, jour, nuit, soleil simulé.
+   Ne pas compter sur la seule teinte (daltonisme rouge-vert) : la largeur porte aussi la hiérarchie.
+5. **Performance**, avant/après, sur émulateur puis téléphone de Théo : temps jusqu'à `idle`, durée des
+   images (médiane, p95), régularité des images (frame pacing), images perdues, blocages du fil
+   principal (tâches longues), nombre de couches, poids du style. 16 ms n'est qu'une cible à 60 Hz,
+   pas un critère universel : on juge la dégradation relative (au plus 10 % sur le p95) et l'absence
+   de nouveaux blocages.
+6. **Scénario de navigation active au banc** : tracé GPS rejoué, flèche de position, bandeau
+   d'instruction, intersection complexe et changement de zoom en cours de trajet.
+
+Limites connues : tuiles en ligne (OpenFreeMap), donc pas de carte sans réseau ni cache ; un style
+complet à maintenir à chaque évolution des tuiles. Le moteur de routage n'est pas concerné.
 
 ## 3. Comment le faire sans tout casser
 
@@ -133,7 +172,8 @@ Chaque étape : captures avant/après, `npm test` et `node tests/run.cjs --ui`, 
 
 ## 4. Décisions
 
-- [x] Mascotte : gardée comme marque (Théo), redessinée en vecteurs (`design/mascot.svg`).
+- [x] Mascotte : l'originale, telle quelle (Théo) ; redessin vectoriel refusé.
+- [x] Carte : routes colorées selon leur catégorie, péage à part (Théo, banc §2.5).
 - [x] Bandeau de guidage : encre, menthe à l'approche (banc, §2.3).
 - [x] Police : Barlow (banc, §2.4).
 - [ ] Théo valide la planche `design/da.html` (couleurs, boutons, cartes, signature).
