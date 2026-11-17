@@ -179,6 +179,10 @@ function anomalies(normal, extreme) {
     if (middle.minutes > eco.minutes || middle.minutes < fast.minutes - 0.1)
       found.push(`Compromis hors de l'intervalle de durée Éco–Rapide (${middle.minutes} min)`);
   }
+  // Une carte plus lente ET pas moins chère que Rapide n'apporte rien à l'utilisateur.
+  for (const c of cards)
+    if (c.role !== 'rapide' && fast?.complete && c.complete && c.minutes > fast.minutes && c.totalEuros >= fast.totalEuros)
+      found.push(`${c.label} dominée : plus lente et pas moins chère que Rapide`);
   const flagged = [...cards, ...normal.compromiseOptions].filter((c) => c.recommended);
   if (flagged.length && !middle) found.push('badge « Recommandé » sans carte Compromis');
   if (extreme && !extreme.failed && eco?.complete) {
@@ -187,7 +191,9 @@ function anomalies(normal, extreme) {
       found.push(`Extremiling plus cher qu'Éco (${x.totalEuros} € contre ${eco.totalEuros} €)`);
     if (x && Number.isFinite(x.liters) && Number.isFinite(eco.liters) && x.liters > eco.liters + 0.005)
       found.push(`Extremiling consomme plus qu'Éco (${x.liters} L contre ${eco.liters} L)`);
-    if (x && fast && x.signature === fast.signature)
+    const xr = extreme._routes.find((r) => role(r) === 'extremiling') || extreme._routes[0],
+      fr = normal._routes.find((r) => r.isBaseline);
+    if (xr && fr && !S.distinct({ active: xr }, { active: fr }))
       found.push('Extremiling suit le tracé de Rapide');
   }
   return found;
@@ -208,8 +214,8 @@ function markdown(report) {
     `${report.date} · ${report.passes} passe(s) · cartes ${report.maps} · moteur JVM réel, sans trafic.`,
     'Estimations simulées sur fixture de cartes : ni relevé de réservoir, ni temps promis sur la route.',
     '',
-    '| Trajet | Rapide | Éco | Compromis | Extremiling | Calcul | Anomalies |',
-    '|---|---|---|---|---|---|---|',
+    '| Trajet | Rapide | Éco | Compromis | Extremiling | Autres cartes | Calcul | Anomalies |',
+    '|---|---|---|---|---|---|---|---|',
   ];
   const cell = (c) =>
     c ? `${c.totalEuros ?? '?'} € · ${c.tollEuros ?? '?'} € péage · ${c.minutes} min` : '—';
@@ -217,13 +223,13 @@ function markdown(report) {
     const n = t.passes[0].normal,
       x = t.passes[0].extreme;
     if (n.failed) {
-      lines.push(`| ${t.name} | échec | | | | ${n.seconds} s | ${n.failed} |`);
+      lines.push(`| ${t.name} | échec | | | | | ${n.seconds} s | ${n.failed} |`);
       continue;
     }
     const by = (r) => n.cards.find((c) => c.role === r);
     const xc = x && !x.failed ? x.cards.find((c) => c.role === 'extremiling') || x.cards[0] : null;
     lines.push(
-      `| ${t.name} | ${cell(n.reference || by('rapide'))} | ${cell(by('economy'))} | ${cell(by('compromise'))} | ${cell(xc)} | ` +
+      `| ${t.name} | ${cell(n.reference || by('rapide'))} | ${cell(by('economy'))} | ${cell(by('compromise'))} | ${cell(xc)} | ${n.cards.filter((c) => !['rapide', 'economy', 'compromise'].includes(c.role)).length} | ` +
         `${n.seconds} s (Rapide à ${n.firstFastSeconds ?? '?'} s), ${n.jobs} jobs | ` +
         `${t.anomalies.length ? t.anomalies.join(' ; ') : 'aucune'} |`,
     );
