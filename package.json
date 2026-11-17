@@ -5,7 +5,8 @@
   "description": "GPS Android orienté économies carburant + péages (WebView + BRouter embarqué)",
   "scripts": {
     "test": "node tests/run.cjs",
-    "test:ui": "node tests/run.cjs --ui",
+    "test:ui": "node tests/run.cjs --ui --jobs 2",
+    "screens": "node tools/screens/capture.cjs",
     "test:all": "node tests/run.cjs --all",
     "format": "prettier --write app/assets \"app/src/**/*.java\"",
     "format:check": "prettier --check app/assets \"app/src/**/*.java\"",

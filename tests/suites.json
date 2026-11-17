@@ -36,13 +36,13 @@
     "map-style-0816.cjs"
   ],
   "ui": [
-    "progressive-browser.cjs",
-    "compromise-browser-0871.cjs",
     "navigation-browser-0869.cjs",
+    "compromise-browser-0871.cjs",
     "navigation-focused-0869.cjs",
+    "progressive-browser.cjs",
+    "place-browser-0840.cjs",
     "toll-browser-0839.cjs",
-    "maps-ui-0838.cjs",
-    "place-browser-0840.cjs"
+    "maps-ui-0838.cjs"
   ],
   "native": [
     "native-cancel-0875.cjs",

@@ -3,8 +3,9 @@
 Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul) et `docs/AUDIT.md`
 (défauts connus, ce qui est vérifié ou non). Ne pas recopier ces documents ici.
 
-- Tests : `npm test` avant et après tout changement ; `node tests/run.cjs --ui` si l'interface change ;
+- Tests : `npm test` avant et après tout changement ; `npm run test:ui` (navigateur, 2 suites en parallèle, ≈ 130 s) si l’interface change ;
   `--native` si la recherche d'itinéraire ou le recalcul change. Les suites sont dans `tests/suites.json`.
+- Captures des écrans (jour/nuit, ≈ 25 s) : `npm run screens` → `build/test-output/screens/`.
 - Voir l'interface : `npm run preview` (pont natif simulé, trajets de fixture — pas un calcul routier).
 - Build : `./build.sh dev`. Ne jamais lancer `./build.sh release` ni lire `signing/` sans demande explicite.
 - Format : `npm run format` (Prettier, largeur 110). Le code doit rester lisible : pas de lignes denses.

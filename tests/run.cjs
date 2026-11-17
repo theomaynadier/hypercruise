@@ -7,6 +7,8 @@
  *   node tests/run.cjs --native   moteur BRouter réel sur cartes RD5 (voir ci-dessous), long
  *   node tests/run.cjs --all      tout
  *   node tests/run.cjs --assets build/apk-assets-reference   teste d'autres assets (ex. ceux d'un APK)
+ *   node tests/run.cjs --ui --jobs 3   suites navigateur en parallèle (jamais les suites moteur ni le banc :
+ *                                      leurs budgets sont en temps d'horloge)
  *
  * --native exige `python3 tests/corridors-0849/build.py --maps-dir data/maps/benchmark-data`.
  * Les tests absents de suites.json sont des essais historiques d'anciennes versions (tests/archive).
@@ -21,6 +23,7 @@ const suites = JSON.parse(fs.readFileSync(path.join(__dirname, 'suites.json'), '
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const assets = args.includes('--assets') ? args[args.indexOf('--assets') + 1] : 'app/assets';
+const jobs = Math.max(1, Number(args.includes('--jobs') ? args[args.indexOf('--jobs') + 1] : 1) || 1);
 const groups = flag('--all')
   ? ['unit', 'ui', 'native']
   : [flag('--ui') && 'ui', flag('--native') && 'native'].filter(Boolean);
@@ -73,15 +76,32 @@ function run(entry, group) {
   for (const group of groups) {
     const list = suites[group];
     console.log(`\n== ${group} : ${list.length} suite(s), assets ${assets}`);
-    // Les suites navigateur et moteur écrivent dans des dossiers partagés : une à la fois.
-    const width = group === 'unit' ? 4 : 1;
-    const queue = [...list];
+    // Moteur : toujours une à la fois (budgets en temps d'horloge). Navigateur : --jobs N, mais deux
+    // suites de même famille (même début de nom, ex. navigation-*) partagent leur dossier de sortie et
+    // ne tournent jamais en même temps. Les plus longues partent en premier (ordre de suites.json).
+    const width = group === 'unit' ? 4 : group === 'ui' ? jobs : 1;
+    const family = (entry) => (typeof entry === 'string' ? entry : entry.file).split('-')[0];
+    const queue = [...list],
+      busy = new Set();
+    const waiting = [];
+    const wakeAll = () => waiting.splice(0).forEach((r) => r());
     await Promise.all(
       Array.from({ length: width }, async () => {
         while (queue.length) {
+          const i = queue.findIndex((e) => group === 'unit' || !busy.has(family(e)));
+          if (i < 0) {
+            // Toutes les suites restantes sont d'une famille en cours : attendre qu'une voie se libère.
+            await new Promise((r) => waiting.push(r));
+            continue;
+          }
+          const [entry] = queue.splice(i, 1);
+          busy.add(family(entry));
           total++;
-          if (!(await run(queue.shift(), group))) failed++;
+          if (!(await run(entry, group))) failed++;
+          busy.delete(family(entry));
+          wakeAll();
         }
+        wakeAll();
       }),
     );
   }
