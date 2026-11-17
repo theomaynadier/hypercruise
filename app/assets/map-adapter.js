@@ -67,7 +67,7 @@
       this.cameraWrite = false;
       this.m = new ML.Map({
         container: id,
-        style: root.HCMapStyle,
+        style: root.HCMapStyleDay || root.HCMapStyle,
         center: [-0.3708, 43.2951],
         zoom: 12,
         maxPitch: 70,
@@ -510,7 +510,9 @@
       this.nightMode = !!night;
       if (!this.ready || !root.HCAppearance) return this;
       this.dayPaint ||= new Map();
-      for (const layer of root.HCMapStyle.layers || []) {
+      const dayStyle = root.HCMapStyleDay || root.HCMapStyle,
+        nightLayers = new Map((root.HCMapStyleNight?.layers || []).map((l) => [l.id, l]));
+      for (const layer of dayStyle.layers || []) {
         if (!this.m.getLayer(layer.id)) continue;
         for (const [key, value] of Object.entries(layer.paint || {})) {
           if (!/^(?:background|fill|line|text|icon)(?:-halo|-outline)?-color$/.test(key)) continue;
@@ -519,7 +521,9 @@
           this.m.setPaintProperty(
             layer.id,
             key,
-            night ? root.HCAppearance.nightPaint(layer, key) : this.dayPaint.get(id),
+            night
+              ? (nightLayers.get(layer.id)?.paint?.[key] ?? root.HCAppearance.nightPaint(layer, key))
+              : this.dayPaint.get(id),
           );
         }
       }

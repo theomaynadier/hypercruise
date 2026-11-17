@@ -89,10 +89,12 @@
         paint['line-color'] = roadColor(P, casing ? 1 : 0);
         // Le style de base a des liserés à peine plus larges que la chaussée (< 1 px) et des rues
         // semi-transparentes : rien ne se détache. Liseré élargi de 2,5 px, chaussée opaque.
-        if (casing && paint['line-width'] !== undefined) paint['line-width'] = widen(paint['line-width'], 2.5);
+        if (casing && paint['line-width'] !== undefined)
+          paint['line-width'] = widen(paint['line-width'], 2.5);
         if (paint['line-opacity'] !== undefined) paint['line-opacity'] = /tunnel/.test(id) ? 0.6 : 1;
       } else if (id === 'road_area_pattern') {
-        paint['fill-opacity'] = mode === 'night' ? 0 : 0.25;
+        // Zones piétonnes hachurées : inutiles au volant, et le motif blanc ressort la nuit.
+        paint['fill-opacity'] = 0;
       } else if (layer.type === 'symbol' && layer.paint) {
         if (paint['text-color'] !== undefined) paint['text-color'] = P.label;
         if (paint['text-halo-color'] !== undefined) paint['text-halo-color'] = P.halo;
@@ -102,5 +104,10 @@
   }
 
   root.HCClassedStyle = HCClassedStyle;
+  // Styles de l'app : la carte prend le jour, et le mode nuit reprend les couleurs du style nuit.
+  if (root.HCMapStyle) {
+    root.HCMapStyleDay = HCClassedStyle(root.HCMapStyle, 'day');
+    root.HCMapStyleNight = HCClassedStyle(root.HCMapStyle, 'night');
+  }
   root.HCClassedPalettes = PALETTES;
 })(typeof window !== 'undefined' ? window : globalThis);

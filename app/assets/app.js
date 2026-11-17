@@ -429,17 +429,16 @@ function drawLines() {
       color:
         i === chosen
           ? document.body.dataset.theme === 'night'
-            ? '#55d6ff'
-            : nav
-              ? '#087dff'
-              : '#2455ff'
+            ? '#3d7bff'
+            : '#0850f8'
           : document.body.dataset.theme === 'night'
             ? '#74859b'
             : '#929eae',
       weight: i === chosen ? (nav ? 12 : 7) : 4,
       adaptiveWeight: !!nav,
       routeTraffic: i === chosen,
-      haloColor: document.body.dataset.theme === 'night' ? '#164862' : nav ? '#0753b8' : '#ffffff',
+      // Liseré encre le jour, clair la nuit : le tracé domine les routes colorées par catégorie.
+      haloColor: document.body.dataset.theme === 'night' ? '#e8eef8' : '#0b0f17',
       opacity: i === chosen ? 1 : 0.55,
     }).addTo(map);
     l.on('click', () => {

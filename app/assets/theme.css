@@ -1,0 +1,292 @@
+/*
+ * Direction artistique 2026 (docs/DESIGN.md §2) : tout part de la mascotte.
+ * Bleu électrique, menthe, encre ; Barlow ; relief décalé net réservé au bouton principal et à la
+ * carte choisie ; rien sous 16 px pendant la conduite.
+ *
+ * Couche de transition, chargée après style.css et design.css : elle redéfinit les jetons et les
+ * composants principaux. À fusionner dans une feuille unique quand les écrans seront migrés
+ * (DESIGN.md §3) ; ne pas y ajouter de retouches écran par écran.
+ */
+@font-face {
+  font-family: Barlow;
+  src: url('fonts/Barlow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('fonts/Barlow-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('fonts/Barlow-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('fonts/Barlow-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Jetons de la marque */
+  --hc-blue: #0850f8;
+  --hc-blue-deep: #0636b0;
+  --hc-mint: #08e090;
+  --hc-mint-ink: #007a4d;
+  --hc-ink: #0b0f17;
+  --hc-ink-2: #4a5568;
+  --hc-line: #d5dbe3;
+  --hc-ground: #f2f4f7;
+  --hc-paper: #ffffff;
+  --hc-amber: #b45309;
+  --hc-red: #d92d20;
+  /* Jetons hérités de design.css, ramenés à la marque */
+  --blue: var(--hc-blue);
+  --action: var(--hc-blue);
+  --mint: var(--hc-mint);
+  --mint-soft: var(--hc-ground);
+  --mint-ink: var(--hc-mint-ink);
+  --ink: var(--hc-ink);
+  --muted: var(--hc-ink-2);
+  --paper: var(--hc-paper);
+  --soft: var(--hc-ground);
+  --line: var(--hc-line);
+  --shadow: 0 2px 8px #0b0f1714;
+  --icon-accent: var(--hc-blue);
+  --icon-secondary: var(--hc-ink);
+  --radius: 12px;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: Barlow, system-ui, sans-serif;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+h1,
+h2 {
+  letter-spacing: -0.2px;
+}
+
+/* Boutons : le principal porte la signature (relief décalé net, comme la mascotte). */
+button.primary,
+#calculate,
+#navigate {
+  background: var(--hc-blue);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 19px;
+  box-shadow: 0 4px 0 var(--hc-blue-deep);
+}
+button.primary:active:not(:disabled),
+#calculate:active:not(:disabled),
+#navigate:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--hc-blue-deep);
+}
+button.primary:disabled,
+#calculate:disabled,
+#navigate:disabled {
+  background: #c9d1dc;
+  color: #f8fafc;
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+
+/* Boutons posés sur la carte : cercle blanc, bord encre, pas d'ombre floue. */
+#mapControls button,
+#menuButton {
+  background: var(--hc-paper);
+  border: 2px solid var(--hc-ink);
+  box-shadow: none;
+  border-radius: 50%;
+}
+#bilanButton {
+  background: var(--hc-paper);
+  border: 2px solid var(--hc-ink);
+  box-shadow: none;
+  border-radius: 999px;
+}
+
+/* Panneaux et cartes : surfaces blanches, ligne de 1 px, plus d'aplats pastel. */
+.sheet,
+.home-sheet,
+#routePanel,
+#homePanel,
+#searchPanel {
+  box-shadow: 0 -2px 12px #0b0f1714;
+}
+.route-card {
+  background: var(--hc-paper);
+  border: 1px solid var(--hc-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+/* #routeCards en tête : passe devant les fonds pastel par rang de design.css (.route-card.rank-*.active). */
+#routeCards .route-card.active {
+  background: var(--paper);
+  border: 2px solid var(--hc-ink);
+  box-shadow: 4px 4px 0 var(--hc-mint);
+}
+
+/* Bandeau de guidage : encre, texte blanc, distance en très gros (banc : 19,2:1, seul lisible au soleil). */
+#navTop,
+.navigation #navTop {
+  background: var(--hc-ink);
+  color: #fff;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px #0b0f1740;
+}
+#navTop #turnDistance {
+  color: #fff;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#navTop #instruction {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+#navTop #turnIcon {
+  color: #fff;
+  --icon-accent: #fff;
+  --icon-secondary: #fff;
+  background: transparent;
+}
+#navTop .nav-label {
+  border-color: #ffffff26;
+}
+#navTop .nav-brand {
+  display: none;
+}
+#navTop #navMode {
+  color: #aab6c8;
+  font-size: 14px;
+}
+#navTop #voice {
+  background: #ffffff1a;
+  color: #fff;
+  --icon-accent: #fff;
+  --icon-secondary: #fff;
+}
+
+/* Bas de l'écran de guidage : une ligne lisible, gain en menthe foncé. */
+#navBottom {
+  background: var(--hc-paper);
+  border: 1px solid var(--hc-line);
+  box-shadow: 0 -2px 12px #0b0f1714;
+}
+#navBottom #arrival {
+  font-size: 30px;
+  font-weight: 700;
+}
+#navBottom .nav-eyebrow {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--hc-ink-2);
+}
+#navBottom .nav-trip-meta {
+  font-size: 18px;
+  color: var(--hc-ink-2);
+}
+.nav-eco-chip {
+  background: var(--hc-mint);
+  color: var(--hc-ink);
+  --icon-accent: var(--hc-ink);
+  --icon-secondary: var(--hc-ink);
+  border-radius: 6px;
+  font-weight: 700;
+}
+#navRoad,
+.navigation #navRoad {
+  background: var(--hc-ink);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+}
+#navRoad #navRoadName {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Mentions de la carte : hors de la colonne de boutons (à gauche) et discrètes. */
+body:not(.navigation) .maplibregl-ctrl-bottom-right {
+  right: auto !important;
+  left: 0;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: #ffffffcc !important;
+  border-radius: 0 6px 6px 0 !important;
+  max-width: calc(100vw - 96px);
+}
+
+/* Nuit : vraie palette sombre ; le bandeau garde un bord pour se détacher de la carte sombre. */
+body[data-theme='night'] {
+  --ink: #edf2f8;
+  --muted: #a7b3c2;
+  --paper: #161d27;
+  --soft: #1e2733;
+  --line: #2a3442;
+  background: #10161f;
+}
+body[data-theme='night']
+  :is(
+    .sheet,
+    .home-sheet,
+    .search-panel,
+    dialog,
+    .route-card,
+    #navBottom,
+    #mapControls button,
+    #menuButton,
+    #bilanButton
+  ) {
+  background: #161d27;
+  color: #edf2f8;
+  border-color: #3a4555;
+}
+body[data-theme='night'] #routeCards .route-card.active {
+  border-color: #edf2f8;
+  box-shadow: 4px 4px 0 var(--hc-mint);
+}
+body[data-theme='night'] #navTop,
+body[data-theme='night'].navigation #navTop {
+  background: #05080d;
+  border: 1px solid #3a4555;
+}
+
+/* Bouton secondaire : blanc, bord encre (plus d'aplat beige). */
+#routeCards .compromise-more {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: none;
+}
+/* Panneau d'itinéraires déplié : la carte est presque cachée, ses mentions passeraient sur le menu. */
+body.route-sheet-expanded .maplibregl-ctrl-bottom-right {
+  display: none;
+}
