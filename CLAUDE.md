@@ -15,3 +15,4 @@ Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul)
   aucun essai téléphone n'est possible depuis cette machine.
 - Feuille de route et méthode : `docs/PLAN.md` (par où continuer, dans quel ordre, comment mesurer).
 - Prochaine session, gestes dans l’ordre : `docs/DEMAIN.md`.
+- Refonte visuelle (diagnostic, direction, plan, décisions de Théo) : `docs/DESIGN.md`.
