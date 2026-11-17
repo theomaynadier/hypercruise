@@ -3,7 +3,7 @@ const assert=require('assert/strict'),fs=require('fs'),path=require('path');
 const assets=path.resolve(process.argv[2]||'app/assets');
 global.HC=require(assets+'/core.js');require(assets+'/toll-data.js');require(assets+'/toll-cost.js');require(assets+'/route-selector.js');
 const X=require(assets+'/extreme-optimizer.js'),P=require(assets+'/local-planner.js'),C=HC,p={...C.defaults};
-const base=JSON.parse(fs.readFileSync('evidence/corridors-0866/valdurenque/plan.json')).routes[0];
+const base=JSON.parse(fs.readFileSync('tests/fixtures/evidence/corridors-0866/valdurenque/plan.json')).routes[0];
 function route(liters,seconds,id,roadClass='primary'){
  const r=JSON.parse(JSON.stringify(base));for(const k of Object.keys(r))if(k.startsWith('_'))delete r[k];
  Object.assign(r,{seconds,originalSeconds:seconds,toll:false,tollEvents:[],mode:'eco'});r.nativeFuel.liters=liters;r.coordinates=r.coordinates.map(q=>[q[0]+id*.0001,q[1]]);r.roads.toll=false;r.roads.segments=r.roads.segments.map(s=>({...s,toll:false,roadClass,narrow:false}));return r;

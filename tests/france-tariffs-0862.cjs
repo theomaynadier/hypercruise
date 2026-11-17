@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),A=require('node:assert/strict'),base=path.resolve(process.env.HC_ASSETS||'app/assets');global.HC=require(base+'/core.js');const P=require(base+'/local-planner.js'),D=require(base+'/toll-data.js'),T=require(base+'/toll-cost.js'),R=require(base+'/toll-rules.js');let checks=0;function eq(a,b,n){A.equal(a,b,n);checks++}
 const audit=JSON.parse(fs.readFileSync('tools/tolls/national-0862/data-audit.json'));eq(audit.resolvedLanes.length,24);eq(audit.remaining.length,0);eq(audit.quarantinedMinistryPoints.length,2);eq(D.coverage.exhaustive,false);
 for(const row of audit.resolvedLanes)eq(D.stations.some(s=>s.osmNode===row.node&&s.key===row.key),true,'explicit lane identity');
-const fixture=n=>P.route(JSON.parse(fs.readFileSync('evidence/france-0862/routes/'+n+'.json')),n,HC.defaults,'reference');
+const fixture=n=>P.route(JSON.parse(fs.readFileSync('tests/fixtures/evidence/france-0862/routes/'+n+'.json')),n,HC.defaults,'reference');
 for(const [name,fee]of Object.entries({'A16-Boulogne-Amiens':11.5,'ALBEA-Yvetot':4.2,'ALBEA-Bolbec':6.1,'ALBEA-Havre':7.9,'Ollioules-Toulon':.9,'MontMarsan-Langon':9.5,'Reims-Ouest-Paris':12.6,'Reims-Nord-Paris':12.6,'Tarare-Est-Ferme':.9,'Tarare-Lyon':3.1})){
  const q=T.quote(fixture(name),{asOf:'2026-10-23'});eq(q.euros,fee,name);eq(q.complete,true,name);eq(q.charges.every(c=>c.source.startsWith('https://')),true,'source per charge');
 }

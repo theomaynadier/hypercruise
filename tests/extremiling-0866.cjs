@@ -3,7 +3,7 @@ const assert=require('assert/strict'),fs=require('fs'),path=require('path'),vm=r
 const assets=path.resolve(process.argv[2]||'app/assets');
 global.HC=require(assets+'/core.js');require(assets+'/toll-data.js');require(assets+'/toll-cost.js');
 const X=require(assets+'/extreme-optimizer.js'),N=require(assets+'/nav-policy.js'),C=HC,p={...C.defaults};
-const plan=JSON.parse(fs.readFileSync('evidence/corridors-0866/valdurenque/plan.json')),seed=plan.routes[0];
+const plan=JSON.parse(fs.readFileSync('tests/fixtures/evidence/corridors-0866/valdurenque/plan.json')),seed=plan.routes[0];
 function variant(euros,seconds,extra={}){const r=JSON.parse(JSON.stringify(seed));r.seconds=seconds;r.originalSeconds=seconds;r.nativeFuel.liters=euros/p.price;r.isBaseline=false;r.toll=false;r.tollEvents=[];r.roads.toll=false;for(const s of r.roads.segments)s.toll=false;for(const key of Object.keys(r))if(key.startsWith('_'))delete r[key];return Object.assign(r,extra);}
 let checks=0;function check(v,message){assert(v,message);checks++;}
 // Exact reported failure: slower AND more expensive must never win.

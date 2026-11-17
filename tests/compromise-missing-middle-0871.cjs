@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('assert/strict'),path=require('path'),fs=require('fs');
 const assets=path.resolve(process.argv[2]||'app/assets');global.HC=require(assets+'/core.js');require(assets+'/toll-data.js');require(assets+'/toll-cost.js');require(assets+'/main-axes.js');const M=require(assets+'/compromise-options.js'),S=require(assets+'/route-selector.js'),C=HC,p={...C.defaults},oldCost=C.costBreakdown;
-const seed=JSON.parse(fs.readFileSync('evidence/corridors-0866/valdurenque/plan.json')).routes[0];
+const seed=JSON.parse(fs.readFileSync('tests/fixtures/evidence/corridors-0866/valdurenque/plan.json')).routes[0];
 function make(id,seconds,total,toll){const r=JSON.parse(JSON.stringify(seed));for(const k of Object.keys(r))if(k.startsWith('_'))delete r[k];r.coordinates=r.coordinates.map((q,i,a)=>i===0||i===a.length-1?q:[q[0]+id*.03,q[1]]);r.testCost={complete:true,totalEuros:total,tollEuros:toll,fuelEuros:total-toll};Object.assign(r,{seconds,originalSeconds:seconds,selectionName:'path-'+id});r.roads.segments.forEach(s=>{s.roadClass='primary';s.narrow=false;});return r;}
 C.costBreakdown=(r,p)=>r.testCost||oldCost(r,p);
 let checks=0;function check(v,s){assert(v,s);checks++;}

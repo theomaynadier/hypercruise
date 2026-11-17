@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert');
-const root=path.resolve(process.argv[2]||'evidence/tests-apk/project/app/assets'),java=fs.readFileSync('app/src/fr/hypercruise/BuildIntegrity.java','utf8'),pins=new Map([...java.matchAll(/EXPECTED\.put\("([^"]+)","([a-f0-9]{64})"\)/g)].map(m=>[m[1],m[2]])),blocked=[];
+const root=path.resolve(process.argv[2]||'build/test-output/tests-apk/project/app/assets'),java=fs.readFileSync('app/src/fr/hypercruise/BuildIntegrity.java','utf8'),pins=new Map([...java.matchAll(/EXPECTED\.put\("([^"]+)","([a-f0-9]{64})"\)/g)].map(m=>[m[1],m[2]])),blocked=[];
 const server=http.createServer((req,res)=>{try{let name=req.url==='/'?'index.html':decodeURIComponent(req.url.split('?')[0].slice(1));const p=path.resolve(root,name);if(!p.startsWith(root+path.sep))throw Error();const b=fs.readFileSync(p);if(pins.has(name)&&crypto.createHash('sha256').update(b).digest('hex')!==pins.get(name)){blocked.push(name);res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.ttf':'font/ttf'})[path.extname(p)]||'application/octet-stream');res.end(b)}catch(_){res.writeHead(404).end()}});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.HC_CHROME||chromium.executablePath(),args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:393,height:852}});let configCalls=0,trafficStage=false,trafficFeature=null,routeJobs=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.route('https://appassets.androidplatform.net/tomtom-traffic/**',r=>r.fulfill({status:200,contentType:'application/vnd.mapbox-vector-tile',headers:{'Access-Control-Allow-Origin':'*'},body:Buffer.alloc(0)}));
@@ -7,11 +7,11 @@ await page.exposeFunction('__native',async(id,kind,payload)=>{const p=JSON.parse
 await page.addInitScript(()=>{window.Native={request(id,kind,payload){window.__native(id,kind,payload).then(r=>window.onResponse(r.id,true,r.value))},startGps(){},stopGps(){},keepAwake(){},playGuidance(){},silence(){},checkpointPlan(){},checkpointTrace(){}};Object.defineProperty(window,'HCMapStyle',{configurable:true,get:()=>({version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#f8faf8'}}]}),set(){}})});
 console.log('starting page');await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>typeof map!=='undefined'&&map.ready);await page.waitForTimeout(600);
 await page.evaluate(()=>map.setView([43.2951,-.3708],12));await page.waitForTimeout(1200);console.log('ready');assert(await page.evaluate(()=>[HCSelector.select,HCTolls.quote,HCSpeedLimit.at,HCTraffic.create,HCTomTom.create].every(f=>typeof f==='function')),'required browser module APIs');
-const plan=JSON.parse(fs.readFileSync('evidence/arcachon-plan-0839.json','utf8'));
+const plan=JSON.parse(fs.readFileSync('tests/fixtures/evidence/arcachon-plan-0839.json','utf8'));
 await page.evaluate(plan=>{routes=plan.routes;reference=plan.reference;example=false;document.body.classList.remove('home');render();},plan);
 assert.equal(await page.locator('.route-card').count(),3);
 const texts=await page.locator('.route-card').allTextContents();
 assert(texts.every(t=>!t.includes('à confirmer')));assert(texts.filter(t=>t.includes('gain total estimé')).length===2);assert(texts.some(t=>t.includes('34,00')));
-await page.screenshot({path:'evidence/comparison-0839.png',fullPage:true});
+await page.screenshot({path:'build/test-output/comparison-0839.png',fullPage:true});
 assert.equal(blocked.length,0);assert.deepEqual(errors,[]);console.log('PASS 3 cards, exact tolls, visible savings, pinned APK assets, no browser errors');console.log(texts.map(t=>t.slice(-180)));
 await browser.close();server.close();})().catch(e=>{console.error(e);server.close();process.exitCode=1});

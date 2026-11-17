@@ -2,7 +2,7 @@
 const assert=require('assert/strict'),path=require('path'),fs=require('fs');
 const assets=path.resolve(process.argv[2]||'app/assets');global.HC=require(assets+'/core.js');require(assets+'/toll-data.js');require(assets+'/toll-cost.js');require(assets+'/nav-policy.js');require(assets+'/speed-limit.js');require(assets+'/main-axes.js');
 const M=require(assets+'/compromise-options.js'),S=require(assets+'/route-selector.js'),RP=require(assets+'/reroute-policy.js'),P=require(assets+'/local-planner.js'),C=HC,p={...C.defaults},oldCost=C.costBreakdown;
-const seed=JSON.parse(fs.readFileSync('evidence/corridors-0866/valdurenque/plan.json')).routes[0];
+const seed=JSON.parse(fs.readFileSync('tests/fixtures/evidence/corridors-0866/valdurenque/plan.json')).routes[0];
 function route(id,time,total,toll=0){const r=JSON.parse(JSON.stringify(seed));for(const k of Object.keys(r))if(k.startsWith('_'))delete r[k];r.testCost={complete:true,totalEuros:total,tollEuros:toll,fuelEuros:total-toll};Object.assign(r,{seconds:time,originalSeconds:time,selectionName:id,label:id,mode:'compromise',toll:toll>0,isBaseline:false,coordinates:r.coordinates.map(q=>[q[0]+(id.charCodeAt(0)-65)*.03,q[1]])});r.nativeFuel.liters=(total-toll)/p.price;r.roads.segments=r.roads.segments.map(s=>({...s,roadClass:'primary',narrow:false,toll:toll>0}));r.roads.toll=toll>0;return r;}
 C.costBreakdown=(r,p)=>r.testCost||oldCost(r,p);
 const fast=route('A',10000,60,40),eco=route('B',20000,15),cheap=route('C',17000,27,10),half=route('D',14000,37,20),quick=route('E',12000,48,30),dominated=route('F',15000,38,22),clone={...half,seconds:15000,testCost:{complete:true,totalEuros:36,tollEuros:20}},unknown=route('G',13500,39,24);unknown.testCost.complete=false;
