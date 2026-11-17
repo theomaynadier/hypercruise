@@ -7,6 +7,16 @@ Demande de Théo : l'interface « fait générée par IA », brouillon. Il la ve
 lisible et contrastée comme Waze, avec un logo cohérent avec l'identité d'Hypercruise et une carte
 adaptée à l'usage.
 
+## 0. Méthode pour toute évolution de D.A. (décision de Théo, 2026-11-17)
+
+Théo n'a pas aimé la D.A. appliquée directement dans l'app (e30a983). Désormais : (1) analyse du
+problème visuel, (2) propositions dans le **laboratoire** `lab/` (`npm run lab`,
+http://localhost:8800/lab/), (3) Théo teste dans son navigateur, (4) retour, (5) ajustement dans le labo,
+(6) **validation explicite de Théo**, (7) alors seulement intégration dans l'app (copie des paramètres
+JSON validés) et tests de non-régression. Plus de retouches de D.A. dans `app/assets/` sans l'étape 6.
+Mode d'emploi : [lab/README.md](../lab/README.md). Premières propositions : variantes A (sobre
+premium) et B (expressive Hypercruise), à comparer à « Actuel ».
+
 ## 1. Pourquoi ça « fait IA » — mesuré, pas ressenti
 
 | Symptôme | Mesure (CSS de la 0.8.75) | Effet |

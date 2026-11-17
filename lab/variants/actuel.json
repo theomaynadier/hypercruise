@@ -1,0 +1,22 @@
+{
+  "name": "Actuel (app 0.8.75)",
+  "description": "Ce qui est dans l'app aujourd'hui (e30a983) : routes classées, bandeau encre, Barlow. Point de comparaison.",
+  "map": {
+    "day": { "ground": "#ECEFE9", "water": "#A9CDEB", "park": "#CFE8C9", "building": "#DCDFE3", "label": "#2B3440", "halo": "#FFFFFF",
+      "toll": ["#F29100", "#9A5800"], "freeway": ["#8A5CF0", "#4F2DAA"], "primary": ["#F0525A", "#9E2129"],
+      "secondary": ["#F7C600", "#9C7C00"], "tertiary": ["#FFE78A", "#B59A3A"], "street": ["#FFFFFF", "#8E99A6"], "service": ["#F4F5F7", "#B7BEC7"] },
+    "night": { "ground": "#10161F", "water": "#16304A", "park": "#15261C", "building": "#1B222C", "label": "#C9D1DB", "halo": "#10161F",
+      "toll": ["#E08600", "#2A1A00"], "freeway": ["#8D66F2", "#1E1240"], "primary": ["#E8545B", "#2C0A0D"],
+      "secondary": ["#D9AE00", "#2A2200"], "tertiary": ["#8C7A3A", "#1C1808"], "street": ["#3A4555", "#0B0F15"], "service": ["#2A3340", "#0B0F15"] },
+    "width": { "motorway": 1, "primary": 1, "secondary": 1, "street": 1, "service": 1 },
+    "casing": 2.5, "labelScale": 1, "pois": true, "buildingOpacity": null
+  },
+  "route": { "day": { "color": "#0850F8", "casing": "#0B0F17" }, "night": { "color": "#3D7BFF", "casing": "#E8EEF8" }, "width": 9, "casingWidth": 3 },
+  "camera": { "pitch": 50, "zoomCity": 16.8, "zoomRoad": 15.4, "zoomMotorway": 14.2 },
+  "ui": {
+    "day": { "bannerBg": "#0B0F17", "bannerFg": "#FFFFFF", "bannerSub": "#AAB6C8", "surface": "#FFFFFF", "surface2": "#F2F4F7", "text": "#0B0F17", "text2": "#4A5568",
+      "line": "#D5DBE3", "accent": "#0850F8", "accentDeep": "#0636B0", "accentFg": "#FFFFFF", "eco": "#08E090", "ecoInk": "#007A4D", "toll": "#B45309", "danger": "#D92D20" },
+    "night": { "bannerBg": "#05080D", "bannerSub": "#9AA7B8", "surface": "#161D27", "surface2": "#1E2733", "text": "#EDF2F8", "text2": "#A7B3C2", "line": "#2A3442", "ecoInk": "#3FE0A5" },
+    "font": "Barlow", "textScale": 1, "radius": 12, "radiusLarge": 20, "shadow": "0 2px 8px rgba(11,15,23,0.08)", "lift": "0 4px 0", "bannerBlur": 0
+  }
+}

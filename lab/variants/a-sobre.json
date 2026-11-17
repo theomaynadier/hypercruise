@@ -1,0 +1,22 @@
+{
+  "name": "A · Sobre premium",
+  "description": "Moderne et calme : fond neutre, routes claires à liseré fin, grands axes dorés discrets, péage un ton plus soutenu, peu de libellés, bandeau graphite translucide, Inter, grands arrondis.",
+  "map": {
+    "day": { "ground": "#F4F4F1", "water": "#B9D8F0", "park": "#DCEED5", "building": "#E7E7E3", "label": "#3C4148", "halo": "#FFFFFF",
+      "toll": ["#F2A93B", "#CC8420"], "freeway": ["#F7CA74", "#D9A649"], "primary": ["#FFE4AA", "#E0BE76"],
+      "secondary": ["#FFFFFF", "#D3D6DA"], "tertiary": ["#FFFFFF", "#D9DCE0"], "street": ["#FFFFFF", "#DFE1E4"], "service": ["#FAFAF8", "#E6E7E9"] },
+    "night": { "ground": "#1A1D22", "water": "#1D2D3F", "park": "#1C2921", "building": "#24282E", "label": "#B9C0C8", "halo": "#1A1D22",
+      "toll": ["#C48A32", "#5A3E12"], "freeway": ["#A8874A", "#4D3D1E"], "primary": ["#6E6448", "#2E2A1F"],
+      "secondary": ["#41464E", "#25282D"], "tertiary": ["#3B4047", "#25282D"], "street": ["#363A41", "#23262B"], "service": ["#2C3036", "#202328"] },
+    "width": { "motorway": 1.15, "primary": 1.05, "secondary": 1, "street": 1, "service": 0.8 },
+    "casing": 1.2, "labelScale": 1.1, "pois": false, "buildingOpacity": 0.6
+  },
+  "route": { "day": { "color": "#1E6BFF", "casing": "#0D3F9F" }, "night": { "color": "#4C8DFF", "casing": "#0B1A33" }, "width": 10, "casingWidth": 2.5 },
+  "camera": { "pitch": 55, "zoomCity": 17, "zoomRoad": 15.6, "zoomMotorway": 14.4 },
+  "ui": {
+    "day": { "bannerBg": "rgba(30,34,40,0.92)", "bannerFg": "#FFFFFF", "bannerSub": "#B4BAC2", "surface": "rgba(255,255,255,0.96)", "surface2": "#F2F2F0", "text": "#1C1F24", "text2": "#5E646C",
+      "line": "#E3E4E6", "accent": "#1E6BFF", "accentDeep": "#1452C8", "accentFg": "#FFFFFF", "eco": "#2BB673", "ecoInk": "#13804E", "toll": "#A86200", "danger": "#E0352B" },
+    "night": { "bannerBg": "rgba(44,48,55,0.94)", "surface": "rgba(36,40,46,0.96)", "surface2": "#2C3036", "text": "#F1F2F4", "text2": "#A9AFB7", "line": "#3A3F46", "ecoInk": "#4FD192" },
+    "font": "Inter", "textScale": 1, "radius": 16, "radiusLarge": 26, "shadow": "0 8px 28px rgba(0,0,0,0.14)", "lift": "0 0 0", "bannerBlur": 18
+  }
+}

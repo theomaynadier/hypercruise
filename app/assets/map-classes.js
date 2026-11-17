@@ -1,43 +1,58 @@
 /*
- * Style de carte « routes classées » (docs/DESIGN.md §2.5) : chaque route prend la couleur de sa
- * catégorie, avec un liseré plus sombre de la même teinte, comme le mode éditeur de Waze mais avec la
- * palette Hypercruise. Le péage a sa couleur (ambre, comme dans l'interface) : on voit d'un coup d'œil
- * ce qui est payant. Le bleu électrique et la menthe restent réservés au tracé et à l'économie.
+ * Source unique de la direction visuelle (docs/DESIGN.md) : un jeu de paramètres JSON produit à la
+ * fois le style de carte MapLibre et les variables CSS de l'interface. Le laboratoire (lab/) et l'app
+ * appellent les mêmes fonctions ; intégrer une variante validée = copier son JSON, pas réécrire du code.
  *
- * Usage : HCClassedStyle(window.HCMapStyle, 'day' | 'night') renvoie un nouveau style MapLibre.
+ *   HCStyleFromParams(baseStyle, params, 'day' | 'night')  → style MapLibre (fonction pure)
+ *   HCTokensFromParams(params, 'day' | 'night')            → { '--hc-…': valeur } pour l'interface
+ *   HCClassedStyle(baseStyle, mode)                         → style actuel de l'app (paramètres LEGACY)
+ *
+ * Schéma des paramètres : voir LEGACY ci-dessous et lab/variants/*.json.
  */
 (function (root) {
   'use strict';
-  const PALETTES = {
-    day: {
-      ground: '#ECEFE9',
-      water: '#A9CDEB',
-      park: '#CFE8C9',
-      building: '#DCDFE3',
-      label: '#2B3440',
-      halo: '#FFFFFF',
-      toll: ['#F29100', '#9A5800'],
-      freeway: ['#8A5CF0', '#4F2DAA'],
-      primary: ['#F0525A', '#9E2129'],
-      secondary: ['#F7C600', '#9C7C00'],
-      tertiary: ['#FFE78A', '#B59A3A'],
-      street: ['#FFFFFF', '#8E99A6'],
-      service: ['#F4F5F7', '#B7BEC7'],
-    },
-    night: {
-      ground: '#10161F',
-      water: '#16304A',
-      park: '#15261C',
-      building: '#1B222C',
-      label: '#C9D1DB',
-      halo: '#10161F',
-      toll: ['#E08600', '#2A1A00'],
-      freeway: ['#8D66F2', '#1E1240'],
-      primary: ['#E8545B', '#2C0A0D'],
-      secondary: ['#D9AE00', '#2A2200'],
-      tertiary: ['#8C7A3A', '#1C1808'],
-      street: ['#3A4555', '#0B0F15'],
-      service: ['#2A3340', '#0B0F15'],
+
+  // Paramètres de la carte « routes classées » de l'app (0.8.75, e30a983). HCClassedStyle doit rester
+  // identique à cette version : tests/map-params.cjs le vérifie.
+  const LEGACY = {
+    name: 'Actuel (app 0.8.75)',
+    map: {
+      day: {
+        ground: '#ECEFE9',
+        water: '#A9CDEB',
+        park: '#CFE8C9',
+        building: '#DCDFE3',
+        label: '#2B3440',
+        halo: '#FFFFFF',
+        toll: ['#F29100', '#9A5800'],
+        freeway: ['#8A5CF0', '#4F2DAA'],
+        primary: ['#F0525A', '#9E2129'],
+        secondary: ['#F7C600', '#9C7C00'],
+        tertiary: ['#FFE78A', '#B59A3A'],
+        street: ['#FFFFFF', '#8E99A6'],
+        service: ['#F4F5F7', '#B7BEC7'],
+      },
+      night: {
+        ground: '#10161F',
+        water: '#16304A',
+        park: '#15261C',
+        building: '#1B222C',
+        label: '#C9D1DB',
+        halo: '#10161F',
+        toll: ['#E08600', '#2A1A00'],
+        freeway: ['#8D66F2', '#1E1240'],
+        primary: ['#E8545B', '#2C0A0D'],
+        secondary: ['#D9AE00', '#2A2200'],
+        tertiary: ['#8C7A3A', '#1C1808'],
+        street: ['#3A4555', '#0B0F15'],
+        service: ['#2A3340', '#0B0F15'],
+      },
+      // Multiplicateurs de largeur par classe (1 = largeur du style de base).
+      width: { motorway: 1, primary: 1, secondary: 1, street: 1, service: 1 },
+      casing: 2.5, // px ajoutés au liseré
+      labelScale: 1,
+      pois: true,
+      buildingOpacity: null, // null = celle du style de base
     },
   };
 
@@ -62,16 +77,31 @@
     ];
   }
 
-  // Ajoute `extra` px à une largeur : nombre, ou paliers d'un « interpolate » sur le zoom (l'expression de
-  // zoom doit rester à l'extérieur, MapLibre refuse ['+', interpolate, n]). Largeur nulle laissée à 0.
-  function widen(width, extra) {
-    if (typeof width === 'number') return width + extra;
-    if (Array.isArray(width) && width[0] === 'interpolate')
-      return width.map((v, i) => (i >= 4 && i % 2 === 0 && typeof v === 'number' && v > 0 ? v + extra : v));
-    return width;
+  // Applique f aux valeurs de sortie d'un nombre ou des paliers d'un « interpolate » sur le zoom
+  // (l'expression de zoom doit rester à l'extérieur : MapLibre refuse ['+', interpolate, n]).
+  function mapStops(value, f) {
+    if (typeof value === 'number') return f(value);
+    if (Array.isArray(value) && value[0] === 'interpolate')
+      return value.map((v, i) => (i >= 4 && i % 2 === 0 && typeof v === 'number' ? f(v) : v));
+    return value;
   }
-  function HCClassedStyle(base, mode = 'day') {
-    const P = PALETTES[mode] || PALETTES.day;
+  // Ajoute `extra` px à une largeur non nulle.
+  function widen(width, extra) {
+    return mapStops(width, (v) => (v > 0 ? v + extra : v));
+  }
+  // Groupe de largeur d'une couche de route, d'après son identifiant dans le style de base.
+  function widthGroup(id) {
+    if (/motorway/.test(id)) return 'motorway';
+    if (/trunk|primary/.test(id)) return 'primary';
+    if (/secondary|tertiary/.test(id)) return 'secondary';
+    if (/service|track/.test(id)) return 'service';
+    return 'street';
+  }
+
+  function HCStyleFromParams(base, params, mode = 'day') {
+    const M = { ...LEGACY.map, ...(params?.map || {}) },
+      P = M[mode] || M.day,
+      widths = { ...LEGACY.map.width, ...(M.width || {}) };
     const style = JSON.parse(JSON.stringify(base));
     for (const layer of style.layers) {
       const id = layer.id,
@@ -81,33 +111,83 @@
       else if (layer['source-layer'] === 'park' || /landcover_(wood|grass)/.test(id)) {
         if (layer.type === 'fill') paint['fill-color'] = P.park;
       } else if (layer['source-layer'] === 'landuse' && layer.type === 'fill') paint['fill-color'] = P.ground;
-      else if (layer['source-layer'] === 'building' && layer.type.startsWith('fill'))
-        paint[layer.type === 'fill' ? 'fill-color' : 'fill-extrusion-color'] = P.building;
-      else if (layer['source-layer'] === 'transportation' && layer.type === 'line') {
+      else if (layer['source-layer'] === 'building' && layer.type.startsWith('fill')) {
+        const fill = layer.type === 'fill';
+        paint[fill ? 'fill-color' : 'fill-extrusion-color'] = P.building;
+        if (M.buildingOpacity != null)
+          paint[fill ? 'fill-opacity' : 'fill-extrusion-opacity'] = M.buildingOpacity;
+      } else if (layer['source-layer'] === 'transportation' && layer.type === 'line') {
         if (/rail|path|pedestrian/.test(id)) continue;
-        const casing = /casing/.test(id);
+        const casing = /casing/.test(id),
+          factor = widths[widthGroup(id)] ?? 1;
         paint['line-color'] = roadColor(P, casing ? 1 : 0);
-        // Le style de base a des liserés à peine plus larges que la chaussée (< 1 px) et des rues
-        // semi-transparentes : rien ne se détache. Liseré élargi de 2,5 px, chaussée opaque.
-        if (casing && paint['line-width'] !== undefined)
-          paint['line-width'] = widen(paint['line-width'], 2.5);
+        if (paint['line-width'] !== undefined) {
+          if (factor !== 1) paint['line-width'] = mapStops(paint['line-width'], (v) => v * factor);
+          // Les liserés du style de base font moins de 1 px : rien ne se détache sans cet ajout.
+          if (casing) paint['line-width'] = widen(paint['line-width'], M.casing);
+        }
         if (paint['line-opacity'] !== undefined) paint['line-opacity'] = /tunnel/.test(id) ? 0.6 : 1;
       } else if (id === 'road_area_pattern') {
         // Zones piétonnes hachurées : inutiles au volant, et le motif blanc ressort la nuit.
         paint['fill-opacity'] = 0;
-      } else if (layer.type === 'symbol' && layer.paint) {
+      } else if (layer.type === 'symbol') {
+        if (M.pois === false && layer['source-layer'] === 'poi') {
+          layer.layout = { ...(layer.layout || {}), visibility: 'none' };
+          continue;
+        }
         if (paint['text-color'] !== undefined) paint['text-color'] = P.label;
         if (paint['text-halo-color'] !== undefined) paint['text-halo-color'] = P.halo;
+        if (M.labelScale !== 1 && layer.layout?.['text-size'] !== undefined)
+          layer.layout['text-size'] = mapStops(layer.layout['text-size'], (v) => v * M.labelScale);
       }
     }
     return style;
   }
 
+  function HCClassedStyle(base, mode = 'day') {
+    return HCStyleFromParams(base, LEGACY, mode);
+  }
+
+  // Variables CSS de l'interface à partir de params.ui (jour ou nuit). Les clés absentes restent absentes :
+  // la feuille de style garde alors ses valeurs par défaut.
+  function HCTokensFromParams(params, mode = 'day') {
+    const ui = params?.ui || {},
+      colors = { ...(ui.day || {}), ...(mode === 'night' ? ui.night || {} : {}) },
+      out = {};
+    const kebab = (k) => k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+    for (const [k, v] of Object.entries(colors)) out['--hc-' + kebab(k)] = v;
+    for (const k of [
+      'font',
+      'textScale',
+      'radius',
+      'radiusLarge',
+      'shadow',
+      'lift',
+      'bannerBlur',
+      'iconScale',
+    ]) {
+      if (ui[k] === undefined) continue;
+      const unit = ['radius', 'radiusLarge', 'bannerBlur'].includes(k) ? 'px' : '';
+      out['--hc-' + kebab(k)] = typeof ui[k] === 'number' ? ui[k] + unit : ui[k];
+    }
+    const route = params?.route?.[mode] || params?.route?.day;
+    if (route) {
+      out['--hc-route'] = route.color;
+      out['--hc-route-casing'] = route.casing;
+    }
+    return out;
+  }
+
+  root.HCStyleFromParams = HCStyleFromParams;
+  root.HCTokensFromParams = HCTokensFromParams;
   root.HCClassedStyle = HCClassedStyle;
+  root.HCLegacyParams = LEGACY;
+  root.HCClassedPalettes = { day: LEGACY.map.day, night: LEGACY.map.night };
   // Styles de l'app : la carte prend le jour, et le mode nuit reprend les couleurs du style nuit.
   if (root.HCMapStyle) {
     root.HCMapStyleDay = HCClassedStyle(root.HCMapStyle, 'day');
     root.HCMapStyleNight = HCClassedStyle(root.HCMapStyle, 'night');
   }
-  root.HCClassedPalettes = PALETTES;
+  if (typeof module !== 'undefined')
+    module.exports = { HCStyleFromParams, HCTokensFromParams, HCClassedStyle, LEGACY };
 })(typeof window !== 'undefined' ? window : globalThis);

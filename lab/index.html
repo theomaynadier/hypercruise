@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Labo Hypercruise</title>
+    <!--
+      Laboratoire de maquettes (lab/README.md) : vraie carte, navigation simulée, variantes comparables
+      et réglables. Aucune donnée de l'app n'est modifiée ici. Lancer : npm run lab.
+    -->
+    <link rel="stylesheet" href="../app/assets/vendor/maplibre-gl.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <strong class="brand">Labo Hypercruise</strong>
+      <label
+        >Gauche
+        <select id="variantLeft"></select
+      ></label>
+      <label
+        >Droite
+        <select id="variantRight"></select
+      ></label>
+      <div class="seg" id="layout">
+        <button data-v="side" aria-pressed="true">Côte à côte</button>
+        <button data-v="single">Avant / après</button>
+      </div>
+      <button id="swap" hidden>Voir l'autre ⇄</button>
+      <div class="seg" id="screen">
+        <button data-v="nav" aria-pressed="true">Guidage</button>
+        <button data-v="choice">Choix</button>
+        <button data-v="home">Accueil</button>
+        <button data-v="menu">Menu</button>
+      </div>
+      <div class="seg" id="ambiance">
+        <button data-v="day" aria-pressed="true">Jour</button>
+        <button data-v="night">Nuit</button>
+        <button data-v="sun">Soleil</button>
+      </div>
+      <label
+        >Cadre
+        <select id="device">
+          <option value="412x915">Samsung S24 Ultra · 412 × 915</option>
+          <option value="360x740">Petit téléphone · 360 × 740</option>
+          <option value="390x844">Téléphone moyen · 390 × 844</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="navbar">
+      <button id="play">▶ Rouler</button>
+      <div class="seg" id="rate">
+        <button data-v="1">×1</button>
+        <button data-v="4" aria-pressed="true">×4</button>
+        <button data-v="12">×12</button>
+      </div>
+      <button data-place="pau">Pau centre</button>
+      <button data-place="a64">A64</button>
+      <input id="progress" type="range" min="0" max="1000" value="0" aria-label="Position sur le trajet" />
+      <span id="readout" class="readout"></span>
+    </div>
+
+    <main class="stage">
+      <div class="frames" id="frames"></div>
+      <aside class="panel" id="panel">
+        <div class="panel-head">
+          <div class="seg" id="editSide">
+            <button data-v="left" aria-pressed="true">Régler gauche</button>
+            <button data-v="right">Régler droite</button>
+          </div>
+          <p id="editName" class="muted"></p>
+          <p id="editDescription" class="muted small"></p>
+          <div class="row">
+            <button id="save">Enregistrer</button>
+            <button id="saveAs">Enregistrer sous…</button>
+            <button id="revert">Annuler les réglages</button>
+          </div>
+          <label class="block"
+            >Versions précédentes
+            <select id="history">
+              <option value="">—</option>
+            </select></label
+          >
+          <p id="status" class="muted small" role="status"></p>
+        </div>
+        <div id="controls"></div>
+      </aside>
+    </main>
+
+    <template id="frameTemplate">
+      <section class="frame">
+        <div class="frame-title"></div>
+        <div class="device">
+          <div class="map"></div>
+          <!-- Guidage -->
+          <div class="ui ui-nav">
+            <div class="banner">
+              <span class="turn"></span>
+              <div class="banner-copy">
+                <div class="distance"></div>
+                <div class="instruction"></div>
+                <div class="then"></div>
+              </div>
+            </div>
+            <div class="street"></div>
+            <div class="speed">
+              <div class="limit"></div>
+              <div class="current"><b></b><small>km/h</small></div>
+            </div>
+            <div class="map-buttons">
+              <button aria-label="Recentrer">◎</button><button aria-label="Son">🔊</button>
+            </div>
+            <div class="bottom">
+              <div>
+                <div class="eta"></div>
+                <div class="meta"></div>
+              </div>
+              <div class="gain"></div>
+            </div>
+          </div>
+          <!-- Choix d'itinéraire -->
+          <div class="ui ui-choice">
+            <div class="trip"><b>Pau</b><span>→</span><b>Valdurenque</b></div>
+            <div class="sheet">
+              <div class="sheet-grip"></div>
+              <h2>Choisis ta route</h2>
+              <div class="card selected">
+                <div class="card-top">
+                  <span class="chip chip-eco">ÉCO</span><span class="note">sans péage</span>
+                </div>
+                <div class="card-main"><b>4 h 28</b><span class="save">−23,12 €</span></div>
+                <div class="note">+1 h 24 · carburant 23,02 €</div>
+              </div>
+              <div class="card">
+                <div class="card-top">
+                  <span class="chip chip-fast">RAPIDE</span><span class="note toll">péage 15,50 €</span>
+                </div>
+                <div class="card-main"><b>3 h 04</b><span class="note">référence</span></div>
+                <div class="note">carburant 30,64 €</div>
+              </div>
+              <button class="primary">Démarrer</button>
+            </div>
+          </div>
+          <!-- Accueil -->
+          <div class="ui ui-home">
+            <div class="home-top">
+              <button class="round" aria-label="Menu">☰</button>
+              <div class="bilan"><img src="../app/assets/mascot.png" alt="" /><span>0,00 €</span></div>
+            </div>
+            <div class="sheet">
+              <div class="sheet-grip"></div>
+              <h2>On va où ?</h2>
+              <div class="search">Rechercher une destination</div>
+              <div class="quick"><button>Maison</button><button>Travail</button><button>Récents</button></div>
+              <div class="list-row"><b>Bayonne · Centre</b><span class="note">hier · 1 h 19</span></div>
+              <div class="list-row"><b>Valdurenque</b><span class="note">lundi · 3 h 04</span></div>
+            </div>
+          </div>
+          <!-- Menu -->
+          <div class="ui ui-menu">
+            <div class="drawer">
+              <div class="drawer-brand"><img src="../app/assets/mascot.png" alt="" /><b>Hypercruise</b></div>
+              <div class="list-row"><b>Itinéraire</b></div>
+              <div class="list-row"><b>Mon bilan</b><span class="note">0,00 € ce mois-ci</span></div>
+              <div class="list-row"><b>Réglages</b></div>
+              <div class="list-row"><b>Historique</b></div>
+              <div class="list-row"><b>À propos</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <script src="../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../app/assets/hyper-map-style.js"></script>
+    <script src="../app/assets/map-classes.js"></script>
+    <script src="lab.js"></script>
+  </body>
+</html>
