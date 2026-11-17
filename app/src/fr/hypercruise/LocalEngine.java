@@ -118,6 +118,22 @@ public final class LocalEngine {
         }
     }
 
+    // Un seul jeu gardé, dix minutes au plus : quelques Mo de tracés bruts, pas plus.
+    private static final long RETAIN_NANOS = 10L * 60 * 1000000000L;
+    private Retained retained;
+
+    private static final class Retained {
+
+        final String id;
+        final long at = System.nanoTime();
+        final Map<String, LocalRouter.Result> raw;
+
+        Retained(String id, Map<String, LocalRouter.Result> raw) {
+            this.id = id;
+            this.raw = raw;
+        }
+    }
+
     private void close(Session s) {
         if (s == null) return;
         s.cancel();
@@ -173,13 +189,21 @@ public final class LocalEngine {
         params.put("lab_alt_heuristic", "5");
         params.put("lab_alt_core_fraction", "0.6");
         Session next = new Session(params, p.optBoolean("extreme", false));
+        String reuse = input.optString("reuse");
+        int reused = 0;
         synchronized (this) {
             // Un nouveau calcul remplace l'ancien : on arrête l'ancien au lieu d'attendre sa fin.
             close(current);
+            if (retained != null && System.nanoTime() - retained.at > RETAIN_NANOS) retained = null;
+            if (retained != null && retained.id.equals(reuse)) {
+                next.raw.putAll(retained.raw);
+                reused = retained.raw.size();
+            }
             current = next;
         }
         return new JSONObject()
             .put("session", next.id)
+            .put("reused", reused)
             .put("budgetMs", 150000)
             .put("engine", "Hypercruise local " + AppInfo.VERSION + " · modèle 13");
     }
@@ -197,11 +221,23 @@ public final class LocalEngine {
         if (closed.contains(id)) return new JSONObject().put("elapsedMs", 0).put("cancelled", true);
         Session s = session(input);
         long elapsed = 150000 - s.remaining();
+        JSONArray keep = input.optJSONArray("keep");
+        int kept = 0;
         synchronized (this) {
             if (current == s) current = null;
+            if (keep != null) {
+                // Tracés bruts des candidats d'un plan normal : Extremiling les rejoue sans les rechercher.
+                Map<String, LocalRouter.Result> raw = new HashMap<>();
+                for (int i = 0; i < keep.length(); i++) {
+                    LocalRouter.Result r = s.raw.get(keep.getString(i));
+                    if (r != null && r.raw != null) raw.put(keep.getString(i), r);
+                }
+                retained = new Retained(s.id, raw);
+                kept = raw.size();
+            }
         }
         s.raw.clear();
-        return new JSONObject().put("elapsedMs", elapsed);
+        return new JSONObject().put("elapsedMs", elapsed).put("kept", kept);
     }
 
     public JSONObject job(JSONObject input) throws Exception {

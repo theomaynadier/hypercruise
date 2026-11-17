@@ -338,6 +338,13 @@
   // Un seul moteur natif : un seul plan en cours à la fois. Le garder ici permet de l'annuler
   // (nouveau calcul, départ en guidage sur la carte Rapide, changement de lieux).
   let activePlan = null;
+  // Candidats du dernier plan normal (tracés évalués, stratégies), pour qu'Extremiling ne refasse
+  // pas toute la découverte. Le moteur garde les tracés bruts correspondants (localEnd « keep »).
+  let lastNormal = null;
+  const REUSE_MS = 10 * 60 * 1000;
+  function reuseKey(from, to, p) {
+    return JSON.stringify([from.lat, from.lon, to.lat, to.lon, C.rules(p).key, physicalKey(p)]);
+  }
   function create(nativeRequest, traffic = null) {
     return {
       /** Arrête le plan en cours : ses recherches facultatives s'arrêtent et le moteur rend la main. */
@@ -536,6 +543,15 @@
         const control = { killed: false, session: null };
         if (activePlan) activePlan.killed = true;
         activePlan = control;
+        const key = reuseKey(from, to, p),
+          reuse =
+            extremeRequested &&
+            !Number.isFinite(profile._startHeading) &&
+            lastNormal?.key === key &&
+            Date.now() - lastNormal.at < REUSE_MS
+              ? lastNormal
+              : null;
+        let kept = null;
         const cfg = policy(C.distance([from.lat, from.lon], [to.lat, to.lon]) / 1000, {
           ...p,
           budgetMs: 90000,
@@ -721,27 +737,26 @@
           return S.select(load(), p);
         }
         try {
-          const opened = await nativeRequest('localBegin', { from, to, profile: p });
+          const opened = await nativeRequest('localBegin', {
+            from,
+            to,
+            profile: p,
+            ...(reuse ? { reuse: reuse.session } : {}),
+          });
           session = control.session = opened.session;
           if (control.killed) throw cancelledError();
-          let q = await request(
-            'single',
-            'fast',
-            'fast',
-            130,
-            p.noHighways,
-            p.noTolls,
-            1,
-            p.extreme ? Math.min(18000, BUDGET * 0.2) : cfg.fastCap,
-            '',
-            '',
-            0,
-            0,
-            p.extreme ? {} : { scout: true, heuristic: cfg.fastH },
-          );
-          // One bounded retry of a failed reference search, never a journey-duration cap.
-          if (!q.names.length && /timeout|terminated/i.test(q.error || '') && remaining() > 25000)
-            q = await request(
+          // Le moteur n'a pas pu reprendre les tracés (autre calcul entre-temps) : découverte complète.
+          const reused = reuse && opened.reused === reuse.names.length ? reuse : null;
+          if (reused) {
+            progress('Reprise des itinéraires déjà trouvés…');
+            for (const [k, v] of reused.data) data.set(k, v);
+            for (const [k, v] of reused.strategies) strategies.set(k, v);
+            names.push(...reused.names);
+            points = reused.points;
+            snapping = reused.snapping;
+            result = S.select(load(), p);
+          } else {
+            let q = await request(
               'single',
               'fast',
               'fast',
@@ -749,95 +764,66 @@
               p.noHighways,
               p.noTolls,
               1,
-              18000,
+              p.extreme ? Math.min(18000, BUDGET * 0.2) : cfg.fastCap,
               '',
               '',
               0,
               0,
               p.extreme ? {} : { scout: true, heuristic: cfg.fastH },
             );
-          let result = await evaluate(q.names);
-          if (onPartial && result.reference && !extremeRequested)
-            try {
-              const fast = { ...result.reference.normal, isBaseline: true };
-              onPartial({
-                routes: [
-                  {
-                    ...fast,
-                    label: 'Le plus rapide',
-                    selectionVersion: C.VERSION,
-                    selectionRole: 'fast',
-                    selectionName: result.reference.name,
-                    estimateOnly: true,
-                    partial: true,
-                  },
-                ],
-                reference: { route: fast, planKey: C.rules(profile).key, version: C.VERSION },
-              });
-            } catch (_) {
-              // L'affichage partiel est un confort : il ne doit jamais interrompre le calcul.
-            }
-          if (traffic && load().length) {
-            progress('Mesures de trafic sur les corridors…');
-            await traffic.refresh(
-              load().map((c) => c.normal),
-              0,
-              6,
-            );
-            result = S.select(load(), p);
-          }
-          if (!q.names.length && q.error?.includes('island') && remaining() > 6000) {
-            const original = originalPoints.split('|').map((s) => s.split(',').map(Number)),
-              [lon, lat] = original[1];
-            const scales = [111320 * Math.cos((lat * Math.PI) / 180), 111320];
-            let attempts = 0,
-              bestTargetProbe = null;
-            for (const [east, north] of [
-              [80, 0],
-              [-80, 0],
-              [0, 80],
-              [0, -80],
-              [120, 80],
-              [-120, -80],
-              [120, -80],
-              [-120, 80],
-            ]) {
-              if (remaining() < 4000 || control.killed) break;
-              attempts++;
-              points =
-                original[0].join(',') + '|' + (lon + east / scales[0]) + ',' + (lat + north / scales[1]);
-              const t = await request(
+            // One bounded retry of a failed reference search, never a journey-duration cap.
+            if (!q.names.length && /timeout|terminated/i.test(q.error || '') && remaining() > 25000)
+              q = await request(
                 'single',
-                'fastSnap' + attempts,
+                'fast',
                 'fast',
                 130,
                 p.noHighways,
                 p.noTolls,
                 1,
-                Math.min(4000, remaining() * 0.2),
+                18000,
                 '',
+                '',
+                0,
+                0,
+                p.extreme ? {} : { scout: true, heuristic: cfg.fastH },
               );
-              if (t.error?.includes('no track found') && !bestTargetProbe) bestTargetProbe = points;
-              if (t.names.length) {
-                const f = data.get(t.names[0]).features[0],
-                  end = f.geometry.coordinates.at(-1),
-                  metres = C.distance([lat, lon], [end[1], end[0]]);
-                if (metres <= 250) {
-                  snapping = {
-                    requested: [lat, lon],
-                    roadArrival: [end[1], end[0]],
-                    metres,
-                    attempts,
-                    explicitNearbyCarArrival: true,
-                  };
-                  result = await evaluate(t.names);
-                  break;
-                }
+            result = await evaluate(q.names);
+            if (onPartial && result.reference && !extremeRequested)
+              try {
+                const fast = { ...result.reference.normal, isBaseline: true };
+                onPartial({
+                  routes: [
+                    {
+                      ...fast,
+                      label: 'Le plus rapide',
+                      selectionVersion: C.VERSION,
+                      selectionRole: 'fast',
+                      selectionName: result.reference.name,
+                      estimateOnly: true,
+                      partial: true,
+                    },
+                  ],
+                  reference: { route: fast, planKey: C.rules(profile).key, version: C.VERSION },
+                });
+              } catch (_) {
+                // L'affichage partiel est un confort : il ne doit jamais interrompre le calcul.
               }
+            if (traffic && load().length) {
+              progress('Mesures de trafic sur les corridors…');
+              await traffic.refresh(
+                load().map((c) => c.normal),
+                0,
+                6,
+              );
+              result = S.select(load(), p);
             }
-            if (!snapping && bestTargetProbe) {
-              const target = bestTargetProbe.split('|')[1];
-              const scalesA = [111320 * Math.cos((original[0][1] * Math.PI) / 180), 111320];
+            if (!q.names.length && q.error?.includes('island') && remaining() > 6000) {
+              const original = originalPoints.split('|').map((s) => s.split(',').map(Number)),
+                [lon, lat] = original[1];
+              const scales = [111320 * Math.cos((lat * Math.PI) / 180), 111320];
+              let attempts = 0,
+                bestTargetProbe = null;
               for (const [east, north] of [
                 [80, 0],
                 [-80, 0],
@@ -845,16 +831,13 @@
                 [0, -80],
                 [120, 80],
                 [-120, -80],
+                [120, -80],
+                [-120, 80],
               ]) {
                 if (remaining() < 4000 || control.killed) break;
                 attempts++;
                 points =
-                  original[0][0] +
-                  east / scalesA[0] +
-                  ',' +
-                  (original[0][1] + north / scalesA[1]) +
-                  '|' +
-                  target;
+                  original[0].join(',') + '|' + (lon + east / scales[0]) + ',' + (lat + north / scales[1]);
                 const t = await request(
                   'single',
                   'fastSnap' + attempts,
@@ -866,20 +849,16 @@
                   Math.min(4000, remaining() * 0.2),
                   '',
                 );
+                if (t.error?.includes('no track found') && !bestTargetProbe) bestTargetProbe = points;
                 if (t.names.length) {
                   const f = data.get(t.names[0]).features[0],
-                    start = f.geometry.coordinates[0],
                     end = f.geometry.coordinates.at(-1),
-                    a = C.distance([original[0][1], original[0][0]], [start[1], start[0]]),
-                    b = C.distance([lat, lon], [end[1], end[0]]);
-                  if (a <= 250 && b <= 250) {
+                    metres = C.distance([lat, lon], [end[1], end[0]]);
+                  if (metres <= 250) {
                     snapping = {
-                      origin: {
-                        requested: [original[0][1], original[0][0]],
-                        roadArrival: [start[1], start[0]],
-                        metres: a,
-                      },
-                      destination: { requested: [lat, lon], roadArrival: [end[1], end[0]], metres: b },
+                      requested: [lat, lon],
+                      roadArrival: [end[1], end[0]],
+                      metres,
                       attempts,
                       explicitNearbyCarArrival: true,
                     };
@@ -888,265 +867,239 @@
                   }
                 }
               }
+              if (!snapping && bestTargetProbe) {
+                const target = bestTargetProbe.split('|')[1];
+                const scalesA = [111320 * Math.cos((original[0][1] * Math.PI) / 180), 111320];
+                for (const [east, north] of [
+                  [80, 0],
+                  [-80, 0],
+                  [0, 80],
+                  [0, -80],
+                  [120, 80],
+                  [-120, -80],
+                ]) {
+                  if (remaining() < 4000 || control.killed) break;
+                  attempts++;
+                  points =
+                    original[0][0] +
+                    east / scalesA[0] +
+                    ',' +
+                    (original[0][1] + north / scalesA[1]) +
+                    '|' +
+                    target;
+                  const t = await request(
+                    'single',
+                    'fastSnap' + attempts,
+                    'fast',
+                    130,
+                    p.noHighways,
+                    p.noTolls,
+                    1,
+                    Math.min(4000, remaining() * 0.2),
+                    '',
+                  );
+                  if (t.names.length) {
+                    const f = data.get(t.names[0]).features[0],
+                      start = f.geometry.coordinates[0],
+                      end = f.geometry.coordinates.at(-1),
+                      a = C.distance([original[0][1], original[0][0]], [start[1], start[0]]),
+                      b = C.distance([lat, lon], [end[1], end[0]]);
+                    if (a <= 250 && b <= 250) {
+                      snapping = {
+                        origin: {
+                          requested: [original[0][1], original[0][0]],
+                          roadArrival: [start[1], start[0]],
+                          metres: a,
+                        },
+                        destination: { requested: [lat, lon], roadArrival: [end[1], end[0]], metres: b },
+                        attempts,
+                        explicitNearbyCarArrival: true,
+                      };
+                      result = await evaluate(t.names);
+                      break;
+                    }
+                  }
+                }
+              }
+              if (!snapping) points = originalPoints;
             }
-            if (!snapping) points = originalPoints;
-          }
-          const mixed = root.HCMixSeeds || (typeof require === 'function' ? require('./mix-seeds.js') : null),
-            seedRoute = result.reference?.normal || load()[0]?.normal,
-            mixSeeds =
-              !p.extreme && !p.noTolls && !p.noHighways && seedRoute ? mixed.seeds(seedRoute, 5) : [];
-          if (traffic && seedRoute && remaining() > 14000) {
-            const bypass = traffic.avoid(seedRoute)[0];
-            if (bypass) {
-              q = await request(
-                'single',
-                'trafficFirst',
-                'fast',
-                130,
-                p.noHighways,
-                p.noTolls,
-                1,
-                Math.min(10000, remaining() - 4000),
-                '',
-                bypass,
-              );
-              result = await evaluate(q.names);
+            const mixed =
+                root.HCMixSeeds || (typeof require === 'function' ? require('./mix-seeds.js') : null),
+              seedRoute = result.reference?.normal || load()[0]?.normal,
+              mixSeeds =
+                !p.extreme && !p.noTolls && !p.noHighways && seedRoute ? mixed.seeds(seedRoute, 5) : [];
+            if (traffic && seedRoute && remaining() > 14000) {
+              const bypass = traffic.avoid(seedRoute)[0];
+              if (bypass) {
+                q = await request(
+                  'single',
+                  'trafficFirst',
+                  'fast',
+                  130,
+                  p.noHighways,
+                  p.noTolls,
+                  1,
+                  Math.min(10000, remaining() - 4000),
+                  '',
+                  bypass,
+                );
+                result = await evaluate(q.names);
+              }
             }
-          }
-          if (!p.extreme && result.reference) {
-            // Give candidate discovery a bounded phone budget; traffic keeps its own reserve.
-            const left = () => Math.min(remaining(), discoveryDeadline - performance.now());
-            const referenceKm = result.reference.normal.km,
-              referenceMs = jobs[0]?.ms || 1000;
-            async function discover(tag, mode, extra = {}) {
-              const reserve = cfg.pairReserve(referenceKm) + 400;
-              if (left() < reserve + 200) return;
-              const {
-                op = 'single',
-                last = '',
-                nogo = '',
-                timeWeight = 0,
-                tollDisutility = 0,
-                toll = p.noTolls,
-                maxMs = 6500,
-                ...search
-              } = extra;
-              const q = await request(
-                op,
-                tag,
-                mode,
-                130,
-                p.noHighways,
-                toll,
-                1,
-                Math.min(maxMs, left() - reserve),
-                last,
-                nogo,
-                tollDisutility,
-                timeWeight,
-                {
-                  scout: true,
-                  heuristic: mode === 'fast' ? cfg.fastH : mode === 'thermal' ? cfg.ecoH : cfg.balanceH,
-                  spatialBias: mode === 'fast' ? 0 : cfg.spatialBias,
-                  accessRadius: cfg.accessRadius,
-                  ...search,
-                },
-              );
-              result = await evaluate(q.names);
-            }
-            await discover('economy', 'thermal', {
-              heuristic: cfg.ecoH,
-              timeWeight: cfg.ecoTime,
-              maxMs: 8500,
-            });
-            const enough = () => left() > cfg.extraEstimate(referenceMs, referenceKm);
-            if (enough())
-              await discover('balance', 'compromise', {
-                timeWeight: cfg.balanceTime,
-                tollDisutility: p.noTolls ? 0 : 0.03,
-                maxMs: 18000,
+            if (!p.extreme && result.reference) {
+              // Give candidate discovery a bounded phone budget; traffic keeps its own reserve.
+              const left = () => Math.min(remaining(), discoveryDeadline - performance.now());
+              const referenceKm = result.reference.normal.km,
+                referenceMs = jobs[0]?.ms || 1000;
+              async function discover(tag, mode, extra = {}) {
+                const reserve = cfg.pairReserve(referenceKm) + 400;
+                if (left() < reserve + 200) return;
+                const {
+                  op = 'single',
+                  last = '',
+                  nogo = '',
+                  timeWeight = 0,
+                  tollDisutility = 0,
+                  toll = p.noTolls,
+                  maxMs = 6500,
+                  ...search
+                } = extra;
+                const q = await request(
+                  op,
+                  tag,
+                  mode,
+                  130,
+                  p.noHighways,
+                  toll,
+                  1,
+                  Math.min(maxMs, left() - reserve),
+                  last,
+                  nogo,
+                  tollDisutility,
+                  timeWeight,
+                  {
+                    scout: true,
+                    heuristic: mode === 'fast' ? cfg.fastH : mode === 'thermal' ? cfg.ecoH : cfg.balanceH,
+                    spatialBias: mode === 'fast' ? 0 : cfg.spatialBias,
+                    accessRadius: cfg.accessRadius,
+                    ...search,
+                  },
+                );
+                result = await evaluate(q.names);
+              }
+              await discover('economy', 'thermal', {
+                heuristic: cfg.ecoH,
+                timeWeight: cfg.ecoTime,
+                maxMs: 8500,
               });
-            const eco = result.cards.find((c) => c.role === 'economy');
-            if (
-              !p.noTolls &&
-              (!eco || eco.active.roads.segments.some((s) => s.toll)) &&
-              result.reference.normal.roads.segments.some((s) => s.toll) &&
-              enough()
-            )
-              await discover('freeFast', 'fast', { toll: true, maxMs: 18000 });
-            if (mixSeeds.length && enough())
-              await discover('sectionMix0', 'fast', { nogo: mixSeeds[0].nogo, heuristic: 1, maxMs: 18000 });
-            if (enough())
-              await discover('lowerCostBalance', 'compromise', {
-                timeWeight: 4,
-                tollDisutility: p.noTolls ? 0 : 0.03,
-                maxMs: 18000,
-              });
-            // Try separate paid sections, not only the single most expensive bypass.
-            for (let i = 1; i < Math.min(3, mixSeeds.length) && enough(); i++)
-              if (!result.cards.some((c) => c.role === 'compromise'))
-                await discover('sectionMix' + i, 'fast', {
-                  nogo: mixSeeds[i].nogo,
-                  heuristic: 1,
+              const enough = () => left() > cfg.extraEstimate(referenceMs, referenceKm);
+              if (enough())
+                await discover('balance', 'compromise', {
+                  timeWeight: cfg.balanceTime,
+                  tollDisutility: p.noTolls ? 0 : 0.03,
+                  maxMs: 18000,
+                });
+              const eco = result.cards.find((c) => c.role === 'economy');
+              if (
+                !p.noTolls &&
+                (!eco || eco.active.roads.segments.some((s) => s.toll)) &&
+                result.reference.normal.roads.segments.some((s) => s.toll) &&
+                enough()
+              )
+                await discover('freeFast', 'fast', { toll: true, maxMs: 18000 });
+              if (mixSeeds.length && enough())
+                await discover('sectionMix0', 'fast', { nogo: mixSeeds[0].nogo, heuristic: 1, maxMs: 18000 });
+              if (enough())
+                await discover('lowerCostBalance', 'compromise', {
+                  timeWeight: 4,
+                  tollDisutility: p.noTolls ? 0 : 0.03,
+                  maxMs: 18000,
+                });
+              // Try separate paid sections, not only the single most expensive bypass.
+              for (let i = 1; i < Math.min(3, mixSeeds.length) && enough(); i++)
+                if (!result.cards.some((c) => c.role === 'compromise'))
+                  await discover('sectionMix' + i, 'fast', {
+                    nogo: mixSeeds[i].nogo,
+                    heuristic: 1,
+                    maxMs: 12000,
+                  });
+              if (!p.noTolls && !result.cards.some((c) => c.role === 'compromise') && enough())
+                await discover('priceFrontier', 'compromise', {
+                  timeWeight: 8,
+                  tollDisutility: 0.08,
                   maxMs: 12000,
                 });
-            if (!p.noTolls && !result.cards.some((c) => c.role === 'compromise') && enough())
-              await discover('priceFrontier', 'compromise', {
-                timeWeight: 8,
-                tollDisutility: 0.08,
-                maxMs: 12000,
-              });
-            const attempted = [];
-            for (let i = 0; result.reference; i++) {
-              const pool = load(),
-                parent = chooseParent(pool, result, C, S, p),
-                w = windows(parent.normal, C, { ...p, attempted })[0];
-              if (!w || left() < cfg.pairReserve(referenceKm) + 1300) break;
-              attempted.push(w.point);
-              await discover('local' + i, 'compromise', {
-                op: 'splice',
-                last: id + '-' + parent.name,
-                cutFromMeters: w.cutFromMeters,
-                cutToMeters: w.cutToMeters,
-                nogo: w.nogo,
-                maxMs: 12000,
-              });
-            }
+              const attempted = [];
+              for (let i = 0; result.reference; i++) {
+                const pool = load(),
+                  parent = chooseParent(pool, result, C, S, p),
+                  w = windows(parent.normal, C, { ...p, attempted })[0];
+                if (!w || left() < cfg.pairReserve(referenceKm) + 1300) break;
+                attempted.push(w.point);
+                await discover('local' + i, 'compromise', {
+                  op: 'splice',
+                  last: id + '-' + parent.name,
+                  cutFromMeters: w.cutFromMeters,
+                  cutToMeters: w.cutToMeters,
+                  nogo: w.nogo,
+                  maxMs: 12000,
+                });
+              }
 
-            // In towns the motorway bypass search has no windows. Ask the native engine
-            // for genuine alternate paths, then avoid one interior segment if needed.
-            if (result.cards.length < 3 && enough())
-              await discover('diversePool', 'fast', { op: 'pool', last: '2', maxMs: 16000 });
-            for (const [i, fraction] of [0.35, 0.6, 0.8].entries()) {
-              if (result.cards.length >= 3 || !enough()) break;
-              const route = result.reference.normal,
-                total = route.cumulative.at(-1),
-                d = total * fraction;
-              if (d < 250 || total - d < 250) continue;
-              const point = C.pointAt(route, d),
-                radius = referenceKm < 15 ? 35 : 100;
-              await discover('alternative' + i, 'fast', {
-                nogo: [point[1], point[0], radius].join(','),
-                heuristic: 1,
-                maxMs: 10000,
-              });
-            }
-          } else if (p.extreme) {
-            if (!p.extreme && !p.noTolls && remaining() > 15000) {
-              q = await request(
-                'single',
-                'freeFast',
-                'fast',
-                130,
-                p.noHighways,
-                true,
-                1,
-                Math.min(16000, remaining() * 0.2),
-                '',
-              );
-              result = await evaluate(q.names);
-            }
-            if (!p.extreme && seedRoute?.km < 35 && remaining() > 8000) {
-              q = await request(
-                'single',
-                'urbanBalance',
-                'compromise',
-                130,
-                p.noHighways,
-                p.noTolls,
-                1,
-                Math.min(8000, remaining() * 0.2),
-                '',
-                '',
-                0,
-                2,
-              );
-              result = await evaluate(q.names);
-            }
-            // Force a bypass of selected paid sections between real interchanges. These
-            // are candidate-generation constraints, never claimed road closures.
-            for (let i = 0; i < Math.min(3, mixSeeds.length) && remaining() > 20000; i++) {
-              const seed = mixSeeds[i];
-              q = await request(
-                'single',
-                'sectionMix' + i,
-                'fast',
-                130,
-                false,
-                false,
-                1,
-                Math.min(14000, remaining() * 0.2),
-                '',
-                seed.nogo,
-              );
-              result = await evaluate(q.names);
-            }
-            if (!p.extreme && remaining() > 18000) {
-              q = await request(
-                'single',
-                'economyMix',
-                'compromise',
-                130,
-                p.noHighways,
-                p.noTolls,
-                1,
-                Math.min(14000, remaining() * 0.22),
-                '',
-                '',
-                p.noTolls ? 0 : 0.08,
-                4,
-              );
-              result = await evaluate(q.names);
-            }
-            if (!p.extreme && remaining() > 18000) {
-              q = await request(
-                'single',
-                'nearMix',
-                'compromise',
-                130,
-                p.noHighways,
-                p.noTolls,
-                1,
-                Math.min(12000, remaining() * 0.22),
-                '',
-                '',
-                p.noTolls ? 0 : 0.03,
-                8,
-              );
-              result = await evaluate(q.names);
-            }
-            if (mixSeeds.length > 3 && remaining() > 24000) {
-              q = await request(
-                'single',
-                'combinedMix',
-                'fast',
-                130,
-                false,
-                false,
-                1,
-                Math.min(14000, remaining() * 0.25),
-                '',
-                mixSeeds[0].nogo + ';' + mixSeeds[3].nogo,
-              );
-              result = await evaluate(q.names);
-            }
-            if (remaining() > 9000) {
-              q = await request(
-                'pool',
-                'pool1',
-                'thermal',
-                p.extreme ? 70 : 110,
-                p.noHighways,
-                p.noTolls,
-                p.noHighways ? 1 : 2,
-                Math.min(25000, remaining() - 4500),
-                '2',
-              );
-              result = await evaluate(q.names);
-            }
-            // Explore extra sections only if there are not yet three distinct useful paths.
-            if (!result.complete)
-              for (let i = 3; i < mixSeeds.length && remaining() > 12000; i++) {
+              // In towns the motorway bypass search has no windows. Ask the native engine
+              // for genuine alternate paths, then avoid one interior segment if needed.
+              if (result.cards.length < 3 && enough())
+                await discover('diversePool', 'fast', { op: 'pool', last: '2', maxMs: 16000 });
+              for (const [i, fraction] of [0.35, 0.6, 0.8].entries()) {
+                if (result.cards.length >= 3 || !enough()) break;
+                const route = result.reference.normal,
+                  total = route.cumulative.at(-1),
+                  d = total * fraction;
+                if (d < 250 || total - d < 250) continue;
+                const point = C.pointAt(route, d),
+                  radius = referenceKm < 15 ? 35 : 100;
+                await discover('alternative' + i, 'fast', {
+                  nogo: [point[1], point[0], radius].join(','),
+                  heuristic: 1,
+                  maxMs: 10000,
+                });
+              }
+            } else if (p.extreme) {
+              if (!p.extreme && !p.noTolls && remaining() > 15000) {
+                q = await request(
+                  'single',
+                  'freeFast',
+                  'fast',
+                  130,
+                  p.noHighways,
+                  true,
+                  1,
+                  Math.min(16000, remaining() * 0.2),
+                  '',
+                );
+                result = await evaluate(q.names);
+              }
+              if (!p.extreme && seedRoute?.km < 35 && remaining() > 8000) {
+                q = await request(
+                  'single',
+                  'urbanBalance',
+                  'compromise',
+                  130,
+                  p.noHighways,
+                  p.noTolls,
+                  1,
+                  Math.min(8000, remaining() * 0.2),
+                  '',
+                  '',
+                  0,
+                  2,
+                );
+                result = await evaluate(q.names);
+              }
+              // Force a bypass of selected paid sections between real interchanges. These
+              // are candidate-generation constraints, never claimed road closures.
+              for (let i = 0; i < Math.min(3, mixSeeds.length) && remaining() > 20000; i++) {
+                const seed = mixSeeds[i];
                 q = await request(
                   'single',
                   'sectionMix' + i,
@@ -1155,61 +1108,142 @@
                   false,
                   false,
                   1,
-                  Math.min(11000, remaining() - 4000),
+                  Math.min(14000, remaining() * 0.2),
                   '',
-                  mixSeeds[i].nogo,
+                  seed.nogo,
                 );
                 result = await evaluate(q.names);
               }
-            if (!result.complete && !p.extreme && remaining() > 10000) {
-              q = await request(
-                'single',
-                'priceFrontier',
-                'compromise',
-                130,
-                p.noHighways,
-                p.noTolls,
-                1,
-                Math.min(12000, remaining() - 3000),
-                '',
-                '',
-                p.noTolls ? 0 : 0.16,
-                8,
-              );
-              result = await evaluate(q.names);
+              if (!p.extreme && remaining() > 18000) {
+                q = await request(
+                  'single',
+                  'economyMix',
+                  'compromise',
+                  130,
+                  p.noHighways,
+                  p.noTolls,
+                  1,
+                  Math.min(14000, remaining() * 0.22),
+                  '',
+                  '',
+                  p.noTolls ? 0 : 0.08,
+                  4,
+                );
+                result = await evaluate(q.names);
+              }
+              if (!p.extreme && remaining() > 18000) {
+                q = await request(
+                  'single',
+                  'nearMix',
+                  'compromise',
+                  130,
+                  p.noHighways,
+                  p.noTolls,
+                  1,
+                  Math.min(12000, remaining() * 0.22),
+                  '',
+                  '',
+                  p.noTolls ? 0 : 0.03,
+                  8,
+                );
+                result = await evaluate(q.names);
+              }
+              if (mixSeeds.length > 3 && remaining() > 24000) {
+                q = await request(
+                  'single',
+                  'combinedMix',
+                  'fast',
+                  130,
+                  false,
+                  false,
+                  1,
+                  Math.min(14000, remaining() * 0.25),
+                  '',
+                  mixSeeds[0].nogo + ';' + mixSeeds[3].nogo,
+                );
+                result = await evaluate(q.names);
+              }
+              if (remaining() > 9000) {
+                q = await request(
+                  'pool',
+                  'pool1',
+                  'thermal',
+                  p.extreme ? 70 : 110,
+                  p.noHighways,
+                  p.noTolls,
+                  p.noHighways ? 1 : 2,
+                  Math.min(25000, remaining() - 4500),
+                  '2',
+                );
+                result = await evaluate(q.names);
+              }
+              // Explore extra sections only if there are not yet three distinct useful paths.
+              if (!result.complete)
+                for (let i = 3; i < mixSeeds.length && remaining() > 12000; i++) {
+                  q = await request(
+                    'single',
+                    'sectionMix' + i,
+                    'fast',
+                    130,
+                    false,
+                    false,
+                    1,
+                    Math.min(11000, remaining() - 4000),
+                    '',
+                    mixSeeds[i].nogo,
+                  );
+                  result = await evaluate(q.names);
+                }
+              if (!result.complete && !p.extreme && remaining() > 10000) {
+                q = await request(
+                  'single',
+                  'priceFrontier',
+                  'compromise',
+                  130,
+                  p.noHighways,
+                  p.noTolls,
+                  1,
+                  Math.min(12000, remaining() - 3000),
+                  '',
+                  '',
+                  p.noTolls ? 0 : 0.16,
+                  8,
+                );
+                result = await evaluate(q.names);
+              }
             }
-          }
 
-          if (traffic && load().length) {
-            progress('Actualisation du trafic des variantes…');
-            await traffic.refresh(
-              load()
-                .slice(0, 4)
-                .map((c) => c.normal),
-              0,
-              6,
-            );
-            result = S.select(load(), p);
-            const congested = load()
-              .map((c) => c.normal)
-              .sort((a, b) => (b.traffic?.delaySeconds || 0) - (a.traffic?.delaySeconds || 0))[0];
-            const avoids = congested ? traffic.avoid(congested) : [];
-            for (let i = 0; i < Math.min(2, avoids.length) && remaining() > 9000; i++) {
-              q = await request(
-                'single',
-                'trafficMix' + i,
-                i ? 'compromise' : 'fast',
-                130,
-                p.noHighways,
-                p.noTolls,
-                1,
-                Math.min(13000, remaining() - 4000),
-                '',
-                avoids[i],
+            if (traffic && load().length) {
+              progress('Actualisation du trafic des variantes…');
+              await traffic.refresh(
+                load()
+                  .slice(0, 4)
+                  .map((c) => c.normal),
                 0,
-                i ? 4 : 0,
+                6,
               );
-              result = await evaluate(q.names);
+              result = S.select(load(), p);
+              const congested = load()
+                .map((c) => c.normal)
+                .sort((a, b) => (b.traffic?.delaySeconds || 0) - (a.traffic?.delaySeconds || 0))[0];
+              const avoids = congested ? traffic.avoid(congested) : [];
+              for (let i = 0; i < Math.min(2, avoids.length) && remaining() > 9000; i++) {
+                q = await request(
+                  'single',
+                  'trafficMix' + i,
+                  i ? 'compromise' : 'fast',
+                  130,
+                  p.noHighways,
+                  p.noTolls,
+                  1,
+                  Math.min(13000, remaining() - 4000),
+                  '',
+                  avoids[i],
+                  0,
+                  i ? 4 : 0,
+                );
+                result = await evaluate(q.names);
+              }
             }
           }
           result = S.select(load(), p);
@@ -1451,6 +1485,20 @@
             };
           }
           if (control.killed) throw cancelledError();
+          if (!extremeRequested && !Number.isFinite(profile._startHeading)) {
+            const keepNames = load().map((c) => c.name),
+              stems = keepNames.map((n) => id + '-' + n);
+            kept = {
+              key,
+              at: Date.now(),
+              session,
+              names: keepNames,
+              points,
+              snapping,
+              strategies: [...strategies].filter(([n]) => keepNames.includes(n)),
+              data: [...data].filter(([k]) => stems.some((stem) => k === stem || k.startsWith(stem + '-v'))),
+            };
+          }
           routes = C.comparisonRoutes(routes, reference, p);
           return {
             routes,
@@ -1490,7 +1538,11 @@
         } finally {
           if (session)
             try {
-              await nativeRequest('localEnd', { session });
+              const end = await nativeRequest('localEnd', {
+                session,
+                ...(kept ? { keep: kept.names.map((n) => id + '-' + n) } : {}),
+              });
+              if (kept && end?.kept === kept.names.length) lastNormal = kept;
             } catch (_) {}
           if (activePlan === control) activePlan = null;
           data.clear();
