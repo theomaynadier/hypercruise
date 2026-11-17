@@ -394,14 +394,27 @@
             a.name.localeCompare(b.name)
           );
         });
+        // Une variante plus lente ET pas moins chère que Rapide n'apporte rien : elle n'est pas montrée,
+        // mais compte comme place pourvue pour que le planificateur ne relance pas de recherches.
+        // Coût inconnu : on ne peut pas dire qu'elle est dominée, elle reste.
+        let dominated = 0;
         for (const c of alternatives) {
-          if (cards.length >= 3) break;
+          if (cards.length + dominated >= 3) break;
           if (!cards.every((q) => S.distinct({ ...c, active: c.normal }, { ...q, active: q.normal })))
             continue;
           const active = c.balanced || c.normal,
             L = active.nativeFuel.liters,
             T = active.seconds,
             cost = C.costBreakdown(active, p);
+          if (
+            cost.complete &&
+            anchorPrice.complete &&
+            T > anchor.normal.seconds &&
+            cost.totalEuros >= anchorPrice.totalEuros
+          ) {
+            dominated++;
+            continue;
+          }
           cards.push({
             ...c,
             active,
@@ -427,7 +440,8 @@
         const selection = {
           cards,
           reference: anchor,
-          complete: cards.length === 3,
+          complete: cards.length + dominated >= 3,
+          hiddenDominatedVariants: dominated,
           reason: result.reason || null,
           comfortLimit,
           jointRegret: result.score,

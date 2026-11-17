@@ -243,7 +243,12 @@
         selection.cards.splice(selection.cards.length - 1, 0, card);
       }
     }
-    return { ...selection, compromiseOptions: options, complete: selection.cards.length === 3 };
+    // Les variantes dominées masquées par le sélecteur comptent comme places pourvues.
+    return {
+      ...selection,
+      compromiseOptions: options,
+      complete: selection.cards.length + (selection.hiddenDominatedVariants || 0) >= 3,
+    };
   }
   async function search(
     nativeRequest,

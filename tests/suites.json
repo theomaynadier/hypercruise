@@ -1,6 +1,7 @@
 {
   "unit": [
     "reroute-heading.cjs",
+    "dominated-variants.cjs",
     "compromise-0871.cjs",
     "compromise-missing-middle-0871.cjs",
     "extremiling-0869.cjs",
