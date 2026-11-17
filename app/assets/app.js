@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.72';
+const PLANNER_CACHE_VERSION = '0.8.73';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -1077,6 +1077,8 @@ function startNavigation(demo) {
   drawLines();
   $('heading').innerHTML = HCI(nav.headingUp ? 'nav' : 'north');
   if (N) N.keepAwake(true);
+  // Guidage réel : le service Android garde GPS et voix actifs écran éteint (absent des faux ponts).
+  if (N && !demo) N.setNavigating?.(true);
   $('voice').innerHTML = HCI(profile.voice ? 'sound' : 'muted');
   $('navMode').textContent = demo ? 'DÉMO · POSITION SIMULÉE' : 'GPS · EN ATTENTE';
   $('speed').textContent = '—';
@@ -1248,6 +1250,7 @@ function stopNavigation() {
   if (N) {
     N.stopGps();
     N.keepAwake(false);
+    N.setNavigating?.(false);
   }
   document.body.classList.remove('navigation');
   drawMarkers();
@@ -1500,6 +1503,7 @@ function positionForNav(p, demo) {
     if (N) {
       N.stopGps();
       N.keepAwake(false);
+      N.setNavigating?.(false);
     }
     window.onNavigationArrived?.(nav);
     return;

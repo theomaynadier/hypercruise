@@ -60,7 +60,8 @@ else
   for f in app/assets/*.js; do node --check "$f"; done
   asset_dir="$PWD/app/assets"
   apk="output/Hypercruise-$version-dev.apk"
-  link_flags=(--rename-manifest-package fr.hypercruise.app.dev)
+  # Débogable : permet `adb shell run-as` (injecter un trajet, lire les fichiers de l'app) sur émulateur.
+  link_flags=(--rename-manifest-package fr.hypercruise.app.dev --debug-mode)
   keystore=build/dev-key/dev.p12 keypass=build/dev-key/password.txt
   if [ ! -s "$keystore" ]; then
     mkdir -p build/dev-key

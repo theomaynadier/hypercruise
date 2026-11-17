@@ -87,6 +87,7 @@ const mock = `
     startGps() {},
     stopGps() {},
     keepAwake() {},
+    setNavigating() {},
     playGuidance() {},
     silence() {},
     setAppearance() {},

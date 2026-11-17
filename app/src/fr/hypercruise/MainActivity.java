@@ -257,6 +257,8 @@ public class MainActivity extends Activity implements LocationListener {
     protected void onPause() {
         super.onPause();
         if (trafficTomTom != null) trafficTomTom.foreground(false);
+        // Pendant un guidage, le service de premier plan garde le GPS et la voix actifs écran éteint.
+        if (NavigationService.isRunning()) return;
         if (lm != null) lm.removeUpdates(this);
         if (guidanceAudio != null) guidanceAudio.stop();
         js("window.onBackground&&onBackground()");
@@ -272,6 +274,7 @@ public class MainActivity extends Activity implements LocationListener {
 
     @Override
     protected void onDestroy() {
+        NavigationService.stop(this);
         if (lm != null) lm.removeUpdates(this);
         pool.shutdownNow();
         searchPool.shutdownNow();
@@ -531,6 +534,33 @@ public class MainActivity extends Activity implements LocationListener {
             ui.post(() -> {
                 if (enabled) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+
+        /** Début ou fin d'un guidage réel (jamais en démonstration). */
+        @JavascriptInterface
+        public void setNavigating(boolean active) {
+            ui.post(() -> {
+                if (!active) {
+                    NavigationService.stop(MainActivity.this);
+                    return;
+                }
+                if (
+                    android.os.Build.VERSION.SDK_INT >= 33 &&
+                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED
+                ) requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, 43);
+                // Le service exige la permission de localisation : sans elle, pas de guidage écran éteint.
+                if (
+                    checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+                        PackageManager.PERMISSION_GRANTED ||
+                    checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                    PackageManager.PERMISSION_GRANTED
+                ) try {
+                    NavigationService.start(MainActivity.this);
+                } catch (RuntimeException e) {
+                    notice("Guidage écran éteint indisponible : garde l’écran allumé.");
+                }
             });
         }
 

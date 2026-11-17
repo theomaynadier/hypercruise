@@ -47,6 +47,10 @@
       accuracy: p.accuracy ?? null,
       speed: p.speed ?? null,
       altitude: p.altitude ?? null,
+      // Cap et fournisseur : indispensables pour rejouer un recalcul (tools/replay/drive.cjs).
+      bearing: p.bearing ?? null,
+      bearingAccuracy: p.bearingAccuracy ?? null,
+      provider: p.provider ?? null,
     });
     return true;
   }

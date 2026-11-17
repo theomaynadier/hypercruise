@@ -9,3 +9,5 @@
 -keeppackagenames btools.router
 -keep,allowoptimization class btools.router.KinematicModel { <init>(); }
 # Missing references must fail the build; no blanket dontwarn.
+# Service de guidage déclaré dans le manifest (aucune règle générée depuis le manifest).
+-keep class fr.hypercruise.NavigationService { <init>(); }
