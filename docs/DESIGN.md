@@ -17,6 +17,40 @@ JSON validés) et tests de non-régression. Plus de retouches de D.A. dans `app/
 Mode d'emploi : [lab/README.md](../lab/README.md). Premières propositions : variantes A (sobre
 premium) et B (expressive Hypercruise), à comparer à « Actuel ».
 
+## 0 bis. Retours de Théo sur A et B, recherche et essais C1–C4 (2026-11-17)
+
+**Retours de Théo** : le bandeau de B est meilleur (« profond ») ; A a de meilleures couleurs mais perd la
+hiérarchie des axes secondaires ; les bords noirs de B ne plaisent pas (bon contraste mais « vieillot »).
+Référence voulue : **les couleurs du mode éditeur de Waze**, sur une D.A. ultra minimaliste et moderne
+(« quasi 2027 »), dans l'esprit de la D.A. d'origine de l'app (avant e30a983) en plus pro.
+
+**Couleurs mesurées** sur une capture de Waze en couleurs « éditeur » fournie par Théo (gardée en local,
+`design/references/`, non versionnée) : fond `#F8F8F8`, bâtiments `#E0E4E5`, parcs `#C0F2CA`, autoroute
+lavande `#C898F0` (bord à peine plus foncé `#A888D8`), axe majeur bleu ciel `#36C4F5`, axe mineur menthe
+`#6EE191`, rue principale jaune `#F5E578`, rues **grises pleines** `#A8A8A8` sans bord, libellés `#585858`,
+tiret blanc au centre des grands axes. Ce qui rend ce rendu moderne : aplats sans liseré sombre, fond
+quasi blanc, hiérarchie par la couleur et la largeur, marquage blanc. Correspondance France retenue
+(conventions de l'éditeur Waze) : autoroute → lavande, voie rapide et nationale (OSM trunk/primary) →
+bleu, départementale principale (secondary) → menthe, autre départementale (tertiary) → jaune, rue → gris.
+
+**Tendances 2026 relevées** (sources dans le compte rendu de session) : Apple (Liquid Glass, iOS 26–27) —
+panneaux translucides flottants, profondeur, carte moins chargée ; Google Maps — feuilles du bas aux
+grands arrondis qui laissent la carte visible ; Material 3 Expressive — couleur et formes plus
+affirmées, lisibilité « d'un coup d'œil » ; Mapbox — contraste, hiérarchie, densité, lisibilité, 10–12
+couleurs au plus. Retour de la profondeur après des années de « flat ».
+
+**Essais dans le labo** (`lab/variants/c*.json`, jugés sur captures Pau, A64, ville, nuit, choix) :
+- C1 (couleurs Waze de mémoire, liserés teintés) : trop terne, hiérarchie molle.
+- C2 (couleurs mesurées, sans liseré, tirets) : bien plus proche de la référence ; tracé trop fin,
+  rues grises trop lourdes en vue de ville.
+- C3 : rues plus claires (`#C6C9CE`) et plus fines, dessertes discrètes : la ville respire.
+- **C4** : tracé 18 px à bord blanc, qui domine les routes colorées. Base proposée pour la suite.
+- Interface des C : D.A. d'origine (Jakarta, bleu `#0068ED`, menthe `#00D991`, encre `#142337`),
+  bandeau bleu nuit **profond** (dégradé `#1B2B45` → `#0E1A2E`, liseré lumineux, ombre portée, flou).
+
+Suite : choix objet par objet avec Théo dans le labo (couleurs des routes, rues, bords, tirets, bandeau,
+police, tracé, nuit), puis seulement l'intégration.
+
 ## 1. Pourquoi ça « fait IA » — mesuré, pas ressenti
 
 | Symptôme | Mesure (CSS de la 0.8.75) | Effet |

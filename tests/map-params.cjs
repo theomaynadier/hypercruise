@@ -53,7 +53,7 @@ for (const file of variants) {
   const params = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
   for (const mode of ['day', 'night']) {
     const style = M.HCStyleFromParams(base, params, mode);
-    check(style.layers.length === base.layers.length, file + ' : même nombre de couches (' + mode + ')');
+    check(style.layers.length >= base.layers.length, file + ' : toutes les couches de base (' + mode + ')');
     check(
       JSON.stringify(style).match(/"#[0-9a-fA-F]{3,8}"/g).length > 50,
       file + ' : couleurs présentes (' + mode + ')',

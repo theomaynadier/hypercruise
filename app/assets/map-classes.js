@@ -57,14 +57,16 @@
   };
 
   // Couleur d'une ligne de route selon sa classe ; i = 0 pour la chaussée, 1 pour le liseré.
+  // Clés facultatives (absentes des paramètres LEGACY, donc style de l'app inchangé) : `trunk` (voie
+  // rapide distincte de l'autoroute) et `ramp` (bretelles, comme le gris du mode éditeur de Waze).
   function roadColor(P, i) {
-    return [
+    const byClass = [
       'match',
       ['get', 'class'],
       'motorway',
       ['case', ['==', ['get', 'toll'], 1], P.toll[i], P.freeway[i]],
       'trunk',
-      P.freeway[i],
+      (P.trunk || P.freeway)[i],
       'primary',
       P.primary[i],
       'secondary',
@@ -75,6 +77,7 @@
       P.street[i],
       P.service[i],
     ];
+    return P.ramp ? ['case', ['==', ['get', 'ramp'], 1], P.ramp[i], byClass] : byClass;
   }
 
   // Applique f aux valeurs de sortie d'un nombre ou des paliers d'un « interpolate » sur le zoom
@@ -139,6 +142,43 @@
         if (paint['text-halo-color'] !== undefined) paint['text-halo-color'] = P.halo;
         if (M.labelScale !== 1 && layer.layout?.['text-size'] !== undefined)
           layer.layout['text-size'] = mapStops(layer.layout['text-size'], (v) => v * M.labelScale);
+      }
+    }
+    // Tirets blancs au centre des grands axes (marquage au sol, comme la carte éditeur de Waze) :
+    // une couche ajoutée au-dessus de chaque chaussée d'autoroute, voie rapide ou nationale.
+    if (M.laneDashes) {
+      const D = M.laneDashes === true ? {} : M.laneDashes,
+        color =
+          (mode === 'night' ? D.night : D.day) ||
+          (mode === 'night' ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0.9)');
+      for (let i = style.layers.length - 1; i >= 0; i--) {
+        const l = style.layers[i];
+        if (
+          l.type !== 'line' ||
+          l['source-layer'] !== 'transportation' ||
+          /casing|link|rail|tunnel/.test(l.id)
+        )
+          continue;
+        if (!/motorway|trunk_primary/.test(l.id)) continue;
+        style.layers.splice(i + 1, 0, {
+          id: l.id + '_dash',
+          type: 'line',
+          source: l.source,
+          'source-layer': 'transportation',
+          minzoom: D.minzoom ?? 13.5,
+          filter: [
+            'all',
+            l.filter || true,
+            ['!=', ['get', 'ramp'], 1],
+            ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], true, false],
+          ],
+          layout: { 'line-join': 'round' },
+          paint: {
+            'line-color': color,
+            'line-width': ['interpolate', ['linear'], ['zoom'], 14, 1, 18, 2.2],
+            'line-dasharray': [3, 3],
+          },
+        });
       }
     }
     return style;

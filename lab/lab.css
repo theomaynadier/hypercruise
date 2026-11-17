@@ -15,6 +15,11 @@
   src: url('../app/assets/fonts/Barlow-Bold.ttf');
   font-weight: 700;
 }
+@font-face {
+  font-family: Jakarta;
+  src: url('../app/assets/fonts/PlusJakartaSans.ttf');
+  font-weight: 200 800;
+}
 * {
   box-sizing: border-box;
 }
@@ -214,8 +219,12 @@ button[aria-pressed='true'] {
   background: var(--hc-banner-bg);
   color: var(--hc-banner-fg);
   border-radius: var(--hc-radius-large);
-  box-shadow: var(--hc-shadow);
-  backdrop-filter: blur(var(--hc-banner-blur, 0px));
+  /* Profondeur : ombre portée + liseré lumineux en haut (--hc-banner-edge) + dégradé (--hc-banner-bg2). */
+  background: linear-gradient(180deg, var(--hc-banner-bg2, var(--hc-banner-bg)), var(--hc-banner-bg));
+  box-shadow:
+    var(--hc-banner-shadow, var(--hc-shadow)),
+    inset 0 1px 0 var(--hc-banner-edge, transparent);
+  backdrop-filter: blur(var(--hc-banner-blur, 0px)) saturate(1.4);
 }
 .banner .turn svg {
   width: calc(54px * var(--hc-text-scale, 1));

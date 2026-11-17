@@ -17,8 +17,8 @@
   const state = {
     variants: new Map(), // id → paramètres enregistrés
     work: new Map(), // id → copie de travail (réglages non enregistrés)
-    left: 'a-sobre',
-    right: 'b-expressive',
+    left: 'c4-waze-trace-large',
+    right: 'a-sobre',
     layout: 'side',
     single: 'left',
     screen: 'nav',
@@ -524,14 +524,21 @@
       ['freeway', 'Autoroute, voie rapide'],
       ['primary', 'Nationale'],
       ['secondary', 'Départementale'],
+      ['trunk', 'Voie rapide (sinon = autoroute)'],
+      ['ramp', 'Bretelle (sinon = classe)'],
       ['tertiary', 'Petite départementale'],
       ['street', 'Rue'],
       ['service', 'Desserte'],
     ])
       addPair(
         label,
-        () => pal[k],
-        (i, v) => (w().map[m][k][i] = v),
+        // Voie rapide et bretelle sont facultatives : à défaut, la couleur de l'autoroute ou de la desserte.
+        () => pal[k] || pal[k === 'trunk' ? 'freeway' : 'service'],
+        (i, v) => {
+          const target = w().map[m];
+          target[k] ||= [...(target[k === 'trunk' ? 'freeway' : 'service'] || ['#888888', '#666666'])];
+          target[k][i] = v;
+        },
       );
     section('Carte · largeurs et libellés');
     for (const [k, label] of [
@@ -645,6 +652,8 @@
       ['bannerBg', 'Bandeau · fond'],
       ['bannerFg', 'Bandeau · texte'],
       ['bannerSub', 'Bandeau · texte secondaire'],
+      ['bannerBg2', 'Bandeau · haut du dégradé'],
+      ['bannerEdge', 'Bandeau · liseré lumineux'],
       ['surface', 'Surface'],
       ['surface2', 'Surface secondaire'],
       ['text', 'Texte'],
@@ -666,7 +675,7 @@
     section('Interface · formes et texte');
     addSelect(
       'Police',
-      ['Barlow', 'Inter', 'system-ui'],
+      ['Jakarta', 'Barlow', 'Inter', 'system-ui'],
       () => ui.font,
       (v) => (w().ui.font = v),
     );
