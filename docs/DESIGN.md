@@ -113,8 +113,10 @@ embarquer dans l'APK (hors ligne).
 ### 2.6 Carte « routes classées » — conditions avant validation
 
 Prototype : `design/map-classes.js` (recoloration seule, largeurs et ordre hérités du style de base) et
-`design/map-bench.html`. **Rien n'est encore mesuré.** Ordre de travail : d'abord une capture fiable du
-banc, puis des modifications une à une, chacune mesurée. Pas de gros système de style avant ça.
+`design/map-bench.html`. Capture fiable obtenue (Chrome sans affichage, `design/captures/`) après
+correction des largeurs de liseré (`widen()` : +2,5 px sur chaque palier de l'interpolation ; un
+`['+', interpolate, n]` est refusé par MapLibre). Seuls le contraste jour/nuit et le soleil simulé sont
+vus ; les points ci-dessous restent à mesurer, un par un. Pas de gros système de style avant ça.
 
 1. **Largeurs** : une table classe × zoom dans une source lisible (le `hyper-map-style.js` actuel est
    un JSON d'une ligne). Grands axes dès z8, départementales z10–11, rues z13–14, service/chemins
