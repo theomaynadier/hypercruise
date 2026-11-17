@@ -17,8 +17,8 @@
   const state = {
     variants: new Map(), // id → paramètres enregistrés
     work: new Map(), // id → copie de travail (réglages non enregistrés)
-    left: 'c4-waze-trace-large',
-    right: 'a-sobre',
+    left: 'hc-2027',
+    right: 'actuel',
     layout: 'side',
     single: 'left',
     screen: 'nav',

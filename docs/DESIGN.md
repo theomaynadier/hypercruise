@@ -51,6 +51,27 @@ couleurs au plus. Retour de la profondeur après des années de « flat ».
 Suite : choix objet par objet avec Théo dans le labo (couleurs des routes, rues, bords, tirets, bandeau,
 police, tracé, nuit), puis seulement l'intégration.
 
+## 0 ter. Choix objet par objet (Théo, 2026-11-17) → variante `hc-2027`
+
+Chaque objet a été montré en 2 à 4 options dans le labo (`lab/variants/o1-…` à `o7-…`, captures
+`design/captures/objet*`), puis tranché par Théo :
+
+| Objet | Choix | Variante du labo |
+|---|---|---|
+| 1. Couleurs des routes | Logique éditeur Waze, teintes de la marque : autoroute `#A98BFF`, nationale `#3FA9FF`, départementale `#2EE6A0`, petite départementale `#FFD45C` | `o1-routes-marque` |
+| 2. Rues et fond | Hybride « 4b » demandé par Théo : rues `#F7F8FA` à contour fin `#C9CFD7`, fond gris doux `#E8EBEF` | `o2-rues-4b` |
+| 3. Marquage | Tirets blancs centraux gardés ; **péage = même couleur** que l'autoroute gratuite ; voie rapide **turquoise** `#19C3C3` | `o3-rapide-turquoise` |
+| 4. Bandeau | Bleu nuit profond (dégradé, liseré lumineux, ombre) | `o4-bandeau-nuit` |
+| 5. Tracé, véhicule | Tracé bleu à bord blanc et halo diffus ; véhicule en pastille blanche à chevron bleu, debout face à l'écran | `o5-trace-halo-pastille` |
+| 6. Interface, police | Verre clair (panneaux floutés, carte choisie liserée de menthe, boutons en pilule, grands arrondis) ; **Jakarta** | `o6-ui-verre` |
+| 7. Nuit | Bleutée, couleurs atténuées | `o7-nuit-bleutee` |
+
+Assemblage : **`lab/variants/hc-2027.json`**, affiché par défaut dans le labo face à « Actuel ». Prochaine
+étape (méthode §0) : Théo valide `hc-2027` dans son navigateur (et si possible sur téléphone) ; alors
+seulement, intégration dans l'app en copiant ces paramètres (carte via `HCStyleFromParams`, interface via
+les variables `--hc-*`), avec tests et captures avant/après. Non vérifié à ce stade : Firefox, téléphone
+réel, performance du halo et du flou sur téléphone.
+
 ## 1. Pourquoi ça « fait IA » — mesuré, pas ressenti
 
 | Symptôme | Mesure (CSS de la 0.8.75) | Effet |
