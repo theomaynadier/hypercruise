@@ -830,3 +830,19 @@
   width: 20px;
   height: 20px;
 }
+
+/* ---- itération 3 : icônes Phosphor (remplissage, pas de trait) ---- */
+.ico {
+  fill: currentColor;
+  stroke: none;
+}
+.turn .ico,
+.turn svg {
+  stroke: none;
+  fill: #042f2e;
+  width: 40px;
+  height: 40px;
+}
+.streak .ico {
+  fill: #fcd34d;
+}

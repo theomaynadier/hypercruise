@@ -108,3 +108,13 @@ Rien de tout cela n'est encore dans l'app. L'intégration demande deux choses de
   une icône par préférence.
 - **Logo** : même éclair, pastille violette avec reflet supérieur et liseré lumineux (plus « objet », moins
   plat). La mascotte est inchangée.
+
+## Itération 3 (retour de Théo : « les logos sont bizarres, pas super modernes »)
+
+- **Icônes : Phosphor Icons** (MIT, `PHOSPHOR-LICENSE.txt`) au lieu d'un jeu dessiné à la main. Raison :
+  un jeu professionnel est plus fin, homogène et complet (plus de 1 200 icônes, même grille, même optique) ;
+  dessiner une iconographie de qualité est un métier, et le refaire nous-mêmes n'apporterait rien.
+- Graisses : **duotone** pour les pastilles de listes et les tuiles (aplat léger + trait, adapté à une D.A.
+  colorée) ; **bold** pour les flèches de manœuvre et les chevrons (lecture rapide) ; **fill** pour la
+  flamme de la série. Embarquées en local (42 Ko, hors ligne) par `tools/icons/build-phosphor.cjs`, qui
+  servira aussi à l'intégration dans l'app.

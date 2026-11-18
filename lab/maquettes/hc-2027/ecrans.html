@@ -19,7 +19,7 @@
     <main id="rows"></main>
     <script>
       const ico = (c, t) => `<span class="li ${c}">${HCIco(t)}</span>`;
-      const chev = `<span class="chev">${HCIco('chevron')}</span>`;
+      const chev = `<span class="chev">${HCIco('chevron', '', 'bold')}</span>`;
       const toggle = (on) => `<span class="sw ${on ? 'on' : ''}"><i></i></span>`;
       const screens = {
         Recherche: (m) => `<div class="map" data-view="home" data-mode="${m}" data-roads="muted"></div>
@@ -51,7 +51,7 @@
             <div class="foot">Calcul local · 0.8.77</div>
           </div>`,
         Réglages: () => `<div class="page">
-            <div class="ptop"><button class="back">${HCIco('back')}</button><span></span><span></span></div>
+            <div class="ptop"><button class="back">${HCIco('back', '', 'bold')}</button><span></span><span></span></div>
             <h1 class="large">Réglages</h1>
             <div class="vehicle">
               <span class="v-ico">${HCIco('car')}</span>
@@ -92,15 +92,15 @@
             <button class="stop">${HCIco('stop')}Terminer le trajet</button>
           </div>`,
         Étapes: () => `<div class="page">
-            <div class="ptop"><button class="back">${HCIco('back')}</button><b>Feuille de route</b><span></span></div>
+            <div class="ptop"><button class="back">${HCIco('back', '', 'bold')}</button><b>Feuille de route</b><span></span></div>
             <div class="sum"><div><small>Arrivée</small><b>14:01</b></div><div><small>Reste</small><b>270 km</b></div><div><small>Économie</small><b class="money">+23,60 €</b></div></div>
             <div class="group steps">
-              <div class="step now"><span class="si">${HCIco('left')}</span><div>Tourne à gauche<small>Rue Louis Barthou</small></div><b>230 m</b></div>
-              <div class="step"><span class="si">${HCIco('right')}</span><div>Tourne à droite<small>Bd des Pyrénées</small></div><b>0,6 km</b></div>
-              <div class="step"><span class="si">${HCIco('roundabout')}</span><div>Rond-point, 2ᵉ sortie<small>Avenue Jean Mermoz</small></div><b>2,1 km</b></div>
-              <div class="step"><span class="si">${HCIco('rampRight')}</span><div>Bretelle A64<small>direction Toulouse</small></div><b>5,4 km</b></div>
-              <div class="step"><span class="si">${HCIco('straight')}</span><div>Suivre A64<small>sans péage jusqu'à Tarbes</small></div><b>38 km</b></div>
-              <div class="step"><span class="si">${HCIco('exitRight')}</span><div>Sortie 12<small>Tarbes-Est</small></div><b>76 km</b></div>
+              <div class="step now"><span class="si">${HCIco('left', '', 'bold')}</span><div>Tourne à gauche<small>Rue Louis Barthou</small></div><b>230 m</b></div>
+              <div class="step"><span class="si">${HCIco('right', '', 'bold')}</span><div>Tourne à droite<small>Bd des Pyrénées</small></div><b>0,6 km</b></div>
+              <div class="step"><span class="si">${HCIco('roundabout', '', 'bold')}</span><div>Rond-point, 2ᵉ sortie<small>Avenue Jean Mermoz</small></div><b>2,1 km</b></div>
+              <div class="step"><span class="si">${HCIco('rampRight', '', 'bold')}</span><div>Bretelle A64<small>direction Toulouse</small></div><b>5,4 km</b></div>
+              <div class="step"><span class="si">${HCIco('straight', '', 'bold')}</span><div>Suivre A64<small>sans péage jusqu'à Tarbes</small></div><b>38 km</b></div>
+              <div class="step"><span class="si">${HCIco('exitRight', '', 'bold')}</span><div>Sortie 12<small>Tarbes-Est</small></div><b>76 km</b></div>
             </div>
           </div>`,
       };
