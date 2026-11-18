@@ -941,5 +941,147 @@
     );
     throw e;
   });
-  window.lab = { state, frames, at, refreshAll, placeCamera, updateNavUi };
+  /* ---------------- trafic simulé ----------------
+   * Les tuiles TomTom demandent la clé de l'app : le labo pose un trafic fictif sur de vraies routes des
+   * tuiles (une sur cinq environ, ralenti ou bouchon), avec le type de route TomTom correspondant. Le
+   * style suit params.traffic : couleurs, et option « fit » (largeur selon le type de route, décalage
+   * des deux sens seulement sur les grands axes) ; sans « fit », l'ancien rendu de l'app (trait fixe).
+   */
+  const ROAD_TYPE = {
+    motorway: 'Motorway',
+    trunk: 'Major road',
+    primary: 'Major road',
+    secondary: 'Secondary road',
+    tertiary: 'Connecting road',
+    minor: 'Local road',
+    service: 'Minor local road',
+  };
+  function trafficFeatures(f) {
+    const out = [],
+      seen = new Set();
+    for (const feat of f.map.querySourceFeatures('openmaptiles', { sourceLayer: 'transportation' })) {
+      const type = ROAD_TYPE[feat.properties.class];
+      if (!type || feat.geometry.type !== 'LineString') continue;
+      const key = JSON.stringify(feat.geometry.coordinates[0]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const h =
+        Math.abs(Math.round(feat.geometry.coordinates[0][0] * 1e5 + feat.geometry.coordinates[0][1] * 1e5)) %
+        5;
+      if (h) continue;
+      out.push({
+        type: 'Feature',
+        properties: {
+          road_type: type,
+          jam: h === 0 && seen.size % 2 === 0,
+          two_way: feat.properties.oneway !== 1,
+        },
+        geometry: feat.geometry,
+      });
+    }
+    return { type: 'FeatureCollection', features: out };
+  }
+  function trafficLayers(p) {
+    const T = p.traffic || {},
+      w = p.route?.width || 12,
+      fit = !!T.fit,
+      share = [
+        'match',
+        ['get', 'road_type'],
+        'Motorway',
+        0.75,
+        'Major road',
+        0.62,
+        ['Secondary road', 'Connecting road'],
+        0.5,
+        0.3,
+      ],
+      major = ['match', ['get', 'road_type'], ['Motorway', 'Major road'], 1, 0],
+      side = ['case', ['get', 'two_way'], 1, 0],
+      // Sans « fit » : rendu de l'app 0.8.76 (même largeur pour toute route, 0,6 × tracé, bord 0,5).
+      k = fit ? share : 0.6,
+      e = (edge) => (fit ? edge : edge && 0.5),
+      curve = (edge) => [
+        'interpolate',
+        ['exponential', 1.2],
+        ['zoom'],
+        8,
+        ['+', ['*', k, w * 0.12], e(edge) * 0.9],
+        12,
+        ['+', ['*', k, w * 0.26], e(edge) * 1.2],
+        14,
+        ['+', ['*', k, w * 0.52], e(edge) * 1.8],
+        16,
+        ['+', ['*', k, w * 0.88], e(edge) * 2.7],
+        17,
+        ['+', ['*', k, w], e(edge) * 3],
+        20,
+        ['+', ['*', k, w * 1.12], e(edge) * 3],
+      ],
+      offset = fit
+        ? [
+            'interpolate',
+            ['exponential', 1.2],
+            ['zoom'],
+            12,
+            ['*', side, major, share, w * 0.13],
+            17,
+            ['*', side, major, share, w * 0.5],
+          ]
+        : [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            8,
+            ['*', side, 0.8],
+            12,
+            ['*', side, 1.2],
+            15,
+            ['*', side, 2],
+            18,
+            ['*', side, 3],
+          ];
+    const color = (a, b) => ['case', ['get', 'jam'], a, b];
+    return [
+      ['lab-traffic-edge', color(T.jamEdge || '#a5202d', T.slowEdge || '#b16d0c'), curve(0.4)],
+      ['lab-traffic', color(T.jam || '#ed424d', T.slow || '#f59e24'), curve(0)],
+    ].map(([id, c, width]) => ({
+      id,
+      type: 'line',
+      source: 'lab-traffic',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': c, 'line-width': width, 'line-offset': offset },
+    }));
+  }
+  function drawTraffic(frame) {
+    const m = frame.map;
+    for (const id of ['lab-traffic', 'lab-traffic-edge']) if (m.getLayer(id)) m.removeLayer(id);
+    if (!state.traffic) return;
+    const data = trafficFeatures(frame);
+    if (m.getSource('lab-traffic')) m.getSource('lab-traffic').setData(data);
+    else m.addSource('lab-traffic', { type: 'geojson', data });
+    const before = m.getLayer('lab-route-glow')
+      ? 'lab-route-glow'
+      : m.getLayer('lab-route-casing')
+        ? 'lab-route-casing'
+        : undefined;
+    for (const layer of trafficLayers(params(state[frame.side]))) m.addLayer(layer, before);
+  }
+  $('traffic').onclick = () => {
+    state.traffic = !state.traffic;
+    $('traffic').setAttribute('aria-pressed', state.traffic);
+    for (const f of Object.values(frames)) if (f) drawTraffic(f);
+  };
+  // Après chaque déplacement et chaque changement de style, reposer le trafic sur les routes visibles.
+  setTimeout(() => {
+    for (const f of Object.values(frames))
+      if (f) {
+        f.map.on('moveend', () => state.traffic && drawTraffic(f));
+        f.map.on(
+          'styledata',
+          () => state.traffic && !f.map.getLayer('lab-traffic') && f.map.isStyleLoaded() && drawTraffic(f),
+        );
+      }
+  }, 0);
+  window.lab = { state, frames, at, refreshAll, placeCamera, updateNavUi, drawTraffic };
 })();

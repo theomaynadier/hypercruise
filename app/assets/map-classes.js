@@ -199,6 +199,40 @@
     };
   }
 
+  const smooth = (a, b, z) => {
+    const t = Math.min(1, Math.max(0, (z - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+  // params.map.zoomShape : largeurs qui changent de nature avec le zoom, sans saut.
+  //  - vue large (≤ z9) : routes fines, sans bord (le bord du style de base et le nôtre font des boudins) ;
+  //    nationales plus fines que les autoroutes ;
+  //  - le bord apparaît de z10 à z14, l'élargissement par catégorie de z10 à z13.
+  // Les liserés sont recalculés depuis la chaussée : chaussée + bord progressif.
+  function zoomShaped(expr, id, casing, factor, M, base) {
+    const Z = M.zoomShape === true ? {} : M.zoomShape,
+      fillId = casing ? id.replace('_casing', '') : id,
+      fill = casing ? (base.layers.find((l) => l.id === fillId)?.paint?.['line-width'] ?? expr) : expr,
+      group = widthGroup(id),
+      lowThin =
+        group === 'primary' ? (Z.primaryLow ?? 0.7) : group === 'secondary' ? (Z.secondaryLow ?? 0.7) : 1,
+      out = ['interpolate', ['linear'], ['zoom']];
+    for (const z of [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22]) {
+      const core = widthAt(fill, z);
+      if (!(core > 0)) {
+        out.push(z, 0);
+        continue;
+      }
+      const grow = 1 + (factor - 1) * smooth(10, 13, z),
+        thin = lowThin + (1 - lowThin) * smooth(8, 11, z),
+        w = core * grow * thin,
+        edge = casing
+          ? (M.casing ?? 1) * smooth(10, 14, z) + Math.max(0, widthAt(expr, z) - core) * smooth(11, 14, z)
+          : 0;
+      out.push(z, Math.round((w + edge) * 100) / 100);
+    }
+    return out;
+  }
+
   function HCStyleFromParams(base, params, mode = 'day') {
     const M = { ...LEGACY.map, ...(params?.map || {}) },
       P = M[mode] || M.day,
@@ -223,7 +257,10 @@
           factor = widths[widthGroup(id)] ?? 1;
         paint['line-color'] = roadColor(P, casing ? 1 : 0);
         if (paint['line-width'] !== undefined) {
-          if (factor !== 1) paint['line-width'] = mapStops(paint['line-width'], (v) => v * factor);
+          if (M.zoomShape) paint['line-width'] = zoomShaped(paint['line-width'], id, casing, factor, M, base);
+          else {
+            if (factor !== 1) paint['line-width'] = mapStops(paint['line-width'], (v) => v * factor);
+          }
           // Route visible sous le tracé de guidage : largeur au moins égale à celle du tracé à ce zoom,
           // plus une marge proportionnelle au tracé (plus grande pour les grands axes).
           if (M.underRoute)
@@ -234,7 +271,18 @@
               params?.route,
             );
           // Les liserés du style de base font moins de 1 px : rien ne se détache sans cet ajout.
-          if (casing) paint['line-width'] = widen(paint['line-width'], M.casing);
+          if (casing && !M.zoomShape) paint['line-width'] = widen(paint['line-width'], M.casing);
+        }
+        // Vue large : routes secondaires masquées, rues absentes (hiérarchie façon Waze / Apple Plans).
+        if (M.zoomShape) {
+          const group = widthGroup(id),
+            from =
+              group === 'secondary'
+                ? (M.zoomShape.secondaryFrom ?? 9)
+                : group === 'primary'
+                  ? (M.zoomShape.primaryFrom ?? 6)
+                  : null;
+          if (from) layer.minzoom = Math.max(layer.minzoom ?? 0, from);
         }
         if (paint['line-opacity'] !== undefined) paint['line-opacity'] = /tunnel/.test(id) ? 0.6 : 1;
       } else if (id === 'road_area_pattern') {
