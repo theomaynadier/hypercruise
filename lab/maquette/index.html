@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquette B · Cockpit</title>
+    <!--
+      Maquette « B · Cockpit » (labo, partie de zéro, non intégrée) : nouvelle organisation des écrans et
+      nouveau logo, sur la vraie carte validée (app/assets/hc-params.js). Chiffres de démonstration.
+      Lancer : npm run lab, puis http://localhost:8800/lab/maquette/
+    -->
+    <link rel="stylesheet" href="../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="maquette.css" />
+  </head>
+  <body>
+    <header class="top">
+      <svg class="logo" viewBox="0 0 64 64" aria-label="Logo Hypercruise">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2B6BFF" />
+            <stop offset="1" stop-color="#00D991" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="18" fill="url(#lg)" />
+        <path d="M20 14v36M44 14v36" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55" />
+        <path d="M36 12 23 35h11l-5 17 15-25H33l3-15Z" fill="#fff" />
+      </svg>
+      <div>
+        <b class="wordmark">hyper<span>cruise</span></b>
+        <div class="tag">Maquette B · Cockpit — partie de zéro, chiffres de démonstration</div>
+      </div>
+    </header>
+
+    <main class="phones">
+      <!-- 1. Accueil -->
+      <section class="phone-wrap">
+        <h2>Accueil</h2>
+        <div class="phone">
+          <div class="map" data-view="home"></div>
+          <div class="search-pill glass">
+            <svg class="mark" viewBox="0 0 64 64"><use href="#markShape" /></svg>
+            <span>Où va-t-on&nbsp;?</span>
+            <button class="ring" aria-label="Mon bilan">
+              <svg viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15" class="ring-bg" />
+                <circle cx="18" cy="18" r="15" class="ring-fg" style="--p: 0.62" /></svg
+              ><b>62%</b>
+            </button>
+          </div>
+          <div class="fab-col"><button class="fab glass">◎</button></div>
+          <div class="home-dock">
+            <div class="tile tile-hero">
+              <small>Économisé ce mois</small>
+              <strong>24,80 €</strong>
+              <div class="bar"><i style="width: 62%"></i></div>
+              <small class="muted">objectif 40 € · 🔥 4 trajets d'affilée</small>
+            </div>
+            <div class="tile-col">
+              <button class="tile tile-small"><span class="ico">⌂</span>Maison<small>18 min</small></button>
+              <button class="tile tile-small"><span class="ico">▣</span>Travail<small>11 min</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Choix -->
+      <section class="phone-wrap">
+        <h2>Choix d'itinéraire</h2>
+        <div class="phone">
+          <div class="map" data-view="choice"></div>
+          <div class="trip-pill glass"><b>Pau</b><span>→</span><b>Bayonne</b><button>⇅</button></div>
+          <div class="carousel">
+            <article class="route-card eco">
+              <div class="rc-top"><span class="role">Éco</span><span class="badge">Recommandé</span></div>
+              <div class="rc-save">−23,60 €</div>
+              <div class="rc-time">4 h 35 <span>+1 h 19 vs rapide</span></div>
+              <div class="split">
+                <i class="fuel" style="flex: 23.12"></i><i class="toll" style="flex: 0.01"></i>
+              </div>
+              <div class="legend">
+                <span><i class="fuel"></i>Carburant 23,12 €</span><span><i class="toll"></i>Péage 0 €</span>
+              </div>
+              <button class="go">Démarrer</button>
+            </article>
+            <article class="route-card">
+              <div class="rc-top"><span class="role fast">Rapide</span></div>
+              <div class="rc-save neutral">3 h 16</div>
+              <div class="rc-time">46,72 € <span>dont péage 15,50 €</span></div>
+            </article>
+          </div>
+          <div class="dots"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- 3. Guidage -->
+      <section class="phone-wrap">
+        <h2>Guidage</h2>
+        <div class="phone">
+          <div class="map" data-view="nav"></div>
+          <div class="banner">
+            <div class="turn">
+              <svg viewBox="0 0 24 24"><path d="M17 20V11a3 3 0 0 0-3-3H7M10 4 6 8l4 4" /></svg>
+            </div>
+            <div>
+              <div class="dist">230 m</div>
+              <div class="street">Rue Louis Barthou</div>
+            </div>
+          </div>
+          <div class="then glass">puis ↱ Bd des Pyrénées</div>
+          <div class="nav-capsule glass">
+            <div class="speed">
+              <svg viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="20" class="sp-bg" />
+                <circle cx="24" cy="24" r="20" class="sp-fg" /></svg
+              ><b>28</b><span class="limit">30</span>
+            </div>
+            <div class="eta"><strong>14:01</strong><small>4 h 34 · 270 km</small></div>
+            <div class="live"><small>en direct</small><b>+3,20 €</b></div>
+            <button class="more" aria-label="Plus">⋯</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Bilan -->
+      <section class="phone-wrap">
+        <h2>Bilan</h2>
+        <div class="phone dark">
+          <div class="bilan">
+            <div class="b-head"><button class="back">‹</button><span>Mon bilan</span><span></span></div>
+            <img class="mascot" src="../../app/assets/mascot.png" alt="" />
+            <small>Économisé en novembre</small>
+            <div class="b-big">24,80 €</div>
+            <div class="goal">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="g-bg" />
+                <circle cx="60" cy="60" r="52" class="g-fg" />
+              </svg>
+              <div><b>62 %</b><small>de 40 €</small></div>
+            </div>
+            <div class="bento">
+              <div class="bt"><b>🔥 4</b><small>trajets d'affilée</small></div>
+              <div class="bt"><b>18,6 L</b><small>carburant évité</small></div>
+              <div class="bt"><b>412 km</b><small>en Éco</small></div>
+              <div class="bt"><b>43 kg</b><small>CO₂ évité</small></div>
+            </div>
+            <div class="badges">
+              <span class="bd on">🥇<small>1er trajet</small></span
+              ><span class="bd on">🛣️<small>100 km</small></span
+              ><span class="bd">🔒<small>10 trajets</small></span
+              ><span class="bd">🔒<small>50 €</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Menu -->
+      <section class="phone-wrap">
+        <h2>Menu</h2>
+        <div class="phone">
+          <div class="map blur" data-view="home"></div>
+          <div class="menu glass">
+            <div class="m-head">
+              <svg class="mark big" viewBox="0 0 64 64"><use href="#markShape" /></svg>
+              <div>
+                <b class="wordmark">hyper<span>cruise</span></b
+                ><small>Peugeot 306 · 1.9 TD</small>
+              </div>
+            </div>
+            <div class="m-grid">
+              <button class="m-tile blue"><span>⤴</span>Itinéraire</button>
+              <button class="m-tile mint"><span>€</span>Bilan</button>
+              <button class="m-tile"><span>⚙</span>Réglages</button>
+              <button class="m-tile"><span>↺</span>Historique</button>
+              <button class="m-tile wide"><span>⤓</span>Traces et exports</button>
+            </div>
+            <div class="m-foot">Calcul local · 0.8.77</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2B6BFF" />
+          <stop offset="1" stop-color="#00D991" />
+        </linearGradient>
+        <g id="markShape">
+          <rect width="64" height="64" rx="18" fill="url(#lg2)" />
+          <path d="M20 14v36M44 14v36" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55" />
+          <path d="M36 12 23 35h11l-5 17 15-25H33l3-15Z" fill="#fff" />
+        </g>
+      </defs>
+    </svg>
+
+    <script src="../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../app/assets/hyper-map-style.js"></script>
+    <script src="../../app/assets/hc-params.js"></script>
+    <script src="../../app/assets/map-classes.js"></script>
+    <script src="maquette.js"></script>
+  </body>
+</html>
