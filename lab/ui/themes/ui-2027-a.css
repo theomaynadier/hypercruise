@@ -1,0 +1,323 @@
+/*
+ * Proposition A — interface 2027 (labo, non intégrée).
+ * Esprit : feuilles du bas en verre clair (iOS 26 / Material 3 Expressive), listes groupées, grandes
+ * typos, une seule couleur d'action, moins de texte visible ; le guidage garde le bandeau bleu nuit.
+ * Posée après les feuilles de l'app ; n'utilise que des sélecteurs existants.
+ */
+
+/* ---------- Fenêtres : feuilles du bas ---------- */
+body dialog {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88dvh;
+  padding: 10px 18px 26px;
+  border: 0;
+  border-radius: 34px 34px 0 0;
+  background: rgba(250, 251, 253, 0.92);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow: 0 -10px 50px rgba(20, 35, 55, 0.18);
+}
+body dialog::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(20, 35, 55, 0.18);
+  margin: 0 auto 8px;
+}
+body dialog::backdrop {
+  background: rgba(14, 26, 46, 0.32);
+  backdrop-filter: blur(3px);
+}
+body dialog[open] {
+  animation: hc-sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes hc-sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+body .modal-heading {
+  background: transparent;
+  top: -10px;
+  min-height: 52px;
+  padding: 4px 2px 10px;
+  margin: 0;
+}
+body .modal-heading h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+/* Fermer : rond gris doux, sans anneau de focus au toucher. */
+body .close {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  background: rgba(20, 35, 55, 0.07);
+  color: #5d6b80;
+  font-size: 20px;
+  outline: none;
+}
+body .close:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+body dialog p,
+body dialog .subtle {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #6b7789;
+}
+
+/* ---------- Listes : un seul bloc groupé, séparateurs fins ---------- */
+body .menu-row {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  min-height: 58px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  position: relative;
+}
+body .menu-row + .menu-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 60px;
+  right: 0;
+  border-top: 1px solid rgba(20, 35, 55, 0.08);
+}
+body .menu-row:first-of-type {
+  border-radius: 20px 20px 0 0;
+}
+body .menu-row:last-of-type {
+  border-radius: 0 0 20px 20px;
+}
+body .menu-row:only-of-type {
+  border-radius: 20px;
+}
+body .menu-row:has(+ :not(.menu-row)) {
+  border-radius: 0 0 20px 20px;
+  margin-bottom: 14px;
+}
+body :not(.menu-row) + .menu-row {
+  border-radius: 20px 20px 0 0;
+}
+body :not(.menu-row) + .menu-row:has(+ :not(.menu-row)) {
+  border-radius: 20px;
+}
+body .menu-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--hc-accent, #0068ed);
+  color: #fff;
+  --icon-accent: #fff;
+  --icon-secondary: #fff;
+}
+body .menu-icon.mint {
+  background: var(--hc-eco, #00d991);
+  color: #0b0f17;
+  --icon-accent: #0b0f17;
+  --icon-secondary: #0b0f17;
+}
+body .menu-icon.orange {
+  background: #ff9f1c;
+}
+body .menu-icon.pale {
+  background: #8a94a6;
+}
+body .menu-brand {
+  font-size: 24px;
+}
+body .menu-footer {
+  text-align: center;
+  color: #9aa4b2;
+  font-size: 12px;
+}
+
+/* ---------- Champs de réglages ---------- */
+body dialog input:not([type='checkbox']):not([type='radio']),
+body dialog select {
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(20, 35, 55, 0.08);
+  min-height: 48px;
+  font-size: 16px;
+}
+
+/* ---------- Cartes d'itinéraire : moins de lignes, chiffre héros ---------- */
+body #routeCards .route-card {
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(20, 35, 55, 0.06);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+body #routeCards .route-card.active {
+  background: linear-gradient(180deg, rgba(0, 217, 145, 0.12), rgba(0, 217, 145, 0.04));
+  border: 0;
+  box-shadow: inset 0 0 0 2px var(--hc-eco, #00d991), 0 10px 24px rgba(0, 140, 95, 0.14);
+}
+body #routeCards .route-mix-line,
+body #routeCards .route-traffic-line {
+  display: none;
+}
+body #routeCards .route-tag {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+body #routeCards .route-info {
+  font-size: 14px;
+  color: #3d4a5c;
+  font-weight: 600;
+}
+body #routeCards .route-cost-line {
+  font-size: 13px;
+  color: #7a8597;
+}
+body #routeCards .route-saving {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+body #routeCards .saving-label {
+  font-size: 11px;
+}
+body #routeCards .route-check {
+  display: none;
+}
+body #routeCards .route-symbol {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: rgba(20, 35, 55, 0.05);
+}
+body #routeCards .route-card.active .route-symbol {
+  background: var(--hc-eco, #00d991);
+  color: #0b0f17;
+  --icon-accent: #0b0f17;
+  --icon-secondary: #0b0f17;
+}
+body .sheet-heading h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+/* ---------- Boutons sur la carte : petites pastilles de verre ---------- */
+body #mapControls button,
+body .map-button,
+body #menuButton {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 6px 18px rgba(20, 35, 55, 0.16);
+}
+body #bilanButton {
+  border: 0;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 6px 18px rgba(20, 35, 55, 0.16);
+}
+
+/* ---------- Guidage ---------- */
+body.navigation #navTop #navMode {
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+body.navigation #navBottom {
+  border-radius: 30px;
+  padding: 14px 16px 12px;
+}
+body.navigation #arrival {
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+body.navigation #remainingTime,
+body.navigation #remainingKm {
+  font-size: 15px;
+  color: #5d6b80;
+}
+/* Actions du bas : pilules discrètes, icône + texte court. */
+body.navigation .nav-bottom-actions button {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 35, 55, 0.06);
+  font-size: 13px;
+  font-weight: 700;
+  color: #26364d;
+  padding: 9px 14px;
+}
+body.navigation .nav-eco-chip {
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 9px 14px;
+}
+body.navigation #stopNav {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffe8ea;
+  color: #d92d3a;
+}
+/* Vitesse : une seule pastille nette, panneau de limitation à côté (pas au-dessus). */
+body.navigation #navSpeedBubble {
+  border: 0;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(20, 35, 55, 0.2);
+}
+body.navigation #navSpeedBubble small#speedAdvice {
+  display: none;
+}
+body.navigation #navRoad {
+  box-shadow: 0 8px 22px rgba(8, 16, 32, 0.25);
+}
+
+/* Interrupteurs à la place des cases à cocher. */
+body dialog input[type='checkbox'] {
+  appearance: none;
+  width: 50px;
+  height: 30px;
+  min-height: 30px;
+  border-radius: 999px;
+  background: rgba(20, 35, 55, 0.16);
+  position: relative;
+  box-shadow: none;
+  border: 0;
+  transition: background 0.2s;
+}
+body dialog input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+  border: 0;
+}
+body dialog input[type='checkbox']:checked {
+  background: var(--hc-eco, #00d991);
+}
+body dialog input[type='checkbox']:checked::after {
+  transform: translateX(20px);
+}

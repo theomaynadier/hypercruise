@@ -51,3 +51,10 @@ vérifie que le style actuel de l'app ne bouge pas et que chaque variante est va
 Limites : les composants d'interface du labo (`lab/lab.css`) sont des maquettes fidèles en mise en page,
 pas le code de l'app ; les chiffres du choix d'itinéraire sont figés ; le nom de rue dépend des tuiles
 chargées (« Continue sur cette route » quand il n'est pas trouvé).
+
+## Interface (hors carte) : comparateur sur la vraie app
+
+`npm run preview`, puis http://localhost:8765/__lab/ : la vraie app (pont simulé) dans deux téléphones,
+chacun avec une feuille candidate `lab/ui/themes/<id>.css` (liste dans `lab/ui/themes.json`) posée après
+celles de l'app. Boutons : accueil, menu, bilan, recherche, choix, réglages, guidage, options, étapes,
+jour/nuit. Intégrer une proposition validée = recopier sa feuille dans `app/assets/`.

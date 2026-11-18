@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Labo interface Hypercruise</title>
+    <!--
+      Comparateur d'interface (lab/README.md) : la vraie app (aperçu, pont simulé) dans deux téléphones,
+      chacun avec une feuille de style candidate lab/ui/themes/<id>.css posée après celles de l'app.
+      Intégrer une proposition validée = recopier sa feuille dans l'app. Lancer : npm run preview,
+      puis http://localhost:8765/__lab/
+    -->
+    <style>
+      body { margin: 0; font: 14px system-ui, sans-serif; background: #e7e9ed; color: #1b1f24; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #d6d9de; }
+      .bar button, .bar select { font: inherit; border: 1px solid #b9bec6; background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+      .bar button[aria-pressed='true'] { background: #1b1f24; color: #fff; border-color: #1b1f24; }
+      .stage { display: flex; gap: 20px; justify-content: center; padding: 14px; flex-wrap: wrap; }
+      .phone { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+      .phone iframe { width: 390px; height: 844px; border: 8px solid #111; border-radius: 36px; background: #fff; }
+      .phone b { font-size: 14px; }
+      #status { color: #4b5260; }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <strong>Labo interface</strong>
+      <label>Gauche <select id="left"></select></label>
+      <label>Droite <select id="right"></select></label>
+      <span id="screens"></span>
+      <button id="night" aria-pressed="false">Nuit</button>
+      <span id="status"></span>
+    </div>
+    <div class="stage">
+      <div class="phone"><b id="leftName"></b><iframe id="leftFrame"></iframe></div>
+      <div class="phone"><b id="rightName"></b><iframe id="rightFrame"></iframe></div>
+    </div>
+    <script src="ui.js"></script>
+  </body>
+</html>

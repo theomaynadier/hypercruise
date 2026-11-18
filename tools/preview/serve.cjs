@@ -15,6 +15,9 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '../../app/assets');
+// Comparateur d'interface du labo (lab/ui/) : servi sous /__lab/, même origine que l'app pour pouvoir la
+// piloter dans des cadres. ?uitheme=<nom> ajoute lab/ui/themes/<nom>.css après les feuilles de l'app.
+const labUi = path.resolve(__dirname, '../../lab/ui');
 const fixtures = path.resolve(__dirname, '../../tests/fixtures/cycle13');
 const port = Number(process.env.PORT || process.argv[2] || 8765);
 const types = {
@@ -136,12 +139,23 @@ http
         res.end(mock);
         return;
       }
+      if (url.startsWith('/__lab/')) {
+        const file = path.resolve(labUi, decodeURIComponent(url.slice('/__lab/'.length)) || 'index.html');
+        if (!file.startsWith(labUi + path.sep)) throw Error('hors racine');
+        res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(fs.readFileSync(file));
+        return;
+      }
       const name = url === '/' ? 'index.html' : decodeURIComponent(url.slice(1));
       const file = path.resolve(root, name);
       if (!file.startsWith(root + path.sep)) throw Error('hors racine');
       let data = fs.readFileSync(file);
-      if (name === 'index.html')
+      if (name === 'index.html') {
         data = String(data).replace('<script', '<script src="/__mock/native.js"></script>\n    <script');
+        const theme = (req.url.match(/[?&]uitheme=([a-z0-9-]+)/) || [])[1];
+        if (theme) data = data.replace('</head>', `<link rel="stylesheet" href="/__lab/themes/${theme}.css" />\n  </head>`);
+      }
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       res.end(data);
