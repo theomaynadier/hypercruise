@@ -1,0 +1,226 @@
+/*
+ * Itération 5 — « plus moderne, plus minimaliste » (retour de Théo). Couche posée en dernier.
+ * Principe : la couleur ne sert plus qu'aux 4 rôles (violet, turquoise, ambre, bleu) et aux montants.
+ * Tout le reste devient neutre : icônes au trait fin monochromes, surfaces pleines à ombre très douce,
+ * plus de pastilles colorées décoratives, moins d'éléments à l'écran, plus d'air.
+ */
+.phone.day {
+  --shadow: 0 1px 2px rgba(20, 16, 41, 0.05), 0 10px 30px rgba(20, 16, 41, 0.07);
+  --surface: #ffffff;
+  --page: #f6f5fa;
+}
+.phone.night {
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.45);
+  --surface: #1a1530;
+}
+.float {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Icônes : trait fin, couleur du texte secondaire. */
+.ico {
+  opacity: 1;
+}
+.li,
+.ri,
+.ti,
+.v-ico {
+  background: transparent !important;
+  color: var(--ink-2) !important;
+  width: 26px;
+  height: 26px;
+}
+.li .ico,
+.ri .ico,
+.ti .ico {
+  width: 22px;
+  height: 22px;
+}
+.night .li.g,
+.night .li.a {
+  color: var(--ink-2);
+}
+/* Rôles d'itinéraire : icône seule dans la couleur du rôle, sans pastille. */
+.rico {
+  background: transparent !important;
+  width: 28px;
+  height: 28px;
+}
+.opt.eco.sel .rico {
+  color: var(--eco-ink) !important;
+}
+.opt {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 16px 12px;
+}
+.opt.sel {
+  background: var(--tint);
+  box-shadow: none;
+}
+.opt + .opt {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.opt.sel + .opt {
+  border-top-color: transparent;
+}
+.meta .ico {
+  display: none;
+}
+.meta i + i::before {
+  content: '·';
+  margin-right: 6px;
+}
+.meta {
+  gap: 0 6px;
+}
+
+/* Sections : libellés discrets en minuscules, plus de capitales violettes. */
+.glabel {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2) !important;
+  margin: 20px 6px 8px;
+}
+.eyebrow,
+.navbar small,
+.sum small {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Surfaces : moins d'effets. */
+.hero,
+.b-hero,
+.m-hero,
+.vehicle {
+  box-shadow: none;
+  background: var(--brand-ink);
+}
+.night .hero,
+.night .b-hero,
+.night .m-hero,
+.night .vehicle {
+  background: #2a1a63;
+}
+.cta {
+  box-shadow: none;
+  height: 56px;
+  border-radius: 18px;
+}
+.mark {
+  background: var(--brand);
+  box-shadow: none;
+}
+.mark svg {
+  filter: none;
+}
+.tile,
+.mixcard,
+.trips,
+.sum {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.tile {
+  background: var(--surface);
+}
+.group {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.msheet .group {
+  border: 0;
+}
+.item {
+  min-height: 56px;
+  font-weight: 600;
+}
+
+/* Guidage : deux boutons sur la carte au lieu de quatre, économie sans encadré. */
+.mapbtns button:nth-child(2),
+.mapbtns button:nth-child(4) {
+  display: none;
+}
+.mapbtns button {
+  width: 48px;
+  height: 48px;
+  color: var(--ink) !important;
+}
+.mapbtns .opts {
+  background: var(--surface);
+  color: var(--ink) !important;
+}
+.navbar .live {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+.navbar small .ico {
+  display: none;
+}
+.then {
+  box-shadow: none;
+}
+.speed {
+  box-shadow: 0 6px 18px rgba(20, 16, 41, 0.12);
+}
+
+/* Options de guidage : actions rapides en contour, l'active simplement teintée. */
+.quick .q {
+  background: transparent !important;
+  border: 1px solid var(--line);
+  color: var(--ink) !important;
+}
+.quick .q.on {
+  background: color-mix(in srgb, var(--brand) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  color: var(--brand) !important;
+}
+.night .quick .q.on {
+  color: var(--brand-2) !important;
+}
+.stop {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, #e11d48 35%, transparent);
+}
+
+/* Bulles sur la carte : plus petites. */
+.bubble {
+  padding: 3px 8px 4px;
+  border-width: 1.5px;
+  box-shadow: 0 4px 10px rgba(20, 16, 41, 0.16);
+}
+.bubble b {
+  font-size: 13px;
+}
+.bubble small {
+  font-size: 9px;
+}
+
+/* Recherche : puces en contour. */
+.chip {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.chip.on {
+  border-color: transparent;
+}
+
+.vehicle .v-ico {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+.meta {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}

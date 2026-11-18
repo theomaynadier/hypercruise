@@ -127,3 +127,17 @@ Rien de tout cela n'est encore dans l'app. L'intégration demande deux choses de
 - **Guidage** : colonne de boutons sur la carte (options en violet plein, son, recentrer, couches) ;
   libellé « Économie » avec tirelire. Arrivée et Reste restent sans icône : la barre devenait trop serrée
   pour un gain nul en lecture.
+
+## Itération 5 (retour de Théo : « pas assez moderne minimaliste ») — `minimal.css`
+
+Règle : **la couleur ne sert qu'aux 4 rôles et aux montants**, tout le reste est neutre.
+- Icônes Phosphor en graisse **regular** (trait fin), monochromes, sans pastille colorée ; seules les
+  icônes de rôle du choix gardent leur couleur.
+- Surfaces pleines (plus de flou), ombres très douces, filets de 1 px au lieu de cartes ombrées ; blocs
+  violets à plat (sans dégradé ni ombre).
+- Libellés de section en minuscules grises au lieu de capitales violettes.
+- Choix : itinéraires en liste à filets, détails en une ligne de texte ; sélection = simple teinte.
+- Guidage : 2 boutons sur la carte au lieu de 4 (options, recentrer ; le son passe dans les options) ;
+  économie sans encadré.
+- Options de guidage : actions rapides en contour, l'active teintée ; « Terminer » en contour rouge.
+- Bulles d'itinéraire plus petites.

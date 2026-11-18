@@ -69,8 +69,8 @@ const inner = (file) =>
 const table = {};
 for (const [name, ph] of Object.entries(MAP)) {
   table[name] = {};
-  for (const w of ['duotone', 'bold', 'fill']) {
-    const file = path.join(assets, w, `${ph}-${w}.svg`);
+  for (const w of ['duotone', 'bold', 'fill', 'regular']) {
+    const file = path.join(assets, w, w === 'regular' ? `${ph}.svg` : `${ph}-${w}.svg`);
     if (!fs.existsSync(file)) throw Error('icône absente : ' + file);
     table[name][w] = inner(file);
   }
@@ -83,11 +83,11 @@ const js = `/*
 (function (root) {
   'use strict';
   const T = ${JSON.stringify(table)};
-  root.HCIco = (name, cls = '', weight = 'duotone') =>
+  root.HCIco = (name, cls = '', weight = root.HC_ICON_WEIGHT || 'duotone') =>
     '<svg class="ico ' + cls + '" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">' +
     ((T[name] || {})[weight] || '') +
     '</svg>';
 })(window);
 `;
 fs.writeFileSync(out, js);
-console.log(Object.keys(MAP).length + ' icônes × 3 graisses → ' + out + ' (' + Math.round(js.length / 1024) + ' Ko)');
+console.log(Object.keys(MAP).length + ' icônes × 4 graisses → ' + out + ' (' + Math.round(js.length / 1024) + ' Ko)');
