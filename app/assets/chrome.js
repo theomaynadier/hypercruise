@@ -12,28 +12,43 @@ function routeSheetBounds() {
     open: Math.max(200, viewport - Math.max(78, header.bottom + 12) - 12),
   };
 }
+// Panneau replié : comparaison en colonnes (rôle, durée, gain), une touche choisit l'itinéraire.
+// Le gain est repris de la carte détaillée (même calcul, même « à confirmer » si inconnu).
+const ROLE_NAMES = { eco: 'Éco', comp: 'Compromis', fast: 'Rapide', variant: 'Variante' };
+const ROLE_ICONS = { eco: 'leaf', comp: 'balance', fast: 'speed', variant: 'route' };
 function updateRoutePeek() {
-  const r = routes[chosen],
-    peek = $('routePeek');
+  const peek = $('routePeek');
   peek.replaceChildren();
-  if (!r) {
+  peek.className = 'route-peek';
+  if (!routes.length) {
     peek.textContent = $('routeStatus').textContent || 'Compare pour choisir ton itinéraire';
     return;
   }
-  const name = document.createElement('strong'),
-    meta = document.createElement('span');
-  name.textContent = r.label || r.tag || 'Ton itinéraire';
-  meta.textContent = mins(r.seconds) + ' · ' + f(r.km, 0) + ' km';
-  const card = document.querySelector('#routeCards .route-card.active'),
-    saving = card?.querySelector('.route-saving')?.textContent.trim();
-  peek.className = 'route-peek ' + ([...(card?.classList || [])].find((c) => c.startsWith('role-')) || '');
-  peek.append(name, meta);
-  if (saving && saving !== '—' && !r.isBaseline) {
-    const money = document.createElement('b');
-    money.className = 'money';
-    money.textContent = saving;
-    peek.append(money);
-  }
+  peek.classList.add('route-compare');
+  peek.style.setProperty('--columns', String(Math.min(routes.length, 4)));
+  const cards = [...$('routeCards').querySelectorAll('.route-card')];
+  routes.forEach((r, i) => {
+    const role = routeRole(r),
+      b = document.createElement('button'),
+      saving = cards[i]?.querySelector('.route-saving')?.textContent.replace(/\s+/g, ' ').trim() || '—',
+      label = cards[i]?.querySelector('.saving-label')?.textContent || '';
+    b.type = 'button';
+    b.className = 'compare-option role-' + role + (i === chosen ? ' active' : '');
+    b.setAttribute('aria-pressed', String(i === chosen));
+    const head = document.createElement('span'),
+      time = document.createElement('strong'),
+      money = document.createElement('span');
+    head.className = 'compare-role';
+    head.innerHTML = HCI(ROLE_ICONS[role]);
+    head.append(document.createTextNode(ROLE_NAMES[role] || r.tag || ''));
+    time.className = 'compare-time';
+    time.textContent = mins(r.seconds);
+    money.className = 'compare-money' + (r.isBaseline ? ' reference' : '');
+    money.textContent = r.isBaseline ? 'référence' : saving === '—' ? label || 'à confirmer' : saving;
+    b.append(head, time, money);
+    b.onclick = () => select(i);
+    peek.append(b);
+  });
 }
 function sizeRouteSheet() {
   const bounds = routeSheetBounds();
@@ -206,6 +221,7 @@ function rememberDestination() {
     ...destinations.filter((x) => HC.distance([x.lat, x.lon], [p.lat, p.lon]) > 70),
   ].slice(0, 20);
   UIStore.write('hc.destinations', destinations);
+  renderBilan();
 }
 function useDestination(p) {
   setPlannerCollapsed(false);
@@ -319,19 +335,49 @@ function renderBilan() {
     $('badges').append(el);
   }
 }
-// Accueil : anneau d'objectif (barre du haut), mois du bloc des économies, lieux enregistrés.
+// Accueil : pastille des économies (anneau d'objectif), raccourcis Maison / Travail et destinations
+// récentes en un geste (les 3 dernières ; l'historique complet reste derrière « Historique »).
+function shortPlace(label) {
+  return String(label || '').split(' · ')[0];
+}
 function renderHomeSummary(goalPercent, now = new Date()) {
   $('bilanButton').style.setProperty('--goal', String(Math.round(goalPercent)));
   $('goalRingLabel').textContent = Math.round(goalPercent) + ' %';
-  $('bilanButton').setAttribute('aria-label', 'Mon bilan · ' + Math.round(goalPercent) + ' % de l’objectif');
+  $('bilanButton').setAttribute(
+    'aria-label',
+    'Mon bilan · ' +
+      $('homeSavings').textContent +
+      ' ce mois-ci · ' +
+      Math.round(goalPercent) +
+      ' % de l’objectif',
+  );
   const month = 'Économisé en ' + now.toLocaleDateString('fr-FR', { month: 'long' });
-  $('homeHeroLabel').textContent = month;
+  $('homeHeroLabel').textContent = now.toLocaleDateString('fr-FR', { month: 'long' });
   $('bilanMonth').textContent = month;
   $('menuMonth').textContent = month;
   $('menuSavings').textContent = $('homeSavings').textContent;
   $('menuVehicle').textContent = profile.name || '';
-  $('homePlaceSub').textContent = places.home?.label || 'À enregistrer';
-  $('workPlaceSub').textContent = places.work?.label || 'À enregistrer';
+  $('homePlaceSub').textContent = places.home ? shortPlace(places.home.label) : 'Enregistrer';
+  $('workPlaceSub').textContent = places.work ? shortPlace(places.work.label) : 'Enregistrer';
+  const recents = $('homeRecents');
+  recents.replaceChildren();
+  for (const d of destinations.slice(0, 3)) {
+    const b = document.createElement('button');
+    b.className = 'shortcut shortcut-recent';
+    b.setAttribute('role', 'listitem');
+    const icon = document.createElement('span'),
+      copy = document.createElement('span'),
+      sub = document.createElement('small');
+    icon.className = 'shortcut-icon';
+    icon.innerHTML = HCI('pin');
+    copy.className = 'shortcut-copy';
+    copy.textContent = shortPlace(d.label);
+    sub.textContent = String(d.label || '').split(' · ')[1] || 'Récent';
+    copy.append(sub);
+    b.append(icon, copy);
+    b.onclick = () => useDestination(d);
+    recents.append(b);
+  }
 }
 function showBilan() {
   renderBilan();
@@ -802,6 +848,7 @@ if (window.HCVectorUnavailable)
 
 $('stopNav').innerHTML = HCI('close');
 $('navMore').onclick = () => modal('navOptions');
+$('navSummary').onclick = () => $('stepsButton').click();
 $('navSteps').onclick = () => {
   $('navOptions').close();
   $('stepsButton').click();

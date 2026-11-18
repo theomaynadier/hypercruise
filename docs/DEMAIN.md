@@ -132,7 +132,18 @@ Méthode (Théo veut des décisions argumentées, pas des menus d'options — vo
       sont passées sur les jetons (`tools/screens/night-tokens.cjs`).
       Vérifié : `npm test` 35/35, `npm run test:ui` 7/7, visite complète `npm run tour` (60 captures
       jour/nuit). **Pas encore vu sur téléphone.**
-- [ ] Retours de Théo sur l'APK 0.8.79.
+- [x] **0.8.80 — refonte 2 du layout (retour de Théo : « même racine, refais tout »).** Couleurs de rôle :
+      Éco vert, Compromis jaune, Rapide rouge (pousse vers l'Éco), contrastes texte ≥ 4,9:1.
+      Accueil : recherche dans la feuille du bas (zone du pouce), raccourcis en tuiles (Maison, Travail,
+      3 dernières destinations, Historique), pastille économies + anneau en haut, commandes de carte
+      groupées. Choix : comparaison en colonnes dans le panneau replié (≤ 200 px), tracés de comparaison
+      aux couleurs de rôle (le tracé de guidage reste celui validé). Guidage : barre basse sur une ligne
+      (Arrêter | arrivée + mode + reste → feuille de route | Options), puce de mode colorée. Recherche :
+      bloc départ/arrivée relié, inversion à droite. Micro-effets : appui, entrées, feuilles et pages.
+      Vérifié : 35/35, navigateur 7/7, visite jour/nuit. **Pas vu sur téléphone.**
+- [ ] Retours de Théo sur l'APK 0.8.80 ; ensuite même traitement pour menu, bilan, réglages, pages.
+- [ ] À trancher avec Théo : les routes vertes du fond de carte (classe de route) se confondent avec
+      le vert Éco ; c'est la carte validée en 0.8.77, donc pas touchée.
 - [ ] Non repris (demande de Théo nécessaire, calcul nouveau) : économie en direct pendant le guidage,
       gains sur Maison/Travail, série Éco, répartition des choix. Tracés de la carte aux couleurs de rôle :
       touche la carte validée en 0.8.77, à décider avec Théo.

@@ -16,46 +16,43 @@
   <body>
     <div id="map"></div>
     <header class="floating-header">
-      <button class="round-button" id="menuButton" aria-label="Ouvrir le menu">
+      <button class="round-button brand-button" id="menuButton" aria-label="Ouvrir le menu">
         <span data-icon="menu"></span></button
-      ><button id="openSearch" class="home-search">
-        <span data-icon="search"></span><span>Où va-t-on ?</span></button
-      ><button id="bilanButton" class="bilan-pill" aria-label="Mon bilan">
+      ><button id="bilanButton" class="bilan-pill savings-pill" aria-label="Mon bilan">
         <svg class="goal-ring" viewBox="0 0 44 44" aria-hidden="true">
           <circle cx="22" cy="22" r="17" class="goal-ring-track" />
           <circle cx="22" cy="22" r="17" class="goal-ring-fill" pathLength="100" />
         </svg>
-        <span class="bilan-copy" id="goalRingLabel">0 %</span>
+        <span class="savings-copy"
+          ><strong id="homeSavings" class="money">0,00 €</strong
+          ><small id="homeHeroLabel">ce mois-ci</small></span
+        ><span class="bilan-copy" id="goalRingLabel" hidden>0 %</span>
       </button>
     </header>
     <section id="homePanel" class="home-sheet">
       <div class="handle"></div>
-      <button id="homeHero" class="home-hero" type="button" aria-label="Ouvrir mon bilan">
-        <span class="home-hero-copy"
-          ><small id="homeHeroLabel">Économisé ce mois-ci</small
-          ><strong id="homeSavings" class="money">0,00 €</strong></span
-        ><span class="home-hero-link">Mon bilan<span data-icon="chevron"></span></span>
-        <img src="mascot.png" alt="" />
+      <button id="openSearch" class="home-search">
+        <span data-icon="search"></span><span>Où va-t-on ?</span>
       </button>
-      <div class="quick-places list-group">
-        <button id="homePlace" class="list-row">
-          <span class="row-icon" data-icon="home"></span
-          ><span class="row-copy">Maison<small id="homePlaceSub">À enregistrer</small></span
-          ><span class="row-tail" data-icon="chevron"></span></button
-        ><button id="workPlace" class="list-row">
-          <span class="row-icon" data-icon="work"></span
-          ><span class="row-copy">Travail<small id="workPlaceSub">À enregistrer</small></span
-          ><span class="row-tail" data-icon="chevron"></span></button
-        ><button id="recentPlaces" class="list-row">
-          <span class="row-icon" data-icon="history"></span
-          ><span class="row-copy">Récents<small>Mes destinations</small></span
-          ><span class="row-tail" data-icon="chevron"></span>
+      <div class="shortcuts" role="list">
+        <button id="homePlace" class="shortcut" role="listitem">
+          <span class="shortcut-icon" data-icon="home"></span
+          ><span class="shortcut-copy">Maison<small id="homePlaceSub">Enregistrer</small></span></button
+        ><button id="workPlace" class="shortcut" role="listitem">
+          <span class="shortcut-icon" data-icon="work"></span
+          ><span class="shortcut-copy">Travail<small id="workPlaceSub">Enregistrer</small></span></button
+        ><span id="homeRecents" class="shortcut-recents"></span
+        ><button id="recentPlaces" class="shortcut shortcut-more" role="listitem">
+          <span class="shortcut-icon" data-icon="history"></span
+          ><span class="shortcut-copy">Historique<small>Tout voir</small></span>
         </button>
       </div>
-      <button id="resumeRoutes" class="list-row resume-row" hidden>
-        <span class="row-icon" data-icon="route"></span><span class="row-copy">Revoir mes itinéraires</span
+      <button id="resumeRoutes" class="resume-banner" hidden>
+        <span class="row-icon" data-icon="route"></span
+        ><span class="row-copy">Revoir mes itinéraires<small>Dernière comparaison</small></span
         ><span class="row-tail" data-icon="chevron"></span>
       </button>
+      <button id="homeHero" class="home-hero" type="button" hidden aria-hidden="true"></button>
     </section>
 
     <section id="searchPanel" class="search-panel">
@@ -76,26 +73,28 @@
           <span data-icon="settings"></span>
         </button>
       </div>
-      <div class="search-line">
-        <span class="dot start"></span
-        ><input id="origin" aria-label="Départ" value="Pau · Place Royale" autocomplete="off" /><button
-          id="locateOrigin"
-          class="mini"
-          aria-label="Utiliser ma position"
-        >
-          <span data-icon="locate"></span>
-        </button>
-      </div>
-      <div class="search-line">
-        <span class="dot finish"></span
-        ><input
-          id="destination"
-          aria-label="Destination"
-          value="Bayonne · Centre"
-          autocomplete="off"
-        /><button id="swap" class="mini" aria-label="Inverser le trajet">
-          <span data-icon="swap"></span>
-        </button>
+      <div class="search-fields">
+        <div class="search-line">
+          <span class="dot start"></span
+          ><input id="origin" aria-label="Départ" value="Pau · Place Royale" autocomplete="off" /><button
+            id="locateOrigin"
+            class="mini"
+            aria-label="Utiliser ma position"
+          >
+            <span data-icon="locate"></span>
+          </button>
+        </div>
+        <div class="search-line">
+          <span class="dot finish"></span
+          ><input
+            id="destination"
+            aria-label="Destination"
+            value="Bayonne · Centre"
+            autocomplete="off"
+          /><button id="swap" class="mini" aria-label="Inverser le trajet">
+            <span data-icon="swap"></span>
+          </button>
+        </div>
       </div>
       <div id="results" hidden></div>
       <div class="search-footer">
@@ -196,18 +195,17 @@
     </div>
     <section id="navBottom" hidden aria-label="Ton arrivée">
       <div class="nav-bottom-main">
-        <div class="nav-arrival">
+        <button id="stopNav" aria-label="Terminer la navigation"></button
+        ><button id="navSummary" class="nav-arrival" type="button" aria-label="Voir la feuille de route">
           <span class="nav-eyebrow">TON ARRIVÉE</span><strong id="arrival">Arrivée —</strong>
-          <div class="nav-trip-meta">
-            <span id="remainingTime">—</span><i></i><span id="remainingKm">—</span>
-          </div>
-        </div>
-        <button id="stopNav" aria-label="Terminer la navigation"></button>
+          <span class="nav-trip-meta"
+            ><span class="nav-eco-chip"><span data-icon="leaf"></span><span id="navDriveMode">Éco</span></span
+            ><span id="remainingTime">—</span><i></i><span id="remainingKm">—</span></span
+          ></button
+        ><button id="navMore" aria-label="Options du guidage"><span data-icon="more"></span></button>
       </div>
-      <div class="nav-bottom-actions">
-        <button id="stepsButton"><span data-icon="list"></span>Le trajet</button
-        ><button id="navMore"><span data-icon="settings"></span>Options</button
-        ><span class="nav-eco-chip"><span data-icon="leaf"></span><span id="navDriveMode">Éco</span></span>
+      <div class="nav-bottom-actions" hidden>
+        <button id="stepsButton"><span data-icon="list"></span>Le trajet</button>
       </div>
       <div id="navTrafficNotice" hidden role="status">
         <span id="navTrafficMessage"></span
@@ -327,7 +325,7 @@
           ><span class="row-tail" data-icon="chevron"></span>
         </button>
       </div>
-      <div class="menu-footer">Hypercruise 0.8.79 · calcul local</div>
+      <div class="menu-footer">Hypercruise 0.8.80 · calcul local</div>
     </dialog>
     <dialog id="bilanDialog" class="page-dialog">
       <div class="modal-heading">
@@ -721,7 +719,7 @@
         trace GPS reste locale et peut être exportée ; elle ne mesure pas le carburant.
       </p>
       <p class="subtle">
-        Hypercruise 0.8.79 · prototype de test · BRouter sous GPL-3.0 · Leaflet sous MIT · MapLibre GL JS sous
+        Hypercruise 0.8.80 · prototype de test · BRouter sous GPL-3.0 · Leaflet sous MIT · MapLibre GL JS sous
         BSD-3-Clause · fond OpenFreeMap · données © OpenStreetMap · police Plus Jakarta Sans sous SIL OFL.
         Altitudes, classes routières et phases des feux restent imparfaites.
       </p>

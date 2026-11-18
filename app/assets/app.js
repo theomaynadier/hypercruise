@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.79';
+const PLANNER_CACHE_VERSION = '0.8.80';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -295,14 +295,7 @@ function render() {
       r.rank = 'pending';
     }
     let b = document.createElement('button');
-    // Rôle (couleur) : Éco turquoise, Compromis ambre, Rapide bleu ; la variante reste neutre.
-    const role = r.isBaseline
-      ? 'fast'
-      : r.selectionRole === 'compromise'
-        ? 'comp'
-        : r.selectionRole === 'variant'
-          ? 'variant'
-          : 'eco';
+    const role = routeRole(r);
     b.className = 'route-card role-' + role + ' rank-' + r.rank + (i === chosen ? ' active' : '');
     b.setAttribute('aria-pressed', String(i === chosen));
     let gain = HC.savings(r, reference, profile),
@@ -424,6 +417,30 @@ function syncDangerMap(progress = null) {
     nav ? (progress ?? nav.progress) : null,
   );
 }
+// Puce du mode en guidage : même couleur que le rôle choisi (Rapide rouge, Compromis jaune, sinon vert).
+function syncDriveModeRole() {
+  const text = $('navDriveMode').textContent;
+  $('navDriveMode').closest('.nav-eco-chip').dataset.role =
+    text === 'Rapide' ? 'fast' : text === 'Compromis' ? 'comp' : text === 'Variante' ? 'variant' : 'eco';
+}
+// Rôle d'un itinéraire pour l'interface : Éco vert, Compromis jaune, Rapide rouge ; la variante est neutre.
+function routeRole(r) {
+  if (!r) return 'variant';
+  if (r.isBaseline) return 'fast';
+  if (r.selectionRole === 'compromise') return 'comp';
+  if (r.selectionRole === 'variant') return 'variant';
+  return 'eco';
+}
+function roleColor(role) {
+  const css = getComputedStyle(document.documentElement),
+    v = (n, d) => css.getPropertyValue(n).trim() || d;
+  return {
+    eco: v('--hc-eco', '#16a34a'),
+    comp: v('--hc-comp', '#eab308'),
+    fast: v('--hc-fast', '#dc2626'),
+    variant: v('--hc-text2', '#5f5b74'),
+  }[role];
+}
 function drawLines() {
   syncDangerMap();
   map.setNavigationArrows?.(nav && !nav.arrived ? nav.route : null, nav?.progress || 0);
@@ -439,14 +456,21 @@ function drawLines() {
       night = document.body.dataset.theme === 'night',
       look = (night && R.night) || R.day || {};
     let l = L.polyline(r.coordinates, {
-      color: i === chosen ? look.color || (night ? '#3d7bff' : '#0850f8') : night ? '#74859b' : '#929eae',
+      // Comparaison : chaque tracé dans la couleur de son rôle. Guidage : tracé validé (hc-params).
+      color: nav
+        ? look.color || (night ? '#3d7bff' : '#0850f8')
+        : r.rank === 'pending'
+          ? night
+            ? '#74859b'
+            : '#929eae'
+          : roleColor(routeRole(r)),
       weight: i === chosen ? (nav ? R.width || 12 : 7) : 4,
       adaptiveWeight: !!nav,
       haloExtra: nav && R.casingWidth ? (2 * R.casingWidth) / 3 : undefined,
       glow: nav && i === chosen ? R.glow : null,
       routeTraffic: i === chosen,
       haloColor: look.casing || (night ? '#e8eef8' : '#ffffff'),
-      opacity: i === chosen ? 1 : 0.55,
+      opacity: i === chosen ? 1 : nav ? 0.55 : 0.7,
     }).addTo(map);
     l.on('click', () => {
       if (!nav) select(i);
@@ -1121,6 +1145,7 @@ function startNavigation(demo) {
         : nav.route.mode === 'compromise'
           ? 'Compromis'
           : 'Éco';
+  syncDriveModeRole();
   $('turnIcon').innerHTML = turnSymbol({ type: 8 });
   $('navWarning').hidden = true;
   drawLines();
@@ -1238,6 +1263,7 @@ async function recalculateNavigation(p, manualTraffic = false) {
           : next.isBaseline
             ? 'Rapide'
             : 'Éco';
+    syncDriveModeRole();
     resetCompromiseChoices();
     routes = [next];
     chosen = 0;

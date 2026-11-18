@@ -5,7 +5,8 @@
  * Règles :
  * - couleurs uniquement par jetons --hc-* (hc-params.js, jour et nuit) : un composant écrit une fois sert
  *   aux deux ambiances ;
- * - violet = marque et action, turquoise = Éco et argent gagné, ambre = Compromis, bleu = Rapide ;
+ * - violet = marque et action, vert = Éco et argent gagné, jaune = Compromis, rouge = Rapide
+ *   (le rouge pousse vers l’Éco) ;
  *   tout le reste est neutre ;
  * - listes groupées à filets, icônes au trait de la couleur du texte secondaire, surfaces à plat ;
  * - trois formes de panneau : feuille du bas (.sheet-dialog), page plein écran (.page-dialog), carte.
@@ -378,203 +379,6 @@ details.help > summary {
   color: var(--hc-text2) !important;
   font-size: 14px;
   cursor: pointer;
-}
-
-/* ---------- Accueil ---------- */
-body .floating-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-body #menuButton,
-body .round-button {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--hc-surface);
-  color: var(--hc-text);
-  box-shadow: var(--hc-shadow);
-}
-
-body .floating-header .home-search {
-  display: none;
-}
-body.home .floating-header .home-search {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  height: 52px;
-  margin: 0;
-  padding: 0 16px;
-  border: 0;
-  border-radius: var(--ui-radius);
-  background: var(--hc-surface);
-  color: var(--hc-text2);
-  font-size: 17px;
-  font-weight: 600;
-  box-shadow: var(--hc-shadow);
-}
-body .floating-header .home-search .ui-icon {
-  width: 22px;
-  height: 22px;
-  color: var(--hc-text2);
-}
-/* Anneau d'objectif : progression du mois, ouvre le bilan. */
-body #bilanButton.bilan-pill {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  margin-left: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--hc-surface);
-  color: var(--hc-text);
-  box-shadow: var(--hc-shadow);
-}
-body.home #bilanButton.bilan-pill {
-  margin-left: 0;
-}
-#bilanButton .goal-ring {
-  position: absolute;
-  inset: 4px;
-  width: 44px;
-  height: 44px;
-  transform: rotate(-90deg);
-}
-#bilanButton .goal-ring circle {
-  fill: none;
-  stroke-width: 4;
-}
-#bilanButton .goal-ring-track {
-  stroke: var(--hc-track, rgba(20, 16, 41, 0.1));
-}
-#bilanButton .goal-ring-fill {
-  stroke: var(--hc-eco);
-  stroke-linecap: round;
-  stroke-dasharray: calc(var(--goal, 0) * 1) 100;
-}
-body #bilanButton .bilan-copy {
-  display: block;
-  color: var(--hc-text);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: -0.3px;
-}
-body #bilanButton img {
-  display: none;
-}
-
-body #homePanel.home-sheet {
-  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
-  border: 0;
-  border-radius: 28px 28px 0 0;
-  background: var(--hc-surface);
-  box-shadow: 0 -10px 34px rgba(13, 10, 29, 0.14);
-}
-body #homePanel .handle {
-  width: 40px;
-  height: 5px;
-  margin: 0 auto 12px;
-  border-radius: 3px;
-  background: var(--hc-line);
-}
-:is(.home-hero, .menu-hero) {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 16px 18px;
-  border: 0;
-  border-radius: 22px;
-  background: var(--hc-hero-bg, #4c1d95) !important;
-  color: var(--hc-hero-fg, #fff);
-  text-align: left;
-  box-shadow: none;
-}
-.home-hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.home-hero-copy small {
-  color: var(--hc-hero-sub, #ddd6fe);
-  font-size: 13px;
-  font-weight: 600;
-}
-.home-hero-copy strong {
-  color: var(--hc-hero-money, #5eead4);
-  font-size: 38px;
-  font-weight: 800;
-  line-height: 1.05;
-}
-.home-hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--hc-hero-sub, #ddd6fe);
-  font-size: 14px;
-  font-weight: 700;
-}
-.home-hero-link .ui-icon {
-  width: 14px;
-  height: 14px;
-}
-.home-hero img {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  width: 44px;
-  height: auto;
-}
-body #homePanel .quick-places.list-group {
-  display: flex;
-  margin: 6px 0 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-body #homePanel .quick-places .list-row {
-  width: 100%;
-  height: auto;
-  min-height: var(--ui-row);
-  padding: 8px 6px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--hc-text);
-  box-shadow: none;
-  flex-direction: row;
-}
-body #homePanel .quick-places .list-row > span {
-  width: auto;
-  height: auto;
-  background: transparent;
-}
-body #homePanel #resumeRoutes.list-row {
-  display: grid;
-  margin: 4px 0 0;
-  padding: 8px 6px;
-  border: 0;
-  border-top: 1px solid var(--hc-line);
-  background: transparent;
-  color: var(--hc-accent);
-  box-shadow: none;
-}
-body #homePanel #resumeRoutes[hidden] {
-  display: none;
-}
-body #homePanel #resumeRoutes .row-icon {
-  color: var(--hc-accent);
 }
 
 /* ---------- Menu ---------- */
@@ -1369,7 +1173,7 @@ body #routePanel .sheet-options {
 body #routePanel #routeStatus {
   color: var(--hc-text2);
 }
-/* Rangée repliée : rôle en couleur, durée, gain en turquoise. */
+/* Rangée repliée : rôle en couleur, durée, gain en vert. */
 body #routePanel .route-peek {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1563,40 +1367,6 @@ body dialog .close:focus {
   box-shadow: none !important;
 }
 
-/* Accueil : rangées Maison / Travail / Récents alignées à gauche, taille de liste. */
-body #homePanel .quick-places .list-row {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) 20px;
-  align-items: center;
-  gap: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  text-align: left;
-}
-body #homePanel .quick-places .list-row + .list-row {
-  border-top: 1px solid var(--hc-line);
-}
-body #homePanel .quick-places .row-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: var(--hc-text);
-  font-size: 16px;
-  font-weight: 600;
-}
-body #homePanel .quick-places .row-icon,
-body #homePanel .quick-places .row-tail {
-  color: var(--hc-text2);
-}
-body #homePanel .quick-places .row-icon .ui-icon {
-  width: 24px;
-  height: 24px;
-}
-body #homePanel .quick-places .row-tail .ui-icon {
-  width: 16px;
-  height: 16px;
-}
-
 /* Bilan : montant et légende directement sur le violet. */
 body #bilanDialog .bilan-hero :is(strong, p, small) {
   padding: 0;
@@ -1653,31 +1423,997 @@ body .search-panel .search-line input {
 body .search-panel .search-line .mini {
   background: transparent;
 }
+/* Réglages en colonne flexible : aucun bloc ne doit être écrasé par la hauteur de l'écran. */
+body #settings[open] > * {
+  flex-shrink: 0;
+}
+
+/* ======================================================================
+ * ACCUEIL (refonte 2) — décisions :
+ * - la recherche descend dans la feuille du bas : zone du pouce, on la touche sans changer de prise ;
+ * - en haut, deux objets seulement : le menu (gauche) et la pastille des économies avec l'anneau
+ *   d'objectif (droite) : la carte reste dégagée ;
+ * - raccourcis en tuiles défilantes : Maison, Travail, puis les 3 dernières destinations directement
+ *   (un geste au lieu de deux), « Historique » en dernier ;
+ * - commandes de carte regroupées en une seule colonne.
+ * ====================================================================== */
+body .floating-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+body #menuButton.brand-button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
 body #menuButton .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+body #bilanButton.savings-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: 52px;
+  min-width: 0;
+  margin-left: auto;
+  padding: 4px 16px 4px 4px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+#bilanButton.savings-pill .goal-ring {
+  position: static;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+#bilanButton .goal-ring-fill {
+  stroke: var(--hc-eco);
+  transition: stroke-dasharray 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.savings-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.savings-copy strong {
+  color: var(--hc-eco-ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+.savings-copy small {
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Le libellé de l'anneau est lu par l'étiquette du bouton : pas affiché. */
+#bilanButton #goalRingLabel {
+  display: none;
+}
+
+body #homePanel.home-sheet {
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--hc-surface);
+  box-shadow: 0 -12px 40px rgba(13, 10, 29, 0.16);
+}
+body #homePanel .handle {
+  width: 40px;
+  height: 5px;
+  margin: 0 auto 12px;
+  border-radius: 3px;
+  background: var(--hc-line);
+}
+body #homePanel #openSearch.home-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 58px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--hc-surface2);
+  color: var(--hc-text2);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: none;
+}
+body #homePanel #openSearch .ui-icon {
   width: 24px;
   height: 24px;
   color: var(--hc-text);
 }
-body #homePanel .quick-places .list-row {
+.shortcuts {
+  display: flex;
+  gap: 10px;
+  margin: 14px -16px 0;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+}
+.shortcuts::-webkit-scrollbar {
+  display: none;
+}
+#homeRecents {
+  display: contents;
+}
+body #homePanel .shortcut {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  width: 112px;
+  min-height: 102px;
   margin: 0;
+  padding: 12px;
   border: 0;
-  border-radius: 0;
-  min-height: 60px;
-  padding: 6px 6px;
-}
-body #homePanel .quick-places .list-row .row-copy,
-body #homePanel .quick-places .list-row .row-copy small {
-  justify-self: stretch;
-  margin: 0;
+  border-radius: 18px;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
   text-align: left;
-  line-height: 1.3;
+  box-shadow: none;
+  scroll-snap-align: start;
 }
-body #homePanel .quick-places .list-row .row-copy small {
+.shortcut-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hc-accent) 12%, var(--hc-surface));
+  color: var(--hc-accent);
+}
+body[data-theme='night'] .shortcut-icon {
+  color: #c4b5fd;
+}
+.shortcut-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.shortcut-recent .shortcut-icon,
+.shortcut-more .shortcut-icon {
+  background: var(--hc-surface);
+  color: var(--hc-text2) !important;
+}
+.shortcut-copy {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shortcut-copy small {
+  overflow: hidden;
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+body #homePanel #resumeRoutes.resume-banner {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--hc-accent) 9%, transparent);
+  color: var(--hc-accent);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: none;
+}
+body[data-theme='night'] #homePanel #resumeRoutes.resume-banner {
+  color: #c4b5fd;
+}
+body #homePanel #resumeRoutes[hidden] {
+  display: none;
+}
+#resumeRoutes .row-copy {
+  display: flex;
+  flex-direction: column;
+}
+#resumeRoutes .row-copy small {
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+#resumeRoutes .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+#resumeRoutes .row-tail .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Commandes de carte (hors guidage) : une colonne unique, filets entre les boutons. */
+body:not(.navigation) #mapControls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 0;
+  border-radius: 26px;
+  background: var(--hc-surface);
+  box-shadow: var(--hc-shadow);
+  overflow: hidden;
+}
+body:not(.navigation) #mapControls .map-button {
+  width: 50px;
+  height: 46px;
+  min-height: 46px;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body:not(.navigation) #mapControls .map-button + .map-button:not([hidden]) {
+  border-top: 1px solid var(--hc-line);
+}
+
+/* Bloc violet partagé (menu) : héros des économies. */
+:is(.home-hero, .menu-hero) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--hc-hero-bg, #4c1d95) !important;
+  color: var(--hc-hero-fg, #fff);
+  text-align: left;
+  box-shadow: none;
+}
+.home-hero[hidden] {
+  display: none !important;
+}
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-hero-copy small {
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 13px;
+  font-weight: 600;
+}
+.home-hero-copy strong {
+  color: var(--hc-hero-money, #4ade80);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.home-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 14px;
+  font-weight: 700;
+}
+.home-hero-link .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ======================================================================
+ * MICRO-EFFETS — appui, ouvertures, entrées. Courts (≤ 280 ms) pour rester utilisables en voiture ;
+ * coupés si le système demande moins d'animations.
+ * ====================================================================== */
+:is(
+  .shortcut,
+  .list-row,
+  .primary,
+  .secondary,
+  .quick-action,
+  .route-card,
+  .round-button,
+  .map-button,
+  .savings-pill,
+  .home-search,
+  .resume-banner,
+  .menu-hero,
+  .vehicle-card,
+  .stop-trip,
+  .segmented button,
+  #navBottom button
+) {
+  transition:
+    transform 0.12s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(
+    .shortcut,
+    .list-row,
+    .primary,
+    .secondary,
+    .quick-action,
+    .route-card,
+    .round-button,
+    .map-button,
+    .savings-pill,
+    .home-search,
+    .resume-banner,
+    .menu-hero,
+    .vehicle-card,
+    .stop-trip,
+    #navBottom button
+  ):active:not(:disabled) {
+  transform: scale(0.97);
+}
+@keyframes hc-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes hc-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes hc-slide-in {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+}
+@keyframes hc-fade {
+  from {
+    opacity: 0;
+  }
+}
+body.home #homePanel {
+  animation: hc-rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+body.home .floating-header {
+  animation: hc-fade 0.28s ease;
+}
+.shortcuts > *,
+#homeRecents > * {
+  animation: hc-rise 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.shortcuts > :nth-child(2) {
+  animation-delay: 0.03s;
+}
+.shortcuts > :nth-child(3),
+#homeRecents > :nth-child(1) {
+  animation-delay: 0.06s;
+}
+#homeRecents > :nth-child(2) {
+  animation-delay: 0.09s;
+}
+#homeRecents > :nth-child(3),
+.shortcuts > :last-child {
+  animation-delay: 0.12s;
+}
+body dialog:is(.sheet-dialog, #routeOptions, #placeDialog, #goalDialog)[open] {
+  animation: hc-slide-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body
+  dialog:is(
+    .page-dialog,
+    #info,
+    #diagnostic,
+    #elevationDialog,
+    #routeDetailDialog,
+    #tollDialog,
+    #historyDialog
+  )[open] {
+  animation: hc-slide-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body dialog[open]::backdrop {
+  animation: hc-fade 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#bilanButton .goal-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+#bilanButton .goal-ring-track {
+  stroke: var(--hc-track, rgba(20, 16, 41, 0.1));
+}
+#bilanButton .goal-ring-fill {
+  stroke-linecap: round;
+  stroke-dasharray: calc(var(--goal, 0) * 1) 100;
+}
+
+/* ======================================================================
+ * CHOIX D'ITINÉRAIRE (refonte 2) — décisions :
+ * - replié (≤ 200 px, la carte reste visible) : les itinéraires côte à côte en colonnes égales, rôle
+ *   en couleur, durée en gros, gain en vert ; une touche choisit, le tracé suit. On compare d'un coup
+ *   d'œil sans ouvrir le panneau ni lire de liste ;
+ * - le titre « Choisis ta route » n'apparaît que déplié : replié, la comparaison parle d'elle-même ;
+ * - déplié : la liste détaillée (coûts, péages, trafic) et les liens ; le bouton Démarrer reste en bas.
+ * ====================================================================== */
+body #routePanel[data-sheet-state='collapsed'] .sheet-heading {
+  display: none;
+}
+body #routePanel .sheet-grip {
+  min-height: 26px;
+}
+body #routePanel .route-peek.route-compare {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: 8px;
+  flex: none;
+  min-height: 0;
+  padding: 0 0 4px;
+}
+#routePanel[data-sheet-state='expanded'] .route-peek.route-compare {
+  display: none;
+}
+.compare-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  min-height: 84px;
+  margin: 0;
+  padding: 9px 10px 8px;
+  border: 1.5px solid var(--hc-line);
+  border-radius: 16px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  text-align: left;
+  box-shadow: none;
+  transition:
+    transform 0.12s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+.compare-option:active {
+  transform: scale(0.97);
+}
+.compare-role {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.compare-role .ui-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.compare-time {
+  color: var(--hc-text);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+.compare-money {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--hc-eco-ink);
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compare-money.reference {
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.compare-option.role-eco .compare-role {
+  color: var(--hc-eco-ink);
+}
+.compare-option.role-comp .compare-role {
+  color: var(--hc-comp-ink);
+}
+.compare-option.role-fast .compare-role {
+  color: var(--hc-fast-ink, var(--hc-fast));
+}
+.compare-option.role-variant .compare-role {
+  color: var(--hc-text2);
+}
+/* Choisi : bordure et fond légers dans la couleur du rôle. */
+.compare-option.active.role-eco {
+  border-color: var(--hc-eco);
+  background: color-mix(in srgb, var(--hc-eco) 10%, var(--hc-surface));
+}
+.compare-option.active.role-comp {
+  border-color: var(--hc-comp);
+  background: color-mix(in srgb, var(--hc-comp) 12%, var(--hc-surface));
+}
+.compare-option.active.role-fast {
+  border-color: var(--hc-fast);
+  background: color-mix(in srgb, var(--hc-fast) 8%, var(--hc-surface));
+}
+.compare-option.active.role-variant {
+  border-color: var(--hc-text2);
+  background: var(--hc-surface2);
+}
+body #routePanel #routeSheetFooter {
+  padding-top: 6px;
+}
+body #routePanel #navigate {
+  min-height: 54px;
+}
+
+/* Déplié : liste détaillée, couleurs de rôle (Rapide en rouge). */
+.route-card.role-fast :is(.route-tag, .route-symbol) {
+  color: var(--hc-fast-ink, var(--hc-fast)) !important;
+}
+body #routeCards .route-card.active.role-comp {
+  background: color-mix(in srgb, var(--hc-comp) 12%, transparent) !important;
+}
+body #routeCards .route-card.active.role-fast {
+  background: color-mix(in srgb, var(--hc-fast) 8%, transparent) !important;
+}
+body #routeCards .route-card.active.role-variant {
+  background: var(--hc-surface2) !important;
+}
+
+/* ======================================================================
+ * GUIDAGE (refonte 2) — décisions :
+ * - bandeau du haut : flèche sur aplat vert (couleur Éco), distance en très gros, rue ; le son reste
+ *   dans le bandeau (geste fréquent) ;
+ * - barre du bas sur une seule ligne : Arrêter (gauche, rouge doux), arrivée + mode + reste (centre,
+ *   une touche ouvre la feuille de route), Options (droite). ≈ 70 px de carte en plus qu'avant ;
+ * - la puce du mode prend la couleur du rôle suivi (Éco vert, Compromis jaune, Rapide rouge) ;
+ * - vitesse : pastille blanche nette en bas à gauche, panneau de limitation en coin ;
+ * - commandes de carte : pastilles rondes à droite, icône couleur du texte.
+ * ====================================================================== */
+.navigation #navTop {
+  padding: 14px 16px 10px;
+  border-radius: 26px;
+}
+body[data-theme='night'].navigation #navTop {
+  background: linear-gradient(180deg, var(--hc-banner-bg2, var(--hc-banner-bg)), var(--hc-banner-bg));
+  color: var(--hc-banner-fg);
+  border: 0;
+}
+.navigation #navTop .instruction {
+  gap: 14px;
+  align-items: center;
+}
+.navigation #navTop #turnIcon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  border-radius: 18px;
+  background: var(--hc-eco);
+  color: var(--hc-eco-on, #fff);
+}
+.navigation #navTop #turnIcon svg {
+  width: 40px;
+  height: 40px;
+  color: var(--hc-eco-on, #fff);
+}
+.navigation #navTop #turnDistance {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+.navigation #navTop #instruction {
+  margin-top: 2px;
+  color: var(--hc-banner-sub);
+  font-size: 17px;
+  font-weight: 700;
+}
+.navigation #navTop .nav-label {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.navigation #navTop #navMode {
+  color: var(--hc-banner-sub);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+.navigation #navTop #voice,
+body[data-theme='night'].navigation #voice {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.navigation #navTop #voice .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Barre du bas : une ligne. */
+body.navigation #navBottom {
+  padding: 10px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: 0 10px 30px rgba(13, 10, 29, 0.22);
+}
+body.navigation #navBottom .nav-bottom-main {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+}
+body.navigation #navBottom .nav-bottom-actions {
+  display: none;
+}
+body.navigation #navBottom #stopNav,
+body.navigation #navBottom #navMore {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+body.navigation #navBottom #stopNav {
+  background: color-mix(in srgb, var(--hc-danger, #e11d48) 11%, transparent);
+  color: var(--hc-danger, #e11d48);
+}
+body.navigation #navBottom #navMore {
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+}
+body.navigation #navBottom :is(#stopNav, #navMore) .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+body.navigation #navBottom #navSummary.nav-arrival {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text);
+  text-align: center;
+  box-shadow: none;
+}
+body.navigation #navBottom .nav-eyebrow {
+  display: none;
+}
+body.navigation #navBottom #arrival {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--hc-text);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.navigation #navBottom .nav-trip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--hc-text2);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+body.navigation #navBottom .nav-trip-meta i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+body.navigation #navBottom :is(#remainingTime, #remainingKm) {
+  color: var(--hc-text2);
+  font-size: 14px;
+  font-weight: 600;
+}
+/* Puce du mode, couleur du rôle suivi. */
+body.navigation .nav-eco-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hc-eco) 14%, transparent) !important;
+  color: var(--hc-eco-ink) !important;
+  font-size: 13px;
+  font-weight: 800;
+}
+body.navigation .nav-eco-chip #navDriveMode {
+  padding: 0;
+  background: transparent !important;
+  color: inherit !important;
+}
+body.navigation .nav-eco-chip .ui-icon {
+  width: 14px;
+  height: 14px;
+  color: inherit !important;
+}
+body.navigation .nav-eco-chip[data-role='comp'] {
+  background: color-mix(in srgb, var(--hc-comp) 18%, transparent) !important;
+  color: var(--hc-comp-ink) !important;
+}
+body.navigation .nav-eco-chip[data-role='fast'] {
+  background: color-mix(in srgb, var(--hc-fast) 12%, transparent) !important;
+  color: var(--hc-fast-ink, var(--hc-fast)) !important;
+}
+body.navigation .nav-eco-chip[data-role='variant'] {
+  background: var(--hc-surface2) !important;
+  color: var(--hc-text2) !important;
+}
+
+/* Vitesse. */
+.navigation #navSpeedBubble,
+body[data-theme='night'].navigation #navSpeedBubble {
+  border: 0;
+  background: var(--hc-surface);
+  box-shadow: 0 8px 22px rgba(20, 16, 41, 0.18);
+}
+.navigation #navSpeedBubble strong {
+  color: var(--hc-text);
+  font-weight: 800;
+}
+#navSpeedBubble #speedLimit {
+  border-color: var(--hc-danger, #e11d48);
+  color: #141029;
+  font-family: inherit;
+}
+body[data-theme='night'].navigation #navSpeedBubble #speedAdvice {
+  border-color: transparent;
+  background: var(--hc-surface2);
+  color: var(--hc-text2);
+}
+.navigation #navSpeedBubble {
+  bottom: calc(var(--overlay-height, 96px) + 34px);
+}
+
+/* Commandes de carte en guidage. */
+.navigation #mapControls button,
+.navigation .map-button,
+body[data-theme='night'].navigation #mapControls button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: 0 6px 18px rgba(20, 16, 41, 0.14);
+}
+.navigation #mapControls :is(button, .ui-icon, svg) {
+  color: var(--hc-text);
+}
+.navigation #mapControls .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+body.navigation #navBottom {
+  animation: hc-rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+body.navigation #navTop {
+  animation: hc-fade 0.24s ease;
+}
+
+/* ======================================================================
+ * RECHERCHE (refonte 2) — décisions : départ et arrivée dans un seul bloc, reliés par un trait
+ * (lecture « de → à »), inversion à droite du bloc ; en saisie, le panneau occupe le haut et la
+ * liste des résultats suit sans cadre ; Comparer en bas du panneau, pleine largeur.
+ * ====================================================================== */
+body #searchPanel.search-panel {
+  padding: 12px 12px 14px;
+  border-radius: 26px;
+}
+body #searchPanel .search-heading {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+body #searchPanel .search-heading strong {
+  text-align: center;
+}
+body #searchPanel .search-fields {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 52px 4px 0;
+  border-radius: 18px;
+  background: var(--hc-surface2);
+}
+body #searchPanel .search-fields .search-line {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+body #searchPanel .search-fields .search-line + .search-line {
+  border-top: 1px solid var(--hc-line);
+  margin-left: 34px;
+  grid-template-columns: minmax(0, 1fr);
+}
+body #searchPanel .search-fields .search-line + .search-line .dot {
+  position: absolute;
+  left: 12px;
+  bottom: 22px;
+}
+body #searchPanel .search-fields .search-line .dot {
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+/* Trait entre départ et arrivée. */
+body #searchPanel .search-fields::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: 17px;
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--hc-accent) 30%, transparent);
+}
+body #searchPanel .search-fields input {
+  min-height: 50px;
+  padding: 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+body #searchPanel .search-fields input:focus {
+  background: transparent !important;
+  border: 0 !important;
+}
+body #searchPanel .search-fields .search-line:focus-within input {
+  color: var(--hc-accent);
+}
+body[data-theme='night'] #searchPanel .search-fields .search-line:focus-within input {
+  color: #c4b5fd;
+}
+/* Position (départ) et inversion : boutons ronds sur la droite du bloc. */
+body #searchPanel .search-fields #locateOrigin,
+body #searchPanel .search-fields #swap {
+  position: absolute;
+  right: 6px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: var(--hc-surface) !important;
+  color: var(--hc-text);
+}
+body #searchPanel .search-fields #locateOrigin {
+  top: 9px;
+}
+body #searchPanel .search-fields #swap {
+  bottom: 9px;
+}
+body #searchPanel #results {
+  margin: 8px -4px 0;
+}
+body #searchPanel #results > * {
+  min-height: 56px;
+  border-radius: 14px;
+}
+body #searchPanel .search-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 12px;
+}
+body #searchPanel .search-footer .route-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent !important;
   color: var(--hc-text2);
   font-size: 13px;
-  font-weight: 500;
 }
-/* Réglages en colonne flexible : aucun bloc ne doit être écrasé par la hauteur de l'écran. */
-body #settings[open] > * {
-  flex-shrink: 0;
+body #searchPanel #modeToggle {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+body #searchPanel #calculate.primary {
+  width: 100%;
+}
+body.editing-trip #searchPanel {
+  animation: hc-fade 0.2s ease;
+}
+/* Les deux champs alignés : points en position absolue, texte au même retrait. */
+body #searchPanel .search-fields {
+  padding-left: 36px;
+}
+body #searchPanel .search-fields .search-line,
+body #searchPanel .search-fields .search-line + .search-line {
+  grid-template-columns: minmax(0, 1fr);
+  margin-left: 0;
+}
+body #searchPanel .search-fields .search-line .dot {
+  position: absolute;
+  left: 12px;
+  margin: 0;
+}
+body #searchPanel .search-fields .search-line:first-child .dot {
+  top: 19px;
+}
+body #searchPanel .search-fields .search-line + .search-line .dot {
+  top: auto;
+  bottom: 19px;
+}
+body #searchPanel .search-fields::before {
+  left: 17px;
+}
+body #searchPanel .search-fields input,
+body #searchPanel .search-fields input:focus {
+  padding: 0 4px;
+  outline: none;
 }
