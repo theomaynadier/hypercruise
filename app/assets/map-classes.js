@@ -324,7 +324,15 @@
           /casing|link|rail|tunnel/.test(l.id)
         )
           continue;
-        if (!/motorway|trunk_primary/.test(l.id)) continue;
+        // D.classes : classes qui portent des tirets (défaut : autoroutes, voies rapides, nationales).
+        const classes = D.classes || ['motorway', 'trunk', 'primary'];
+        if (
+          !(
+            /motorway|trunk_primary/.test(l.id) ||
+            (classes.includes('secondary') && /secondary_tertiary/.test(l.id))
+          )
+        )
+          continue;
         style.layers.splice(i + 1, 0, {
           id: l.id + '_dash',
           type: 'line',
@@ -335,12 +343,23 @@
             'all',
             l.filter || true,
             ['!=', ['get', 'ramp'], 1],
-            ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], true, false],
+            ['match', ['get', 'class'], classes, true, false],
           ],
           layout: { 'line-join': 'round' },
           paint: {
             'line-color': color,
-            'line-width': ['interpolate', ['linear'], ['zoom'], 14, 1, 18, 2.2],
+            // D.width : épaisseur à z14 (défaut 1), doublée environ à z18.
+            'line-width': [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              11,
+              (D.width ?? 1) * 0.6,
+              14,
+              D.width ?? 1,
+              18,
+              (D.width ?? 1) * 2.2,
+            ],
             'line-dasharray': [3, 3],
           },
         });
