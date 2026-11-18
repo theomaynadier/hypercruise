@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · menu, bilan, réglages</title>
+    <!--
+      Maquette précise du menu, du bilan et des réglages (2026-11-18). Décisions dans DECISIONS.md.
+      Mêmes jetons que l'accueil validé (../accueil/accueil.css). L'app n'est pas modifiée.
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../accueil/accueil.css" />
+    <link rel="stylesheet" href="compte.css" />
+    <script src="../accueil/icons.js"></script>
+  </head>
+  <body>
+    <div class="sheet-title"><b>Hypercruise · menu, bilan, réglages</b>Jour et nuit</div>
+    <main class="phones" id="phones"></main>
+    <script>
+      const I = (n, w = 'fill') => HCIco(n, '', w);
+      const R = (n) => I(n, 'regular');
+      const chev = `<span class="chev">${I('chevron', 'bold')}</span>`;
+      const row = (icon, label, sub = '', tail = chev) =>
+        `<div class="row">${R(icon)}<span>${label}${sub ? `<small>${sub}</small>` : ''}</span>${tail}</div>`;
+      const sw = (on) => `<span class="sw ${on ? 'on' : ''}"></span>`;
+      const menu = `<div class="dim" style="position:absolute;inset:0;z-index:4;background:rgba(13,10,29,.45)"></div><div class="msh"><div class="grip"></div>
+          <div class="who"><span class="av"><img src="../../../app/assets/mascot.png" alt="" /></span><span><b>Hypercruise</b><small>Peugeot 306 · 1.9 TD</small></span><span class="x">${I('close', 'bold')}</span></div>
+          <div class="mhero"><div class="mh-l"><small>Économisé en novembre</small><strong>24,80 €</strong></div><div class="mh-r">Mon bilan${I('chevron', 'bold')}</div></div>
+          <div class="grp">${row('route', 'Planifier un trajet')}${row('history', 'Mes destinations')}${row('car', 'Mon véhicule', 'Peugeot 306 · 3,5 L')}${row('sliders', 'Réglages')}</div>
+          <div class="grp" style="border-top:6px solid var(--surface-2);border-radius:0">${row('download', 'Traces et exports')}${row('info', 'Le moteur et les estimations')}</div>
+          <div class="foot">Calcul sur le téléphone · 0.8.80</div></div>`;
+      const bilan = (
+        night,
+      ) => `<div class="pg"><div class="top2"><span class="rb">${I('back', 'bold')}</span></div>
+          <div class="big">Mon bilan</div>
+          <div class="hero"><img src="../../../app/assets/mascot.png" alt="" /><small>Économisé en novembre</small><strong>24,80 €</strong><div class="gbar"><i></i></div><p>62 % de ton objectif de 40 € · encore 15,20 €</p></div>
+          <div class="tiles2">
+            <div class="tl"><span class="ic" style="background:var(--eco)">${I('fuel')}</span><b>18,6 L</b><small>carburant en moins</small></div>
+            <div class="tl"><span class="ic" style="background:var(--brand)">${I('road')}</span><b>412 km</b><small>parcourus en Éco</small></div>
+          </div>
+          <div class="card"><h4>Par semaine<small>novembre</small></h4><div class="weeks"><div><i class="on" style="height:40%"></i><span>S1</span></div><div><i class="on" style="height:85%"></i><span>S2</span></div><div><i class="on" style="height:60%"></i><span>S3</span></div><div><i style="height:12%"></i><span>S4</span></div></div></div>
+          <div class="card"><h4>Derniers trajets<small>Tout voir</small></h4>
+            <div class="trow"><span class="dot" style="background:var(--p1)">${I('pin')}</span><span><b>Pau → Valdurenque</b><small>hier · Éco · 4 h 28</small></span><span class="gain">+23,60 €</span></div>
+            <div class="trow"><span class="dot" style="background:var(--p2)">${I('pin')}</span><span><b>Pau → Tarbes</b><small>lundi · Compromis</small></span><span class="gain">+2,10 €</span></div></div></div>`;
+      const reglages = `<div class="pg"><div class="top2"><span class="rb">${I('back', 'bold')}</span></div>
+          <div class="big">Réglages</div>
+          <div class="veh"><div class="h"><span>${I('car')}</span><span><b>Peugeot 306 · 1.9 TD</b><small>Diesel · classe 1 · 1 300 kg</small></span>${I('chevron', 'bold')}</div>
+            <div class="st"><span><b>3,5 L</b><br />conso de réf.</span><span><b>1,75 €</b><br />par litre</span><span><b>1 300</b><br />kg</span></div></div>
+          <div class="lbl">Préférences de trajet</div>
+          <div class="grp">${row('motorway', 'Éviter les autoroutes', '', sw(false))}${row('toll', 'Éviter les péages', '', sw(false))}${row('road', 'Gros axes en priorité', '', sw(true))}${row('leaf', 'Extremiling', 'économie maximale, allure 70', sw(false))}</div>
+          <div class="lbl">Affichage et guidage</div>
+          <div class="grp">${row('moon', 'Thème', '', '<span class="seg"><i class="on">Auto</i><i>Jour</i><i>Nuit</i></span>')}${row('sound', 'Voix', '', sw(true))}${row('camera', 'Alertes radars', '', sw(true))}</div>
+          <div class="lbl">Cartes</div>
+          <div class="grp"><div class="row">${R('map')}<span>France installée<small>10 cartes · 1,13 Go · à jour</small><span class="maps" style="display:block"><i></i></span></span>${chev}</div></div></div>`;
+      const screens = [
+        {
+          title: 'Menu (depuis le copilote)',
+          mode: 'day',
+          map: true,
+          html: menu,
+          note: '<b>Menu.</b> Le copilote et ton véhicule en tête, le mois en bloc violet (ouvre le bilan), deux groupes de lignes.',
+        },
+        {
+          title: 'Bilan',
+          mode: 'day',
+          html: bilan(false),
+          note: '<b>Bilan.</b> Le mois en héros, deux chiffres qui comptent, les semaines en barres vertes, les derniers trajets avec leur gain.',
+        },
+        {
+          title: 'Réglages',
+          mode: 'day',
+          html: reglages,
+          note: "<b>Réglages.</b> La voiture d'abord (carte violette), puis préférences, affichage et guidage, cartes. Interrupteurs violets, thème en Auto / Jour / Nuit.",
+        },
+        {
+          title: 'Bilan · nuit',
+          mode: 'night',
+          html: bilan(true),
+          note: '<b>Nuit.</b> Mêmes blocs sur fond violet très sombre.',
+        },
+        { title: 'Réglages · nuit', mode: 'night', html: reglages, note: '<b>Nuit.</b>' },
+      ];
+      const root = document.getElementById('phones');
+      for (const s of screens)
+        root.insertAdjacentHTML(
+          'beforeend',
+          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode}">${s.map ? `<div class="map" data-view="home" data-mode="${s.mode}" data-roads="muted" data-mix="0.6"></div>` : ''}${s.html}</div><div class="note">${s.note}</div></section>`,
+        );
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>
