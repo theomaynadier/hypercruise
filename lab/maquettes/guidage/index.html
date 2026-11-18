@@ -20,18 +20,24 @@
     <main class="phones" id="phones"></main>
     <script>
       const I = (n, w = 'fill') => HCIco(n, '', w);
-      const banner = (dist, unit, street, then, lanes = '') => `<div class="banner">
+      // Bandeau : flèche, distance, rue, barre d'approche (se remplit jusqu'à la manœuvre).
+      const banner = (dist, unit, street, then, pct, lanes = '') => `<div class="banner">
           <span class="turn">${I('left', 'bold')}</span>
           <div><div class="dist">${dist}<small> ${unit}</small></div><div class="street">${street}</div>${lanes}</div>
           <span class="sound">${I('sound', 'regular')}</span>
+          <span class="approach"><i style="width:${pct}%"></i></span>
         </div><div class="then">${I('right', 'bold')}puis ${then}</div>`;
-      const hud = (speed = 28, limit = 30) => `
-        <div class="speed"><span><b>${speed}</b><small>km/h</small></span><span class="limit">${limit}</span></div>
-        <div class="road">Rue Louis Barthou</div>
+      // Vitesse : la vitesse réelle et le conseil Éco côte à côte ; au-dessus du conseil, la pastille
+      // passe à l'orange et le copilote dit « lève le pied ».
+      const hud = (speed = 47, advice = 50, limit = 50, over = false) => `
+        <div class="speedo ${over ? 'over' : ''}"><span class="now"><b>${speed}</b><small>km/h</small></span><span class="adv"><small>Éco</small><b>${advice}</b></span><span class="limit">${limit}</span></div>
+        ${over ? `<div class="coach"><img src="../../../app/assets/mascot.png" alt="" /><span><b>Lève le pied</b> : ${advice} suffit ici.</span></div>` : ''}
         <div class="side"><span>${I('recenter', 'regular')}</span></div>`;
-      const navbar = `<div class="navbar">
+      // Barre du bas : arrêter · arrivée · économie en cours · options.
+      const navbar = (saved = '+3,20 €') => `<div class="navbar">
           <span class="stop">${I('close', 'bold')}</span>
-          <div class="eta"><b>14:01</b><span><em>${I('leaf')}Éco</em>4 h 34 · 270 km</span></div>
+          <div class="eta"><b>14:01</b><span>dans 4 h 34</span></div>
+          <div class="live"><b>${saved}</b><span>${I('leaf')}en Éco</span></div>
           <span class="opts">${I('dots', 'bold')}</span>
         </div>`;
       const options = `<div class="dim"></div><div class="osheet"><div class="grip"></div><h3>Navigation</h3>
@@ -47,39 +53,50 @@
           title: 'En route',
           mode: 'day',
           map: 'nav',
-          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées')}${hud()}${navbar}`,
-          note: '<b>En route.</b> Bandeau violet (la marque), flèche sur la couleur du rôle suivi (Éco = vert), « puis » accroché dessous. Barre du bas sur une ligne : arrêter, arrivée + mode + reste, options.',
+          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées', 35)}${hud()}${navbar()}`,
+          note: "<b>En route.</b> Bandeau premium avec barre d'approche ; vitesse et conseil Éco côte à côte ; en bas, l'arrivée et l'argent déjà gagné sur ce trajet.",
         },
         {
           title: 'Manœuvre imminente',
           mode: 'day',
           map: 'nav',
           cls: 'now',
-          html: `${banner('50', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées', `<div class="lanes"><span class="on">${I('left', 'bold')}</span><span>${I('straight', 'bold')}</span><span>${I('straight', 'bold')}</span></div>`)}${hud(24)}${navbar}`,
-          note: "<b>À 50 m.</b> Le bandeau passe entièrement en vert : on voit qu'il faut agir sans lire. Voies conseillées quand la carte les connaît.",
+          html: `${banner('50', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées', 88, `<div class="lanes"><span class="on">${I('left', 'bold')}</span><span>${I('straight', 'bold')}</span><span>${I('straight', 'bold')}</span></div>`)}${hud(32, 30, 50)}${navbar()}`,
+          note: "<b>À 50 m.</b> Tout le bandeau passe en vert, la barre d'approche est presque pleine, voies conseillées.",
+        },
+        {
+          title: 'Lève le pied (au-dessus du conseil)',
+          mode: 'day',
+          map: 'nav',
+          html: `${banner('1,2', 'km', 'D 817 · Rue Louis Barthou', 'Bd des Pyrénées', 10)}${hud(92, 80, 90, true)}${navbar('+2,90 €')}`,
+          note: "<b>Coaching Éco.</b> Au-dessus du conseil, la pastille passe à l'orange et le copilote le dit en trois mots (déjà calculé par l'app : « Conseil 80 »).",
         },
         {
           title: 'Options ouvertes',
           mode: 'day',
           map: 'nav',
-          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées')}${hud()}${navbar}${options}`,
-          note: '<b>Options.</b> Trois réglages fréquents en tuiles (actives en violet), puis la liste ; « Terminer » isolé en rouge pour éviter un appui involontaire.',
+          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées', 35)}${hud()}${navbar()}${options}`,
+          note: '<b>Options.</b> Inchangées : tuiles, liste, « Terminer » à part en rouge.',
         },
         {
           title: 'Nuit · en route',
           mode: 'night',
           map: 'nav',
-          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées')}${hud()}${navbar}`,
-          note: '<b>Nuit.</b> Même bandeau ; barre et boutons en violet très sombre.',
+          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées', 35)}${hud()}${navbar()}`,
+          note: '<b>Nuit.</b> Bandeau un cran plus profond ; vitesse et barre en violet très sombre.',
         },
         {
           title: 'Arrivée',
           mode: 'day',
           map: 'home',
-          html: `<div class="arrive"><div class="grip"></div><img src="../../../app/assets/mascot.png" alt="" /><h3>Bien arrivé !</h3><p>Valdurenque · 4 h 31 · 270 km en Éco</p>
-            <div class="win"><small>Économisé sur ce trajet</small><strong>+23,60 €</strong><span>Novembre : 40,60 € · objectif de 40 € atteint</span></div>
+          html: `<div class="arrive"><div class="grip"></div>
+            <div class="medal"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="mt"/><circle cx="60" cy="60" r="52" class="mf" pathLength="100" stroke-dasharray="100 100"/></svg><img src="../../../app/assets/mascot.png" alt="" /></div>
+            <h3>Bien arrivé !</h3><p>Valdurenque · 4 h 31 · 270 km en Éco</p>
+            <div class="win"><small>Économisé sur ce trajet</small><strong>+23,60 €</strong>
+              <div class="stats"><span><b>4,1 L</b>de carburant en moins</span><span><b>40,60 €</b>en novembre</span></div>
+              <div class="goal">${I('trophy')}Objectif du mois atteint</div></div>
             <button class="done">Terminer</button></div>`,
-          note: "<b>Arrivée.</b> Le copilote fête le gain du trajet (déjà calculé par l'app) et l'avancée du mois. Un seul bouton.",
+          note: '<b>Arrivée.</b> La médaille se remplit, le gain en très gros, deux chiffres et le badge « objectif atteint ». Un bouton.',
         },
       ];
       const root = document.getElementById('phones');

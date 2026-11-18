@@ -23,3 +23,16 @@ Suite du choix d'itinéraire. `npm run lab` → http://localhost:8800/lab/maquet
 - Le tracé de guidage validé en 0.8.77 est bleu ; le passer à la couleur du rôle touche la carte
   validée : à confirmer par Théo.
 - Voies conseillées : seulement si les données de voies existent sur le tronçon.
+
+## Itération 2 (Théo : « pas mal mais pas extra »)
+
+Ce qui fait la différence d'Hypercruise rendu visible en conduisant :
+- **Vitesse + conseil Éco côte à côte** (« 47 km/h | Éco 50 ») ; au-dessus du conseil, la pastille passe
+  à l'orange et le copilote dit « Lève le pied : 80 suffit ici » (le conseil existe déjà dans l'app).
+- **Économie en cours** dans la barre du bas (« +3,20 € en Éco ») : **fonction nouvelle** (estimation au
+  fil du trajet), à valider par Théo avant l'intégration.
+- **Bandeau premium** : reflet, flèche plus grande, distance 46 px, **barre d'approche** qui se remplit
+  jusqu'à la manœuvre (blanche quand le bandeau passe au vert).
+- **Arrivée fêtée** : médaille qui se remplit autour du copilote, gain en très gros, litres en moins et
+  total du mois, badge « Objectif du mois atteint ».
+Capture `design/captures/guidage-maquette-2.png`.
