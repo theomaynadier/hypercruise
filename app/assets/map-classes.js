@@ -197,7 +197,46 @@
       // de la même teinte : il se lit comme une route colorée, pas comme un trait.
       line: params?.traffic ? HCRouteWidthExpr(w * 0.6, 0) : null,
       outline: params?.traffic ? HCRouteWidthExpr(w * 0.6, 0.5) : null,
+      // TomTom (traffic.fit) : largeur selon le type de route couvert, pour rester dans la chaussée.
+      tomtomLine: T.fit ? tomtomWidth(w, 0) : null,
+      tomtomOutline: T.fit ? tomtomWidth(w, 0.4) : null,
+      tomtomOffset: T.fit ? (side) => tomtomOffset(w, side) : null,
     };
+  }
+  // Part de l'épaisseur du tracé selon le type de route TomTom (propriété road_type des tuiles).
+  const TOMTOM_SHARE = [
+    'match',
+    ['coalesce', ['get', 'road_type'], ''],
+    ['Motorway', 'International road'],
+    0.75,
+    'Major road',
+    0.62,
+    ['Secondary road', 'Connecting road'],
+    0.5,
+    'Major local road',
+    0.4,
+    ['Local road', 'Minor local road', 'Non public road', 'Parking road'],
+    0.3,
+    0.55,
+  ];
+  function tomtomWidth(w, edge) {
+    const out = ['interpolate', ['exponential', 1.2], ['zoom']];
+    for (const [z, f, g] of ROUTE_CURVE) out.push(z, ['+', ['*', TOMTOM_SHARE, w * f], edge * g]);
+    return out;
+  }
+  // Décalage selon le sens de circulation : seulement sur les grands axes à double sens, d'une demi-
+  // largeur, pour que les deux sens se rangent côte à côte dans la chaussée sans en sortir.
+  function tomtomOffset(w, side) {
+    const major = [
+        'match',
+        ['coalesce', ['get', 'road_type'], ''],
+        ['Motorway', 'International road', 'Major road'],
+        1,
+        0,
+      ],
+      out = ['interpolate', ['exponential', 1.2], ['zoom']];
+    for (const [z, f] of ROUTE_CURVE) out.push(z, ['*', side, major, TOMTOM_SHARE, w * f * 0.5]);
+    return out;
   }
 
   const smooth = (a, b, z) => {

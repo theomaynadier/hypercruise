@@ -236,9 +236,11 @@
             paint: {
               'line-color': outline ? ['case', red, T.jamEdge, T.slowEdge] : color,
               'line-width': outline
-                ? T.outline || ['interpolate', ['linear'], ['zoom'], 8, 2.5, 12, 4, 15, 6, 18, 9]
-                : T.line || ['interpolate', ['linear'], ['zoom'], 8, 1.5, 12, 2.5, 15, 4.5, 18, 7.5],
-              'line-offset': offset,
+                ? T.tomtomOutline ||
+                  T.outline || ['interpolate', ['linear'], ['zoom'], 8, 2.5, 12, 4, 15, 6, 18, 9]
+                : T.tomtomLine ||
+                  T.line || ['interpolate', ['linear'], ['zoom'], 8, 1.5, 12, 2.5, 15, 4.5, 18, 7.5],
+              'line-offset': T.tomtomOffset ? T.tomtomOffset(side) : offset,
               'line-opacity': 0.95,
             },
           },

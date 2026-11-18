@@ -67,6 +67,7 @@ Chaque objet a été montré en 2 à 4 options dans le labo (`lab/variants/o1-�
 | 7. Nuit | Bleutée, couleurs atténuées | `o7-nuit-bleutee` |
 
 Assemblage : **`lab/variants/hc-2027.json`**, affiché par défaut dans le labo face à « Actuel ».
+**Mise à jour 0.8.77 (2026-11-18)** : variante `hc-2027-genereux-tirets` intégrée (vue large nette, routes généreuses en région, tirets en fondu de z13,5 à z14,2, trafic TomTom à la largeur de sa route).
 **Validé par Théo et intégré (2026-11-17)** : `node tools/lab/to-app.cjs hc-2027` écrit
 `app/assets/hc-params.js` (testé identique à la variante par `tests/map-params.cjs`) ; l'app en tire le
 style de carte (`HCStyleFromParams`), le tracé (épaisseur, bord, halo), la position en relief

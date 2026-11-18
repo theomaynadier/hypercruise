@@ -1,7 +1,7 @@
-// Généré par tools/lab/to-app.cjs depuis lab/variants/hc-2027.json : ne pas modifier à la main.
+// Généré par tools/lab/to-app.cjs depuis lab/variants/hc-2027-genereux-tirets.json : ne pas modifier à la main.
 window.HCParams = {
-  "name": "Hypercruise 2027 · retenue",
-  "description": "Assemblage des choix de Théo objet par objet (2026-11-17) : routes aux couleurs de la marque façon éditeur Waze, rues blanches à contour fin sur fond gris doux (4b), tirets centraux, péage de la même couleur que l'autoroute, voie rapide turquoise, bandeau bleu nuit profond, tracé à halo et véhicule en pastille en relief (suit l'inclinaison), interface en verre clair, police Jakarta, nuit bleutée. À valider dans le labo avant toute intégration. Routes élargies sous le tracé proportionnellement à sa largeur (autoroute 32 %, nationale 26 %, départementale 20 %, rue 22 % de chaque côté), nationales bleu ciel, halo réduit.",
+  "name": "Hypercruise 2027 · généreux + marquage",
+  "description": "Généreux avec tirets blancs au centre de près : apparition en fondu de z13,5 à z14,2, plus marqués, aussi sur les départementales.",
   "map": {
     "day": {
       "ground": "#E8EBEF",
@@ -102,7 +102,17 @@ window.HCParams = {
     "labelScale": 1.15,
     "pois": false,
     "buildingOpacity": 0.7,
-    "laneDashes": true,
+    "laneDashes": {
+      "minzoom": 13.5,
+      "fade": 0.7,
+      "width": 1.5,
+      "classes": [
+        "motorway",
+        "trunk",
+        "primary",
+        "secondary"
+      ]
+    },
     "underRoute": {
       "minzoom": 14,
       "margin": {
@@ -111,6 +121,15 @@ window.HCParams = {
         "secondary": 0.2,
         "street": 0.22
       }
+    },
+    "zoomShape": {
+      "secondaryFrom": 8,
+      "primaryLow": 1,
+      "secondaryLow": 1,
+      "growFrom": 7,
+      "edgeFrom": 9,
+      "boost": 1.9,
+      "motorwayMin": 2.4
     }
   },
   "route": {
@@ -193,7 +212,8 @@ window.HCParams = {
     "slow": "#FF7A1A",
     "jam": "#E5304A",
     "slowEdge": "#E0640C",
-    "jamEdge": "#C21F3A"
+    "jamEdge": "#C21F3A",
+    "fit": true
   },
-  "source": "lab/variants/hc-2027.json"
+  "source": "lab/variants/hc-2027-genereux-tirets.json"
 };
