@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · guidage</title>
+    <!--
+      Maquette précise du guidage (suite du choix d'itinéraire, 2026-11-18). Décisions dans DECISIONS.md.
+      Mêmes jetons que l'accueil (../accueil/accueil.css). L'app n'est pas modifiée.
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../accueil/accueil.css" />
+    <link rel="stylesheet" href="guidage.css" />
+    <script src="../accueil/icons.js"></script>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>Hypercruise · guidage</b>En route, manœuvre imminente, options, nuit, arrivée — trajet en Éco
+    </div>
+    <main class="phones" id="phones"></main>
+    <script>
+      const I = (n, w = 'fill') => HCIco(n, '', w);
+      const banner = (dist, unit, street, then, lanes = '') => `<div class="banner">
+          <span class="turn">${I('left', 'bold')}</span>
+          <div><div class="dist">${dist}<small> ${unit}</small></div><div class="street">${street}</div>${lanes}</div>
+          <span class="sound">${I('sound', 'regular')}</span>
+        </div><div class="then">${I('right', 'bold')}puis ${then}</div>`;
+      const hud = (speed = 28, limit = 30) => `
+        <div class="speed"><span><b>${speed}</b><small>km/h</small></span><span class="limit">${limit}</span></div>
+        <div class="road">Rue Louis Barthou</div>
+        <div class="side"><span>${I('recenter', 'regular')}</span></div>`;
+      const navbar = `<div class="navbar">
+          <span class="stop">${I('close', 'bold')}</span>
+          <div class="eta"><b>14:01</b><span><em>${I('leaf')}Éco</em>4 h 34 · 270 km</span></div>
+          <span class="opts">${I('dots', 'bold')}</span>
+        </div>`;
+      const options = `<div class="dim"></div><div class="osheet"><div class="grip"></div><h3>Navigation</h3>
+          <div class="tiles"><span class="tile on">${I('sound', 'regular')}Voix</span><span class="tile">${I('refresh', 'regular')}Recalculer</span><span class="tile on">${I('camera', 'regular')}Radars</span></div>
+          <div class="olist">
+            <div class="orow">${I('list', 'regular')}<span>Feuille de route<small>42 étapes</small></span>${I('chevron', 'bold')}</div>
+            <div class="orow">${I('toll', 'regular')}<span>Péages du trajet<small>aucun · 0,00 €</small></span>${I('chevron', 'bold')}</div>
+            <div class="orow">${I('sliders', 'regular')}<span>Paramètres</span>${I('chevron', 'bold')}</div>
+          </div>
+          <button class="end">${I('close', 'bold')}Terminer le trajet</button></div>`;
+      const screens = [
+        {
+          title: 'En route',
+          mode: 'day',
+          map: 'nav',
+          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées')}${hud()}${navbar}`,
+          note: '<b>En route.</b> Bandeau violet (la marque), flèche sur la couleur du rôle suivi (Éco = vert), « puis » accroché dessous. Barre du bas sur une ligne : arrêter, arrivée + mode + reste, options.',
+        },
+        {
+          title: 'Manœuvre imminente',
+          mode: 'day',
+          map: 'nav',
+          cls: 'now',
+          html: `${banner('50', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées', `<div class="lanes"><span class="on">${I('left', 'bold')}</span><span>${I('straight', 'bold')}</span><span>${I('straight', 'bold')}</span></div>`)}${hud(24)}${navbar}`,
+          note: "<b>À 50 m.</b> Le bandeau passe entièrement en vert : on voit qu'il faut agir sans lire. Voies conseillées quand la carte les connaît.",
+        },
+        {
+          title: 'Options ouvertes',
+          mode: 'day',
+          map: 'nav',
+          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées')}${hud()}${navbar}${options}`,
+          note: '<b>Options.</b> Trois réglages fréquents en tuiles (actives en violet), puis la liste ; « Terminer » isolé en rouge pour éviter un appui involontaire.',
+        },
+        {
+          title: 'Nuit · en route',
+          mode: 'night',
+          map: 'nav',
+          html: `${banner('230', 'm', 'Rue Louis Barthou', 'Bd des Pyrénées')}${hud()}${navbar}`,
+          note: '<b>Nuit.</b> Même bandeau ; barre et boutons en violet très sombre.',
+        },
+        {
+          title: 'Arrivée',
+          mode: 'day',
+          map: 'home',
+          html: `<div class="arrive"><div class="grip"></div><img src="../../../app/assets/mascot.png" alt="" /><h3>Bien arrivé !</h3><p>Valdurenque · 4 h 31 · 270 km en Éco</p>
+            <div class="win"><small>Économisé sur ce trajet</small><strong>+23,60 €</strong><span>Novembre : 40,60 € · objectif de 40 € atteint</span></div>
+            <button class="done">Terminer</button></div>`,
+          note: "<b>Arrivée.</b> Le copilote fête le gain du trajet (déjà calculé par l'app) et l'avancée du mois. Un seul bouton.",
+        },
+      ];
+      const root = document.getElementById('phones');
+      for (const s of screens) {
+        const route = s.mode === 'night' ? '#22C55E' : '#16A34A';
+        root.insertAdjacentHTML(
+          'beforeend',
+          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode} ${s.cls || ''}"><div class="map" data-view="${s.map}" data-mode="${s.mode}" data-roads="muted" data-mix="0.5" data-route="${route}" data-top="300"></div>${s.html}</div><div class="note">${s.note}</div></section>`,
+        );
+      }
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>

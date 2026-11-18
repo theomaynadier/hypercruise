@@ -1,0 +1,430 @@
+/*
+ * Guidage · maquette précise (labo, 2026-11-18), suite du choix d'itinéraire.
+ * Le rôle suivi donne la couleur (ici Éco, vert) : flèche, tracé, puce. Violet = marque (bandeau).
+ */
+.phone {
+  --role: var(--eco);
+  --role-on: #fff;
+}
+/* Bandeau de manœuvre. */
+.banner {
+  position: absolute;
+  top: 38px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #3b1d8f, #1f1250);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(31, 18, 80, 0.45);
+}
+.turn {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  background: var(--role);
+  color: var(--role-on);
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+}
+.dist {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+.dist small {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+.street {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ddd6fe;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sound {
+  align-self: start;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+/* « Puis » : la manœuvre suivante, accrochée sous le bandeau. */
+.then {
+  position: absolute;
+  top: 132px;
+  left: 22px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 12px 6px;
+  border-radius: 0 0 14px 14px;
+  background: #1f1250;
+  color: #ddd6fe;
+  font-size: 13px;
+  font-weight: 700;
+}
+.then .ico {
+  font-size: 16px;
+  color: #fff;
+}
+/* Manœuvre imminente : le bandeau prend la couleur du rôle. */
+.phone.now .banner {
+  background: var(--role);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--role) 45%, transparent);
+}
+.phone.now .turn {
+  background: #fff;
+  color: var(--eco-ink);
+}
+.phone.now .street {
+  color: #fff;
+}
+.phone.now .then {
+  background: color-mix(in srgb, var(--role) 80%, #000);
+  color: #fff;
+}
+.lanes {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.lanes span {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.lanes span.on {
+  background: #fff;
+  color: var(--eco-ink);
+}
+
+/* Vitesse. */
+.speed {
+  position: absolute;
+  left: 14px;
+  bottom: 124px;
+  z-index: 3;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 4px solid var(--eco);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1;
+}
+.speed b {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.speed small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.limit {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #e11d48;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #141029;
+}
+.road {
+  position: absolute;
+  left: 50%;
+  bottom: 136px;
+  z-index: 3;
+  transform: translateX(-30%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(20, 16, 41, 0.86);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.side {
+  position: absolute;
+  right: 14px;
+  bottom: 128px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.side span {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: var(--shadow-float);
+}
+
+/* Barre du bas : une ligne. */
+.navbar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 14px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(13, 10, 29, 0.25);
+}
+.navbar .stop,
+.navbar .opts {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.navbar .stop {
+  background: color-mix(in srgb, #e11d48 11%, transparent);
+  color: #e11d48;
+}
+.navbar .opts {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.eta {
+  text-align: center;
+  line-height: 1.1;
+}
+.eta b {
+  display: block;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.eta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.eta em {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--eco) 14%, transparent);
+  color: var(--eco-ink);
+  font-style: normal;
+  font-weight: 800;
+}
+.eta em .ico {
+  font-size: 12px;
+}
+
+/* Options (feuille). */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(13, 10, 29, 0.45);
+}
+.osheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 10px 16px 18px;
+  border-radius: 28px 28px 0 0;
+  background: var(--surface);
+}
+.osheet h3 {
+  margin: 4px 2px 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 12px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tile .ico {
+  font-size: 24px;
+}
+.tile.on {
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+  color: var(--brand);
+}
+.phone.night .tile.on {
+  color: #c4b5fd;
+}
+.olist {
+  margin-top: 10px;
+}
+.orow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.orow + .orow {
+  border-top: 1px solid var(--line);
+}
+.orow .ico {
+  font-size: 22px;
+  color: var(--ink-2);
+}
+.orow small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.orow .ico:last-child {
+  font-size: 14px;
+}
+.end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 1.5px solid color-mix(in srgb, #e11d48 40%, transparent);
+  background: transparent;
+  color: #e11d48;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Arrivée. */
+.arrive {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 10px 16px 18px;
+  border-radius: 30px 30px 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+  text-align: center;
+}
+.arrive img {
+  width: 76px;
+  margin: 4px auto 0;
+  display: block;
+}
+.arrive h3 {
+  margin: 6px 0 2px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+.arrive p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.win {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--hero);
+  color: #fff;
+}
+.win small {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ddd6fe;
+}
+.win strong {
+  display: block;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: var(--hero-money);
+  line-height: 1.1;
+}
+.win span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ddd6fe;
+}
+.done {
+  width: 100%;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+.phone.now .then {
+  top: 170px;
+}
