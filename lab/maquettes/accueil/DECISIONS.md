@@ -22,3 +22,14 @@ Maquette : `npm run lab` → http://localhost:8800/lab/maquettes/accueil/ · cap
 - Durées vers Maison / Travail (« 12 min ») : calcul nouveau au lancement (fonction, pas D.A.).
 - Barres par semaine : à partir des trajets terminés, faisable sans calcul de route.
 - Le vert Éco et les routes vertes du fond de carte restent proches (carte 0.8.77, non touchée).
+
+## Itération 2 (Théo : variante « ChatGPT » rejetée, « on améliore celle-ci »)
+
+- **Tes lieux sur la carte** : Maison et Travail épinglés dans leur couleur ; on relie la carte et la
+  feuille d'un regard. Absents tant qu'ils ne sont pas enregistrés.
+- **Recentrer** descend au-dessus de la feuille (sous le pouce) ; le haut ne garde que le copilote.
+- **Recherche en vedette** : plus haute (62 px), texte foncé en gras, liseré violet et ombre colorée.
+- **Économie en pastille verte** dans la phrase ; gains des récents en pastilles vertes.
+- **Cartes de lieux** : dégradé de la couleur du lieu, durée avec une voiture, pastille d'icône 44 px.
+- **Feuille** : liseré lumineux en haut ; de nuit, léger dégradé violet.
+- Capture : `design/captures/accueil-maquette-2.png`.

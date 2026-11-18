@@ -24,16 +24,19 @@
         `<div class="ring"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" class="t"/><circle cx="23" cy="23" r="19" class="f" pathLength="100" stroke-dasharray="${pct} 100"/></svg><b>${pct}%</b></div>`;
       const topBar = `<div class="top">
           <button class="copilot" aria-label="Menu"><img src="../../../app/assets/mascot.png" alt="" /><i>${I('dots', 'bold')}</i></button>
-          <button class="mapbtn" aria-label="Me localiser">${I('recenter', 'regular')}</button>
-        </div><div class="me"></div>`;
+        </div>
+        <button class="mapbtn locate" aria-label="Me localiser">${I('recenter', 'regular')}</button>
+        <div class="me"></div>
+        <div class="mpin home" style="left:132px;top:176px"><span>${I('home')}</span><em>Maison</em></div>
+        <div class="mpin work" style="left:250px;top:92px"><span>${I('work')}</span><em>Travail</em></div>`;
       const hello = `<div class="hello"><div>
             <h1>Bonsoir</h1>
             <p>Ta 306 a déjà économisé <b>17,00 €</b> en novembre.</p>
           </div>${ring(43)}</div>`;
       const search = `<div class="search"><span class="go">${I('search', 'bold')}</span><span>Où va-t-on ?</span><button class="pick" aria-label="Choisir sur la carte">${I('map', 'regular')}</button></div>`;
       const places = `<div class="places">
-          <button class="place home"><span class="badge">${I('home')}</span><span class="eta">12 min</span><span><b>Maison</b><small>Rue Carnot · 6 km</small></span></button>
-          <button class="place work"><span class="badge">${I('work')}</span><span class="eta">24 min</span><span><b>Travail</b><small>Technopole · 19 km</small></span></button>
+          <button class="place home"><span class="badge">${I('home')}</span><span class="eta">${I('car')}12 min</span><span><b>Maison</b><small>Rue Carnot · 6 km</small></span></button>
+          <button class="place work"><span class="badge">${I('work')}</span><span class="eta">${I('car')}24 min</span><span><b>Travail</b><small>Technopole · 19 km</small></span></button>
         </div>`;
       const recents = `<div class="section"><b>Récents</b><a>Tout voir</a></div>
         <div class="recent"><span class="dot" style="background:var(--p1)">${I('pin')}</span><span><b>Bayonne · Centre</b><small>il y a 3 jours · 112 km · Éco</small></span><span class="gain">+14,90 €</span></div>
@@ -52,6 +55,8 @@
         {
           title: 'Jour · déplié',
           mode: 'day',
+          sheetH: 640,
+          cls: 'open',
           html: `${topBar}<div class="sheet"><div class="grip"></div>${hello}${search}${places}${recents}${month}</div>`,
           note: '<b>Déplié</b> (glisser vers le haut). Tous les récents et le mois en bloc violet, barres par semaine.',
         },
@@ -64,6 +69,8 @@
         {
           title: 'Premier lancement',
           mode: 'day',
+          sheetH: 450,
+          cls: 'first',
           html: `${topBar}<div class="sheet"><div class="grip"></div><div class="hello"><div><h1>Bienvenue</h1><p>Je suis ton copilote : je cherche la route qui coûte le moins.</p></div>${ring(0)}</div>${search}
             <div class="places"><button class="place home empty"><span class="badge">${I('home')}</span><span><b>Maison</b><small>Ajouter</small></span></button><button class="place work empty"><span class="badge">${I('work')}</span><span><b>Travail</b><small>Ajouter</small></span></button></div>
             <div class="intro"><img src="../../../app/assets/mascot.png" alt="" /><span><b>Ton premier trajet t'attend</b>Choisis une destination : je te montre l'Éco, le Compromis et le Rapide, et ce que chacun te coûte.</span></div></div>`,
@@ -74,7 +81,7 @@
       for (const s of screens)
         root.insertAdjacentHTML(
           'beforeend',
-          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode}"><div class="map" data-view="home" data-mode="${s.mode}" data-roads="muted" data-mix="0.6"></div>${s.html}</div><div class="note">${s.note}</div></section>`,
+          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode} ${s.cls || ''}" style="--sheet-h:${s.sheetH || 480}px"><div class="map" data-view="home" data-mode="${s.mode}" data-roads="muted" data-mix="0.6"></div>${s.html}</div><div class="note">${s.note}</div></section>`,
         );
     </script>
     <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>

@@ -482,3 +482,165 @@
 .note b {
   color: #0e1726;
 }
+
+/* ======================================================================
+ * Itération 2 — la carte raconte tes lieux, plus de profondeur, recherche en vedette.
+ * ====================================================================== */
+/* Tes lieux sur la carte, dans la même couleur que leur carte : on relie d'un regard. */
+.mpin {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+}
+.mpin span {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 14px rgba(20, 16, 41, 0.28);
+}
+.mpin span .ico {
+  transform: rotate(45deg);
+  font-size: 17px;
+}
+.mpin.home span {
+  background: var(--home);
+}
+.mpin.work span {
+  background: var(--work);
+}
+.mpin em {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(20, 16, 41, 0.16);
+}
+.phone.night .mpin span {
+  border-color: #1a1530;
+}
+/* Recentrer : au-dessus de la feuille, sous le pouce, plus en haut à droite. */
+.mapbtn.locate {
+  position: absolute;
+  right: 16px;
+  bottom: calc(var(--sheet-h, 480px) + 12px);
+  z-index: 3;
+}
+.me {
+  top: 228px;
+}
+
+/* Feuille : liseré lumineux en haut, profondeur douce. */
+.sheet {
+  box-shadow:
+    var(--shadow-sheet),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.phone.night .sheet {
+  box-shadow:
+    var(--shadow-sheet),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, #1d1736, #16122b);
+}
+
+/* Salutation : plus grande, l'économie devient une pastille dans la phrase. */
+.hello h1 {
+  font-size: 28px;
+}
+.hello p b {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--eco) 14%, transparent);
+  white-space: nowrap;
+}
+
+/* Recherche en vedette : plus haute, bordure violette discrète, ombre portée colorée. */
+.search {
+  height: 62px;
+  background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--brand) 22%, var(--line));
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 14%, transparent);
+}
+.phone.night .search {
+  background: #241d40;
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.search > span:not(.go) {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Cartes de lieux : dégradé de la teinte, durée avec une voiture, légère élévation. */
+.place {
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.place.home {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--home) 18%, var(--surface)),
+    var(--home-tint) 70%
+  );
+}
+.place.work {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--work) 18%, var(--surface)),
+    var(--work-tint) 70%
+  );
+}
+.phone.night .place.home {
+  background: linear-gradient(150deg, rgba(255, 122, 92, 0.24), rgba(255, 122, 92, 0.08));
+}
+.phone.night .place.work {
+  background: linear-gradient(150deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.07));
+}
+.place .eta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(20, 16, 41, 0.08);
+}
+.place .eta .ico {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 23px;
+}
+.place.empty {
+  background: transparent !important;
+}
+
+/* Récents : pastilles un peu plus petites, gain dans une pastille verte. */
+.gain:not(.unknown) {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--eco) 12%, transparent);
+  font-size: 14px;
+}
+/* Les cartes sont des boutons : pas de fond système sous le dégradé translucide de nuit. */
+.place {
+  background-color: transparent;
+}
+.phone.first .mpin,
+.phone.open .locate {
+  display: none;
+}
