@@ -1,0 +1,411 @@
+/*
+ * Recherche · maquette précise (labo, 2026-11-18), suite de l'accueil validé. Mêmes jetons
+ * (../accueil/accueil.css) : violet = action, vert = Éco et argent, couleurs de lieux.
+ */
+.page {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 16px 0;
+  background: var(--surface);
+}
+.page.over {
+  inset: 0 0 auto 0;
+  padding-bottom: 16px;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 14px 34px rgba(20, 16, 41, 0.16);
+}
+.phone.night .page.over {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex: none;
+}
+.bar .ttl {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+/* Départ → arrivée : un bloc, un trait, l'inversion à droite. */
+.fields {
+  position: relative;
+  padding: 2px 54px 2px 40px;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+.fields::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(180deg, var(--ink-3) 0 3px, transparent 3px 6px);
+  opacity: 0.6;
+}
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.field + .field {
+  border-top: 1px solid var(--line);
+}
+.field i {
+  position: absolute;
+  left: -27px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.field.from i {
+  border: 3px solid var(--brand);
+  background: var(--surface);
+}
+.field.to i {
+  background: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.field.from span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--brand);
+}
+.phone.night .field.from span {
+  color: #c4b5fd;
+}
+.field .ph {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.field.active {
+  color: var(--ink);
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 20px;
+  margin-left: 1px;
+  background: var(--brand);
+  vertical-align: middle;
+}
+.swap {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  margin-top: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  box-shadow: 0 2px 6px rgba(20, 16, 41, 0.1);
+}
+
+/* Raccourcis : mêmes couleurs que sur l'accueil. */
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+  flex-wrap: nowrap;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.chip .c {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+}
+.chip.home {
+  background: var(--home-tint);
+}
+.chip.home .c {
+  background: var(--home);
+}
+.chip.work {
+  background: var(--work-tint);
+}
+.chip.work .c {
+  background: var(--work);
+}
+.chip.onmap .c {
+  background: var(--surface);
+  color: var(--ink-2);
+}
+/* Options du trajet : interrupteurs en pastilles ; l'Éco en vert quand il est choisi. */
+.opt {
+  height: 36px;
+  padding: 0 10px;
+  gap: 5px;
+  font-size: 13px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  font-size: 13.5px;
+}
+.opt.on {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: var(--brand);
+}
+.phone.night .opt.on {
+  color: #c4b5fd;
+}
+.opt.eco.on {
+  background: color-mix(in srgb, var(--eco) 14%, transparent);
+  color: var(--eco-ink);
+}
+.opt .ico {
+  font-size: 15px;
+}
+
+/* Résultats. */
+.label {
+  margin: 14px 2px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.res {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+}
+.res + .res {
+  border-top: 1px solid var(--line);
+}
+.res .p {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  color: #fff;
+}
+.res .p.neutral {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.res b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.res b mark {
+  background: none;
+  color: var(--ink);
+  font-weight: 800;
+}
+.res small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.res .km {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.res .km.gain {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--eco) 12%, transparent);
+  color: var(--eco-ink);
+  font-weight: 800;
+}
+
+/* Clavier (pour juger la place réelle). */
+.kbd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 262px;
+  padding: 10px 4px 26px;
+  background: #d3d6dd;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.phone.night .kbd {
+  background: #1b1b22;
+}
+.kbd div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.kbd span {
+  flex: 0 0 31px;
+  height: 42px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  font:
+    500 19px system-ui,
+    sans-serif;
+  color: #111;
+}
+.phone.night .kbd span {
+  background: #3a3a44;
+  color: #eee;
+}
+.kbd span.w {
+  flex: 0 0 46px;
+  background: #aeb3be;
+  font-size: 14px;
+}
+.phone.night .kbd span.w {
+  background: #2a2a33;
+}
+.kbd span.space {
+  flex: 0 0 190px;
+}
+.kbd span.go {
+  flex: 0 0 74px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Prêt à comparer : A et B sur la carte, bouton en bas. */
+.pinA,
+.pinB {
+  position: absolute;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(20, 16, 41, 0.3);
+}
+.pinA {
+  background: var(--brand);
+}
+.pinB {
+  background: var(--p1);
+}
+.crow {
+  position: absolute;
+  z-index: 1;
+  height: 0;
+  border-top: 3px dashed color-mix(in srgb, var(--brand) 55%, transparent);
+  transform-origin: 0 0;
+}
+.cta-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 14px 16px 22px;
+  border-radius: 28px 28px 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+.cta {
+  width: 100%;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.cta .ico {
+  font-size: 20px;
+}
+.cta-zone p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.cta-zone p .ico {
+  font-size: 15px;
+}
+.copilot-tip {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+.copilot-tip img {
+  width: 34px;
+}
+.copilot-tip b {
+  color: var(--ink);
+}

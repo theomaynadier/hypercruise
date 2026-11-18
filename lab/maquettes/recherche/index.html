@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · recherche</title>
+    <!--
+      Maquette précise de la recherche (suite de l'accueil validé, 2026-11-18). Décisions dans DECISIONS.md.
+      Réutilise les jetons et le cadre de ../accueil/accueil.css. L'app n'est pas modifiée.
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../accueil/accueil.css" />
+    <link rel="stylesheet" href="recherche.css" />
+    <script src="../accueil/icons.js"></script>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>Hypercruise · recherche</b>Suite de l'accueil : champ vide, saisie, prêt à comparer, nuit
+    </div>
+    <main class="phones" id="phones"></main>
+    <script>
+      const I = (n, w = 'fill') => HCIco(n, '', w);
+      const keyboard = () => {
+        const row = (keys) => `<div>${keys.map((k) => `<span>${k}</span>`).join('')}</div>`;
+        return `<div class="kbd">${row('azertyuiop'.split(''))}${row('qsdfghjklm'.split(''))}<div><span class="w">⇧</span>${'wxcvbn'
+          .split('')
+          .map((k) => `<span>${k}</span>`)
+          .join(
+            '',
+          )}<span>'</span><span class="w">⌫</span></div><div><span class="w">?123</span><span class="space">espace</span><span class="go">OK</span></div></div>`;
+      };
+      const bar = (title, right = '') =>
+        `<div class="bar"><span class="round">${I('back', 'bold')}</span><span class="ttl">${title}</span>${right}</div>`;
+      const fields = (to, active = true) => `<div class="fields">
+          <div class="field from"><i></i><span>${I('nav')}Ma position</span></div>
+          <div class="field to ${active ? 'active' : ''}"><i></i>${to}</div>
+          <span class="swap">${I('swap', 'bold')}</span>
+        </div>`;
+      const shortcuts = `<div class="chips">
+          <span class="chip home"><span class="c">${I('home')}</span>Maison</span>
+          <span class="chip work"><span class="c">${I('work')}</span>Travail</span>
+          <span class="chip onmap"><span class="c">${I('map', 'regular')}</span>Carte</span>
+        </div>`;
+      const recents = `<div class="label">Récents</div>
+        <div class="res"><span class="p" style="background:var(--p1)">${I('pin')}</span><span><b>Bayonne · Centre</b><small>il y a 3 jours · Éco</small></span><span class="km gain">+14,90 €</span></div>
+        <div class="res"><span class="p" style="background:var(--p2)">${I('pin')}</span><span><b>Tarbes</b><small>lundi · Compromis</small></span><span class="km gain">+2,10 €</span></div>
+        <div class="res"><span class="p" style="background:var(--p3)">${I('pin')}</span><span><b>Lourdes</b><small>hier</small></span><span class="km">45 km</span></div>`;
+      const typed = `<div class="label">Résultats</div>
+        <div class="res"><span class="p" style="background:var(--p1)">${I('pin')}</span><span><b><mark>Bayon</mark>ne · Centre</b><small>Récent · Éco la dernière fois</small></span><span class="km gain">+14,90 €</span></div>
+        <div class="res"><span class="p neutral">${I('pin', 'regular')}</span><span><b><mark>Bayon</mark>ne</b><small>Ville · Pyrénées-Atlantiques</small></span><span class="km">112 km</span></div>
+        <div class="res"><span class="p neutral">${I('pin', 'regular')}</span><span><b><mark>Bayon</mark>ne · Gare</b><small>Place Pereire</small></span><span class="km">113 km</span></div>
+        <div class="res"><span class="p neutral">${I('pin', 'regular')}</span><span><b><mark>Bayon</mark>-sur-Gironde</b><small>Village · Gironde</small></span><span class="km">298 km</span></div>`;
+      const screens = [
+        {
+          title: 'Champ vide (on vient de toucher « Où va-t-on ? »)',
+          mode: 'day',
+          html: `<div class="page">${bar('Ton trajet')}${fields('<span class="caret"></span><span class="ph">Où va-t-on ?</span>')}${shortcuts}${recents}</div>${keyboard()}`,
+          note: "<b>Champ vide.</b> Le curseur est déjà dans « Où va-t-on ? ». Maison, Travail et « Carte » en raccourcis de couleur, puis les récents avec ce qu'ils t'ont fait gagner.",
+        },
+        {
+          title: 'Saisie « Bayon »',
+          mode: 'day',
+          html: `<div class="page">${bar('Ton trajet')}${fields('Bayon<span class="caret"></span>')}${typed}</div>${keyboard()}`,
+          note: '<b>Saisie.</b> Les lettres tapées en gras ; un lieu déjà visité remonte en tête, avec sa couleur et son gain ; les autres en gris avec la distance.',
+        },
+        {
+          title: 'Prêt à comparer',
+          mode: 'day',
+          map: true,
+          html: `<div class="pinA" style="left:268px;top:470px">A</div><div class="pinB" style="left:70px;top:330px">${I('pin')}</div>
+            <div class="crow" style="left:268px;top:470px;width:250px;transform:rotate(-150.6deg)"></div>
+            <div class="page over">${bar('Ton trajet', `<span class="round">${I('sliders', 'regular')}</span>`)}${fields('Bayonne · Centre', false)}
+              <div class="chips"><span class="chip opt eco on">${I('leaf')}Éco</span><span class="chip opt">${I('toll', 'regular')}Sans péage</span><span class="chip opt">${I('road', 'regular')}Gros axes</span></div></div>
+            <div class="cta-zone"><div class="copilot-tip"><img src="../../../app/assets/mascot.png" alt="" /><span><b>La dernière fois, l'Éco t'a fait gagner <span style="white-space:nowrap">14,90 €</span>.</b> Je compare les trois routes.</span></div>
+              <button class="cta">Comparer les itinéraires${I('arrow', 'bold')}</button>
+              <p>${I('car', 'regular')}Peugeot 306 · calcul sur le téléphone</p></div>`,
+          note: '<b>Prêt.</b> Le clavier se range ; A et B sur la carte. Options en pastilles (Éco en vert). Le copilote rappelle le gain du dernier passage, puis un seul gros bouton.',
+        },
+        {
+          title: 'Nuit · saisie',
+          mode: 'night',
+          html: `<div class="page">${bar('Ton trajet')}${fields('Bayon<span class="caret"></span>')}${typed}</div>${keyboard()}`,
+          note: '<b>Nuit.</b> Mêmes couleurs de lieux et même vert, sur fond violet très sombre.',
+        },
+      ];
+      const root = document.getElementById('phones');
+      for (const s of screens)
+        root.insertAdjacentHTML(
+          'beforeend',
+          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode}">${s.map ? `<div class="map" data-view="home" data-mode="${s.mode}" data-roads="muted" data-mix="0.6" data-center="-0.85,43.40" data-zoom="8.7"></div>` : ''}${s.html}</div><div class="note">${s.note}</div></section>`,
+        );
+      if (!document.querySelector('.map')) window.maquetteReady = true;
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>
