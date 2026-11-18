@@ -228,6 +228,7 @@
         <span class="nav-brand">hypercruise<span></span></span><span id="navMode">GPS · en attente</span>
       </div>
       <div id="navTip" hidden></div>
+      <span id="navApproach" class="nav-approach" aria-hidden="true"><i></i></span>
     </section>
     <aside id="dangerNotice" hidden role="status" aria-live="polite">
       <span class="danger-symbol" data-icon="radar" aria-hidden="true"></span
@@ -238,8 +239,9 @@
     <div id="navSpeedBubble" hidden role="group" data-speed-state="neutral" aria-label="Vitesse GPS">
       <div id="speedReading"><strong id="speed">—</strong><span id="speedUnit">km/h</span></div>
       <span id="speedLimit" hidden role="img" aria-label="Limitation cartographiée"></span
-      ><small id="speedAdvice" hidden></small>
+      ><small id="speedAdvice" hidden></small><span id="speedEco" hidden><small>Éco</small><b></b></span>
     </div>
+    <div id="speedCoach" hidden role="status"><img src="mascot.png" alt="" /><span></span></div>
     <section id="navBottom" hidden aria-label="Ton arrivée">
       <div class="nav-bottom-main">
         <button id="stopNav" aria-label="Terminer la navigation"></button
@@ -249,7 +251,19 @@
             ><span class="nav-eco-chip"><span data-icon="leaf"></span><span id="navDriveMode">Éco</span></span
             ><span id="remainingTime">—</span><i></i><span id="remainingKm">—</span></span
           ></button
+        ><span id="navLive" class="nav-live" hidden
+          ><b id="navLiveAmount">+0,00 €</b
+          ><span><span data-icon="leaf"></span><span id="navLiveMode">en Éco</span></span></span
         ><button id="navMore" aria-label="Options du guidage"><span data-icon="more"></span></button>
+      </div>
+      <div id="arrivalCard" class="arrival-card" hidden>
+        <div class="arrival-medal"><img src="mascot.png" alt="" /></div>
+        <h3>Bien arrivé !</h3>
+        <p id="arrivalSub"></p>
+        <div class="arrival-win">
+          <small>Économisé sur ce trajet</small><strong id="arrivalGain">—</strong>
+          <span id="arrivalMonth"></span>
+        </div>
       </div>
       <div class="nav-bottom-actions" hidden>
         <button id="stepsButton"><span data-icon="list"></span>Le trajet</button>

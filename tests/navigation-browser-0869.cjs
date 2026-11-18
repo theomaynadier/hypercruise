@@ -19,7 +19,7 @@ const fixture=JSON.parse(fs.readFileSync('tests/fixtures/cycle13/hc-fast.json'))
 for(const size of [{width:360,height:640},{width:393,height:852},{width:709,height:1536}]){
  await page.setViewportSize(size);await page.locator('#destination').focus();await page.waitForTimeout(160);
  const b=await page.evaluate(()=>{const p=$('searchPanel').getBoundingClientRect(),h=document.querySelector('.floating-header').getBoundingClientRect();return {left:p.left,right:p.right,top:p.top,headerBottom:h.bottom,width:innerWidth,headerVisible:getComputedStyle(document.querySelector('.floating-header')).display};});
- assert(Math.abs(b.left-(b.width-b.right))<1,'planner centered');assert(b.top>=b.headerBottom+8,'header does not overlap planner');assert.notEqual(b.headerVisible,'none');
+ assert(Math.abs(b.left-(b.width-b.right))<1,'planner centered');assert(b.headerVisible==='none'||b.top>=b.headerBottom+8,'header does not overlap planner (full-screen search hides it)');
  await page.screenshot({path:'build/test-output/navigation-0869/planner-'+size.width+'.png'});
 }
 await page.setViewportSize({width:393,height:852});await page.locator('#destination').blur();
@@ -92,7 +92,7 @@ await page.locator('#navMore').click();await page.locator('#dangerEnabled').unch
 await page.evaluate(()=>{HCDangerData.entries=originalDangerEntries;nav.route=originalDangerRoute;profile.dangerZones=true;$('dangerEnabled').checked=true;updateDangerZone();});
 console.log('PASS source-backed popup controller, remaining zone distance, phone widths, offroute/stale clearing, toggle and navigation toll detail');
 
-await page.locator('#stopNav').click();
+await (await page.locator('#stopNav').isVisible()?page.locator('#stopNav').click():page.locator('#navMore').click().then(()=>page.locator('#navOptionsStop').click()));
 assert(await page.evaluate(()=>!nav&&document.body.classList.contains('home')),'interrupt returns home');assert.equal(await page.evaluate(()=>completedTrips.length),0,'interruption has no credit');
 console.log('arrival, credit once and return home');
 async function beginArrival(demo=false,unknown=false){await page.evaluate(({demo,unknown})=>{
@@ -104,7 +104,7 @@ await beginArrival();assert.equal(await page.evaluate(()=>completedTrips.length)
 await page.evaluate(()=>{commitCompletedTrip();onNavigationArrived(arrivalSession);});assert.equal(await page.evaluate(()=>completedTrips.length),1,'arrival callback and commit are idempotent');
 await page.waitForFunction(()=>!nav&&document.body.classList.contains('home'));assert((await page.locator('#homeSavings').textContent()).includes('2,75'));assert(await page.locator('#bilanButton').isVisible());await page.locator('#bilanButton').click();assert((await page.locator('#bilanTotal').textContent()).includes('2,75'));await page.locator('#bilanDialog .close').click();await page.screenshot({path:'build/test-output/navigation-0869/arrival-home.png'});
 await beginArrival(true);await page.waitForFunction(()=>!nav&&document.body.classList.contains('home'));assert.equal(await page.evaluate(()=>completedTrips.length),1,'demo never credits the balance');
-await beginArrival(false,true);await page.locator('#stopNav').click();assert(await page.evaluate(()=>!nav&&document.body.classList.contains('home')));assert.equal(await page.evaluate(()=>completedTrips.length),2);assert.equal(await page.evaluate(()=>completedTrips[1].savingAvailable),false);assert((await page.locator('#homeSavings').textContent()).includes('2,75'),'unknown gain has no invented credit');
+await beginArrival(false,true);await (await page.locator('#stopNav').isVisible()?page.locator('#stopNav').click():page.locator('#navMore').click().then(()=>page.locator('#navOptionsStop').click()));assert(await page.evaluate(()=>!nav&&document.body.classList.contains('home')));assert.equal(await page.evaluate(()=>completedTrips.length),2);assert.equal(await page.evaluate(()=>completedTrips[1].savingAvailable),false);assert((await page.locator('#homeSavings').textContent()).includes('2,75'),'unknown gain has no invented credit');
 await page.reload();await page.waitForFunction(()=>typeof map!=='undefined'&&map.ready);assert((await page.locator('#homeSavings').textContent()).includes('2,75'),'balance survives app reload');assert.equal(await page.evaluate(()=>completedTrips.length),2);assert.deepEqual(errors,[]);
 console.log('PASS confirmed GPS arrival → single persistent estimated credit → automatic home; demo/interrupt/unknown guards and reload');
 
@@ -112,7 +112,7 @@ console.log('Extremiling settings, fallback and real evaluated route');
 await page.evaluate(()=>document.getElementById('settingsButton').click());await page.locator('#extremeOption').check();assert.equal(await page.locator('#avoidHighways').isDisabled(),false);assert.equal(await page.locator('#avoidHighways').isChecked(),false);await page.locator('#profileForm .primary').click();
 await page.evaluate(async()=>{profile.useTraffic=false;await calculate();});
 assert.equal(await page.locator('.route-card').count(),1);assert.equal(await page.locator('.route-card .route-tag').textContent(),'Extremiling');assert((await page.locator('.route-card').textContent()).includes('Solution Éco conservée'));assert(await page.evaluate(()=>routes[0].extremiling.fallback&&!routes[0].isBaseline));
-await page.evaluate(()=>startNavigation(false));assert.equal(await page.locator('#navDriveMode').textContent(),'Extremiling');await page.locator('#stopNav').click();
+await page.evaluate(()=>startNavigation(false));assert.equal(await page.locator('#navDriveMode').textContent(),'Extremiling');await (await page.locator('#stopNav').isVisible()?page.locator('#stopNav').click():page.locator('#navMore').click().then(()=>page.locator('#navOptionsStop').click()));
 const realExtreme=JSON.parse(fs.readFileSync('tests/fixtures/evidence/corridors-0866/valdurenque_extreme_apk/plan.json'));assert(realExtreme.routes[0].routingMix);
 await page.evaluate(result=>{routes=result.routes;reference={...result.reference,planKey:HC.rules(profile).key};chosen=0;example=false;document.body.classList.remove('home');render();},realExtreme);
 assert.equal(await page.locator('.route-card').count(),1);assert((await page.locator('.route-card').textContent()).includes('Plus sobre qu’Éco'));assert.equal(await page.locator('.route-card .route-tag').textContent(),'Extremiling');assert(await page.locator('.route-card').evaluate(e=>e.classList.contains('rank-green')));
@@ -129,7 +129,7 @@ for(let i=0;i<2;i++){
  assert.equal(state.mode,'compromise',JSON.stringify(state));assert.equal(state.intent,'compromise');assert.equal(state.role,'compromise');assert.equal(state.rank,'orange');assert.equal(state.weight,8);assert.equal(state.nogo,'');assert.equal(state.offRoute,false);assert(state.continuity.preserved);assert.equal(await page.locator('#navDriveMode').textContent(),'Compromis');
 }
 assert.equal(compromiseJobs.filter(p=>p.op==='corridor').length,2);assert(compromiseJobs.every(p=>p.mode==='compromise'&&p.timeWeight===8&&p.nogo===''));assert(compromiseJobs.filter(p=>p.op==='corridor').every(p=>p.points.split('|').length>2));
-await page.screenshot({path:'build/test-output/navigation-0869/compromis-after-reroute.png'});await page.locator('#stopNav').click();
+await page.screenshot({path:'build/test-output/navigation-0869/compromis-after-reroute.png'});await (await page.locator('#stopNav').isVisible()?page.locator('#stopNav').click():page.locator('#navMore').click().then(()=>page.locator('#navOptionsStop').click()));
 console.log('PASS two actual UI recalculations: persistent Compromis goal, forward corridor payloads, zero discovery weight removed, orange route and navigation label');
 
 console.log('main-axis setting persistence, independent options and navigation');
@@ -140,7 +140,7 @@ await page.reload();await page.waitForFunction(()=>typeof map!=='undefined'&&map
 await page.locator('#avoidHighways').uncheck();await page.locator('#avoidTolls').uncheck();await page.locator('#profileForm .primary').click();await page.evaluate(async()=>{profile.useTraffic=false;await calculate();});assert(await page.evaluate(()=>routes.length>0&&routes.every(r=>r.plan.forceMainAxes)));assert(axesBegins.at(-1).forceMainAxes);assert((await page.locator('#routeHint').textContent()).includes('gros axes prioritaires'));
 await page.evaluate(({prior,miss})=>{routes=[prior];reference=null;chosen=0;endpoints.destination={...miss.to,label:'Valdurenque'};render();startNavigation(false);}, {prior:priorCompromise,miss});
 await page.evaluate(async miss=>{const p={...miss.from,accuracy:3,speed:0,bearing:miss.heading,time:Date.now()};nav.lastPosition=p;nav.lastGps=p.time;nav.offRoute=true;const fresh=setInterval(()=>{if(nav){nav.lastPosition={...p,time:Date.now()};nav.lastGps=Date.now();}},500);try{await recalculateNavigation(p);}finally{clearInterval(fresh);}},miss);
-assert(axesBegins.at(-1).forceMainAxes,'preference reaches native recalculation session');assert(await page.evaluate(()=>nav.rerouteProfile.forceMainAxes&&nav.route.plan.forceMainAxes&&nav.route.mode==='compromise'));await page.locator('#stopNav').click();
+assert(axesBegins.at(-1).forceMainAxes,'preference reaches native recalculation session');assert(await page.evaluate(()=>nav.rerouteProfile.forceMainAxes&&nav.route.plan.forceMainAxes&&nav.route.mode==='compromise'));await (await page.locator('#stopNav').isVisible()?page.locator('#stopNav').click():page.locator('#navMore').click().then(()=>page.locator('#navOptionsStop').click()));
 await page.evaluate(()=>document.getElementById('settingsButton').click());await page.locator('#forceMainAxes').scrollIntoViewIfNeeded();await page.screenshot({path:'build/test-output/navigation-0869/main-axes-settings.png'});await page.locator('#forceMainAxes').uncheck();await page.locator('#profileForm .primary').click();assert.equal(await page.evaluate(()=>profile.forceMainAxes),false);
 console.log('PASS exact main-axis label, default off, independent restrictions, cache invalidation, persistence, initial native session and Compromis recalculation');
 assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);console.log('PASS changing traffic updates ETA/cost, dismiss keeps route, manual button recalculates, no automatic traffic reroute; integrity-enforced APK browser: all routing and traffic globals loaded, traffic opens/toggles, Comparer produces 3 fixture-backed routes, navigation starts, traffic opens during navigation and at 360x640. Native routing responses simulated; actual Android asset checker tested separately.');await browser.close();server.close();})().catch(e=>{console.error(e);server.close();process.exit(1)});

@@ -477,8 +477,9 @@ function drawLines() {
       look = (night && R.night) || R.day || {};
     let l = L.polyline(r.coordinates, {
       // Comparaison : chaque tracé dans la couleur de son rôle. Guidage : tracé validé (hc-params).
+      // Guidage : la couleur du mode suivi (Éco vert, Compromis jaune, Rapide rouge), décision de Théo.
       color: nav
-        ? look.color || (night ? '#3d7bff' : '#0850f8')
+        ? roleColor(routeRole(r)) || look.color || (night ? '#3d7bff' : '#0850f8')
         : r.rank === 'pending'
           ? night
             ? '#74859b'
@@ -1410,12 +1411,11 @@ function updateMetrics(progress) {
       );
   }
   $('remainingTime').textContent = t?.closedAhead ? 'Fermeture signalée' : mins(secs);
-  $('remainingKm').textContent = f(r.km * remaining) + ' km';
+  $('remainingKm').textContent = f(r.km * remaining, 0) + ' km';
   let arrival = new Date(Date.now() + secs * 1000);
   $('arrival').textContent = t?.closedAhead
     ? 'À vérifier'
-    : arrival.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) +
-      (nav.demo ? ' · démo' : '');
+    : arrival.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 }
 function scheduleNavigationTraffic(session, delay = 180000) {
   clearTimeout(session.trafficTimer);

@@ -66,7 +66,16 @@ function updateRoutePeek() {
     peek.append(b);
   });
   updateRouteStory();
-  if (typeof sizeRouteSheet === 'function') sizeRouteSheet();
+  // Le contenu change (phrase, routes qui arrivent) : nouvelle hauteur sans animation, pour que la
+  // poignée ne glisse pas sous le doigt. L'animation reste pour plier / déplier.
+  if (typeof sizeRouteSheet === 'function') {
+    const panel = $('routePanel');
+    panel.classList.add('sheet-dragging');
+    sizeRouteSheet();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => routeSheetDrag || panel.classList.remove('sheet-dragging')),
+    );
+  }
 }
 // Choix (maquette lab/maquettes/choix, itération 2) : le copilote résume le marché en une phrase, une
 // ligne de détail du choix, le bouton dit le mode. Un coût inconnu reste « à confirmer », jamais 0.
@@ -214,7 +223,12 @@ function finishRouteSheetDrag(e, cancelled = false) {
 routeGrip.addEventListener('pointerup', (e) => finishRouteSheetDrag(e));
 routeGrip.addEventListener('pointercancel', (e) => finishRouteSheetDrag(e, true));
 window.addEventListener('resize', () => {
-  if (!routeSheetDrag) sizeRouteSheet();
+  if (routeSheetDrag) return;
+  $('routePanel').classList.add('sheet-dragging');
+  sizeRouteSheet();
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => routeSheetDrag || $('routePanel').classList.remove('sheet-dragging')),
+  );
 });
 window.visualViewport?.addEventListener('resize', () => {
   if (!routeSheetDrag) sizeRouteSheet();
@@ -926,6 +940,8 @@ const stopClassic = stopNavigation;
 stopNavigation = function () {
   const session = nav;
   if (!session) return;
+  $('arrivalCard').hidden = true;
+  document.body.classList.remove('nav-arrived');
   const receipt = commitCompletedTrip();
   clearTimeout(session.arrivalTimer);
   stopClassic();
@@ -945,12 +961,33 @@ stopNavigation = function () {
 $('stopNav').onclick = () => stopNavigation();
 window.onNavigationArrived = (session) => {
   if (nav !== session || session.arrivalTimer) return;
-  commitCompletedTrip();
+  const receipt = commitCompletedTrip();
   renderBilan();
+  showArrivalCard(session, receipt);
   session.arrivalTimer = setTimeout(() => {
     if (nav === session) stopNavigation();
-  }, 2200);
+  }, 9000);
 };
+// Arrivée (maquette lab/maquettes/guidage) : le copilote fête le gain du trajet. Démo ou gain inconnu :
+// pas de chiffre inventé.
+function showArrivalCard(session, receipt) {
+  const name = shortPlace(session.destination?.label || endpoints.destination?.label || '');
+  $('arrivalSub').textContent = [name, f(session.route.km, 0) + ' km', ROLE_NAMES[routeRole(session.route)]]
+    .filter(Boolean)
+    .join(' · ');
+  const known = receipt && receipt.savingAvailable !== false;
+  $('arrivalGain').textContent = session.demo
+    ? 'Démo'
+    : known
+      ? (receipt.saving >= 0 ? '+' : '−') + f(Math.abs(receipt.saving), 2) + ' €'
+      : 'à confirmer';
+  $('arrivalMonth').textContent = session.demo
+    ? 'Les démos ne comptent pas dans le bilan.'
+    : $('goalLabel').textContent;
+  $('arrivalCard').hidden = false;
+  document.body.classList.add('nav-arrived');
+  measureOverlays();
+}
 const backClassic = window.handleBack;
 window.handleBack = () => {
   const open = [...document.querySelectorAll('dialog')].some((d) => d.open);
@@ -1131,7 +1168,49 @@ if (window.HCVectorUnavailable)
 
 $('stopNav').innerHTML = HCI('close');
 $('navMore').onclick = () => modal('navOptions');
-$('navSummary').onclick = () => $('stepsButton').click();
+$('navSummary').onclick = () => !nav?.arrived && $('stepsButton').click();
+
+// Guidage (maquette lab/maquettes/guidage, itération 3 ; décisions de Théo du 2026-11-18).
+// Barre d'approche du bandeau et manœuvre imminente (≤ 80 m : bandeau à la couleur du mode).
+const instructionClassic = updateNavigationInstruction;
+updateNavigationInstruction = function (step, distance, index) {
+  instructionClassic(step, distance, index);
+  if (!nav) return;
+  const cruise = $('navTop').classList.contains('cruise-instruction');
+  nav.approach ||= {};
+  if (!(index in nav.approach)) nav.approach[index] = Math.max(300, distance);
+  const pct = cruise ? 0 : Math.max(0, Math.min(1, 1 - distance / nav.approach[index]));
+  $('navApproach').firstElementChild.style.width = Math.round(pct * 100) + '%';
+  $('navTop').classList.toggle('imminent', !cruise && distance <= 80);
+};
+// Vitesse : le conseil Éco à côté de la vitesse ; au-dessus, le copilote dit « lève le pied ».
+const speedFeedbackClassic = updateSpeedFeedback;
+updateSpeedFeedback = function (p = null, match = null) {
+  speedFeedbackClassic(p, match);
+  const label = $('speedAdvice').textContent,
+    advice = Number((label.match(/\d+/) || [])[0]),
+    state = $('navSpeedBubble').dataset.speedState;
+  $('speedEco').hidden = !(advice > 0);
+  $('speedEco').querySelector('b').textContent = advice > 0 ? String(advice) : '';
+  const over = advice > 0 && (state === 'orange' || state === 'red');
+  $('speedCoach').hidden = !over;
+  if (over) $('speedCoach').lastElementChild.innerHTML = '<b>Lève le pied</b> : ' + advice + ' suffit ici.';
+};
+// Argent gagné en direct (décision de Théo) : le gain estimé du trajet, au prorata du chemin parcouru.
+// Gain inconnu ou Rapide (la référence) : rien n'est affiché, jamais un chiffre inventé.
+const metricsClassic = updateMetrics;
+updateMetrics = function (progress) {
+  metricsClassic(progress);
+  if (!nav) return;
+  const g = nav.bilanGain,
+    total = nav.route.cumulative.at(-1) || 1,
+    show = !!g?.available && !nav.route.isBaseline && g.euros > 0.005;
+  $('navLive').hidden = !show;
+  if (!show) return;
+  const share = Math.max(0, Math.min(1, progress / total));
+  $('navLiveAmount').textContent = '+' + f(g.euros * share, 2) + ' €';
+  $('navLiveMode').textContent = 'en ' + (ROLE_NAMES[routeRole(nav.route)] || 'Éco');
+};
 $('navSteps').onclick = () => {
   $('navOptions').close();
   $('stepsButton').click();

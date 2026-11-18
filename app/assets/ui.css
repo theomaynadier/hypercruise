@@ -3256,3 +3256,430 @@ body #routePanel #navigate:disabled {
 body #results .chip-map .c .ui-icon {
   color: var(--hc-text2);
 }
+
+/* ======================================================================
+ * GUIDAGE — maquette lab/maquettes/guidage (itération 3) + décisions de Théo (2026-11-18) :
+ * argent gagné en direct, route à la couleur du mode. Bandeau violet premium avec barre d'approche ;
+ * à ≤ 80 m il passe à la couleur du mode. Vitesse + conseil Éco ; « lève le pied » au-dessus.
+ * Barre du bas : arrivée · argent gagné · options. « Terminer » est dans les options (pas sous le
+ * pouce) ; il réapparaît en grand à l'arrivée.
+ * ====================================================================== */
+body.navigation {
+  --mode: var(--hc-eco);
+  --mode-ink: var(--hc-eco-ink);
+}
+body.navigation:has(.nav-eco-chip[data-role='comp']) {
+  --mode: var(--hc-comp);
+  --mode-ink: var(--hc-comp-ink);
+}
+body.navigation:has(.nav-eco-chip[data-role='fast']) {
+  --mode: var(--hc-fast);
+  --mode-ink: var(--hc-fast-ink, var(--hc-fast));
+}
+.navigation #navTop {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 14px 18px;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(167, 139, 250, 0.35), transparent 55%),
+    linear-gradient(160deg, #3b1d8f, #1a0f45) !important;
+  box-shadow:
+    0 16px 34px rgba(31, 18, 80, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+body[data-theme='night'].navigation #navTop {
+  background: radial-gradient(120% 140% at 0% 0%, rgba(139, 92, 246, 0.3), transparent 55%),
+    linear-gradient(160deg, #2a1470, #120a33) !important;
+}
+.navigation #navTop #turnIcon {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  border-radius: 22px;
+  background: var(--mode);
+  color: #fff;
+  box-shadow:
+    0 6px 16px color-mix(in srgb, var(--mode) 50%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.navigation #navTop #turnIcon svg {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+}
+.navigation #navTop #turnDistance {
+  font-size: 44px;
+}
+.navigation #navTop #instruction {
+  color: #fff;
+  opacity: 0.88;
+}
+.nav-approach {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.nav-approach i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--mode);
+  box-shadow: 0 0 10px var(--mode);
+  transition: width 0.6s linear;
+}
+.navigation #navTop.imminent {
+  background: radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.25), transparent 55%), var(--mode) !important;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--mode) 45%, transparent);
+}
+.navigation #navTop.imminent #turnIcon {
+  background: #fff;
+  color: var(--mode-ink);
+}
+.navigation #navTop.imminent #turnIcon svg {
+  color: var(--mode-ink);
+}
+.navigation #navTop.imminent .nav-approach i {
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+.navigation #navTop.imminent :is(#instruction, #navMode) {
+  color: #fff;
+}
+
+/* Vitesse + conseil Éco. */
+.navigation #navSpeedBubble,
+body[data-theme='night'].navigation #navSpeedBubble {
+  display: flex;
+  align-items: stretch;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: 2.5px solid var(--hc-eco) !important;
+  border-radius: 22px;
+  background: var(--hc-surface);
+}
+.navigation #navSpeedBubble[hidden] {
+  display: none;
+}
+.navigation #navSpeedBubble[data-speed-state='orange'] {
+  border-color: #f59e0b !important;
+}
+.navigation #navSpeedBubble[data-speed-state='red'] {
+  border-color: var(--hc-danger) !important;
+}
+.navigation #navSpeedBubble[data-speed-state='neutral'] {
+  border-color: var(--hc-line) !important;
+}
+.navigation #speedReading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px 7px 14px;
+  line-height: 1;
+}
+.navigation #speedReading strong {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.navigation #navSpeedBubble[data-speed-state='orange'] #speedReading strong {
+  color: #c2410c;
+}
+.navigation #navSpeedBubble[data-speed-state='red'] #speedReading strong {
+  color: var(--hc-danger);
+}
+.navigation #speedUnit {
+  color: var(--hc-text2);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+/* Le libellé « Conseil 80 » reste lu par les lecteurs d'écran ; l'affichage passe par #speedEco. */
+.navigation #navSpeedBubble #speedAdvice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  padding: 0;
+  border: 0;
+}
+#speedEco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px 7px 12px;
+  border-radius: 0 19px 19px 0;
+  background: color-mix(in srgb, var(--hc-eco) 13%, transparent);
+  color: var(--hc-eco-ink);
+  line-height: 1;
+}
+#speedEco[hidden] {
+  display: none;
+}
+#speedEco small {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+#speedEco b {
+  font-size: 24px;
+  font-weight: 800;
+}
+.navigation #navSpeedBubble #speedLimit {
+  position: absolute;
+  top: 50%;
+  right: -50px;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border: 4px solid var(--hc-danger);
+  border-radius: 50%;
+  background: #fff;
+  color: #141029;
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--hc-shadow);
+}
+.navigation #navSpeedBubble #speedLimit[hidden] {
+  display: none;
+}
+#speedCoach {
+  position: absolute;
+  left: 12px;
+  bottom: calc(var(--overlay-height, 96px) + 112px);
+  z-index: 460;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: #1f1250;
+  color: #ddd6fe;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--hc-shadow);
+}
+#speedCoach[hidden],
+body:not(.navigation) #speedCoach {
+  display: none;
+}
+#speedCoach img {
+  width: 30px;
+}
+#speedCoach b {
+  color: #fdba74;
+}
+
+/* Barre du bas. */
+body.navigation #navBottom .nav-bottom-main {
+  grid-template-columns: minmax(0, 1fr) auto 52px;
+  padding-left: 8px;
+}
+body.navigation #navBottom #stopNav {
+  display: none;
+}
+body.navigation #navBottom #navSummary.nav-arrival {
+  align-items: flex-start;
+  text-align: left;
+}
+body.navigation #navBottom .nav-trip-meta {
+  justify-content: flex-start;
+}
+.nav-live {
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--mode) 13%, transparent);
+  color: var(--mode-ink);
+  line-height: 1.1;
+  text-align: center;
+}
+.nav-live[hidden] {
+  display: none;
+}
+.nav-live b {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.nav-live > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.nav-live .ui-icon {
+  width: 11px;
+  height: 11px;
+}
+
+/* Arrivée : la barre devient la carte de fin, « Terminer » bien visible. */
+.arrival-card {
+  padding: 4px 4px 12px;
+  text-align: center;
+}
+.arrival-card[hidden] {
+  display: none;
+}
+.arrival-medal {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 4px auto 0;
+  border: 7px solid var(--mode);
+  border-radius: 50%;
+  animation: hc-rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.arrival-medal img {
+  width: 60px;
+}
+.arrival-card h3 {
+  margin: 8px 0 2px;
+  color: var(--hc-text);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+.arrival-card p {
+  margin: 0;
+  color: var(--hc-text2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.arrival-win {
+  margin: 14px 0 0;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--hc-hero-bg, #4c1d95);
+  color: #fff;
+}
+.arrival-win small,
+.arrival-win span {
+  display: block;
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 13px;
+  font-weight: 600;
+}
+.arrival-win strong {
+  display: block;
+  color: var(--hc-hero-money, #4ade80);
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+}
+body.nav-arrived #navBottom .nav-bottom-main {
+  grid-template-columns: 1fr;
+  order: 2;
+}
+body.nav-arrived #navBottom {
+  display: flex;
+  flex-direction: column;
+}
+body.nav-arrived #navBottom :is(#navSummary, #navLive, #navMore) {
+  display: none !important;
+}
+body.nav-arrived #navBottom #stopNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--hc-accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+body.nav-arrived #navBottom #stopNav::after {
+  content: 'Terminer';
+}
+body.nav-arrived #navBottom #stopNav .ui-icon {
+  display: none;
+}
+body.nav-arrived :is(#navSpeedBubble, #speedCoach, #navRoad) {
+  display: none !important;
+}
+/* Anciennes règles (pastille ronde de 64 px, lecture en absolu) neutralisées. */
+body.navigation #navSpeedBubble {
+  width: auto !important;
+  height: auto !important;
+  border-radius: 22px !important;
+}
+body.navigation #navSpeedBubble::before {
+  display: none;
+}
+body.navigation #navSpeedBubble #speedReading {
+  position: static;
+  inset: auto;
+  padding: 8px 12px 7px 14px;
+}
+body.navigation #navSpeedBubble #speed {
+  color: var(--hc-text);
+  font-size: 30px;
+  line-height: 1;
+}
+body.navigation #navSpeedBubble #speedUnit {
+  font-size: 10px;
+  line-height: 1.2;
+}
+body.navigation #navSpeedBubble > #speedEco {
+  margin: 0;
+  color: var(--hc-eco-ink);
+  font-size: inherit;
+}
+/* Barre du bas : l'heure seule en grand, « démo » passe dans la ligne du dessous. */
+body.navigation #navBottom #arrival {
+  font-size: 26px;
+}
+body.navigation #navBottom .nav-trip-meta {
+  font-size: 12.5px;
+  gap: 5px;
+}
+body.navigation #navBottom :is(#remainingTime, #remainingKm) {
+  font-size: 12.5px;
+}
+body.navigation #navSpeedBubble {
+  flex-direction: row !important;
+  align-items: stretch !important;
+}
+body.navigation #navSpeedBubble > #speedEco {
+  border-radius: 0 19px 19px 0;
+}
+body.navigation #navRoad {
+  bottom: calc(var(--overlay-height, 96px) + 96px) !important;
+}
+body.navigation #navRoad {
+  top: calc(var(--nav-top-height, 150px) - 2px) !important;
+  bottom: auto !important;
+  left: 24px !important;
+  right: auto !important;
+  transform: none !important;
+  max-width: calc(100vw - 48px);
+  padding: 12px 12px 6px;
+  border-radius: 0 0 14px 14px;
+  background: #1a0f45 !important;
+  color: #ddd6fe !important;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+  z-index: 455;
+}
+body.navigation #navRoad #navRoadRef {
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #facc15;
+  color: #1c1917;
+  font-size: 12px;
+  font-weight: 800;
+}
