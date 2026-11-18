@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fusion C + D + F</title>
+    <!--
+      Fusion des pistes C (lisibilité, hiérarchie), D (nuit, contrastes, accents lumineux) et F (panneaux
+      flottants, profondeur), demandée par Théo. Couleurs : violet = identité, turquoise = Éco, ambre =
+      Compromis, bleu = Rapide ; économies en typo forte et couleur fixe. Variante : ?v=g1 | g2 | g3.
+      Carte : style validé, couleurs routières atténuées pour rester distinctes des itinéraires.
+      Chiffres de démonstration ; l'app n'est pas modifiée.
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="fusion.css" />
+  </head>
+  <body>
+    <div class="sheet-title"><b id="vName"></b><span id="vDesc"></span></div>
+    <main class="phones">
+      <section class="phone-wrap">
+        <h2>Accueil</h2>
+        <div class="phone">
+          <div class="map" data-view="home" data-roads="muted"></div>
+          <div class="topbar float">
+            <span class="mark"
+              ><svg viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 10-13h-6l1-7Z" /></svg
+            ></span>
+            <span class="q">Où va-t-on ?</span>
+            <span class="avatar">T</span>
+          </div>
+          <div class="panel float bottom">
+            <div class="eyebrow">Bonjour Théo</div>
+            <div class="save-strip">
+              <div>
+                <small>Économisé ce mois</small>
+                <div class="money">24,80 €</div>
+              </div>
+              <div class="ring">
+                <svg viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="18" class="rb" />
+                  <circle cx="22" cy="22" r="18" class="rf" /></svg
+                ><b>62%</b>
+              </div>
+            </div>
+            <div class="streak">🔥 4 trajets en Éco d'affilée</div>
+            <div class="row"><span class="ri brand">⌂</span>Maison<small>18 min</small></div>
+            <div class="row"><span class="ri brand">▣</span>Travail<small>11 min</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone-wrap">
+        <h2>Choix</h2>
+        <div class="phone">
+          <div
+            class="map"
+            data-view="choice"
+            data-roads="muted"
+            data-pad='{"top":110,"bottom":430,"left":30,"right":30}'
+          ></div>
+          <div class="trip float"><b>Pau</b><span>→</span><b>Bayonne</b></div>
+          <div class="panel float bottom choice">
+            <div class="opt eco sel">
+              <span class="bar"></span>
+              <div><span class="role">Éco</span><small>4 h 35 · +1 h 19 · sans péage</small></div>
+              <span class="money">−23,60 €</span>
+            </div>
+            <div class="opt comp">
+              <span class="bar"></span>
+              <div><span class="role">Compromis</span><small>3 h 52 · péage 5,20 €</small></div>
+              <span class="money">−8,10 €</span>
+            </div>
+            <div class="opt fast">
+              <span class="bar"></span>
+              <div><span class="role">Rapide</span><small>46,72 € · péage 15,50 €</small></div>
+              <span class="val">3 h 16</span>
+            </div>
+            <button class="cta">Démarrer l'Éco <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone-wrap">
+        <h2>Guidage</h2>
+        <div class="phone">
+          <div class="map" data-view="nav" data-roads="muted" data-top="300"></div>
+          <div class="banner float">
+            <span class="turn"
+              ><svg viewBox="0 0 24 24"><path d="M17 20V11a3 3 0 0 0-3-3H7M10 4 6 8l4 4" /></svg
+            ></span>
+            <div>
+              <div class="dist">230 m</div>
+              <div class="street">Rue Louis Barthou</div>
+            </div>
+          </div>
+          <div class="then float">puis ↱ Bd des Pyrénées</div>
+          <div class="speed float"><b>28</b><span class="limit">30</span></div>
+          <div class="nav-bot float">
+            <div><small>Arrivée</small><b>14:01</b></div>
+            <div><small>Reste</small><b>4 h 34</b></div>
+            <div class="live"><small>Économie</small><b class="money">+3,20 €</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone-wrap">
+        <h2>Guidage · nuit</h2>
+        <div class="phone night">
+          <div
+            class="map"
+            data-view="nav"
+            data-mode="night"
+            data-roads="muted"
+            data-mix="0.45"
+            data-top="300"
+          ></div>
+          <div class="banner float">
+            <span class="turn"
+              ><svg viewBox="0 0 24 24"><path d="M17 20V11a3 3 0 0 0-3-3H7M10 4 6 8l4 4" /></svg
+            ></span>
+            <div>
+              <div class="dist">230 m</div>
+              <div class="street">Rue Louis Barthou</div>
+            </div>
+          </div>
+          <div class="then float">puis ↱ Bd des Pyrénées</div>
+          <div class="speed float"><b>28</b><span class="limit">30</span></div>
+          <div class="nav-bot float">
+            <div><small>Arrivée</small><b>14:01</b></div>
+            <div><small>Reste</small><b>4 h 34</b></div>
+            <div class="live"><small>Économie</small><b class="money">+3,20 €</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="phone-wrap">
+        <h2>Bilan</h2>
+        <div class="phone bilan-phone">
+          <div class="bilan">
+            <div class="eyebrow">Novembre</div>
+            <div class="money giant">24,80 €</div>
+            <div class="goalbar"><i></i></div>
+            <small class="muted">62 % de ton objectif de 40 € · encore 15,20 €</small>
+            <div class="tiles">
+              <div class="tile"><small>Série</small><b>🔥 4</b></div>
+              <div class="tile"><small>Carburant évité</small><b>18,6 L</b></div>
+              <div class="tile"><small>En Éco</small><b>412 km</b></div>
+              <div class="tile"><small>CO₂ évité</small><b>43 kg</b></div>
+            </div>
+            <div class="split">
+              <div class="sp eco"><small>Éco</small><b>14</b></div>
+              <div class="sp comp"><small>Compromis</small><b>5</b></div>
+              <div class="sp fast"><small>Rapide</small><b>3</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Variante : classe sur <body> et couleurs des tracés de la carte, avant le chargement des cartes.
+      const V = {
+        g1: {
+          name: 'G1 · Améthyste',
+          desc: 'Clair et net (C), violet franc pour l’identité, économies en turquoise, panneaux flottants (F)',
+        },
+        g2: {
+          name: 'G2 · Aurore',
+          desc: 'Plus vivant : dégradés violet → turquoise, fond légèrement teinté, profondeur marquée',
+        },
+        g3: {
+          name: 'G3 · Nuit violette',
+          desc: 'Sombre premium (D) : violet profond, accents lumineux sobres, économies turquoise',
+        },
+      };
+      const v = new URLSearchParams(location.search).get('v') || 'g1';
+      document.body.classList.add(v);
+      document.getElementById('vName').textContent = V[v].name;
+      document.getElementById('vDesc').textContent = V[v].desc;
+      const css = getComputedStyle(document.body),
+        c = (n) => css.getPropertyValue(n).trim();
+      for (const el of document.querySelectorAll('.map')) {
+        if (v === 'g3' && !el.dataset.mode) el.dataset.mode = 'night';
+        el.dataset.routes = `eco:${c('--eco')},comp:${c('--comp')},fast:${c('--fast')}`;
+        el.dataset.route = c('--eco');
+      }
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>
