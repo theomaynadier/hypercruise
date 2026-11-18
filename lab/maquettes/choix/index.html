@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · choix d'itinéraire</title>
+    <!--
+      Maquette précise du choix d'itinéraire (suite de la recherche validée, 2026-11-18).
+      Décisions dans DECISIONS.md. Trajet de démonstration Pau → Valdurenque (fixtures du banc).
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="../accueil/accueil.css" />
+    <link rel="stylesheet" href="choix.css" />
+    <script src="../accueil/icons.js"></script>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>Hypercruise · choix d'itinéraire</b>Suite de la recherche : Éco choisi, Rapide choisi, calcul en
+      cours, nuit
+    </div>
+    <main class="phones" id="phones"></main>
+    <script>
+      const I = (n, w = 'fill') => HCIco(n, '', w);
+      window.routeBubble = (k, sel) =>
+        ({
+          eco: `<div class="bub eco ${sel === 'eco' ? 'sel' : ''}">+23,60 €</div>`,
+          comp: `<div class="bub comp ${sel === 'comp' ? 'sel' : ''}">+8,10 €</div>`,
+          fast: `<div class="bub fast ${sel === 'fast' ? 'sel' : ''}">3 h 16</div>`,
+        })[k];
+      const trip = `<div class="trip"><span class="round">${I('back', 'bold')}</span><span class="route"><span>Ma position</span><i>→</i><span>Valdurenque</span></span><span class="round">${I('edit', 'regular')}</span></div>`;
+      const col = (k, sel, html) =>
+        `<button class="col ${k} ${sel === k ? 'sel' : ''}">${sel === k ? `<span class="ok">${I('check', 'bold')}</span>` : ''}${html}</button>`;
+      const cols = (sel, wait = false) => `<div class="cols">
+          ${col('eco', sel, `${sel !== 'eco' ? '' : ''}<span class="r"><span>${I('leaf')}</span>Éco</span><span class="t">4 h 35</span><span class="g">+23,60 €</span><small>sans péage</small>`)}
+          ${
+            wait
+              ? `<button class="col comp wait"><span class="r"><span>${I('scales')}</span>Compromis</span><span class="t">…</span><span class="g">…</span><small>je cherche…</small></button>`
+              : col(
+                  'comp',
+                  sel,
+                  `<span class="r"><span>${I('scales')}</span>Compromis</span><span class="t">3 h 52</span><span class="g">+8,10 €</span><small>péage 5,20 €</small>`,
+                )
+          }
+          ${col('fast', sel, `<span class="r"><span>${I('bolt')}</span>Rapide</span><span class="t">3 h 16</span><span class="g ref">référence</span><small>péage 15,50 €</small>`)}
+        </div>`;
+      const ecoTag = '';
+      const screens = [
+        {
+          title: 'Éco choisi (par défaut)',
+          mode: 'day',
+          sel: 'eco',
+          html: `${trip}<div class="csheet"><div class="grip"></div>
+            <div class="say"><img src="../../../app/assets/mascot.png" alt="" /><span>Je te conseille l'<b>Éco</b> : <b class="money">23,60 € de moins</b> pour 1 h 19 de plus.</span></div>
+            ${cols('eco')}
+            <div class="facts"><div><b>23,12 €</b><small>carburant</small></div><div><b>0 €</b><small>péages</small></div><div><b>270 km</b><small>13,2 L</small></div></div>
+            <button class="start">${I('nav')}Démarrer en Éco</button>
+            <div class="more"><span>${I('info', 'regular')}Détails du trajet</span><span>${I('sliders', 'regular')}Options</span></div></div>`,
+          note: "<b>Par défaut, l'Éco.</b> Les trois routes côte à côte : rôle en couleur, durée en gros, gain en vert. Le copilote résume le marché en une phrase ; trois chiffres du choix ; un seul bouton.",
+        },
+        {
+          title: 'Rapide choisi',
+          mode: 'day',
+          sel: 'fast',
+          html: `${trip}<div class="csheet"><div class="grip"></div>
+            <div class="say"><img src="../../../app/assets/mascot.png" alt="" /><span>Le <b>Rapide</b> te fait gagner 1 h 19 mais te coûte <b class="cost">23,60 € de plus</b>.</span></div>
+            ${cols('fast')}
+            <div class="facts"><div><b>31,22 €</b><small>carburant</small></div><div><b>15,50 €</b><small>péages</small></div><div><b>241 km</b><small>17,8 L</small></div></div>
+            <button class="start">${I('nav')}Démarrer en Rapide</button>
+            <div class="more"><span>${I('info', 'regular')}Détails du trajet</span><span>${I('sliders', 'regular')}Options</span></div></div>`,
+          note: '<b>Rapide choisi.</b> Tout passe au rouge (tracé, bulle, colonne) et le copilote dit ce que ça coûte en plus : on choisit en connaissance de cause.',
+        },
+        {
+          title: 'Calcul en cours',
+          mode: 'day',
+          sel: 'eco',
+          html: `${trip}<div class="csheet"><div class="grip"></div>
+            <div class="say"><img src="../../../app/assets/mascot.png" alt="" /><span><b>Je compare les routes…</b> 2 sur 3. Tu peux déjà partir sur l'Éco.</span></div>
+            <div class="progress"><i></i></div>
+            ${cols('eco', true)}
+            <button class="start" style="margin-top:14px">${I('nav')}Démarrer en Éco</button></div>`,
+          note: "<b>Calcul.</b> Les routes trouvées s'affichent dès qu'elles sont prêtes ; la dernière attend en gris. On peut partir sans attendre (déjà possible dans l'app).",
+        },
+        {
+          title: 'Nuit · Éco choisi',
+          mode: 'night',
+          sel: 'eco',
+          html: `${trip}<div class="csheet"><div class="grip"></div>
+            <div class="say"><img src="../../../app/assets/mascot.png" alt="" /><span>Je te conseille l'<b>Éco</b> : <b class="money">23,60 € de moins</b> pour 1 h 19 de plus.</span></div>
+            ${cols('eco')}
+            <div class="facts"><div><b>23,12 €</b><small>carburant</small></div><div><b>0 €</b><small>péages</small></div><div><b>270 km</b><small>13,2 L</small></div></div>
+            <button class="start">${I('nav')}Démarrer en Éco</button>
+            <div class="more"><span>${I('info', 'regular')}Détails du trajet</span><span>${I('sliders', 'regular')}Options</span></div></div>`,
+          note: '<b>Nuit.</b> Mêmes couleurs de rôle, un cran plus lumineuses.',
+        },
+      ];
+      const root = document.getElementById('phones');
+      for (const s of screens) {
+        const night = s.mode === 'night';
+        const routes = s.title.startsWith('Calcul')
+          ? 'eco:#16A34A,fast:#DC2626'
+          : night
+            ? 'eco:#22C55E,comp:#FACC15,fast:#F87171'
+            : 'eco:#16A34A,comp:#EAB308,fast:#DC2626';
+        root.insertAdjacentHTML(
+          'beforeend',
+          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode}"><div class="map" data-view="choice" data-mode="${s.mode}" data-roads="muted" data-mix="0.65" data-routes="${routes}" data-selected="${s.sel}" data-bubbles="1" data-pad='{"top":110,"bottom":440,"left":36,"right":36}'></div>${s.html}</div><div class="note">${s.note}</div></section>`,
+        );
+      }
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>

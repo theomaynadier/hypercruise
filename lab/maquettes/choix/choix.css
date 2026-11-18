@@ -1,0 +1,374 @@
+/*
+ * Choix d'itinéraire · maquette précise (labo, 2026-11-18), suite de la recherche validée.
+ * Rôles : Éco vert, Compromis jaune, Rapide rouge ; violet = action ; argent gagné en vert.
+ */
+.phone {
+  --comp: #eab308;
+  --comp-ink: #a16207;
+  --fast: #dc2626;
+  --fast-ink: #b91c1c;
+}
+.phone.night {
+  --comp: #facc15;
+  --comp-ink: #fde047;
+  --fast: #f87171;
+  --fast-ink: #fca5a5;
+}
+/* Trajet en haut : retour, de → à, modifier. */
+.trip {
+  position: absolute;
+  top: 40px;
+  left: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 7px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+.trip .round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex: none;
+}
+.trip .route {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.trip .route i {
+  font-style: normal;
+  color: var(--ink-3);
+}
+.trip .route span:first-child {
+  color: var(--brand);
+}
+.phone.night .trip .route span:first-child {
+  color: #c4b5fd;
+}
+
+/* Bulles sur la carte : une par itinéraire, la choisie pleine. */
+.bub {
+  padding: 4px 9px 5px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 2px solid currentColor;
+  font:
+    800 13px Jakarta,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(20, 16, 41, 0.22);
+}
+.bub.eco {
+  color: var(--eco-ink);
+}
+.bub.comp {
+  color: var(--comp-ink);
+}
+.bub.fast {
+  color: var(--fast-ink);
+}
+.bub.sel {
+  color: #fff;
+  border-color: transparent;
+}
+.bub.sel.eco {
+  background: var(--eco);
+}
+.bub.sel.comp {
+  background: var(--comp);
+  color: #1c1917;
+}
+.bub.sel.fast {
+  background: var(--fast);
+}
+
+/* Feuille. */
+.csheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 10px 14px 18px;
+  border-radius: 30px 30px 0 0;
+  background: var(--surface);
+  box-shadow:
+    var(--shadow-sheet),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.phone.night .csheet {
+  background: linear-gradient(180deg, #1d1736, #16122b);
+  box-shadow:
+    var(--shadow-sheet),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.say {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 0 2px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.say img {
+  width: 34px;
+}
+.say b {
+  color: var(--ink);
+  font-weight: 800;
+}
+.say b.money {
+  color: var(--eco-ink);
+}
+.say b.cost {
+  color: var(--fast-ink);
+}
+
+/* Trois colonnes : on compare d'un regard. */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px 8px 10px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  color: var(--ink);
+}
+.phone.night .col {
+  background: rgba(255, 255, 255, 0.03);
+}
+.col .r {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.col .r span {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+}
+.col.eco .r {
+  color: var(--eco-ink);
+}
+.col.eco .r span {
+  background: var(--eco);
+}
+.col.comp .r {
+  color: var(--comp-ink);
+}
+.col.comp .r span {
+  background: var(--comp);
+  color: #1c1917;
+}
+.col.fast .r {
+  color: var(--fast-ink);
+}
+.col.fast .r span {
+  background: var(--fast);
+}
+.col .t {
+  margin-top: 4px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+.col .g {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--eco) 13%, transparent);
+  color: var(--eco-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.col .g.ref {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+.col small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.col.sel.eco {
+  border-color: var(--eco);
+  background: color-mix(in srgb, var(--eco) 9%, var(--surface));
+}
+.col.sel.comp {
+  border-color: var(--comp);
+  background: color-mix(in srgb, var(--comp) 11%, var(--surface));
+}
+.col.sel.fast {
+  border-color: var(--fast);
+  background: color-mix(in srgb, var(--fast) 7%, var(--surface));
+}
+.phone.night .col.sel.eco {
+  background: rgba(34, 197, 94, 0.12);
+}
+.phone.night .col.sel.fast {
+  background: rgba(248, 113, 113, 0.1);
+}
+.col .ok {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+  border: 2px solid var(--surface);
+}
+.col.eco .ok {
+  background: var(--eco);
+}
+.col.fast .ok {
+  background: var(--fast);
+}
+.tag {
+  position: absolute;
+  top: -9px;
+  left: 9px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--eco);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+/* En cours de calcul. */
+.col.wait .t,
+.col.wait .g {
+  width: 70%;
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-2),
+    color-mix(in srgb, var(--surface-2) 40%, var(--surface)),
+    var(--surface-2)
+  );
+  color: transparent;
+}
+.col.wait .g {
+  width: 55%;
+  height: 14px;
+}
+.progress {
+  height: 6px;
+  margin: 0 2px 12px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 66%;
+  border-radius: 3px;
+  background: var(--brand);
+}
+
+/* Détail du choix : trois chiffres. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0;
+  padding: 10px 4px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.facts div {
+  text-align: center;
+}
+.facts div + div {
+  border-left: 1px solid var(--line);
+}
+.facts b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.facts small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.start {
+  width: 100%;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.start .ico {
+  font-size: 20px;
+}
+.more {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.more span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

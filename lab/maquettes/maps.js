@@ -77,9 +77,13 @@
             // data-routes="eco:#..,comp:#..,fast:#.." : trois itinéraires, l'Éco (choisi) dessus et plus épais.
             const colors = Object.fromEntries(el.dataset.routes.split(',').map((x) => x.split(':')));
             const sets = { fast, comp, eco };
-            for (const k of ['fast', 'comp', 'eco']) {
+            // data-selected : l'itinéraire choisi (défaut eco) est dessiné en dernier et plus épais.
+            const sel = el.dataset.selected || 'eco',
+              order = ['fast', 'comp', 'eco'].filter((k) => k !== sel).concat(sel);
+            for (const k of order) {
+              if (!colors[k]) continue; // itinéraire pas encore trouvé (maquette « calcul en cours »)
               map.addSource(k, { type: 'geojson', data: { type: 'LineString', coordinates: sets[k] } });
-              for (const l of line(k, colors[k], k === 'eco' ? 8 : 5, casing)) map.addLayer(l);
+              for (const l of line(k, colors[k], k === sel ? 8 : 5, casing)) map.addLayer(l);
             }
             const b = new maplibregl.LngLatBounds();
             [...fast, ...eco, ...comp].forEach((c) => b.extend(c));
@@ -121,11 +125,11 @@
               const at = {};
               // Le tracé le plus contraint (moins de portion propre) choisit d'abord.
               at.fast = far(fast, [eco, comp]);
-              at.comp = far(comp, [eco, fast]);
+              if (colors.comp) at.comp = far(comp, [eco, fast]);
               at.eco = far(eco, [fast, comp]);
-              for (const k of ['fast', 'comp', 'eco']) {
+              for (const k of ['fast', 'comp', 'eco'].filter((x) => colors[x])) {
                 const node = document.createElement('div');
-                node.innerHTML = window.routeBubble(k);
+                node.innerHTML = window.routeBubble(k, sel);
                 new maplibregl.Marker({ element: node.firstElementChild, anchor: 'bottom' })
                   .setLngLat(at[k])
                   .addTo(map);

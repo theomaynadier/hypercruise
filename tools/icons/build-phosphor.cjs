@@ -36,6 +36,8 @@ const MAP = {
   chevron: 'caret-right',
   back: 'caret-left',
   up: 'caret-up',
+  edit: 'pencil-simple',
+  check: 'check',
   target: 'target',
   stop: 'stop',
   moon: 'circle-half',

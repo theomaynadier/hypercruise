@@ -22,3 +22,7 @@ http://localhost:8800/lab/maquettes/recherche/ · capture `design/captures/reche
 - Le rappel « la dernière fois, l'Éco t'a fait gagner… » vient des trajets terminés (donnée existante),
   seulement si la destination a déjà été faite ; sinon le copilote ne dit rien.
 - Distances des résultats : à vol d'oiseau, avant tout calcul.
+
+## Validation
+
+Validée par Théo le 2026-11-18 (« parfait, j'adore »), telle quelle.
