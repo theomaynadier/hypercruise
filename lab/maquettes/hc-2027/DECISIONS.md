@@ -93,3 +93,18 @@ Rien de tout cela n'est encore dans l'app. L'intégration demande deux choses de
 2. **Fonctions nouvelles** montrées dans les maquettes : économie en direct pendant le guidage, gains sur
    Maison / Travail, série 🔥, répartition des choix dans le bilan. Elles demandent du calcul et des
    données nouvelles ; à décider séparément.
+
+## Itération 2 (retour de Théo : icônes bizarres, Éco pas juste, un poil de modernité)
+
+- **Icônes** : les « icônes » étaient des caractères Unicode (⌂ ▣ ⚙ ↺ ⟲ ↰) et des émojis (🔥 ⛽ 📡 🔊), de
+  style et d'épaisseur différents selon le téléphone. Remplacées par un jeu unique dessiné pour Hypercruise
+  (`icons.js`, trait 2 px, bouts ronds, grille 24) : accueil, bilan, menu, réglages, options de guidage,
+  feuille de route (flèches de manœuvre comprises).
+- **Turquoise Éco** : séparé en deux jetons. `--eco` vif `#14B8A6` pour les aplats (tracé, points, flèche
+  de manœuvre, puces, bulle choisie) ; `--eco-ink` `#0F766E` pour le texte et les montants (5,5:1 sur
+  blanc). Le turquoise foncé seul rendait l'Éco terne. Sur les aplats vifs, texte et pictogrammes en encre
+  foncée `#042F2E` (lisible), plus en blanc.
+- **Réglages** : grand titre, carte véhicule violette en tête (consommation et prix en un coup d'œil),
+  une icône par préférence.
+- **Logo** : même éclair, pastille violette avec reflet supérieur et liseré lumineux (plus « objet », moins
+  plat). La mascotte est inchangée.

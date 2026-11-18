@@ -715,3 +715,118 @@
 .trip-row i.comp {
   background: var(--comp);
 }
+
+/* ---- itération 2 ---- */
+/* Éco : turquoise vif pour les aplats (tracé, points, flèche, puces) ; encre foncée pour le texte. */
+.phone.day {
+  --eco: #14b8a6;
+  --eco-ink: #0f766e;
+  --money: #0f766e;
+  --tint: rgba(20, 184, 166, 0.12);
+}
+.phone.night {
+  --eco-ink: #2dd4bf;
+}
+.opt.eco .role {
+  color: var(--eco-ink);
+}
+.day .bubble.eco {
+  color: #14b8a6;
+}
+.day .bubble.eco.sel b,
+.day .bubble.eco.sel small {
+  color: #042f2e;
+}
+.turn svg,
+.turn .ico {
+  stroke: #042f2e;
+  width: 38px;
+  height: 38px;
+}
+.ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.ri .ico {
+  width: 18px;
+  height: 18px;
+}
+.q {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.q .ico {
+  color: var(--ink-2);
+}
+.then {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.then .ico {
+  width: 16px;
+  height: 16px;
+  color: var(--eco-ink);
+}
+.streak {
+  align-items: center;
+  color: #fde68a;
+}
+.streak .ico {
+  width: 22px;
+  height: 22px;
+  fill: rgba(253, 230, 138, 0.25);
+}
+.streak b {
+  font-size: 22px;
+  line-height: 1;
+}
+.ti .ico {
+  width: 18px;
+  height: 18px;
+}
+.t-amber {
+  color: var(--comp);
+}
+.t-teal {
+  color: var(--eco-ink);
+}
+.t-violet {
+  color: var(--brand);
+}
+.night .t-violet {
+  color: var(--brand-2);
+}
+.t-blue {
+  color: var(--fast);
+}
+.back .ico {
+  width: 20px;
+  height: 20px;
+}
+.back {
+  display: grid;
+  place-items: center;
+}
+/* Logo : éclair sur violet profond, reflet supérieur et liseré lumineux (plus « objet » que plat). */
+.mark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(140deg, #8b5cf6, #5b21b6);
+  box-shadow:
+    0 6px 14px rgba(109, 40, 217, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.mark svg {
+  filter: drop-shadow(0 1px 1px rgba(46, 16, 101, 0.5));
+}
+.hero .streak .ico {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+}
+.tile .ti .ico {
+  width: 20px;
+  height: 20px;
+}

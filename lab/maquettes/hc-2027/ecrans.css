@@ -415,3 +415,115 @@
 .step.now > b {
   color: var(--ink);
 }
+
+/* ---- itération 2 : icônes SVG, réglages modernisés ---- */
+.ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.li .ico {
+  width: 18px;
+  height: 18px;
+}
+.chev {
+  display: grid;
+  place-items: center;
+}
+.chev .ico {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+}
+.back {
+  display: grid;
+  place-items: center;
+}
+.swap .ico {
+  width: 18px;
+  height: 18px;
+}
+.q .ico {
+  width: 24px;
+  height: 24px;
+}
+.stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.stop .ico {
+  width: 16px;
+  height: 16px;
+}
+.si .ico {
+  width: 22px;
+  height: 22px;
+}
+.large {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  margin: 0 4px 12px;
+}
+.vehicle {
+  border-radius: 24px;
+  padding: 16px;
+  background: var(--hero);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 14px 28px rgba(76, 29, 149, 0.3);
+}
+.vehicle b {
+  font-size: 17px;
+}
+.vehicle small {
+  display: block;
+  color: #ddd6fe;
+  font-weight: 600;
+  font-size: 12px;
+}
+.vehicle .chev {
+  color: #ddd6fe;
+}
+.v-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+}
+.v-ico .ico {
+  width: 26px;
+  height: 26px;
+}
+.v-stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.v-stats span {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #ddd6fe;
+  font-weight: 600;
+}
+.v-stats b {
+  display: block;
+  color: #fff;
+  font-size: 18px;
+}
+.page .group {
+  margin-top: 0;
+}
+.quick .q .ico {
+  color: inherit;
+}

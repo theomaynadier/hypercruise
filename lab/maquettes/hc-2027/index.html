@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
     <link rel="stylesheet" href="../base.css" />
     <link rel="stylesheet" href="hc.css" />
+    <script src="icons.js"></script>
   </head>
   <body>
     <div class="sheet-title">
@@ -22,18 +23,18 @@
       // Écrans écrits une fois, rendus pour chaque ambiance : la cohérence jour/nuit est structurelle.
       const mark =
         '<span class="mark"><svg viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 10-13h-6l1-7Z"/></svg></span>';
-      const turn = '<svg viewBox="0 0 24 24"><path d="M17 20V11a3 3 0 0 0-3-3H7M10 4 6 8l4 4"/></svg>';
+      const turn = HCIco('left');
       const screens = {
         Accueil: (m) => `<div class="map" data-view="home" data-mode="${m}" data-roads="muted"></div>
-          <div class="topbar float">${mark}<span class="q">Où va-t-on ?</span>
+          <div class="topbar float">${mark}<span class="q">${HCIco('search')}Où va-t-on ?</span>
             <button class="goal-btn" aria-label="Mon bilan"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" class="rb"/><circle cx="22" cy="22" r="17" class="rf"/></svg><b>62%</b></button></div>
           <div class="sheet float">
             <div class="hero">
               <div><small>Économisé en novembre</small><div class="money hero-money">24,80 €</div></div>
-              <div class="streak">🔥 4<small>trajets Éco</small></div>
+              <div class="streak">${HCIco('flame')}<b>4</b><small>série Éco</small></div>
             </div>
-            <div class="row"><span class="ri">⌂</span><span>Maison</span><small>18 min · Éco −1,10 €</small></div>
-            <div class="row"><span class="ri">▣</span><span>Travail</span><small>11 min · Éco −0,60 €</small></div>
+            <div class="row"><span class="ri">${HCIco('home')}</span><span>Maison</span><small>18 min · Éco −1,10 €</small></div>
+            <div class="row"><span class="ri">${HCIco('work')}</span><span>Travail</span><small>11 min · Éco −0,60 €</small></div>
           </div>`,
         Choix: (
           m,
@@ -49,7 +50,7 @@
           m,
         ) => `<div class="map" data-view="nav" data-mode="${m}" data-roads="muted" data-mix="${m === 'night' ? 0.45 : 0.55}" data-top="300"></div>
           <div class="banner"><span class="turn">${turn}</span><div><div class="dist">230 m</div><div class="street">Rue Louis Barthou</div></div></div>
-          <div class="then float">puis ↱ Bd des Pyrénées</div>
+          <div class="then float">${HCIco('right')}puis Bd des Pyrénées</div>
           <div class="speed float"><b>28</b><span class="limit">30</span></div>
           <div class="navbar float">
             <div><small>Arrivée</small><b>14:01</b></div>
@@ -57,7 +58,7 @@
             <div class="live"><small>Économie</small><b class="money">+3,20 €</b></div>
           </div>`,
         Bilan: () => `<div class="bilan">
-            <div class="b-top"><button class="back">‹</button><b>Mon bilan</b><span></span></div>
+            <div class="b-top"><button class="back">${HCIco('back')}</button><b>Mon bilan</b><span></span></div>
             <div class="b-hero">
               <small>Économisé en novembre</small>
               <div class="money b-money">24,80 €</div>
@@ -66,10 +67,10 @@
               <img src="../../../app/assets/mascot.png" alt="" />
             </div>
             <div class="tiles">
-              <div class="tile"><span class="ti t-amber">🔥</span><b>4</b><small>série Éco</small></div>
-              <div class="tile"><span class="ti t-teal">⛽</span><b>18,6 L</b><small>carburant évité</small></div>
-              <div class="tile"><span class="ti t-violet">🛣</span><b>412 km</b><small>parcourus en Éco</small></div>
-              <div class="tile"><span class="ti t-blue">🌿</span><b>43 kg</b><small>CO₂ évité</small></div>
+              <div class="tile"><span class="ti t-amber">${HCIco('flame')}</span><b>4</b><small>série Éco</small></div>
+              <div class="tile"><span class="ti t-teal">${HCIco('fuel')}</span><b>18,6 L</b><small>carburant évité</small></div>
+              <div class="tile"><span class="ti t-violet">${HCIco('road')}</span><b>412 km</b><small>parcourus en Éco</small></div>
+              <div class="tile"><span class="ti t-blue">${HCIco('co2')}</span><b>43 kg</b><small>CO₂ évité</small></div>
             </div>
             <div class="mixcard">
               <div class="mix-head"><b>Tes choix d'itinéraire</b><small>22 trajets</small></div>
