@@ -229,10 +229,10 @@ body.route-sheet-expanded .maplibregl-ctrl-bottom-right {
 body[data-theme='night'] {
   --ink: var(--hc-text);
   --muted: var(--hc-text2);
-  --paper: #161e2a;
+  --paper: var(--hc-surface);
   --soft: var(--hc-surface2);
   --line: var(--hc-line);
-  background: #121a26;
+  background: var(--hc-page);
 }
 body[data-theme='night']
   :is(
@@ -431,9 +431,7 @@ body[data-theme='night'].navigation #navSpeedBubble {
 body[data-theme='night'].navigation #navSpeedBubble strong {
   color: var(--hc-text);
 }
-body[data-theme='night'] {
-  background: #0d0a1d;
-}
+
 
 /* Nuit : neutralise les anciennes surfaces bleu-gris de design.css (#202c3a, #30445b, #19443f). */
 body[data-theme='night'].navigation #navTop {

@@ -51,6 +51,8 @@ const MAP = {
   expand: ['arrows-out-simple', 'regular'],
   edit: ['pencil-simple', 'regular'],
   goal: ['target', 'regular'],
+  balance: ['scales', 'regular'],
+  stop: ['stop', 'regular'],
   play: ['play', 'regular'],
   list: ['list-bullets', 'regular'],
 };

@@ -24,7 +24,16 @@ function updateRoutePeek() {
     meta = document.createElement('span');
   name.textContent = r.label || r.tag || 'Ton itinéraire';
   meta.textContent = mins(r.seconds) + ' · ' + f(r.km, 0) + ' km';
+  const card = document.querySelector('#routeCards .route-card.active'),
+    saving = card?.querySelector('.route-saving')?.textContent.trim();
+  peek.className = 'route-peek ' + ([...(card?.classList || [])].find((c) => c.startsWith('role-')) || '');
   peek.append(name, meta);
+  if (saving && saving !== '—' && !r.isBaseline) {
+    const money = document.createElement('b');
+    money.className = 'money';
+    money.textContent = saving;
+    peek.append(money);
+  }
 }
 function sizeRouteSheet() {
   const bounds = routeSheetBounds();
@@ -285,7 +294,9 @@ function renderBilan() {
   $('bilanVehicle').textContent = profile.name;
   $('bilanTotal').textContent = f(total, 2) + ' €';
   $('homeSavings').textContent = f(total, 2) + ' €';
-  $('goalProgress').style.width = Math.max(0, Math.min(100, (total / monthlyGoal) * 100)) + '%';
+  const goalPercent = Math.max(0, Math.min(100, (total / monthlyGoal) * 100));
+  $('goalProgress').style.width = goalPercent + '%';
+  renderHomeSummary(goalPercent, now);
   $('goalLabel').textContent =
     f(total, 2) +
     ' / ' +
@@ -307,6 +318,20 @@ function renderBilan() {
       '<span>' + HCI(b.earned ? b.icon : 'lock') + '</span><strong>' + b.title + '</strong>' + b.label;
     $('badges').append(el);
   }
+}
+// Accueil : anneau d'objectif (barre du haut), mois du bloc des économies, lieux enregistrés.
+function renderHomeSummary(goalPercent, now = new Date()) {
+  $('bilanButton').style.setProperty('--goal', String(Math.round(goalPercent)));
+  $('goalRingLabel').textContent = Math.round(goalPercent) + ' %';
+  $('bilanButton').setAttribute('aria-label', 'Mon bilan · ' + Math.round(goalPercent) + ' % de l’objectif');
+  const month = 'Économisé en ' + now.toLocaleDateString('fr-FR', { month: 'long' });
+  $('homeHeroLabel').textContent = month;
+  $('bilanMonth').textContent = month;
+  $('menuMonth').textContent = month;
+  $('menuSavings').textContent = $('homeSavings').textContent;
+  $('menuVehicle').textContent = profile.name || '';
+  $('homePlaceSub').textContent = places.home?.label || 'À enregistrer';
+  $('workPlaceSub').textContent = places.work?.label || 'À enregistrer';
 }
 function showBilan() {
   renderBilan();
@@ -350,6 +375,7 @@ function commitCompletedTrip() {
 }
 $('menuButton').onclick = () => modal('mainMenu');
 $('bilanButton').onclick = showBilan;
+$('homeHero').onclick = showBilan;
 $('openSearch').onclick = openPlanner;
 $('menuPlan').onclick = openPlanner;
 $('closePlanner').onclick = goHome;
@@ -375,6 +401,7 @@ $('savePlace').onclick = () => {
   if (pendingPlace && endpoints.destination) {
     places[pendingPlace] = { ...endpoints.destination };
     UIStore.write('hc.places', places);
+    renderBilan();
     $('placeDialog').close();
     toast('Lieu enregistré.');
   }
@@ -382,6 +409,18 @@ $('savePlace').onclick = () => {
 $('choosePlace').onclick = () => {
   openPlanner();
   toast('Choisis le lieu, puis touche à nouveau Maison ou Travail pour l’enregistrer.');
+};
+// Réglages : carte véhicule (résumé du profil enregistré) ; la toucher déplie le formulaire.
+function renderVehicleCard() {
+  $('vehicleCardName').textContent = profile.name || 'Mon véhicule';
+  $('vehicleCardMeta').textContent =
+    'Classe ' + (String(profile.tollClass || 1) === '1' ? '1' : 'autre') + ' · ' + f(profile.mass, 0) + ' kg';
+  $('vehicleCardBase').textContent = f(profile.base, 1) + ' L';
+  $('vehicleCardPrice').textContent = f(profile.price, 2) + ' €';
+}
+$('vehicleCard').onclick = () => {
+  $('vehicleEdit').open = true;
+  $('vehicleEdit').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 const openSettings = $('settingsButton').onclick;
 $('settingsButton').onclick = () => {
@@ -391,6 +430,8 @@ $('settingsButton').onclick = () => {
   }
   closePanels();
   openSettings();
+  renderVehicleCard();
+  $('vehicleEdit').open = false;
   $('trafficSelected').hidden = true;
   $('settings').scrollTop = 0;
 };
@@ -714,9 +755,13 @@ for (const [id, icon] of [
   if (arrow) arrow.innerHTML = HCI('chevron');
 }
 document.querySelectorAll('[data-icon]').forEach((el) => (el.innerHTML = HCI(el.dataset.icon)));
+// Pages plein écran : retour à gauche ; feuilles du bas : croix.
+const pageDialogs =
+  '.page-dialog, #info, #diagnostic, #elevationDialog, #routeDetailDialog, #tollDialog, #historyDialog';
 document.querySelectorAll('.close').forEach((el) => {
-  el.innerHTML = HCI('close');
-  el.setAttribute('aria-label', 'Fermer');
+  const page = !!el.closest(pageDialogs);
+  el.innerHTML = HCI(page ? 'back' : 'close');
+  el.setAttribute('aria-label', page ? 'Retour' : 'Fermer');
 });
 $('navigate').innerHTML = 'C’est parti <span>' + HCI('arrow') + '</span>';
 updateModeUI();
@@ -757,6 +802,14 @@ if (window.HCVectorUnavailable)
 
 $('stopNav').innerHTML = HCI('close');
 $('navMore').onclick = () => modal('navOptions');
+$('navSteps').onclick = () => {
+  $('navOptions').close();
+  $('stepsButton').click();
+};
+$('navOptionsStop').onclick = () => {
+  $('navOptions').close();
+  $('stopNav').click();
+};
 $('navDiagnostic').onclick = () => {
   closePanels();
   showDiagnostic();
@@ -795,6 +848,39 @@ let appearanceMode = UIStore.read('hc.appearance', 'auto'),
   appearanceTunnel = false;
 if (!['auto', 'day', 'night'].includes(appearanceMode)) appearanceMode = 'auto';
 $('appearanceMode').value = appearanceMode;
+{
+  const select = $('appearanceMode'),
+    segmented = document.createElement('div');
+  segmented.className = 'segmented';
+  segmented.setAttribute('role', 'radiogroup');
+  segmented.setAttribute('aria-label', 'Thème de la carte');
+  for (const [value, label] of [
+    ['auto', 'Auto'],
+    ['day', 'Jour'],
+    ['night', 'Nuit'],
+  ]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.value = value;
+    b.textContent = label;
+    b.setAttribute('role', 'radio');
+    b.onclick = () => {
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      syncSegmented();
+    };
+    segmented.append(b);
+  }
+  select.after(segmented);
+  select.classList.add('segmented-source');
+  window.syncSegmented = () =>
+    segmented.querySelectorAll('button').forEach((b) => {
+      const on = b.dataset.value === select.value;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+  syncSegmented();
+}
 $('tunnelTheme').checked = tunnelTheme;
 window.updateAppearance = (p = null, match = null) => {
   if (!nav) appearanceTunnel = false;

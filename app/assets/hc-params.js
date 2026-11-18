@@ -183,7 +183,14 @@ window.HCParams = {
       "cardSelectedBg": "rgba(20,184,166,0.10)",
       "cardSelectedShadow": "none",
       "buttonRadius": "16px",
-      "quickBg": "#F4F3F8"
+      "quickBg": "#F4F3F8",
+      "page": "#F6F5FA",
+      "ecoOn": "#042F2E",
+      "heroBg": "#4C1D95",
+      "heroFg": "#FFFFFF",
+      "heroSub": "#DDD6FE",
+      "heroMoney": "#5EEAD4",
+      "track": "rgba(20,16,41,0.10)"
     },
     "night": {
       "bannerBg": "#120B2E",
@@ -206,7 +213,14 @@ window.HCParams = {
       "cardBorder": "rgba(255,255,255,0.08)",
       "cardSelectedBorder": "1.5px solid #2DD4BF",
       "cardSelectedBg": "rgba(45,212,191,0.12)",
-      "quickBg": "rgba(255,255,255,0.06)"
+      "quickBg": "rgba(255,255,255,0.06)",
+      "page": "#0D0A1D",
+      "ecoOn": "#042F2E",
+      "heroBg": "#2A1A63",
+      "heroFg": "#FFFFFF",
+      "heroSub": "#C4B8F0",
+      "heroMoney": "#5EEAD4",
+      "track": "rgba(255,255,255,0.12)"
     },
     "font": "Jakarta",
     "textScale": 1,

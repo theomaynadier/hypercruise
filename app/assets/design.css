@@ -2627,15 +2627,15 @@ body.route-sheet-expanded:not(.navigation) #searchPanel {
 
 /* 0.8.65 · dark navigation, with the same layout and touch targets. */
 body[data-theme='night'] {
-  --ink: #edf4fc;
-  --muted: #9daec2;
-  --paper: #202c3a;
-  --soft: #283747;
-  --line: #394a5d;
+  --ink: var(--hc-text);
+  --muted: var(--hc-text2);
+  --paper: var(--hc-surface);
+  --soft: var(--hc-text2);
+  --line: var(--hc-text2);
   --shadow: 0 6px 24px #0004;
-  --icon-secondary: #d2e0ef;
-  background: #171f2a;
-  color: #edf4fc;
+  --icon-secondary: var(--hc-text);
+  background: var(--hc-page, #0d0a1d);
+  color: var(--hc-text);
 }
 body[data-theme='night']
   :is(
@@ -2654,9 +2654,9 @@ body[data-theme='night']
     .model-note,
     .settings-traffic-body
   ) {
-  background: #202c3a;
-  color: #e4edf7;
-  border-color: #3a4b5d;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  border-color: var(--hc-surface2);
   box-shadow: 0 4px 20px #0002;
 }
 body[data-theme='night']
@@ -2673,7 +2673,7 @@ body[data-theme='night']
     .detail-total,
     .menu-brand
   ) {
-  color: #edf4fc;
+  color: var(--hc-text);
 }
 body[data-theme='night']
   :is(
@@ -2692,9 +2692,9 @@ body[data-theme='night']
     .data-section button,
     .search-heading button
   ) {
-  background: #293a4d;
-  color: #dce8f6;
-  border-color: #405267;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  border-color: var(--hc-surface2);
 }
 body[data-theme='night']
   :is(
@@ -2709,14 +2709,14 @@ body[data-theme='night']
     #routeStatus,
     #trafficSettingsState
   ) {
-  color: #a7b7cb;
+  color: var(--hc-text2);
 }
 body[data-theme='night'] .route-card.active {
-  background: #183d38;
-  border-color: #29c49f;
+  background: color-mix(in srgb, var(--hc-eco) 16%, transparent);
+  border-color: var(--hc-eco-ink);
 }
 body[data-theme='night'] .route-card.rank-orange.active {
-  background: #3e3426;
+  background: var(--hc-surface);
   border-color: #c9953f;
 }
 body[data-theme='night'] .route-card.rank-red.active {
@@ -2724,41 +2724,41 @@ body[data-theme='night'] .route-card.rank-red.active {
   border-color: #d17b8b;
 }
 body[data-theme='night'] .route-card.rank-gray.active {
-  background: #354252;
-  border-color: #a5b5c7;
+  background: var(--hc-surface2);
+  border-color: var(--hc-text2);
 }
 body[data-theme='night']
   :is(.route-saving, #speed, #arrival, #turnDistance, #instruction, #navRoadName, #navRoadRef) {
-  color: #f0f6ff;
+  color: var(--hc-text);
 }
 body[data-theme='night'] .bilan-pill {
-  background: #163d36;
-  color: #d8fff2;
+  background: color-mix(in srgb, var(--hc-eco) 16%, transparent);
+  color: var(--hc-eco-ink);
 }
 body[data-theme='night'] .bilan-copy small {
-  color: #73dbbe;
+  color: var(--hc-eco-ink);
 }
 body[data-theme='night'] :is(.settings-traffic, .settings-traffic > summary, .appearance-settings) {
-  background: #233448;
-  color: #d9e9fb;
-  border-color: #3b4e64;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  border-color: var(--hc-surface2);
 }
 body[data-theme='night'] .traffic-settings-chevron {
-  color: #b9cee5;
+  color: var(--hc-text);
 }
 body[data-theme='night'] .route-check {
-  border-color: #718397;
+  border-color: var(--hc-text2);
 }
 body[data-theme='night'] :is(.trip-summary, .search-footer, #routeSheetFooter) {
-  background: #202c3a;
-  color: #dce8f5;
+  background: var(--hc-surface);
+  color: var(--hc-text);
 }
 body[data-theme='night'] .sheet-grip > span {
-  background: #627b94;
+  background: var(--hc-surface2);
 }
 body[data-theme='night'] .map-button,
 body[data-theme='night'] .round-button {
-  color: #64d3ff;
+  color: var(--hc-accent);
 }
 body[data-theme='night'] .leaflet-tile-pane {
   filter: brightness(0.35) saturate(0.5);
@@ -2766,20 +2766,20 @@ body[data-theme='night'] .leaflet-tile-pane {
 body[data-theme='night'] .leaflet-control-attribution,
 body[data-theme='night'] .maplibregl-ctrl-attrib {
   background: #1c2939dd !important;
-  color: #a6b8ca;
+  color: var(--hc-text2);
 }
 body[data-theme='night'] .maplibregl-ctrl-attrib a {
-  color: #b9cfe5;
+  color: var(--hc-text);
 }
 body[data-theme='night'] dialog::backdrop {
   background: #080f19bb;
 }
 body[data-theme='night'] #routePanel .primary {
-  background: #248bff;
+  background: var(--hc-accent);
   color: white;
 }
 body[data-theme='night'] #routePeek {
-  color: #adbed1;
+  color: var(--hc-text2);
 }
 .appearance-settings {
   padding: 0 0 12px;
@@ -2830,24 +2830,24 @@ body[data-theme='night'] #routePeek {
 }
 body[data-theme='night'] .danger-map-badge,
 body[data-theme='night'] .danger-map-badge:after {
-  background: #28394b;
-  border-color: #50667b;
+  background: var(--hc-surface2);
+  border-color: var(--hc-line);
   color: #f2c880;
 }
 body[data-theme='night'] .radar-speed {
-  background: #202c3a;
-  color: #f2f6fb;
+  background: var(--hc-surface);
+  color: var(--hc-text);
   border-color: #ea967e;
 }
 body[data-theme='night'] #dangerNotice {
-  background: #2d3540;
+  background: var(--hc-surface2);
   color: #f5dcb0;
-  border-color: #7c6850;
+  border-color: var(--hc-line);
 }
 body[data-theme='night'] .modal-heading {
-  background: #202c3a;
-  color: #edf4fc;
-  border-color: #3c4f63;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  border-color: var(--hc-surface2);
 }
 body[data-theme='night']
   :is(
@@ -2859,44 +2859,44 @@ body[data-theme='night']
     .model-note,
     .notice
   ) {
-  color: #b9cadd;
+  color: var(--hc-text);
 }
 body[data-theme='night'] input::placeholder {
-  color: #8ca2ba;
+  color: var(--hc-text2);
 }
 body[data-theme='night']
   :is(.section-heading, .trip-points, .menu-row, .home-title, .detail-intro, .nav-top-copy) {
-  color: #e3edf9;
+  color: var(--hc-text);
 }
 body[data-theme='night'] :is(#navDriveMode, .route-mode, #modeToggle, #summaryMode) {
-  background: #19443f;
-  color: #9ce4d1;
+  background: color-mix(in srgb, var(--hc-eco) 16%, transparent);
+  color: var(--hc-eco-ink);
 }
 
 body[data-theme='night'] {
-  --blue: #62cfff;
+  --blue: var(--hc-accent);
 }
 body[data-theme='night'] :is(#voice, #stepsButton, #navMore) {
-  background: #30445b;
-  color: #a1dfff;
-  border-color: #48627b;
+  background: var(--hc-surface2);
+  color: var(--hc-accent);
+  border-color: var(--hc-line);
 }
 body[data-theme='night'] :is(.advanced, .result, .empty-state, .history-copy, .data-section, .notice) {
-  background: #243447;
-  border-color: #40536a;
-  color: #bacce0;
+  background: var(--hc-surface);
+  border-color: var(--hc-line);
+  color: var(--hc-text);
 }
 body[data-theme='night'] .advanced summary {
-  color: #b8d1eb;
+  color: var(--hc-accent);
 }
 body[data-theme='night'] .primary {
-  background: #227de5;
+  background: var(--hc-accent);
   color: #fff;
 }
 body[data-theme='night'] #navSpeedBubble #speedAdvice {
-  background: #293e52;
-  color: #d4e6f7;
-  border-color: #4a627b;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  border-color: var(--hc-line);
 }
 body[data-theme='night'] #navSpeedBubble[data-speed-state='red'] #speedAdvice {
   color: #ffb1b1;
@@ -3047,20 +3047,20 @@ body[data-theme='night'] #navSpeedBubble[data-speed-state='red'] #speedAdvice {
   outline-offset: 2px;
 }
 body[data-theme='night'] .compromise-choices {
-  background: #26313c;
-  border-color: #665a3e;
+  background: var(--hc-surface);
+  border-color: var(--hc-surface2);
 }
 body[data-theme='night'] .compromise-option {
-  background: #202c3a;
-  border-color: #465261;
-  color: #e4edf7;
+  background: var(--hc-surface);
+  border-color: var(--hc-surface2);
+  color: var(--hc-text);
 }
 body[data-theme='night'] .compromise-option.selected {
-  background: #3b3528;
+  background: var(--hc-surface);
   border-color: #c39543;
 }
 body[data-theme='night'] .compromise-more {
-  background: #3b3528;
+  background: var(--hc-surface);
   color: #efd39b;
 }
 body[data-theme='night'] .compromise-caption,
@@ -3074,7 +3074,7 @@ body[data-theme='night']
     .compromise-option-cost > small,
     .compromise-status
   ) {
-  color: #aab8c7;
+  color: var(--hc-text2);
 }
 @media (max-width: 360px) {
   .compromise-choices {

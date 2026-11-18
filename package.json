@@ -1,7 +1,7 @@
 {
   "name": "hypercruise",
   "private": true,
-  "version": "0.8.78",
+  "version": "0.8.79",
   "description": "GPS Android orienté économies carburant + péages (WebView + BRouter embarqué)",
   "scripts": {
     "test": "node tests/run.cjs",
@@ -13,7 +13,8 @@
     "format:check": "prettier --check app/assets \"app/src/**/*.java\"",
     "preview": "node tools/preview/serve.cjs",
     "bench": "node tools/bench/plan.cjs",
-    "replay": "node tools/replay/drive.cjs"
+    "replay": "node tools/replay/drive.cjs",
+    "tour": "node tools/screens/tour.cjs"
   },
   "devDependencies": {
     "playwright": "1.49.1",

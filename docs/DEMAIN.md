@@ -121,6 +121,19 @@ Méthode (Théo veut des décisions argumentées, pas des menus d'options — vo
       guidage repris dans `theme.css` (bandeau violet nuit, flèche sur aplat turquoise, bas sobre, nuit
       violette qui neutralise les anciennes surfaces bleu-gris de `design.css`). Vérifié : `npm test`,
       `npm run test:ui` 7/7, captures jour/nuit. **Pas encore vu sur téléphone.**
-- [ ] Retours de Théo sur l'APK 0.8.78 (guidage).
-- [ ] Choix d'itinéraire, puis accueil, menus/réglages, bilan. Les anciennes règles de nuit de
-      `design.css` (vers la ligne 2640, `#202c3a`, `#30445b`) recolorent encore ces écrans.
+- [x] **0.8.79 — toute l'interface hors carte, d'après la maquette.** Nouvelle couche `app/assets/ui.css`
+      (chargée en dernier, uniquement des jetons `--hc-*` : un composant sert au jour et à la nuit).
+      Accueil (barre « Où va-t-on ? » + anneau d'objectif, bloc violet des économies, liste Maison /
+      Travail / Récents), menu en feuille du bas avec bloc bilan, bilan (bloc violet, barre d'objectif,
+      tuiles neutres), réglages en page (carte véhicule, interrupteurs, thème Auto/Jour/Nuit), options de
+      guidage (tuiles Voix/Recalculer/Radars, « Terminer le trajet », textes repliés), feuille de route
+      (flèches, étape en cours en turquoise), choix d'itinéraire (liste à filets, couleur de rôle, gains
+      en turquoise), pages plein écran avec retour à gauche. Nuit : les couleurs en dur de `design.css`
+      sont passées sur les jetons (`tools/screens/night-tokens.cjs`).
+      Vérifié : `npm test` 35/35, `npm run test:ui` 7/7, visite complète `npm run tour` (60 captures
+      jour/nuit). **Pas encore vu sur téléphone.**
+- [ ] Retours de Théo sur l'APK 0.8.79.
+- [ ] Non repris (demande de Théo nécessaire, calcul nouveau) : économie en direct pendant le guidage,
+      gains sur Maison/Travail, série Éco, répartition des choix. Tracés de la carte aux couleurs de rôle :
+      touche la carte validée en 0.8.77, à décider avec Théo.
+- [ ] Repéré en passant : « true/10 cartes installées » dans Données routières (état mal formaté).

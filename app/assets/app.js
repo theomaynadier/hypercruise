@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.78';
+const PLANNER_CACHE_VERSION = '0.8.79';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -295,7 +295,15 @@ function render() {
       r.rank = 'pending';
     }
     let b = document.createElement('button');
-    b.className = 'route-card rank-' + r.rank + (i === chosen ? ' active' : '');
+    // Rôle (couleur) : Éco turquoise, Compromis ambre, Rapide bleu ; la variante reste neutre.
+    const role = r.isBaseline
+      ? 'fast'
+      : r.selectionRole === 'compromise'
+        ? 'comp'
+        : r.selectionRole === 'variant'
+          ? 'variant'
+          : 'eco';
+    b.className = 'route-card role-' + role + ' rank-' + r.rank + (i === chosen ? ' active' : '');
     b.setAttribute('aria-pressed', String(i === chosen));
     let gain = HC.savings(r, reference, profile),
       cost = HC.costBreakdown(r, profile),
@@ -334,7 +342,7 @@ function render() {
       : 'Carburant ' + f(cost.fuelEuros, 2) + ' € · péages à confirmer';
     b.innerHTML =
       '<span class="route-symbol">' +
-      HCI(r.isBaseline ? 'speed' : r.selectionRole === 'economy' ? 'leaf' : 'route') +
+      HCI(role === 'fast' ? 'speed' : role === 'comp' ? 'balance' : role === 'eco' ? 'leaf' : 'route') +
       '</span><span class="route-summary"><span class="route-tag">' +
       escapeText(tag) +
       '</span><span class="route-info">' +
@@ -1651,19 +1659,32 @@ $('voice').onclick = () => {
 };
 $('voicePreview').onclick = () => playVoice('preview', true);
 $('stepsButton').onclick = () => {
+  // Feuille de route : flèche de manœuvre, étape en cours surlignée, étapes passées atténuées.
+  const now = nav.step || 0;
+  $('stepsSummary').innerHTML =
+    '<div><small>Arrivée</small><b>' +
+    escapeText($('arrival').textContent.replace(/ · .*/, '')) +
+    '</b></div><div><small>Reste</small><b>' +
+    escapeText($('remainingKm').textContent) +
+    '</b></div><div><small>Étapes</small><b>' +
+    Math.max(0, nav.route.steps.length - now) +
+    '</b></div>';
   $('stepsList').innerHTML = nav.route.steps
     .map(
       (s, i) =>
-        '<div class="step-item"><span class="step-index">' +
-        (i + 1) +
+        '<div class="step-item' +
+        (i === now ? ' now' : i < now ? ' done' : '') +
+        '"><span class="step-symbol">' +
+        turnSymbol(s) +
         '</span><div>' +
         escapeText(s.instruction) +
-        '<small>' +
-        f(s.length, 2) +
-        ' km</small></div></div>',
+        '</div><b class="step-distance">' +
+        f(s.length, s.length < 10 ? 1 : 0) +
+        ' km</b></div>',
     )
     .join('');
   $('stepsDialog').showModal();
+  $('stepsList').querySelector('.now')?.scrollIntoView({ block: 'center' });
 };
 $('settingsButton').onclick = () => {
   $('vehicleName').value = profile.name;

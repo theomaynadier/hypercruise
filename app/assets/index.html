@@ -11,36 +11,51 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="design.css" />
     <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="ui.css" />
   </head>
   <body>
     <div id="map"></div>
     <header class="floating-header">
       <button class="round-button" id="menuButton" aria-label="Ouvrir le menu">
-        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button
-      ><button id="bilanButton" class="bilan-pill">
-        <img src="mascot.png" alt="" /><span class="bilan-copy"
-          >Mon bilan<small id="homeSavings">0,00 €</small></span
-        >
+        <span data-icon="menu"></span></button
+      ><button id="openSearch" class="home-search">
+        <span data-icon="search"></span><span>Où va-t-on ?</span></button
+      ><button id="bilanButton" class="bilan-pill" aria-label="Mon bilan">
+        <svg class="goal-ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="17" class="goal-ring-track" />
+          <circle cx="22" cy="22" r="17" class="goal-ring-fill" pathLength="100" />
+        </svg>
+        <span class="bilan-copy" id="goalRingLabel">0 %</span>
       </button>
     </header>
     <section id="homePanel" class="home-sheet">
       <div class="handle"></div>
-      <h1 class="home-title">On va où ?</h1>
-      <button id="openSearch" class="home-search">
-        <span data-icon="search"></span><span>Rechercher une destination</span>
+      <button id="homeHero" class="home-hero" type="button" aria-label="Ouvrir mon bilan">
+        <span class="home-hero-copy"
+          ><small id="homeHeroLabel">Économisé ce mois-ci</small
+          ><strong id="homeSavings" class="money">0,00 €</strong></span
+        ><span class="home-hero-link">Mon bilan<span data-icon="chevron"></span></span>
+        <img src="mascot.png" alt="" />
       </button>
-      <div class="quick-places">
-        <button id="homePlace"><span data-icon="home"></span>Maison</button
-        ><button id="workPlace"><span data-icon="work"></span>Travail</button
-        ><button id="recentPlaces"><span data-icon="history"></span>Récents</button>
+      <div class="quick-places list-group">
+        <button id="homePlace" class="list-row">
+          <span class="row-icon" data-icon="home"></span
+          ><span class="row-copy">Maison<small id="homePlaceSub">À enregistrer</small></span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="workPlace" class="list-row">
+          <span class="row-icon" data-icon="work"></span
+          ><span class="row-copy">Travail<small id="workPlaceSub">À enregistrer</small></span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="recentPlaces" class="list-row">
+          <span class="row-icon" data-icon="history"></span
+          ><span class="row-copy">Récents<small>Mes destinations</small></span
+          ><span class="row-tail" data-icon="chevron"></span>
+        </button>
       </div>
-      <button id="resumeRoutes" hidden>
-        <span class="resume-symbol" data-icon="route"></span>Revoir mes itinéraires<span
-          class="resume-tail"
-          data-icon="chevron"
-        ></span>
+      <button id="resumeRoutes" class="list-row resume-row" hidden>
+        <span class="row-icon" data-icon="route"></span><span class="row-copy">Revoir mes itinéraires</span
+        ><span class="row-tail" data-icon="chevron"></span>
       </button>
-      <p class="home-caption"><img src="mascot.png" alt="" />Moins de carburant. Plus de route.</p>
     </section>
 
     <section id="searchPanel" class="search-panel">
@@ -55,9 +70,11 @@
         ><span id="summaryMode">Éco</span><span class="summary-edit" data-icon="edit"></span>
       </button>
       <div class="search-heading">
-        <button id="closePlanner" aria-label="Revenir à la carte">←</button
+        <button id="closePlanner" aria-label="Revenir à la carte"><span data-icon="back"></span></button
         ><strong>Ton prochain trajet</strong
-        ><button id="settingsShortcut" aria-label="Options du trajet">⚙</button>
+        ><button id="settingsShortcut" aria-label="Options du trajet">
+          <span data-icon="settings"></span>
+        </button>
       </div>
       <div class="search-line">
         <span class="dot start"></span
@@ -66,7 +83,7 @@
           class="mini"
           aria-label="Utiliser ma position"
         >
-          ◎
+          <span data-icon="locate"></span>
         </button>
       </div>
       <div class="search-line">
@@ -76,7 +93,9 @@
           aria-label="Destination"
           value="Bayonne · Centre"
           autocomplete="off"
-        /><button id="swap" class="mini" aria-label="Inverser le trajet">⇅</button>
+        /><button id="swap" class="mini" aria-label="Inverser le trajet">
+          <span data-icon="swap"></span>
+        </button>
       </div>
       <div id="results" hidden></div>
       <div class="search-footer">
@@ -214,95 +233,133 @@
       </p>
       <p id="tollCoverage" class="subtle"></p>
     </dialog>
-    <dialog id="navOptions">
+    <dialog id="navOptions" class="sheet-dialog">
       <div class="modal-heading">
         <h2>Navigation</h2>
         <button class="close" data-close="navOptions" aria-label="Fermer">×</button>
       </div>
-      <button id="voicePreview" class="menu-row" type="button">
-        <span data-icon="sound"></span>Écouter la voix française<span data-icon="chevron"></span>
+      <div class="quick-actions">
+        <button id="voicePreview" class="quick-action" type="button">
+          <span data-icon="sound"></span>Voix</button
+        ><button id="trafficRecalculate" class="quick-action" type="button">
+          <span data-icon="route"></span>Recalculer</button
+        ><label class="quick-action quick-toggle"
+          ><input id="dangerEnabled" type="checkbox" checked /><span data-icon="radar"></span>Radars</label
+        >
+      </div>
+      <div class="list-group">
+        <button id="navTollDetails" class="list-row" type="button">
+          <span class="row-icon" data-icon="toll"></span
+          ><span class="row-copy">Péages du trajet<small>et portions gratuites</small></span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="navSteps" class="list-row" type="button">
+          <span class="row-icon" data-icon="list"></span><span class="row-copy">Feuille de route</span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="navSettings" class="list-row" type="button">
+          <span class="row-icon" data-icon="settings"></span><span class="row-copy">Paramètres</span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="navDiagnostic" class="list-row">
+          <span class="row-icon" data-icon="info"></span><span class="row-copy">Diagnostic du trajet</span
+          ><span class="row-tail" data-icon="chevron"></span>
+        </button>
+      </div>
+      <button id="navOptionsStop" class="stop-trip" type="button">
+        <span data-icon="close"></span>Terminer le trajet
       </button>
-      <p class="subtle">
-        Compteur : anneau vert sous le conseil, orange au-dessus du conseil ou de la limitation, rouge à plus
-        de 5 km/h au-dessus de la limitation cartographiée. Sans limitation fiable, l’anneau reste neutre.
-      </p>
-      <p class="subtle">
-        Voix synthétique préenregistrée · disponible hors ligne · sans noms de rues ni de villes.
-      </p>
-      <button id="trafficRecalculate" class="menu-row" type="button">
-        <span data-icon="route"></span>Recalculer avec le trafic actuel<span
-          data-icon="chevron"
-        ></span></button
-      ><button id="navSettings" class="menu-row" type="button">
-        <span data-icon="settings"></span>Paramètres<span data-icon="chevron"></span></button
-      ><button id="navDiagnostic" class="menu-row">
-        <span data-icon="info"></span>Diagnostic du trajet<span data-icon="chevron"></span>
-      </button>
-      <p class="subtle">
-        Les économies restent des estimations de carburant. Le trafic mesuré peut actualiser l’arrivée. Une
-        modification du trajet due au trafic demande ton action sur Recalculer. Hors trajet, le recalcul GPS
-        habituel reste actif.
-      </p>
-      <button id="navTollDetails" class="secondary" type="button">
-        Péages et portions gratuites du trajet</button
-      ><label class="traffic-switch"
-        ><span>Alertes de zones radar</span><input id="dangerEnabled" type="checkbox" checked
-      /></label>
-      <p class="subtle">
-        Base nationale · métropole, Corse et territoires ultramarins présents dans la publication du ministère
-        du 30 décembre 2025. Proximité acceptée jusqu’à 250 m du tracé, avec la mention « Localisation
-        approximative » si nécessaire. Sens de contrôle non fourni, contrôles mobiles non couverts. La
-        distance vise la fin de la zone, jamais un appareil précis.
-      </p>
+      <details class="help">
+        <summary>Comprendre le guidage</summary>
+        <p class="subtle">
+          Compteur : anneau vert sous le conseil, orange au-dessus du conseil ou de la limitation, rouge à
+          plus de 5 km/h au-dessus de la limitation cartographiée. Sans limitation fiable, l’anneau reste
+          neutre.
+        </p>
+        <p class="subtle">
+          Voix synthétique préenregistrée · disponible hors ligne · sans noms de rues ni de villes.
+        </p>
+        <p class="subtle">
+          Les économies restent des estimations de carburant. Le trafic mesuré peut actualiser l’arrivée. Une
+          modification du trajet due au trafic demande ton action sur Recalculer. Hors trajet, le recalcul GPS
+          habituel reste actif.
+        </p>
+        <p class="subtle">
+          Radars : base nationale · métropole, Corse et territoires ultramarins présents dans la publication
+          du ministère du 30 décembre 2025. Proximité acceptée jusqu’à 250 m du tracé, avec la mention «
+          Localisation approximative » si nécessaire. Sens de contrôle non fourni, contrôles mobiles non
+          couverts. La distance vise la fin de la zone, jamais un appareil précis.
+        </p>
+      </details>
     </dialog>
-    <dialog id="mainMenu">
+    <dialog id="mainMenu" class="sheet-dialog">
       <div class="modal-heading">
         <div class="menu-brand">
-          <img src="mascot.png" alt="Éclair Hypercruise" /><strong>hypercruise</strong>
+          <span class="brand-mark"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2 5 14h6l-2 8 10-13h-6l1-7Z" /></svg></span
+          ><span class="menu-brand-copy"><strong>Hypercruise</strong><small id="menuVehicle"></small></span>
         </div>
         <button class="close" data-close="mainMenu" aria-label="Fermer">×</button>
       </div>
-      <p class="subtle">Ta route, moins de carburant.</p>
-      <button id="menuPlan" class="menu-row">
-        <span class="menu-icon blue">↗</span>Planifier un trajet<span>›</span></button
-      ><button id="menuBilan" class="menu-row">
-        <span class="menu-icon mint">€</span>Mon bilan<span>›</span></button
-      ><button id="settingsButton" class="menu-row">
-        <span class="menu-icon blue">▰</span>Paramètres<span>›</span></button
-      ><button id="menuHistory" class="menu-row">
-        <span class="menu-icon mint">↶</span>Mes destinations<span>›</span></button
-      ><button id="menuDiagnostics" class="menu-row">
-        <span class="menu-icon orange">≡</span>Traces et exports<span>›</span></button
-      ><button id="menuAbout" class="menu-row">
-        <span class="menu-icon pale">?</span>Le moteur et les estimations<span>›</span>
+      <button id="menuBilan" class="menu-hero">
+        <span class="home-hero-copy"
+          ><small id="menuMonth">Ce mois-ci</small
+          ><strong id="menuSavings" class="money">0,00 €</strong></span
+        ><span class="home-hero-link">Mon bilan<span data-icon="chevron"></span></span>
       </button>
-      <div class="menu-footer">Hypercruise 0.8.78 · calcul local</div>
+      <div class="list-group">
+        <button id="menuPlan" class="list-row">
+          <span class="row-icon" data-icon="route"></span><span class="row-copy">Planifier un trajet</span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="menuHistory" class="list-row">
+          <span class="row-icon" data-icon="history"></span><span class="row-copy">Mes destinations</span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="settingsButton" class="list-row">
+          <span class="row-icon" data-icon="settings"></span><span class="row-copy">Paramètres</span
+          ><span class="row-tail" data-icon="chevron"></span>
+        </button>
+      </div>
+      <div class="list-group">
+        <button id="menuDiagnostics" class="list-row">
+          <span class="row-icon" data-icon="download"></span><span class="row-copy">Traces et exports</span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="menuAbout" class="list-row">
+          <span class="row-icon" data-icon="info"></span
+          ><span class="row-copy">Le moteur et les estimations</span
+          ><span class="row-tail" data-icon="chevron"></span>
+        </button>
+      </div>
+      <div class="menu-footer">Hypercruise 0.8.79 · calcul local</div>
     </dialog>
-    <dialog id="bilanDialog">
+    <dialog id="bilanDialog" class="page-dialog">
       <div class="modal-heading">
         <h2>Mon bilan</h2>
         <button class="close" data-close="bilanDialog" aria-label="Fermer">×</button>
       </div>
       <div class="bilan-hero">
-        <img src="mascot.png" alt="Éclair souriant" />
-        <h3 id="driverDisplay">Tes économies, simplement.</h3>
-        <span id="bilanVehicle" class="vehicle-chip"></span><strong id="bilanTotal">0,00 €</strong>
-        <p>économies de trajet estimées ce mois-ci</p>
+        <img src="mascot.png" alt="" />
+        <small id="bilanMonth">Économisé ce mois-ci</small>
+        <strong id="bilanTotal" class="money">0,00 €</strong>
+        <div class="goal-progress"><div id="goalProgress"></div></div>
+        <p id="goalLabel"></p>
+        <span id="driverDisplay" hidden>Tes économies, simplement.</span>
       </div>
-      <div class="goal-heading"><strong>Objectif du mois</strong><button id="editGoal">Modifier</button></div>
-      <div class="goal-progress"><div id="goalProgress"></div></div>
-      <p id="goalLabel" class="subtle"></p>
-      <h3>Mes badges</h3>
+      <div class="goal-heading">
+        <span id="bilanVehicle" class="vehicle-chip"></span><button id="editGoal">Modifier l’objectif</button>
+      </div>
       <div id="badges" class="badges"></div>
-      <p class="subtle">
+      <div class="list-group">
+        <button id="bilanTrips" class="list-row">
+          <span class="row-icon" data-icon="history"></span><span class="row-copy">Mes derniers trajets</span
+          ><span class="row-tail" data-icon="chevron"></span></button
+        ><button id="bilanSettings" class="list-row">
+          <span class="row-icon" data-icon="car"></span
+          ><span class="row-copy">Mon véhicule et paramètres</span
+          ><span class="row-tail" data-icon="chevron"></span>
+        </button>
+      </div>
+      <p class="subtle footnote">
         Les trajets GPS arrivés à destination alimentent ce bilan. Les démos sont exclues. Économies estimées,
         non mesurées. Nouveaux trajets : carburant + péages connus ; anciens trajets : carburant seul.
       </p>
-      <button id="bilanSettings" class="menu-row">
-        <span class="menu-icon blue">▰</span>Paramètres<span>›</span></button
-      ><button id="bilanTrips" class="menu-row">
-        <span class="menu-icon mint">↶</span>Mes derniers trajets<span>›</span>
-      </button>
     </dialog>
     <dialog id="historyDialog">
       <div class="modal-heading">
@@ -368,14 +425,21 @@
         <span data-icon="mountain"></span>Relief et données routières<span data-icon="chevron"></span>
       </button>
     </dialog>
-    <dialog id="settings">
+    <dialog id="settings" class="page-dialog">
       <div class="modal-heading">
-        <div>
-          <p class="eyebrow">TA CONDUITE, TON PROFIL</p>
-          <h2><span data-icon="settings"></span>Paramètres</h2>
-        </div>
+        <h2>Réglages</h2>
         <button class="close" data-close="settings">×</button>
       </div>
+      <button id="vehicleCard" class="vehicle-card" type="button" aria-controls="vehicleEdit">
+        <span class="vehicle-card-icon" data-icon="car"></span
+        ><span class="vehicle-card-copy"
+          ><strong id="vehicleCardName"></strong><small id="vehicleCardMeta"></small></span
+        ><span class="row-tail" data-icon="chevron"></span>
+        <span class="vehicle-card-stats"
+          ><span><b id="vehicleCardBase"></b>conso de réf.</span
+          ><span><b id="vehicleCardPrice"></b>par litre</span></span
+        >
+      </button>
       <section class="appearance-settings">
         <h3 class="section-heading">Affichage</h3>
         <label for="appearanceMode">Thème de la carte</label
@@ -469,61 +533,6 @@
         </div>
       </details>
       <form id="profileForm">
-        <h3 class="section-heading">Ma voiture</h3>
-        <label>Véhicule<input id="vehicleName" maxlength="70" required /></label>
-        <div class="form-grid">
-          <label
-            >Conso de référence sur le plat à 75 km/h<input
-              id="baseConsumption"
-              type="number"
-              min="1"
-              max="30"
-              step="0.1"
-              required
-            /><small>L / 100 km · route fluide</small></label
-          ><label
-            >Prix du carburant<input
-              id="fuelPrice"
-              type="number"
-              min="0.1"
-              max="5"
-              step="0.01"
-              required
-            /><small>€ / litre</small></label
-          >
-        </div>
-        <label
-          >Masse totale en roulant<input
-            id="vehicleMass"
-            type="number"
-            min="500"
-            max="5000"
-            step="10"
-            required
-          /><small>kg · voiture + occupants + chargement</small></label
-        >
-        <details class="advanced">
-          <summary>Calibration avancée</summary>
-          <label
-            >Masse lors de la mesure de référence<input
-              id="referenceMass"
-              type="number"
-              min="500"
-              max="5000"
-              step="10"
-              required
-            /><small>kg · charge présente lors de ta mesure à 75 km/h</small></label
-          >
-        </details>
-        <label
-          >Classe au péage<select id="tollClass">
-            <option value="1">Classe 1 · voiture, hauteur ≤ 2 m</option>
-            <option value="2">Autre classe · tarifs à confirmer</option></select
-          ><small
-            >Tarifs intégrés : classe 1. Certains réseaux et ouvrages restent à confirmer. Vérifie la classe
-            de ton véhicule.</small
-          ></label
-        >
         <h3 class="section-heading">Préférences de trajet</h3>
         <div class="preference-list">
           <label class="check"
@@ -569,6 +578,63 @@
             Extremiling favorise les routes fluides et revêtues, le plat et les faibles relances. Une portion
             de nationale ou de ville peut gagner si elle réduit les litres du trajet complet.
           </p>
+        </details>
+        <details id="vehicleEdit" class="vehicle-edit">
+          <summary>Modifier ma voiture</summary>
+          <label>Véhicule<input id="vehicleName" maxlength="70" required /></label>
+          <div class="form-grid">
+            <label
+              >Conso de référence sur le plat à 75 km/h<input
+                id="baseConsumption"
+                type="number"
+                min="1"
+                max="30"
+                step="0.1"
+                required
+              /><small>L / 100 km · route fluide</small></label
+            ><label
+              >Prix du carburant<input
+                id="fuelPrice"
+                type="number"
+                min="0.1"
+                max="5"
+                step="0.01"
+                required
+              /><small>€ / litre</small></label
+            >
+          </div>
+          <label
+            >Masse totale en roulant<input
+              id="vehicleMass"
+              type="number"
+              min="500"
+              max="5000"
+              step="10"
+              required
+            /><small>kg · voiture + occupants + chargement</small></label
+          >
+          <details class="advanced">
+            <summary>Calibration avancée</summary>
+            <label
+              >Masse lors de la mesure de référence<input
+                id="referenceMass"
+                type="number"
+                min="500"
+                max="5000"
+                step="10"
+                required
+              /><small>kg · charge présente lors de ta mesure à 75 km/h</small></label
+            >
+          </details>
+          <label
+            >Classe au péage<select id="tollClass">
+              <option value="1">Classe 1 · voiture, hauteur ≤ 2 m</option>
+              <option value="2">Autre classe · tarifs à confirmer</option></select
+            ><small
+              >Tarifs intégrés : classe 1. Certains réseaux et ouvrages restent à confirmer. Vérifie la classe
+              de ton véhicule.</small
+            ></label
+          >
         </details>
         <button class="primary">Enregistrer</button>
       </form>
@@ -655,7 +721,7 @@
         trace GPS reste locale et peut être exportée ; elle ne mesure pas le carburant.
       </p>
       <p class="subtle">
-        Hypercruise 0.8.78 · prototype de test · BRouter sous GPL-3.0 · Leaflet sous MIT · MapLibre GL JS sous
+        Hypercruise 0.8.79 · prototype de test · BRouter sous GPL-3.0 · Leaflet sous MIT · MapLibre GL JS sous
         BSD-3-Clause · fond OpenFreeMap · données © OpenStreetMap · police Plus Jakarta Sans sous SIL OFL.
         Altitudes, classes routières et phases des feux restent imparfaites.
       </p>
@@ -695,11 +761,12 @@
         une hypothèse, pas un comptage du trafic.
       </p>
     </dialog>
-    <dialog id="stepsDialog">
+    <dialog id="stepsDialog" class="page-dialog">
       <div class="modal-heading">
         <h2>Feuille de route</h2>
         <button class="close" data-close="stepsDialog">×</button>
       </div>
+      <div id="stepsSummary" class="steps-summary"></div>
       <div id="stepsList"></div>
     </dialog>
     <div id="toast" role="status" hidden></div>

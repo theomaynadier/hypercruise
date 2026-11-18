@@ -1,0 +1,1683 @@
+/*
+ * Hypercruise · interface 2027 (hors carte). Couche posée après style.css, design.css et theme.css.
+ * Référence : lab/maquettes/hc-2027/ (DECISIONS.md, itération 5 « minimaliste »).
+ *
+ * Règles :
+ * - couleurs uniquement par jetons --hc-* (hc-params.js, jour et nuit) : un composant écrit une fois sert
+ *   aux deux ambiances ;
+ * - violet = marque et action, turquoise = Éco et argent gagné, ambre = Compromis, bleu = Rapide ;
+ *   tout le reste est neutre ;
+ * - listes groupées à filets, icônes au trait de la couleur du texte secondaire, surfaces à plat ;
+ * - trois formes de panneau : feuille du bas (.sheet-dialog), page plein écran (.page-dialog), carte.
+ */
+
+:root {
+  --ui-row: 58px;
+  --ui-gap: 16px;
+  --ui-radius: 18px;
+}
+body {
+  background: var(--hc-page, #f6f5fa);
+  color: var(--hc-text);
+}
+.money {
+  color: var(--hc-eco-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+.ui-icon {
+  fill: currentColor;
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--hc-accent) 60%, transparent);
+  outline-offset: 2px;
+}
+dialog .close:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- Boutons ---------- */
+body .primary,
+body dialog .primary {
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--hc-accent);
+  color: var(--hc-accent-fg);
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: none;
+}
+body .primary:disabled {
+  background: color-mix(in srgb, var(--hc-accent) 35%, var(--hc-surface2));
+}
+body .primary > span {
+  background: transparent;
+  color: inherit;
+}
+body .primary .ui-icon {
+  color: inherit;
+}
+body .secondary,
+body dialog .secondary {
+  min-height: 52px;
+  border: 1px solid var(--hc-line);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--hc-text);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* ---------- Champs ---------- */
+body dialog :is(input:not([type='checkbox']):not([type='radio']), select),
+body .search-panel input {
+  min-height: 50px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: none;
+}
+body dialog :is(input, select):focus {
+  border-color: color-mix(in srgb, var(--hc-accent) 50%, transparent);
+  background: var(--hc-surface);
+}
+body dialog label {
+  color: var(--hc-text);
+}
+body dialog label small,
+body dialog small {
+  color: var(--hc-text2);
+}
+
+/* Interrupteurs : toutes les cases à cocher des réglages et du guidage. */
+body dialog input[type='checkbox']:not(.quick-toggle input) {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 50px;
+  min-width: 50px;
+  height: 30px;
+  margin: 0;
+  border: 0;
+  border-radius: 15px;
+  background: var(--hc-track, rgba(20, 16, 41, 0.12));
+  cursor: pointer;
+  transition: background 0.15s;
+}
+body dialog input[type='checkbox']:not(.quick-toggle input)::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+body dialog input[type='checkbox']:not(.quick-toggle input):checked {
+  background: var(--hc-accent);
+}
+body dialog input[type='checkbox']:not(.quick-toggle input):checked::after {
+  transform: translateX(20px);
+}
+
+/* ---------- Listes groupées ---------- */
+.list-group {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0;
+  padding: 0 4px;
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+}
+.list-row,
+body dialog .menu-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--ui-row);
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-text);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: none;
+}
+.list-row + .list-row,
+body dialog .menu-row + .menu-row {
+  border-top: 1px solid var(--hc-line);
+}
+.list-row .row-icon,
+.list-row .row-tail,
+body dialog .menu-row > span:first-child,
+body dialog .menu-row > span:last-child {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  background: transparent;
+  color: var(--hc-text2);
+  border-radius: 0;
+}
+.list-row .row-icon .ui-icon,
+body dialog .menu-row > span:first-child .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+.list-row .row-tail .ui-icon,
+body dialog .menu-row > span:last-child .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+.list-row .row-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.list-row .row-copy small {
+  overflow: hidden;
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Rangées héritées sans icône de tête (TomTom, données routières). */
+body dialog .menu-row:not(:has(> span:first-child)) {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Panneaux : feuille du bas et page ---------- */
+body dialog {
+  border: 0;
+  background: var(--hc-surface) !important;
+  color: var(--hc-text);
+  box-shadow: 0 -10px 40px rgba(13, 10, 29, 0.18);
+}
+body dialog::backdrop {
+  background: rgba(13, 10, 29, 0.42);
+  backdrop-filter: none;
+}
+body dialog p {
+  color: var(--hc-text2);
+}
+body dialog .modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  background: var(--hc-surface) !important;
+  box-shadow: none;
+  border: 0;
+}
+body dialog .modal-heading h2 {
+  color: var(--hc-text);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+body dialog .close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface2) !important;
+  color: var(--hc-text) !important;
+  box-shadow: none;
+}
+body dialog .close .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Feuille du bas : menu, options, petits formulaires. */
+body dialog.sheet-dialog,
+body dialog:is(#routeOptions, #placeDialog, #goalDialog) {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 26px 16px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0;
+}
+body dialog:is(.sheet-dialog, #routeOptions, #placeDialog, #goalDialog)::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  margin-left: -20px;
+  border-radius: 3px;
+  background: var(--hc-line);
+}
+body dialog:is(.sheet-dialog, #routeOptions, #placeDialog, #goalDialog) .modal-heading {
+  position: static;
+  margin: 0 0 6px;
+  padding: 0 4px;
+}
+
+/* Page plein écran : réglages, bilan, feuille de route, détails. Retour à gauche, grand titre. */
+body dialog.page-dialog,
+body dialog:is(#info, #diagnostic, #elevationDialog, #routeDetailDialog, #tollDialog, #historyDialog) {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom));
+  border-radius: 0;
+  background: var(--hc-page) !important;
+  box-shadow: none;
+}
+body
+  dialog:is(
+    .page-dialog,
+    #info,
+    #diagnostic,
+    #elevationDialog,
+    #routeDetailDialog,
+    #tollDialog,
+    #historyDialog
+  )
+  .modal-heading {
+  position: sticky;
+  top: 0;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 -16px 8px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--hc-page) !important;
+}
+body
+  dialog:is(
+    .page-dialog,
+    #info,
+    #diagnostic,
+    #elevationDialog,
+    #routeDetailDialog,
+    #tollDialog,
+    #historyDialog
+  )
+  .modal-heading
+  h2 {
+  font-size: 28px;
+  letter-spacing: -0.8px;
+}
+body
+  dialog:is(
+    .page-dialog,
+    #info,
+    #diagnostic,
+    #elevationDialog,
+    #routeDetailDialog,
+    #tollDialog,
+    #historyDialog
+  )
+  .close {
+  background: var(--hc-surface) !important;
+  box-shadow: 0 1px 2px rgba(20, 16, 41, 0.08);
+}
+/* Blocs secondaires des pages : à plat, filet fin. */
+body dialog :is(.result, .notice, .empty-state, .data-section, .model-note, .advanced, .settings-traffic) {
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+  color: var(--hc-text2);
+  box-shadow: none;
+}
+body dialog :is(h3, .section-heading) {
+  margin: 22px 4px 8px;
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body dialog .eyebrow {
+  display: none;
+}
+body dialog .subtle,
+body dialog .footnote {
+  color: var(--hc-text2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+body dialog details > summary {
+  color: var(--hc-text);
+  font-weight: 600;
+}
+details.help {
+  margin: 14px 4px 0;
+}
+details.help > summary {
+  color: var(--hc-text2) !important;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------- Accueil ---------- */
+body .floating-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body #menuButton,
+body .round-button {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+
+body .floating-header .home-search {
+  display: none;
+}
+body.home .floating-header .home-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 52px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+  color: var(--hc-text2);
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: var(--hc-shadow);
+}
+body .floating-header .home-search .ui-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--hc-text2);
+}
+/* Anneau d'objectif : progression du mois, ouvre le bilan. */
+body #bilanButton.bilan-pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+body.home #bilanButton.bilan-pill {
+  margin-left: 0;
+}
+#bilanButton .goal-ring {
+  position: absolute;
+  inset: 4px;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+#bilanButton .goal-ring circle {
+  fill: none;
+  stroke-width: 4;
+}
+#bilanButton .goal-ring-track {
+  stroke: var(--hc-track, rgba(20, 16, 41, 0.1));
+}
+#bilanButton .goal-ring-fill {
+  stroke: var(--hc-eco);
+  stroke-linecap: round;
+  stroke-dasharray: calc(var(--goal, 0) * 1) 100;
+}
+body #bilanButton .bilan-copy {
+  display: block;
+  color: var(--hc-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+body #bilanButton img {
+  display: none;
+}
+
+body #homePanel.home-sheet {
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--hc-surface);
+  box-shadow: 0 -10px 34px rgba(13, 10, 29, 0.14);
+}
+body #homePanel .handle {
+  width: 40px;
+  height: 5px;
+  margin: 0 auto 12px;
+  border-radius: 3px;
+  background: var(--hc-line);
+}
+:is(.home-hero, .menu-hero) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--hc-hero-bg, #4c1d95) !important;
+  color: var(--hc-hero-fg, #fff);
+  text-align: left;
+  box-shadow: none;
+}
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.home-hero-copy small {
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 13px;
+  font-weight: 600;
+}
+.home-hero-copy strong {
+  color: var(--hc-hero-money, #5eead4);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.home-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 14px;
+  font-weight: 700;
+}
+.home-hero-link .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+.home-hero img {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 44px;
+  height: auto;
+}
+body #homePanel .quick-places.list-group {
+  display: flex;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body #homePanel .quick-places .list-row {
+  width: 100%;
+  height: auto;
+  min-height: var(--ui-row);
+  padding: 8px 6px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-text);
+  box-shadow: none;
+  flex-direction: row;
+}
+body #homePanel .quick-places .list-row > span {
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+body #homePanel #resumeRoutes.list-row {
+  display: grid;
+  margin: 4px 0 0;
+  padding: 8px 6px;
+  border: 0;
+  border-top: 1px solid var(--hc-line);
+  background: transparent;
+  color: var(--hc-accent);
+  box-shadow: none;
+}
+body #homePanel #resumeRoutes[hidden] {
+  display: none;
+}
+body #homePanel #resumeRoutes .row-icon {
+  color: var(--hc-accent);
+}
+
+/* ---------- Menu ---------- */
+#mainMenu .menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--hc-accent);
+}
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+.menu-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.menu-brand-copy strong {
+  color: var(--hc-text);
+  font-size: 20px;
+  font-weight: 800;
+}
+.menu-brand-copy small {
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 500;
+}
+#mainMenu .menu-hero {
+  margin: 8px 0 6px;
+  align-items: center;
+}
+#mainMenu .menu-hero strong {
+  font-size: 30px;
+}
+#mainMenu .list-group,
+#navOptions .list-group,
+#bilanDialog .list-group {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+#mainMenu .list-group + .list-group {
+  border-top: 6px solid var(--hc-surface2);
+  border-radius: 0;
+  margin-top: 4px;
+  padding-top: 4px;
+}
+body dialog .menu-footer {
+  margin-top: 8px;
+  color: var(--hc-text2);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- Bilan ---------- */
+body #bilanDialog .bilan-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 4px 0 12px;
+  padding: 20px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--hc-hero-bg, #4c1d95) !important;
+  color: var(--hc-hero-fg, #fff);
+  text-align: left;
+  box-shadow: none;
+}
+body #bilanDialog .bilan-hero img {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 64px;
+  margin: 0;
+}
+body #bilanDialog .bilan-hero small {
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 14px;
+  font-weight: 600;
+}
+body #bilanDialog .bilan-hero strong {
+  color: var(--hc-hero-money, #5eead4);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+body #bilanDialog .bilan-hero .goal-progress {
+  width: 100%;
+  height: 8px;
+  margin: 12px 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+body #bilanDialog .bilan-hero #goalProgress {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--hc-hero-money, #5eead4);
+}
+body #bilanDialog .bilan-hero p {
+  max-width: none;
+  margin: 0;
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 13px;
+  font-weight: 600;
+}
+body #bilanDialog .goal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 10px;
+}
+body #bilanDialog .vehicle-chip {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 600;
+}
+body #bilanDialog #editGoal {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--hc-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+body dialog .badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 8px;
+}
+body dialog .badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid var(--hc-line);
+  border-radius: 16px;
+  background: var(--hc-surface);
+  color: var(--hc-text2);
+  font-size: 12px;
+  text-align: left;
+  box-shadow: none;
+}
+body dialog .badge > span {
+  width: auto;
+  height: auto;
+  margin: 0 0 6px;
+  background: transparent !important;
+  color: var(--hc-text2);
+}
+body dialog .badge .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+body dialog .badge.earned > span {
+  color: var(--hc-eco-ink);
+}
+body dialog .badge strong {
+  color: var(--hc-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+body dialog .badge:not(.earned) {
+  opacity: 0.6;
+}
+#bilanDialog .list-group {
+  margin-top: 8px;
+}
+
+/* ---------- Historique ---------- */
+body dialog .history-item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--ui-row);
+  margin: 0;
+  padding: 10px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-text);
+  text-align: left;
+  box-shadow: none;
+}
+body dialog .history-item + .history-item {
+  border-top: 1px solid var(--hc-line);
+}
+body dialog .history-item .history-icon {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--hc-text2);
+}
+body dialog .history-item .history-icon .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+body dialog .history-copy {
+  display: flex;
+  flex-direction: column;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--hc-text) !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+body dialog .history-copy small {
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 500;
+}
+body dialog .history-tail {
+  color: var(--hc-text2);
+}
+body dialog .history-tail .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+body #historyBody {
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+  padding: 0 4px;
+}
+
+/* ---------- Réglages ---------- */
+body #settings {
+  display: none;
+}
+body #settings[open] {
+  display: flex;
+  flex-direction: column;
+}
+#settings .modal-heading {
+  order: 0;
+}
+#settings .vehicle-card {
+  order: 1;
+}
+#settings #profileForm {
+  order: 2;
+}
+#settings .appearance-settings {
+  order: 3;
+}
+#settings .settings-traffic {
+  order: 4;
+}
+#settings .data-section {
+  order: 5;
+}
+#settings .model-note {
+  order: 6;
+}
+.vehicle-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 4px 0 6px;
+  padding: 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--hc-hero-bg, #4c1d95);
+  color: var(--hc-hero-fg, #fff);
+  text-align: left;
+}
+.vehicle-card-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.vehicle-card-icon .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+.vehicle-card-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vehicle-card-copy strong {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vehicle-card-copy small {
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 13px;
+}
+.vehicle-card .row-tail {
+  color: var(--hc-hero-sub, #ddd6fe);
+}
+.vehicle-card .row-tail .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+.vehicle-card-stats {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.vehicle-card-stats > span {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 12px;
+}
+.vehicle-card-stats b {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+#settings .preference-list {
+  padding: 0 4px;
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+}
+#settings .preference-list .check {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--ui-row);
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#settings .preference-list .check + .check {
+  border-top: 1px solid var(--hc-line);
+}
+#settings .preference-icon {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  background: transparent !important;
+  color: var(--hc-text2) !important;
+}
+#settings .preference-icon .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+#settings .check-copy strong {
+  color: var(--hc-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+#settings .check-copy small {
+  color: var(--hc-text2);
+  font-size: 13px;
+}
+#settings .notice {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 0;
+  background: var(--hc-surface2);
+  color: var(--hc-text2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#settings .notice .ui-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--hc-text2);
+}
+#settings .vehicle-edit {
+  margin: 10px 0;
+  padding: 0 14px;
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+}
+#settings .vehicle-edit > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--ui-row);
+  list-style: none;
+  cursor: pointer;
+}
+#settings .vehicle-edit > summary::-webkit-details-marker {
+  display: none;
+}
+#settings .vehicle-edit > summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid var(--hc-text2);
+  border-bottom: 2px solid var(--hc-text2);
+  transform: rotate(45deg);
+}
+#settings .vehicle-edit[open] {
+  padding-bottom: 14px;
+}
+#settings .vehicle-edit label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+#settings #profileForm > .primary {
+  width: 100%;
+  margin-top: 12px;
+}
+/* Affichage : thème segmenté, tunnels en interrupteur. */
+body #settings .appearance-settings {
+  margin: 8px 0;
+  padding: 4px 14px 10px;
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+}
+#settings .appearance-settings .section-heading {
+  margin: 12px 0 6px;
+}
+#settings .appearance-settings > label[for='appearanceMode'] {
+  display: none;
+}
+select.segmented-source {
+  display: none !important;
+}
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin: 6px 0 4px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--hc-surface2);
+}
+.segmented button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--hc-text2);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: none;
+}
+.segmented button.on {
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: 0 1px 3px rgba(20, 16, 41, 0.12);
+}
+body dialog .traffic-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+body #settings .settings-traffic {
+  margin: 8px 0;
+  overflow: hidden;
+}
+body #settings .settings-traffic > summary {
+  background: transparent !important;
+  color: var(--hc-text);
+}
+body #settings .settings-traffic > summary .ui-icon {
+  color: var(--hc-text2);
+}
+body #settings .data-section {
+  margin: 8px 0;
+  padding: 4px 14px 12px;
+}
+body #settings .data-section :is(#installData, #importMaps) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin: 6px 0 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  font-weight: 600;
+  box-shadow: none;
+}
+body #settings .data-section .ui-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--hc-text2);
+}
+body #settings .model-note {
+  margin: 8px 0;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- Options de guidage ---------- */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+.quick-action {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--hc-line);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--hc-text);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+  cursor: pointer;
+}
+.quick-action .ui-icon {
+  width: 26px;
+  height: 26px;
+}
+.quick-toggle input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.quick-toggle:has(input:checked) {
+  border-color: color-mix(in srgb, var(--hc-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--hc-accent) 10%, transparent);
+  color: var(--hc-accent);
+}
+body[data-theme='night'] .quick-toggle:has(input:checked) {
+  color: #c4b5fd;
+}
+.stop-trip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  margin: 12px 0 0;
+  border: 1px solid color-mix(in srgb, var(--hc-danger, #e11d48) 40%, transparent);
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--hc-danger, #e11d48);
+  font-size: 16px;
+  font-weight: 700;
+}
+.stop-trip .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Feuille de route ---------- */
+.steps-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+}
+.steps-summary small {
+  display: block;
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.steps-summary b {
+  color: var(--hc-text);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+body #stepsList {
+  border: 1px solid var(--hc-line);
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface);
+  overflow: hidden;
+}
+body #stepsList .step-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-text);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none;
+}
+body #stepsList .step-item + .step-item {
+  border-top: 1px solid var(--hc-line);
+}
+.step-symbol {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+}
+.step-symbol svg {
+  width: 24px;
+  height: 24px;
+}
+.step-distance {
+  color: var(--hc-text2);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+body #stepsList .step-item.now {
+  background: color-mix(in srgb, var(--hc-eco) 14%, transparent);
+}
+body #stepsList .step-item.now .step-symbol {
+  background: var(--hc-eco);
+  color: var(--hc-eco-on, #042f2e);
+}
+body #stepsList .step-item.done {
+  opacity: 0.45;
+}
+
+/* ---------- Recherche et trajet ---------- */
+body .search-panel {
+  border: 0;
+  border-radius: 24px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+body .search-panel .search-heading button,
+body .search-panel .mini {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  font-size: 0;
+  box-shadow: none;
+}
+body .search-panel .search-heading .ui-icon,
+body .search-panel .mini .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+body .search-panel .search-heading strong {
+  color: var(--hc-text);
+  font-size: 17px;
+  font-weight: 800;
+}
+body .search-panel .dot.start,
+body .trip-summary .dot.start {
+  background: transparent;
+  border: 3px solid var(--hc-accent);
+}
+body .search-panel .dot.finish,
+body .trip-summary .dot.finish {
+  background: var(--hc-accent);
+  border: 0;
+}
+body :is(#modeToggle, #summaryMode, .route-mode) {
+  background: color-mix(in srgb, var(--hc-eco) 15%, transparent);
+  color: var(--hc-eco-ink);
+  border: 0;
+}
+body .search-footer {
+  background: transparent !important;
+}
+body .trip-summary {
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--hc-surface) !important;
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+body .trip-summary .summary-edit {
+  color: var(--hc-text2);
+}
+#results .result {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-text);
+}
+#results .result + .result {
+  border-top: 1px solid var(--hc-line);
+}
+
+/* ---------- Choix d'itinéraire ---------- */
+body #routePanel.sheet {
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: 0 -10px 34px rgba(13, 10, 29, 0.16);
+}
+body #routePanel .sheet-grip > span {
+  background: var(--hc-line);
+}
+body #routePanel #panelTitle {
+  color: var(--hc-text);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+body #routePanel .pill {
+  border: 0;
+  background: var(--hc-surface2);
+  color: var(--hc-text2);
+}
+body #routePanel .sheet-options {
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  box-shadow: none;
+}
+body #routePanel #routeStatus {
+  color: var(--hc-text2);
+}
+/* Rangée repliée : rôle en couleur, durée, gain en turquoise. */
+body #routePanel .route-peek {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--hc-text2);
+}
+body #routePanel .route-peek strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+body #routePanel .route-peek .money {
+  font-size: 20px;
+  font-weight: 800;
+}
+.route-peek.role-eco strong {
+  color: var(--hc-eco-ink);
+}
+.route-peek.role-comp strong {
+  color: var(--hc-comp-ink);
+}
+.route-peek.role-fast strong {
+  color: var(--hc-fast);
+}
+
+body #routeCards {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+body #routeCards .route-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 12px;
+  border: 0 !important;
+  border-radius: 16px;
+  background: transparent !important;
+  color: var(--hc-text);
+  box-shadow: none !important;
+}
+body #routeCards > * + * {
+  border-top: 1px solid var(--hc-line);
+}
+body #routeCards .route-card.active {
+  background: var(--hc-card-selected-bg) !important;
+}
+body #routeCards > .route-card.active + *,
+body #routeCards > .compromise-group:has(.route-card.active) + * {
+  border-top-color: transparent;
+}
+body #routeCards .route-symbol {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: transparent !important;
+  color: var(--hc-text2);
+}
+body #routeCards .route-symbol .ui-icon {
+  width: 26px;
+  height: 26px;
+}
+body #routeCards .route-tag {
+  color: var(--hc-text);
+  font-size: 17px;
+  font-weight: 800;
+}
+.route-card.role-eco :is(.route-tag, .route-symbol) {
+  color: var(--hc-eco-ink) !important;
+}
+.route-card.role-comp :is(.route-tag, .route-symbol) {
+  color: var(--hc-comp-ink) !important;
+}
+.route-card.role-fast :is(.route-tag, .route-symbol) {
+  color: var(--hc-fast) !important;
+}
+body #routeCards :is(.route-info, .route-cost-line, .route-mix-line, .route-traffic-line) {
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+body #routeCards .route-info {
+  color: var(--hc-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+body #routeCards .route-mix-line:not(:has(+ .route-mix-line)) {
+  display: none;
+}
+body #routeCards .route-price {
+  text-align: right;
+}
+body #routeCards .route-saving {
+  color: var(--hc-eco-ink);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+body #routeCards .route-saving.over-budget {
+  color: var(--hc-danger, #e11d48);
+}
+body #routeCards .route-card.role-fast .route-saving {
+  color: var(--hc-text2);
+  font-size: 18px;
+}
+body #routeCards .saving-label {
+  color: var(--hc-text2);
+  font-size: 11px;
+  font-weight: 600;
+}
+body #routeCards .route-check {
+  display: none;
+}
+body #routePanel .details-link {
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text);
+  font-weight: 600;
+}
+body #routePanel .details-link .ui-icon {
+  color: var(--hc-text2);
+}
+body #routePanel #routeSheetFooter {
+  background: var(--hc-surface) !important;
+}
+body .compromise-more {
+  border: 1px solid var(--hc-line);
+  background: transparent;
+  color: var(--hc-comp-ink);
+}
+
+/* ---------- Boutons sur la carte (hors guidage) ---------- */
+body #mapControls .map-button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: var(--hc-shadow);
+}
+body #mapControls .map-button .ui-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--hc-text);
+}
+
+/* ---------- Détail du trajet, péages, altitude ---------- */
+body dialog .detail-grid > * {
+  border: 1px solid var(--hc-line);
+  background: var(--hc-surface);
+  box-shadow: none;
+}
+body dialog :is(.detail-grid, .detail-total) .ui-icon {
+  color: var(--hc-text2);
+}
+body #routeDetailBody .route-saving,
+body #routeDetailBody .detail-total strong {
+  color: var(--hc-eco-ink);
+}
+
+/* ---------- Correctifs de la première passe ---------- */
+/* Les règles « #diagnostic button » (largeur 100 %) visent aussi le bouton retour. */
+body dialog .modal-heading .close {
+  flex: none;
+  width: 40px !important;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  outline: none;
+  box-shadow: none;
+}
+body dialog .modal-heading h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+body dialog .modal-heading > div:has(h2) {
+  flex: 1;
+  min-width: 0;
+}
+body dialog .close:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+/* Accueil : rangées Maison / Travail / Récents alignées à gauche, taille de liste. */
+body #homePanel .quick-places .list-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+}
+body #homePanel .quick-places .list-row + .list-row {
+  border-top: 1px solid var(--hc-line);
+}
+body #homePanel .quick-places .row-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--hc-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+body #homePanel .quick-places .row-icon,
+body #homePanel .quick-places .row-tail {
+  color: var(--hc-text2);
+}
+body #homePanel .quick-places .row-icon .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+body #homePanel .quick-places .row-tail .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Bilan : montant et légende directement sur le violet. */
+body #bilanDialog .bilan-hero :is(strong, p, small) {
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+/* Nuit : derniers blocs blancs (résultats de recherche, états, exports). */
+body #results,
+body:not(.navigation) #results {
+  border: 0;
+  background: var(--hc-surface) !important;
+  color: var(--hc-text);
+}
+body #results :is(button, .result, p) {
+  background: transparent;
+  color: var(--hc-text);
+}
+body #results .ui-icon {
+  color: var(--hc-text2);
+}
+body dialog :is(#dataStatus, #traceStatus, #tollTotal) {
+  border: 0;
+  border-radius: 14px;
+  background: var(--hc-surface2) !important;
+  color: var(--hc-text2);
+}
+body #diagnostic .export-grid button {
+  border: 1px solid var(--hc-line);
+  border-radius: 16px;
+  background: var(--hc-surface) !important;
+  color: var(--hc-text);
+  box-shadow: none;
+}
+body #diagnostic .export-grid button:disabled {
+  opacity: 0.5;
+}
+body #diagnostic .export-grid :is(.ui-icon, small) {
+  color: var(--hc-text2);
+}
+/* Recherche : un seul champ par ligne (le champ porte le fond, pas son cadre). */
+body .search-panel .search-line {
+  border: 0;
+  background: var(--hc-surface2) !important;
+  border-radius: 14px;
+}
+body .search-panel .search-line input {
+  min-height: 46px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body .search-panel .search-line .mini {
+  background: transparent;
+}
+body #menuButton .ui-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--hc-text);
+}
+body #homePanel .quick-places .list-row {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  min-height: 60px;
+  padding: 6px 6px;
+}
+body #homePanel .quick-places .list-row .row-copy,
+body #homePanel .quick-places .list-row .row-copy small {
+  justify-self: stretch;
+  margin: 0;
+  text-align: left;
+  line-height: 1.3;
+}
+body #homePanel .quick-places .list-row .row-copy small {
+  color: var(--hc-text2);
+  font-size: 13px;
+  font-weight: 500;
+}
+/* Réglages en colonne flexible : aucun bloc ne doit être écrasé par la hauteur de l'écran. */
+body #settings[open] > * {
+  flex-shrink: 0;
+}
