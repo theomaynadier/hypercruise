@@ -74,6 +74,10 @@ const MAP = {
   sun: 'sun-horizon',
   calendar: 'calendar-blank',
   user: 'user',
+  mic: 'microphone',
+  compass: 'compass',
+  chart: 'chart-bar',
+  star: 'star',
 };
 const inner = (file) =>
   fs

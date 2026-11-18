@@ -66,8 +66,9 @@
       style,
       interactive: false,
       attributionControl: false,
-      center: [-0.37, 43.305],
-      zoom: 12.6,
+      // data-center="lon,lat" et data-zoom : cadrage libre (défaut : Pau, zoom ville).
+      center: el.dataset.center ? el.dataset.center.split(',').map(Number) : [-0.37, 43.305],
+      zoom: Number(el.dataset.zoom || 12.6),
     });
     ready.push(
       new Promise((resolve) =>
