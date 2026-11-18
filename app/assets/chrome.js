@@ -483,6 +483,13 @@ function renderHomeSummary(goalPercent, now = new Date()) {
   $('menuMonth').textContent = month;
   $('menuSavings').textContent = total;
   $('menuVehicle').textContent = profile.name || '';
+  $('menuVehicleSub').textContent = [
+    profile.name,
+    Number.isFinite(profile.base) ? f(profile.base, 1) + ' L' : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  renderBilanDetails(now);
   $('homePlaceSub').textContent = places.home ? shortPlace(places.home.label) : 'Ajouter';
   $('workPlaceSub').textContent = places.work ? shortPlace(places.work.label) : 'Ajouter';
   $('homePlace').classList.toggle('empty', !places.home);
@@ -638,6 +645,68 @@ for (const [id, key] of [
     syncTripChips();
   };
 }
+// Bilan (maquette lab/maquettes/compte) : deux chiffres du mois, barres par semaine, derniers trajets
+// avec leur gain (« à confirmer » s'il est inconnu).
+function renderBilanDetails(now = new Date()) {
+  const month = completedTrips.filter((t) => {
+    const d = new Date(t.at);
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  });
+  $('bilanKm').textContent =
+    f(
+      month.reduce((n, t) => n + (t.km || 0), 0),
+      0,
+    ) + ' km';
+  $('bilanCount').textContent = String(month.length);
+  $('bilanWeeksMonth').textContent = now.toLocaleDateString('fr-FR', { month: 'long' });
+  const weeks = [0, 0, 0, 0, 0];
+  for (const t of month) weeks[Math.min(4, Math.floor((new Date(t.at).getDate() - 1) / 7))] += t.saving || 0;
+  const best = Math.max(...weeks, 0.01),
+    current = Math.min(4, Math.floor((now.getDate() - 1) / 7));
+  $('bilanWeeks').replaceChildren(
+    ...weeks.slice(0, Math.max(4, current + 1)).map((w, i) => {
+      const col = document.createElement('div'),
+        bar = document.createElement('i'),
+        label = document.createElement('span');
+      bar.style.height = Math.max(6, (w / best) * 100) + '%';
+      if (w > 0) bar.className = 'on';
+      label.textContent = 'S' + (i + 1);
+      col.title = f(w, 2) + ' €';
+      col.append(bar, label);
+      return col;
+    }),
+  );
+  const list = $('bilanRecent');
+  list.replaceChildren();
+  const recent = [...completedTrips].reverse().slice(0, 3);
+  if (!recent.length) {
+    const empty = document.createElement('p');
+    empty.className = 'subtle';
+    empty.textContent = 'Tes trajets GPS terminés apparaîtront ici, avec ce qu’ils t’ont fait gagner.';
+    list.append(empty);
+  }
+  recent.forEach((t, i) => {
+    const row = document.createElement('button'),
+      dot = document.createElement('span'),
+      copy = document.createElement('span'),
+      name = document.createElement('b'),
+      sub = document.createElement('small'),
+      gain = document.createElement('span');
+    row.type = 'button';
+    row.className = 'recent-row';
+    dot.className = 'recent-dot ' + PLACE_COLORS[i % PLACE_COLORS.length];
+    dot.innerHTML = HCI('pin');
+    name.textContent = t.label || 'Trajet';
+    sub.textContent = [relativeDay(t.at, now), f(t.km || 0, 0) + ' km'].join(' · ');
+    copy.className = 'recent-copy';
+    copy.append(name, sub);
+    gain.className = 'recent-gain' + (t.savingAvailable === false ? ' unknown' : '');
+    gain.textContent = t.savingAvailable === false ? 'à confirmer' : '+' + f(t.saving || 0, 2) + ' €';
+    row.append(dot, copy, gain);
+    row.onclick = () => showHistory(true);
+    list.append(row);
+  });
+}
 // Trois hauteurs : réduit (la carte d'abord), au repos, déplié. Glisser la poignée ou la toucher.
 const HOME_STATES = ['mini', 'rest', 'open'];
 function setHomeState(state) {
@@ -706,6 +775,10 @@ function commitCompletedTrip() {
 $('menuButton').onclick = () => modal('mainMenu');
 $('bilanButton').onclick = showBilan;
 $('homeHero').onclick = showBilan;
+$('menuVehicle2').onclick = () => {
+  $('settingsButton').onclick();
+  setTimeout(() => $('vehicleCard')?.click(), 60);
+};
 $('homePick').onclick = () => {
   openPlanner();
   setTimeout(() => {

@@ -3683,3 +3683,139 @@ body.navigation #navRoad #navRoadRef {
   font-size: 12px;
   font-weight: 800;
 }
+
+/* ======================================================================
+ * MENU, BILAN — maquette lab/maquettes/compte.
+ * ====================================================================== */
+.copilot-mark {
+  background: var(--hc-accent) !important;
+  border-radius: 50% !important;
+}
+.copilot-mark img {
+  width: 32px;
+}
+#mainMenu .list-row small {
+  display: block;
+  color: var(--hc-text2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.bilan-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.bilan-tile {
+  padding: 12px;
+  border: 1px solid var(--hc-line);
+  border-radius: 18px;
+  background: var(--hc-surface);
+}
+.bt-ic {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+.bt-ic.eco {
+  background: var(--hc-eco);
+}
+.bt-ic.brand {
+  background: var(--hc-accent);
+}
+.bt-ic .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.bilan-tile b {
+  display: block;
+  color: var(--hc-text);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.bilan-tile small {
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.bilan-card {
+  margin: 0 0 10px;
+  padding: 14px;
+  border: 1px solid var(--hc-line);
+  border-radius: 18px;
+  background: var(--hc-surface);
+}
+body dialog .bilan-card h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  color: var(--hc-text);
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.bilan-card h4 small {
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.bilan-weeks {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 76px;
+}
+.bilan-weeks > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+}
+.bilan-weeks i {
+  width: 100%;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--hc-eco) 22%, transparent);
+}
+.bilan-weeks i.on {
+  background: var(--hc-eco);
+}
+.bilan-weeks span {
+  color: var(--hc-text2);
+  font-size: 11px;
+  font-weight: 700;
+}
+#bilanRecent .recent-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text);
+  text-align: left;
+  box-shadow: none;
+}
+#bilanRecent .recent-row + .recent-row {
+  border-top: 1px solid var(--hc-line);
+}
+#bilanRecent .recent-dot {
+  width: 34px;
+  height: 34px;
+}
+#bilanRecent .recent-dot .ui-icon {
+  color: #fff;
+}
+.recent-dot .ui-icon {
+  color: #fff;
+}
