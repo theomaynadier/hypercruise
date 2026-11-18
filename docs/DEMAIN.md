@@ -1,5 +1,11 @@
 # Prochaine session — quoi faire, dans l'ordre
 
+> **À faire bientôt (décision de Théo, 2026-11-18) : refonte de l'interface hors carte, directement en
+> l'implémentant dans l'app.** Les maquettes HTML ont atteint leur limite : Théo juge les couleurs encore
+> incohérentes et les icônes laides, et préfère juger sur l'app réelle. Ne pas refaire de maquettes ;
+> implémenter et itérer sur l'APK. Voir la section « Refonte de l'interface » plus bas. La partie carte
+> (0.8.77) est validée et intégrée : ne pas y toucher.
+
 Pour le modèle qui reprend. Contexte et raisons : [PLAN.md](PLAN.md). Défauts connus et ce qui est
 vérifié : [AUDIT.md](AUDIT.md). Mesures de référence : [bench/0.8.75.md](bench/0.8.75.md).
 
@@ -71,3 +77,38 @@ vert avant chaque commit, banc avant/après pour tout changement du planificateu
 Court, sans jargon : fait, **vérifié et comment**, non vérifié, à essayer sur le téléphone, et le
 tableau du banc avant/après. Mettre à jour AUDIT.md et PLAN.md, puis remplacer ce fichier par le plan
 de la session suivante, en gardant le format à cases à cocher.
+
+
+## Refonte de l'interface (hors carte) — à faire bientôt
+
+État : carte validée et intégrée (0.8.77, `hc-params.js`). Interface hors carte : explorée dans le labo
+(`lab/maquettes/hc-2027/`, voir `DECISIONS.md` et les captures `design/captures/hc-2027-*`), **non validée**.
+Retours de Théo à corriger dans l'app, pas dans une maquette :
+
+- **Couleurs incohérentes** : la grammaire voulue est violet = marque/action, turquoise = Éco et argent
+  gagné, ambre = Compromis, bleu = Rapide. Dans les maquettes elle se brouille (violet, turquoise vif,
+  turquoise foncé, menthe de la mascotte, couleurs routières de la carte qui reprennent violet/bleu/
+  turquoise). À trancher dès le début : **une palette réduite et testée sur la vraie carte**, au plus deux
+  nuances par rôle (aplat / texte), contrastes mesurés au soleil (≥ 4,5:1 sur le texte).
+- **Icônes jugées laides** : les essais (caractères, jeu dessiné à la main, Phosphor duotone puis
+  regular) n'ont pas convaincu. Repartir d'un jeu professionnel unique et sobre, essayé sur l'app réelle
+  (pistes : Phosphor regular/bold, Lucide, Material Symbols Rounded — licences libres, embarquées hors
+  ligne via `tools/icons/build-phosphor.cjs` ou équivalent). Une seule graisse partout, sauf flèches de
+  manœuvre en gras.
+- **Modernité / minimalisme** : ce que Théo a aimé — bandeau de guidage profond, bloc violet des économies,
+  montants en très gros, listes à filets, réglages avec carte véhicule, nuit violette, mascotte gardée.
+  Ce qu'il n'a pas aimé : trop de pastilles colorées, emojis, dégradés sur les chiffres, maquettes « pas
+  assez minimalistes ».
+
+Méthode (Théo veut des décisions argumentées, pas des menus d'options — voir la mémoire du projet) :
+
+1. Créer `app/assets/ui.css` (jetons + composants) et un jeu d'icônes embarqué ; brancher l'écran le plus
+   important d'abord : **guidage**, puis **choix d'itinéraire**, accueil, menus/réglages, bilan.
+2. À chaque écran : captures avant/après jour et nuit (`npm run screens`), `npm test` et
+   `npm run test:ui`, APK dev à essayer sur le téléphone. Les retours de Théo se font sur l'APK.
+3. Gérer tous les états réels : calcul long, erreur, vide, coûts inconnus (« à confirmer », jamais 0),
+   noms longs, 1 à 3 itinéraires, petit et grand écran.
+4. `chrome.js` réécrit des fonctions d'`app.js` : lire les deux avant de modifier (CLAUDE.md).
+5. Ne pas ajouter les **fonctions nouvelles** vues dans les maquettes (économie en direct pendant le
+   guidage, gains sur Maison/Travail, série, répartition des choix) sans accord de Théo : ce sont du
+   calcul et des données nouvelles, pas de la D.A.
