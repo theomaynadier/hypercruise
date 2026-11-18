@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · écrans secondaires</title>
+    <!-- Direction unifiée déclinée sur recherche, menu, réglages, options de guidage et feuille de route.
+         Mêmes jetons que index.html (hc.css). Contenu repris des écrans réels de l'app 0.8.77. -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="hc.css" />
+    <link rel="stylesheet" href="ecrans.css" />
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>Hypercruise · écrans secondaires</b>Même composants que la direction unifiée — jour (haut) et nuit
+      (bas)
+    </div>
+    <main id="rows"></main>
+    <script>
+      const ico = (c, t) => `<span class="li ${c}">${t}</span>`;
+      const chev = '<span class="chev">›</span>';
+      const toggle = (on) => `<span class="sw ${on ? 'on' : ''}"><i></i></span>`;
+      const screens = {
+        Recherche: (m) => `<div class="map" data-view="home" data-mode="${m}" data-roads="muted"></div>
+          <div class="search-sheet float">
+            <div class="fields">
+              <div class="fld"><span class="pin a"></span><span>Ma position</span></div>
+              <div class="fld active"><span class="pin b"></span><span class="typed">Bayon<i>|</i></span><button class="swap">⇅</button></div>
+            </div>
+            <div class="chips"><span class="chip on">Éco</span><span class="chip">Sans péage</span><span class="chip">Gros axes</span></div>
+            <div class="res"><span class="li v">⌖</span><div>Bayonne<small>Pyrénées-Atlantiques · 112 km</small></div></div>
+            <div class="res"><span class="li v">⌖</span><div>Bayonne · Gare<small>Place Pereire · 113 km</small></div></div>
+            <div class="res"><span class="li g">↺</span><div>Bayonne · Centre<small>récent · Éco −14,90 €</small></div></div>
+            <button class="cta">Comparer<span>→</span></button>
+          </div>`,
+        Menu: (m) => `<div class="map dim" data-view="home" data-mode="${m}" data-roads="muted"></div>
+          <div class="msheet float">
+            <div class="grip"></div>
+            <div class="m-id"><span class="mark"><svg viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 10-13h-6l1-7Z"/></svg></span><div><b>Hypercruise</b><small>Peugeot 306 · 1.9 TD</small></div></div>
+            <div class="m-hero"><div><small>Novembre</small><b class="money">24,80 €</b></div><span>Mon bilan ›</span></div>
+            <div class="group">
+              <div class="item">${ico('v', '⤴')}Planifier un trajet${chev}</div>
+              <div class="item">${ico('g', '↺')}Mes destinations${chev}</div>
+              <div class="item">${ico('b', '⚙')}Paramètres${chev}</div>
+            </div>
+            <div class="group">
+              <div class="item">${ico('n', '⤓')}Traces et exports${chev}</div>
+              <div class="item">${ico('n', 'i')}Le moteur et les estimations${chev}</div>
+            </div>
+            <div class="foot">Calcul local · 0.8.77</div>
+          </div>`,
+        Réglages: () => `<div class="page">
+            <div class="ptop"><button class="back">‹</button><b>Réglages</b><span></span></div>
+            <div class="glabel">Ma voiture</div>
+            <div class="group">
+              <div class="item tall"><div>Véhicule<small>Peugeot 306 · 1.9 TD</small></div>${chev}</div>
+              <div class="item"><div>Conso de référence<small>sur le plat à 75 km/h</small></div><span class="val">3,5 L</span></div>
+              <div class="item"><div>Prix du carburant</div><span class="val">1,75 €/L</span></div>
+              <div class="item"><div>Classe de péage</div><span class="val">Classe 1</span></div>
+            </div>
+            <div class="glabel">Préférences de trajet</div>
+            <div class="group">
+              <div class="item">Éviter les autoroutes${toggle(false)}</div>
+              <div class="item">Éviter les péages${toggle(false)}</div>
+              <div class="item">Forcer les gros axes${toggle(true)}</div>
+              <div class="item"><div>Extremiling<small>économie maximale, allure 70</small></div>${toggle(false)}</div>
+            </div>
+            <div class="glabel">Affichage</div>
+            <div class="group">
+              <div class="item"><div>Thème</div><span class="seg3"><i class="on">Auto</i><i>Jour</i><i>Nuit</i></span></div>
+              <div class="item">Nuit dans les tunnels${toggle(true)}</div>
+            </div>
+          </div>`,
+        'Options guidage': (
+          m,
+        ) => `<div class="map dim" data-view="nav" data-mode="${m}" data-roads="muted" data-top="300"></div>
+          <div class="msheet float">
+            <div class="grip"></div>
+            <div class="sh-title">Navigation</div>
+            <div class="quick">
+              <button class="q on"><span>🔊</span>Voix</button>
+              <button class="q"><span>⟳</span>Recalculer</button>
+              <button class="q on"><span>📡</span>Radars</button>
+            </div>
+            <div class="group">
+              <div class="item">${ico('a', '€')}<div>Péages du trajet<small>aucun · 0,00 €</small></div>${chev}</div>
+              <div class="item">${ico('v', '☰')}<div>Feuille de route<small>42 étapes</small></div>${chev}</div>
+              <div class="item">${ico('b', '⚙')}Paramètres${chev}</div>
+              <div class="item">${ico('n', 'i')}Diagnostic du trajet${chev}</div>
+            </div>
+            <button class="stop">Terminer le trajet</button>
+          </div>`,
+        Étapes: () => `<div class="page">
+            <div class="ptop"><button class="back">‹</button><b>Feuille de route</b><span></span></div>
+            <div class="sum"><div><small>Arrivée</small><b>14:01</b></div><div><small>Reste</small><b>270 km</b></div><div><small>Économie</small><b class="money">+23,60 €</b></div></div>
+            <div class="group steps">
+              <div class="step now"><span class="si">↰</span><div>Tourne à gauche<small>Rue Louis Barthou</small></div><b>230 m</b></div>
+              <div class="step"><span class="si">↱</span><div>Tourne à droite<small>Bd des Pyrénées</small></div><b>0,6 km</b></div>
+              <div class="step"><span class="si">⟲</span><div>Rond-point, 2ᵉ sortie<small>Avenue Jean Mermoz</small></div><b>2,1 km</b></div>
+              <div class="step"><span class="si">↗</span><div>Bretelle A64<small>direction Toulouse</small></div><b>5,4 km</b></div>
+              <div class="step"><span class="si">↑</span><div>Suivre A64<small>sans péage jusqu'à Tarbes</small></div><b>38 km</b></div>
+              <div class="step"><span class="si">↘</span><div>Sortie 12<small>Tarbes-Est</small></div><b>76 km</b></div>
+            </div>
+          </div>`,
+      };
+      const rows = document.getElementById('rows');
+      for (const mode of ['day', 'night']) {
+        const row = document.createElement('div');
+        row.className = 'phones';
+        for (const [name, html] of Object.entries(screens))
+          row.insertAdjacentHTML(
+            'beforeend',
+            `<section class="phone-wrap"><h2>${name} · ${mode === 'day' ? 'jour' : 'nuit'}</h2><div class="phone ${mode}">${html(mode)}</div></section>`,
+          );
+        rows.append(row);
+      }
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script>
+      for (const el of document.querySelectorAll('.map')) {
+        const css = getComputedStyle(el.closest('.phone'));
+        el.dataset.route = css.getPropertyValue('--eco').trim();
+      }
+    </script>
+    <script src="../maps.js"></script>
+  </body>
+</html>
