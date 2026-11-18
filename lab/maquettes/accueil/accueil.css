@@ -644,3 +644,36 @@
 .phone.open .locate {
   display: none;
 }
+
+/* État réduit : la carte d'abord (≈ 78 % de l'écran). */
+.phone.mini .me {
+  top: 330px;
+}
+.phone.mini .mpin.home {
+  top: 300px !important;
+}
+.mini-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 4px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.mini-line b {
+  color: var(--eco-ink);
+  font-weight: 800;
+}
+.mini-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(var(--eco) calc(var(--p) * 1%), var(--line) 0);
+  -webkit-mask: radial-gradient(circle, transparent 5px, #000 5.5px);
+  mask: radial-gradient(circle, transparent 5px, #000 5.5px);
+}
+.mini-up {
+  margin-left: auto;
+  color: var(--ink-3);
+}

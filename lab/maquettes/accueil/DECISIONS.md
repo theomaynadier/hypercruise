@@ -33,3 +33,10 @@ Maquette : `npm run lab` → http://localhost:8800/lab/maquettes/accueil/ · cap
 - **Cartes de lieux** : dégradé de la couleur du lieu, durée avec une voiture, pastille d'icône 44 px.
 - **Feuille** : liseré lumineux en haut ; de nuit, léger dégradé violet.
 - Capture : `design/captures/accueil-maquette-2.png`.
+
+## Validation (Théo, 2026-11-18)
+
+Accueil validé, à condition qu'un glissement vers le bas réduise la feuille : les cartes disparaissent,
+la carte prend ≈ 75 % de l'écran. Ajouté : état **réduit** (feuille 168 px sur 760 → carte ≈ 78 %) avec
+la recherche et une ligne d'économie ; glisser vers le haut ou toucher la ligne rouvre. Trois hauteurs :
+réduit, au repos, déplié. Capture `design/captures/accueil-maquette-3.png`.

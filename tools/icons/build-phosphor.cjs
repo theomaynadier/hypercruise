@@ -35,6 +35,7 @@ const MAP = {
   swap: 'arrows-down-up',
   chevron: 'caret-right',
   back: 'caret-left',
+  up: 'caret-up',
   target: 'target',
   stop: 'stop',
   moon: 'circle-half',
