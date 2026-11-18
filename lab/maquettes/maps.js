@@ -86,6 +86,50 @@
               padding: JSON.parse(el.dataset.pad || '{"top":120,"bottom":360,"left":40,"right":40}'),
               duration: 0,
             });
+            // data-bubbles : étiquettes posées sur chaque tracé, là où il s'écarte des autres
+            // (window.routeBubble(kind) fournit le HTML ; ordre d'affichage : choisi au-dessus).
+            if (el.dataset.bubbles && window.routeBubble) {
+              // Point de chaque tracé le plus éloigné des autres tracés ET des bulles déjà posées
+              // (en pixels écran après cadrage), pour que les bulles ne se superposent jamais.
+              const px = (c) => map.project(c);
+              const placed = [];
+              const far = (pts, others) => {
+                const sample = others
+                  .flat()
+                  .filter((_, j) => j % 9 === 0)
+                  .map(px);
+                let best = pts[0],
+                  bestScore = -1;
+                for (let i = Math.floor(pts.length * 0.1); i < pts.length * 0.9; i += 5) {
+                  const q = px(pts[i]);
+                  // Bulle entière dans la zone de carte visible (au-dessus de la feuille du bas).
+                  const pad = JSON.parse(el.dataset.pad || '{"top":120,"bottom":360}'),
+                    W = el.clientWidth,
+                    H = el.clientHeight;
+                  if (q.x < 50 || q.x > W - 50 || q.y < pad.top + 50 || q.y > H - pad.bottom + 20) continue;
+                  const dRoute = Math.min(...sample.map((o) => Math.hypot(o.x - q.x, o.y - q.y)));
+                  const dBubble = placed.length
+                    ? Math.min(...placed.map((o) => Math.hypot(o.x - q.x, o.y - q.y)))
+                    : 999;
+                  const score = Math.min(dRoute, 24) + 2 * Math.min(dBubble, 120);
+                  if (score > bestScore) (bestScore = score), (best = pts[i]);
+                }
+                placed.push(px(best));
+                return best;
+              };
+              const at = {};
+              // Le tracé le plus contraint (moins de portion propre) choisit d'abord.
+              at.fast = far(fast, [eco, comp]);
+              at.comp = far(comp, [eco, fast]);
+              at.eco = far(eco, [fast, comp]);
+              for (const k of ['fast', 'comp', 'eco']) {
+                const node = document.createElement('div');
+                node.innerHTML = window.routeBubble(k);
+                new maplibregl.Marker({ element: node.firstElementChild, anchor: 'bottom' })
+                  .setLngLat(at[k])
+                  .addTo(map);
+              }
+            }
           } else if (view === 'choice') {
             map.addSource('fast', { type: 'geojson', data: { type: 'LineString', coordinates: fast } });
             map.addSource('eco', { type: 'geojson', data: { type: 'LineString', coordinates: eco } });

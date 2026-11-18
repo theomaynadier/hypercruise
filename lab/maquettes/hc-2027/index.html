@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · direction unifiée</title>
+    <!--
+      Direction artistique unifiée (synthèse de G1, G2, G3), décidée dans le labo — voir DECISIONS.md.
+      Un seul jeu de composants, rendu en jour et en nuit sur accueil, choix, guidage et bilan.
+      Chiffres de démonstration ; l'app n'est pas modifiée.
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="hc.css" />
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>Hypercruise · direction unifiée</b>Synthèse de G1, G2 et G3 — même composants, jour (haut) et nuit
+      (bas)
+    </div>
+    <main id="rows"></main>
+    <script>
+      // Écrans écrits une fois, rendus pour chaque ambiance : la cohérence jour/nuit est structurelle.
+      const mark =
+        '<span class="mark"><svg viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 10-13h-6l1-7Z"/></svg></span>';
+      const turn = '<svg viewBox="0 0 24 24"><path d="M17 20V11a3 3 0 0 0-3-3H7M10 4 6 8l4 4"/></svg>';
+      const screens = {
+        Accueil: (m) => `<div class="map" data-view="home" data-mode="${m}" data-roads="muted"></div>
+          <div class="topbar float">${mark}<span class="q">Où va-t-on ?</span>
+            <button class="goal-btn" aria-label="Mon bilan"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" class="rb"/><circle cx="22" cy="22" r="17" class="rf"/></svg><b>62%</b></button></div>
+          <div class="sheet float">
+            <div class="hero">
+              <div><small>Économisé en novembre</small><div class="money hero-money">24,80 €</div></div>
+              <div class="streak">🔥 4<small>trajets Éco</small></div>
+            </div>
+            <div class="row"><span class="ri">⌂</span><span>Maison</span><small>18 min · Éco −1,10 €</small></div>
+            <div class="row"><span class="ri">▣</span><span>Travail</span><small>11 min · Éco −0,60 €</small></div>
+          </div>`,
+        Choix: (
+          m,
+        ) => `<div class="map" data-view="choice" data-mode="${m}" data-roads="muted" data-bubbles="1" data-pad='{"top":110,"bottom":420,"left":40,"right":40}'></div>
+          <div class="trip float"><b>Pau</b><span class="to">→</span><b>Valdurenque</b><small>3 itinéraires</small></div>
+          <div class="sheet float choice">
+            <div class="opt eco sel"><span class="dot"></span><div><span class="role">Éco</span><small>4 h 35 · +1 h 19 · sans péage</small></div><span class="money">−23,60 €</span></div>
+            <div class="opt comp"><span class="dot"></span><div><span class="role">Compromis</span><small>3 h 52 · péage 5,20 €</small></div><span class="money">−8,10 €</span></div>
+            <div class="opt fast"><span class="dot"></span><div><span class="role">Rapide</span><small>péage 15,50 € · référence</small></div><span class="val">3 h 16</span></div>
+            <button class="cta">Démarrer en Éco<span>→</span></button>
+          </div>`,
+        Guidage: (
+          m,
+        ) => `<div class="map" data-view="nav" data-mode="${m}" data-roads="muted" data-mix="${m === 'night' ? 0.45 : 0.55}" data-top="300"></div>
+          <div class="banner"><span class="turn">${turn}</span><div><div class="dist">230 m</div><div class="street">Rue Louis Barthou</div></div></div>
+          <div class="then float">puis ↱ Bd des Pyrénées</div>
+          <div class="speed float"><b>28</b><span class="limit">30</span></div>
+          <div class="navbar float">
+            <div><small>Arrivée</small><b>14:01</b></div>
+            <div><small>Reste</small><b>4 h 34</b></div>
+            <div class="live"><small>Économie</small><b class="money">+3,20 €</b></div>
+          </div>`,
+        Bilan: () => `<div class="bilan">
+            <div class="b-top"><button class="back">‹</button><b>Mon bilan</b><span></span></div>
+            <div class="b-hero">
+              <small>Économisé en novembre</small>
+              <div class="money b-money">24,80 €</div>
+              <div class="goalbar"><i></i></div>
+              <small>62 % de ton objectif de 40 € · encore 15,20 €</small>
+              <img src="../../../app/assets/mascot.png" alt="" />
+            </div>
+            <div class="tiles">
+              <div class="tile"><span class="ti t-amber">🔥</span><b>4</b><small>série Éco</small></div>
+              <div class="tile"><span class="ti t-teal">⛽</span><b>18,6 L</b><small>carburant évité</small></div>
+              <div class="tile"><span class="ti t-violet">🛣</span><b>412 km</b><small>parcourus en Éco</small></div>
+              <div class="tile"><span class="ti t-blue">🌿</span><b>43 kg</b><small>CO₂ évité</small></div>
+            </div>
+            <div class="mixcard">
+              <div class="mix-head"><b>Tes choix d'itinéraire</b><small>22 trajets</small></div>
+              <div class="mixbar"><i class="eco" style="flex:14"></i><i class="comp" style="flex:5"></i><i class="fast" style="flex:3"></i></div>
+              <div class="mixlegend"><span><i class="eco"></i>Éco 14</span><span><i class="comp"></i>Compromis 5</span><span><i class="fast"></i>Rapide 3</span></div>
+            </div>
+            <div class="trips">
+              <div class="trip-row"><i class="eco"></i><div>Pau → Valdurenque<small>hier · Éco · 4 h 28</small></div><b class="money">+23,60 €</b></div>
+              <div class="trip-row"><i class="comp"></i><div>Pau → Tarbes<small>lundi · Compromis · 42 min</small></div><b class="money">+2,10 €</b></div>
+            </div>
+          </div>`,
+      };
+      window.routeBubble = (k) =>
+        ({
+          eco: '<div class="bubble eco sel"><b>−23,60 €</b><small>4 h 35</small></div>',
+          comp: '<div class="bubble comp"><b>−8,10 €</b><small>3 h 52</small></div>',
+          fast: '<div class="bubble fast"><b>3 h 16</b><small>Rapide</small></div>',
+        })[k];
+      const rows = document.getElementById('rows');
+      for (const mode of ['day', 'night']) {
+        const row = document.createElement('div');
+        row.className = 'phones';
+        for (const [name, html] of Object.entries(screens))
+          row.insertAdjacentHTML(
+            'beforeend',
+            `<section class="phone-wrap"><h2>${name} · ${mode === 'day' ? 'jour' : 'nuit'}</h2><div class="phone ${mode}">${html(mode)}</div></section>`,
+          );
+        rows.append(row);
+      }
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script>
+      // Couleurs des tracés = couleurs de rôle de l'ambiance de chaque téléphone.
+      for (const el of document.querySelectorAll('.map')) {
+        const css = getComputedStyle(el.closest('.phone')),
+          c = (n) => css.getPropertyValue(n).trim();
+        el.dataset.routes = `eco:${c('--eco')},comp:${c('--comp')},fast:${c('--fast')}`;
+        el.dataset.route = c('--eco');
+        el.dataset.eco = c('--eco');
+      }
+    </script>
+    <script src="../maps.js"></script>
+  </body>
+</html>
