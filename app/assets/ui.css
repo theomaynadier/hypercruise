@@ -3819,3 +3819,17 @@ body dialog .bilan-card h4 {
 .recent-dot .ui-icon {
   color: #fff;
 }
+body #menuButton.copilot-button,
+body[data-theme='night'] #menuButton.copilot-button {
+  background: var(--hc-accent) !important;
+  border: 0 !important;
+}
+body[data-theme='night'] #homePanel .place-home {
+  background: linear-gradient(150deg, rgba(255, 122, 92, 0.24), rgba(255, 122, 92, 0.08)) !important;
+}
+body[data-theme='night'] #homePanel .place-work {
+  background: linear-gradient(150deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.07)) !important;
+}
+body[data-theme='night'] #homePanel .place-card.empty {
+  background: transparent !important;
+}

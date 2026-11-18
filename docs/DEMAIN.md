@@ -148,3 +148,28 @@ Méthode (Théo veut des décisions argumentées, pas des menus d'options — vo
       gains sur Maison/Travail, série Éco, répartition des choix. Tracés de la carte aux couleurs de rôle :
       touche la carte validée en 0.8.77, à décider avec Théo.
 - [ ] Repéré en passant : « true/10 cartes installées » dans Données routières (état mal formaté).
+
+### 0.8.81 — maquettes validées intégrées dans l'app (2026-11-19)
+
+Maquettes précises au labo (`lab/maquettes/{accueil,recherche,choix,guidage,compte}`, décisions dans
+chaque `DECISIONS.md`), puis intégrées :
+- [x] **Accueil** (validé) : copilote, salutation avec l'économie du mois, anneau d'objectif, recherche en
+      vedette, Maison/Travail en couleur et épinglés sur la carte, récents avec leur gain, trois hauteurs
+      (réduit ≈ 78 % de carte, repos, déplié avec le mois en barres).
+- [x] **Recherche** (validée) : page plein écran, raccourcis de couleur, récents avec gain, lieu connu en
+      tête, options en pastilles, rappel du copilote, un gros bouton Comparer.
+- [x] **Choix** (« mieux, perfectible ») : phrase du copilote, colonnes à trois lignes, ligne de détail,
+      « Démarrer en … » ; panneau replié ≤ 46 % de l'écran (test ajusté).
+- [x] **Guidage** (itération 3) + décisions de Théo : argent gagné en direct (gain estimé × part du
+      chemin parcouru, rien si inconnu) ; route à la couleur du mode (rendu vérifié jour/nuit) ; vitesse +
+      conseil Éco ; « lève le pied » ; barre d'approche ; bandeau à la couleur du mode à ≤ 80 m ;
+      « Terminer » dans les options (plus sous le pouce) et en grand à l'arrivée ; carte d'arrivée.
+- [x] **Menu, bilan** : copilote en avatar, « Mon véhicule » ; bilan km/trajets du mois, semaines, derniers
+      trajets. Réglages : structure 0.8.79 conservée (déjà proche de la maquette).
+- Vérifié : `npm test` 35/35, `npm run test:ui` 7/7, `npm run tour` (70 captures jour/nuit).
+  **Pas vu sur téléphone.** Tests modifiés : arrêt du guidage via les options ; recherche plein écran
+  (en-tête masqué) ; hauteur du panneau de choix replié (≤ 46 % au lieu de 201 px).
+- [ ] Retours de Théo sur l'APK 0.8.81.
+- [ ] Reste : choix entre plusieurs compromis et 4ᵉ itinéraire dans les colonnes ; « carburant en moins »
+      du bilan (litres non enregistrés par trajet) ; voies conseillées (données de voies) ; bande claire
+      sur la carte Travail de nuit.
