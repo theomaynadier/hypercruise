@@ -172,7 +172,8 @@
           ? HCRouteWidthAt(route.width, (2 * (route.casingWidth || 0)) / 3, z)
           : routeAt(U.route || 25, z),
       out = ['interpolate', ['linear'], ['zoom']];
-    const zooms = [10, 12, 13, 14, 14.5, 15, 15.5, 16, 16.5, 17, 18, 19, 20, 22];
+    // Dès z5 : sans ces paliers, la largeur de z10 s'appliquait à toute la vue large (routes « boudins »).
+    const zooms = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14.5, 15, 15.5, 16, 16.5, 17, 18, 19, 20, 22];
     for (const z of [...new Set([...zooms, from, from + 0.5, from + 1])].sort((a, b) => a - b)) {
       const t = Math.min(1, Math.max(0, z - from)),
         ramp = t * t * (3 - 2 * t),
@@ -218,13 +219,22 @@
       out = ['interpolate', ['linear'], ['zoom']];
     for (const z of [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22]) {
       const core = widthAt(fill, z);
-      if (!(core > 0)) {
+      if (!(core > 0) && !(group === 'motorway' && Z.motorwayMin)) {
         out.push(z, 0);
         continue;
       }
-      const grow = 1 + (factor - 1) * smooth(10, 13, z),
+      // growFrom / edgeFrom : zoom où commencent l'élargissement et le bord ; boost : renfort des largeurs
+      // en vue région (maximal jusqu'à z9, nul à z13), pour des routes franches sans bord en vue France.
+      const gf = Z.growFrom ?? 10,
+        ef = Z.edgeFrom ?? 10,
+        boost = 1 + ((Z.boost ?? 1) - 1) * (1 - smooth(9, 13, z)) * smooth(5.5, 7.5, z),
+        grow = (1 + (factor - 1) * smooth(gf, gf + 3, z)) * boost,
         thin = lowThin + (1 - lowThin) * smooth(8, 11, z),
-        w = core * grow * thin,
+        // motorwayMin : largeur plancher des autoroutes en vue large (sinon des fils de 0,2 px à z5).
+        w = Math.max(
+          core * grow * thin,
+          group === 'motorway' ? (Z.motorwayMin ?? 0) * (1 - smooth(9, 11, z)) : 0,
+        ),
         edge = casing
           ? (M.casing ?? 1) * smooth(10, 14, z) + Math.max(0, widthAt(expr, z) - core) * smooth(11, 14, z)
           : 0;
