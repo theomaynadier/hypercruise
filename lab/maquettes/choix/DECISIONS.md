@@ -33,3 +33,10 @@ Suite de la recherche validée. `npm run lab` → http://localhost:8800/lab/maqu
 Retiré : pastilles d'icône et coche des colonnes, péage dans les colonnes, rangée de trois chiffres, lien
 Options (déjà dans la barre du haut via « modifier »). Bulles de carte plus petites, seule la choisie est
 pleine. Capture `design/captures/choix-maquette-2.png`.
+
+## Retour de Théo sur l'itération 2
+
+« C'est déjà mieux, même si c'est perfectible. » Ajouté : départ (rond violet) et arrivée (point violet
+cerclé) sur la carte. À perfectionner à l'intégration, sur l'app réelle : cadrage de la carte (tracés
+plus grands), position des bulles près du départ, longueur de la phrase du copilote (une ligne si
+possible), choix parmi plusieurs compromis, 4ᵉ itinéraire.

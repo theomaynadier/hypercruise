@@ -85,6 +85,17 @@
               map.addSource(k, { type: 'geojson', data: { type: 'LineString', coordinates: sets[k] } });
               for (const l of line(k, colors[k], k === sel ? 8 : 5, casing)) map.addLayer(l);
             }
+            // data-ends : départ (rond violet) et arrivée (épingle), communs aux trois tracés.
+            if (el.dataset.ends) {
+              for (const [cls, at] of [
+                ['end-a', eco[0]],
+                ['end-b', eco[eco.length - 1]],
+              ]) {
+                const node = document.createElement('div');
+                node.className = cls;
+                new maplibregl.Marker({ element: node }).setLngLat(at).addTo(map);
+              }
+            }
             const b = new maplibregl.LngLatBounds();
             [...fast, ...eco, ...comp].forEach((c) => b.extend(c));
             map.fitBounds(b, {
