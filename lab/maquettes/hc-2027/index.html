@@ -41,10 +41,10 @@
         ) => `<div class="map" data-view="choice" data-mode="${m}" data-roads="muted" data-bubbles="1" data-pad='{"top":110,"bottom":420,"left":40,"right":40}'></div>
           <div class="trip float"><b>Pau</b><span class="to">→</span><b>Valdurenque</b><small>3 itinéraires</small></div>
           <div class="sheet float choice">
-            <div class="opt eco sel"><span class="dot"></span><div><span class="role">Éco</span><small>4 h 35 · +1 h 19 · sans péage</small></div><span class="money">−23,60 €</span></div>
-            <div class="opt comp"><span class="dot"></span><div><span class="role">Compromis</span><small>3 h 52 · péage 5,20 €</small></div><span class="money">−8,10 €</span></div>
-            <div class="opt fast"><span class="dot"></span><div><span class="role">Rapide</span><small>péage 15,50 € · référence</small></div><span class="val">3 h 16</span></div>
-            <button class="cta">Démarrer en Éco<span>→</span></button>
+            <div class="opt eco sel"><span class="rico">${HCIco('leaf')}</span><div><span class="role">Éco</span><span class="meta"><i>${HCIco('clock')}4 h 35</i><i>${HCIco('hourglass')}+1 h 19</i><i>${HCIco('toll')}0 €</i></span></div><span class="money">−23,60 €</span></div>
+            <div class="opt comp"><span class="rico">${HCIco('scales')}</span><div><span class="role">Compromis</span><span class="meta"><i>${HCIco('clock')}3 h 52</i><i>${HCIco('hourglass')}+36 min</i><i>${HCIco('toll')}5,20 €</i></span></div><span class="money">−8,10 €</span></div>
+            <div class="opt fast"><span class="rico">${HCIco('bolt')}</span><div><span class="role">Rapide</span><span class="meta"><i>${HCIco('toll')}15,50 € de péage</i><i>${HCIco('fuel')}31,22 €</i></span></div><span class="val">3 h 16</span></div>
+            <button class="cta">${HCIco('map', '', 'fill')}Démarrer en Éco<span>${HCIco('chevron', '', 'bold')}</span></button>
           </div>`,
         Guidage: (
           m,
@@ -52,10 +52,11 @@
           <div class="banner"><span class="turn">${turn}</span><div><div class="dist">230 m</div><div class="street">Rue Louis Barthou</div></div></div>
           <div class="then float">${HCIco('right', '', 'bold')}puis Bd des Pyrénées</div>
           <div class="speed float"><b>28</b><span class="limit">30</span></div>
+          <div class="mapbtns"><button class="float opts">${HCIco('list', '', 'bold')}</button><button class="float">${HCIco('sound')}</button><button class="float">${HCIco('recenter')}</button><button class="float">${HCIco('layers')}</button></div>
           <div class="navbar float">
             <div><small>Arrivée</small><b>14:01</b></div>
             <div><small>Reste</small><b>4 h 34</b></div>
-            <div class="live"><small>Économie</small><b class="money">+3,20 €</b></div>
+            <div class="live"><small>${HCIco('piggy')}Économie</small><b class="money">+3,20 €</b></div>
           </div>`,
         Bilan: () => `<div class="bilan">
             <div class="b-top"><button class="back">${HCIco('back', '', 'bold')}</button><b>Mon bilan</b><span></span></div>

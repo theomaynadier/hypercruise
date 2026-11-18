@@ -846,3 +846,150 @@
 .streak .ico {
   fill: #fcd34d;
 }
+
+/* ---- itération 4 : icônes sur le choix et le guidage ---- */
+.opt {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+.rico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.rico .ico {
+  width: 24px;
+  height: 24px;
+}
+.opt.eco .rico {
+  background: color-mix(in srgb, var(--eco) 18%, transparent);
+  color: var(--eco-ink);
+}
+.opt.eco.sel .rico {
+  background: var(--eco);
+  color: #042f2e;
+}
+.opt.comp .rico {
+  background: color-mix(in srgb, var(--comp) 18%, transparent);
+  color: var(--comp);
+}
+.opt.fast .rico {
+  background: color-mix(in srgb, var(--fast) 16%, transparent);
+  color: var(--fast);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 2px;
+}
+.meta i {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.meta .ico {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+.cta {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.cta > .ico {
+  width: 22px;
+  height: 22px;
+}
+.cta span {
+  margin-left: auto;
+  display: grid;
+}
+.cta span .ico {
+  width: 18px;
+  height: 18px;
+}
+.mapbtns {
+  position: absolute;
+  right: 14px;
+  bottom: 118px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mapbtns button {
+  position: static;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+}
+.night .mapbtns button {
+  color: var(--brand-2);
+}
+.mapbtns .ico {
+  width: 24px;
+  height: 24px;
+}
+.navbar {
+  grid-template-columns: 1fr 1fr 1.3fr 46px;
+  align-items: center;
+}
+.navbar small {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 4px;
+}
+.navbar small .ico {
+  width: 13px;
+  height: 13px;
+}
+.navbar .live small {
+  color: var(--eco-ink);
+}
+.navbar .more {
+  position: static;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+}
+.night .navbar .more {
+  color: var(--brand-2);
+}
+.navbar .more .ico {
+  width: 22px;
+  height: 22px;
+}
+.navbar b {
+  font-size: 23px;
+}
+.navbar {
+  grid-template-columns: 1fr 1fr 1.35fr;
+}
+.navbar b {
+  font-size: 26px;
+}
+.mapbtns {
+  bottom: 120px;
+}
+.mapbtns .opts {
+  background: var(--brand);
+  color: #fff;
+}
+.night .mapbtns .opts {
+  color: #fff;
+}

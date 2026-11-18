@@ -118,3 +118,12 @@ Rien de tout cela n'est encore dans l'app. L'intégration demande deux choses de
   colorée) ; **bold** pour les flèches de manœuvre et les chevrons (lecture rapide) ; **fill** pour la
   flamme de la série. Embarquées en local (42 Ko, hors ligne) par `tools/icons/build-phosphor.cjs`, qui
   servira aussi à l'intégration dans l'app.
+
+## Itération 4 (retour de Théo : pas d'icônes sur le guidage ni sur le choix Éco / Compromis / Rapide)
+
+- **Choix** : une pastille d'icône par rôle (Éco = feuille, Compromis = balance, Rapide = éclair), pleine en
+  turquoise pour l'itinéraire choisi ; détails en mini-pictogrammes (durée, temps en plus, péage,
+  carburant) au lieu d'une ligne de texte ; bouton Démarrer avec icône.
+- **Guidage** : colonne de boutons sur la carte (options en violet plein, son, recentrer, couches) ;
+  libellé « Économie » avec tirelire. Arrivée et Reste restent sans icône : la barre devenait trop serrée
+  pour un gain nul en lecture.

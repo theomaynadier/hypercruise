@@ -50,6 +50,16 @@ const MAP = {
   trophy: 'trophy',
   wallet: 'wallet',
   flag: 'flag-checkered',
+  scales: 'scales',
+  clock: 'clock',
+  hourglass: 'hourglass',
+  piggy: 'piggy-bank',
+  recenter: 'crosshair',
+  layers: 'stack',
+  close: 'x',
+  speed: 'speedometer',
+  coin: 'coin',
+  map: 'map-trifold',
 };
 const inner = (file) =>
   fs
