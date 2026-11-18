@@ -361,6 +361,20 @@
               (D.width ?? 1) * 2.2,
             ],
             'line-dasharray': [3, 3],
+            // D.fade : apparition en fondu sur ce nombre de niveaux de zoom après minzoom.
+            ...(D.fade
+              ? {
+                  'line-opacity': [
+                    'interpolate',
+                    ['linear'],
+                    ['zoom'],
+                    D.minzoom ?? 13.5,
+                    0,
+                    (D.minzoom ?? 13.5) + D.fade,
+                    1,
+                  ],
+                }
+              : {}),
           },
         });
       }

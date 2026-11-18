@@ -1,6 +1,6 @@
 {
   "name": "Hypercruise 2027 · généreux + marquage",
-  "description": "Généreux avec tirets blancs au centre de près (dès z14), plus marqués, aussi sur les départementales.",
+  "description": "Généreux avec tirets blancs au centre de près : apparition en fondu de z13,5 à z14,2, plus marqués, aussi sur les départementales.",
   "map": {
     "day": {
       "ground": "#E8EBEF",
@@ -102,7 +102,8 @@
     "pois": false,
     "buildingOpacity": 0.7,
     "laneDashes": {
-      "minzoom": 14,
+      "minzoom": 13.5,
+      "fade": 0.7,
       "width": 1.5,
       "classes": [
         "motorway",
