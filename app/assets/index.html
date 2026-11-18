@@ -100,7 +100,7 @@
       </button>
       <div class="search-heading">
         <button id="closePlanner" aria-label="Revenir à la carte"><span data-icon="back"></span></button
-        ><strong>Ton prochain trajet</strong
+        ><strong>Ton trajet</strong
         ><button id="settingsShortcut" aria-label="Options du trajet">
           <span data-icon="settings"></span>
         </button>
@@ -130,11 +130,19 @@
       </div>
       <div id="results" hidden></div>
       <div class="search-footer">
-        <div class="route-mode">
-          <button id="modeToggle" type="button">Éco · 75</button
-          ><span id="routeHint">306 1.9 TD · temps hors trafic</span>
+        <div class="trip-chips" role="group" aria-label="Options du trajet">
+          <button id="modeToggle" class="trip-chip" type="button">Éco</button
+          ><button id="chipNoTolls" class="trip-chip" type="button" aria-pressed="false">
+            <span data-icon="toll"></span>Sans péage</button
+          ><button id="chipMainAxes" class="trip-chip" type="button" aria-pressed="false">
+            <span data-icon="road"></span>Gros axes
+          </button>
         </div>
+        <p id="copilotTip" class="copilot-tip" hidden>
+          <img src="mascot.png" alt="" /><span id="copilotTipText"></span>
+        </p>
         <button id="calculate" class="primary">Comparer →</button>
+        <p class="route-mode-hint"><span data-icon="car"></span><span id="routeHint">306 1.9 TD</span></p>
       </div>
     </section>
     <div id="mapControls">
@@ -182,7 +190,14 @@
           <span data-icon="settings"></span>
         </button>
       </div>
+      <p id="routeSay" class="route-say" hidden>
+        <img src="mascot.png" alt="" /><span id="routeSayText"></span>
+      </p>
       <div id="routePeek" class="route-peek" aria-live="polite"></div>
+      <div id="routeLine" class="route-line" hidden>
+        <span id="routeLineText"></span
+        ><button id="routeLineMore" type="button">Détails<span data-icon="chevron"></span></button>
+      </div>
       <div id="routeSheetContent">
         <p id="routeStatus" class="subtle">
           Moteur local · installe les données dans les réglages, puis compare.

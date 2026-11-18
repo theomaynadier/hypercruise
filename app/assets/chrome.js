@@ -4,11 +4,27 @@
 let routeSheetExpanded = false,
   routeSheetDrag = null,
   routeSheetSuppressClick = false;
+function foldedContentHeight() {
+  const panel = document.getElementById('routePanel');
+  if (!panel) return 200;
+  let h = 0;
+  for (const id of ['routeSheetHandle', 'routeSay', 'routePeek', 'routeLine', 'routeSheetFooter']) {
+    const el = document.getElementById(id);
+    if (!el || el.hidden) continue;
+    const css = getComputedStyle(el);
+    if (css.display === 'none') continue;
+    h += el.offsetHeight + parseFloat(css.marginTop) + parseFloat(css.marginBottom);
+  }
+  const css = getComputedStyle(panel);
+  return h + parseFloat(css.paddingBottom) + 8;
+}
 function routeSheetBounds() {
   const viewport = window.visualViewport?.height || innerHeight,
     header = document.querySelector('.floating-header').getBoundingClientRect();
   return {
-    closed: Math.min(200, Math.max(150, viewport * 0.36)),
+    // Replié : la phrase, les colonnes, la ligne de détail et le bouton (maquette validée), au plus
+    // 46 % de l'écran pour que la carte reste majoritaire.
+    closed: Math.min(viewport * 0.46, Math.max(150, foldedContentHeight())),
     open: Math.max(200, viewport - Math.max(78, header.bottom + 12) - 12),
   };
 }
@@ -49,7 +65,70 @@ function updateRoutePeek() {
     b.onclick = () => select(i);
     peek.append(b);
   });
+  updateRouteStory();
+  if (typeof sizeRouteSheet === 'function') sizeRouteSheet();
 }
+// Choix (maquette lab/maquettes/choix, itération 2) : le copilote résume le marché en une phrase, une
+// ligne de détail du choix, le bouton dit le mode. Un coût inconnu reste « à confirmer », jamais 0.
+function withArticle(name) {
+  const article = name === 'Éco' ? 'L’' : name === 'Variante' ? 'La ' : 'Le ';
+  return article + '<b>' + escapeText(name) + '</b>';
+}
+function updateRouteStory() {
+  const r = routes[chosen],
+    fast = routes.find((x) => x.isBaseline),
+    eco = routes.find((x) => routeRole(x) === 'eco');
+  const name = ROLE_NAMES[routeRole(r)] || r?.tag || 'ce trajet';
+  $('navigate').innerHTML =
+    (r ? 'Démarrer en ' + name : 'C’est parti') + ' <span>' + HCI('arrow') + '</span>';
+  $('routeSay').hidden = $('routeLine').hidden = !r || document.body.classList.contains('calculating');
+  if (!r) return;
+  const gain = (x) => (x ? HC.savings(x, reference, profile) : null),
+    dt = (x) => (x && fast ? Math.round((x.seconds - fast.seconds) / 60) : null),
+    span = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min');
+  let html;
+  if (r.isBaseline) {
+    const g = gain(eco),
+      m = -dt(eco);
+    html =
+      g?.available && g.euros > 0.005
+        ? 'Le <b>Rapide</b> te coûte <b class="cost">' +
+          f(g.euros, 2) +
+          ' € de plus</b>' +
+          (m < 0 ? ' pour ' + span(-m) + ' de moins.' : '.')
+        : 'Le <b>Rapide</b> est la référence : les gains des autres routes se comptent par rapport à lui.';
+  } else {
+    const g = gain(r),
+      m = dt(r);
+    html = g?.available
+      ? withArticle(name) +
+        ' te fait gagner <b class="money">' +
+        f(g.euros, 2) +
+        ' €</b>' +
+        (m > 1 ? ' pour ' + span(m) + ' de plus.' : ' sans perdre de temps.')
+      : 'Gain ' +
+        (name === 'Éco' ? 'de l’' : 'du ') +
+        '<b>' +
+        escapeText(name) +
+        '</b> à confirmer : ' +
+        escapeText(g?.reason || 'estimation incomplète') +
+        '.';
+  }
+  $('routeSayText').innerHTML = html;
+  const cost = HC.costBreakdown(r, profile);
+  $('routeLineText').textContent = [
+    Number.isFinite(cost.fuelEuros) ? 'Carburant ' + f(cost.fuelEuros, 2) + ' €' : '',
+    cost.complete
+      ? cost.tollEuros > 0.005
+        ? 'péage ' + f(cost.tollEuros, 2) + ' €'
+        : 'sans péage'
+      : 'péages à confirmer',
+    f(r.km, 0) + ' km',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+$('routeLineMore').onclick = () => $('routeDetails').click();
 function sizeRouteSheet() {
   const bounds = routeSheetBounds();
   $('routePanel').style.setProperty(
@@ -447,6 +526,104 @@ function renderHomeSummary(goalPercent, now = new Date()) {
     pct + ' % de ton objectif de ' + f(monthlyGoal, 0) + ' €' + (pct >= 100 ? ' · atteint' : '');
   if (typeof drawMarkers === 'function' && document.body.classList.contains('home')) drawMarkers();
 }
+// Recherche (maquette validée, lab/maquettes/recherche) : champ vide → Maison, Travail, Carte en
+// raccourcis de couleur, puis les récents avec ce qu'ils ont fait gagner ; résultats tapés → un lieu déjà
+// visité remonte en tête avec sa couleur et son gain, les autres avec leur distance à vol d'oiseau.
+function searchDistance(p) {
+  const o = endpoints.origin || (gps ? { lat: gps.lat, lon: gps.lon } : null);
+  if (!o || !Number.isFinite(o.lat)) return '';
+  const km = HC.distance([o.lat, o.lon], [p.lat, p.lon]) / 1000;
+  return (km < 10 ? f(km, 1) : f(km, 0)) + ' km';
+}
+function knownPlace(p) {
+  const i = destinations.findIndex((d) => HC.distance([d.lat, d.lon], [p.lat, p.lon]) < 300);
+  if (i < 0) return null;
+  const trip = lastTripTo(p),
+    gain = trip && trip.savingAvailable !== false ? '+' + f(trip.saving, 2) + ' €' : '';
+  return {
+    color: PLACE_COLORS[i % PLACE_COLORS.length],
+    gain,
+    sub: 'Récent' + (trip ? ' · ' + relativeDay(trip.at) : ''),
+    km: searchDistance(p),
+  };
+}
+window.searchDistance = searchDistance;
+window.searchResultExtras = knownPlace;
+window.renderSearchShortcuts = (pickOnMap) => {
+  const box = $('results');
+  const chips = document.createElement('div');
+  chips.className = 'search-chips';
+  for (const [key, icon, label] of [
+    ['home', 'home', 'Maison'],
+    ['work', 'work', 'Travail'],
+    ['map', 'map2d', 'Carte'],
+  ]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'search-chip chip-' + key;
+    b.innerHTML = '<span class="c">' + HCI(icon) + '</span>' + label;
+    b.onclick = key === 'map' ? pickOnMap : () => chooseFavourite(key);
+    chips.append(b);
+  }
+  box.append(chips);
+  if (!destinations.length) return;
+  const title = document.createElement('div');
+  title.className = 'search-label';
+  title.textContent = 'Récents';
+  box.append(title);
+  destinations.slice(0, 5).forEach((d, i) => {
+    const b = document.createElement('button'),
+      trip = lastTripTo(d);
+    b.className = 'result';
+    b.innerHTML =
+      '<span class="result-icon known ' +
+      PLACE_COLORS[i % PLACE_COLORS.length] +
+      '">' +
+      HCI('pin') +
+      '</span><span class="result-copy"><b>' +
+      escapeText(shortPlace(d.label)) +
+      '</b><small>' +
+      escapeText(relativeDay(d.at) || 'Récent') +
+      '</small></span><span class="result-tail' +
+      (trip && trip.savingAvailable !== false
+        ? ' gain">+' + f(trip.saving, 2) + ' €'
+        : '">' + searchDistance(d)) +
+      '</span>';
+    b.onclick = () => useDestination(d);
+    box.append(b);
+  });
+};
+// Options du trajet en pastilles : mêmes réglages que le profil (péages, gros axes).
+function syncTripChips() {
+  for (const [id, on] of [
+    ['chipNoTolls', !!profile.noTolls],
+    ['chipMainAxes', !!profile.forceMainAxes],
+  ]) {
+    $(id).classList.toggle('on', on);
+    $(id).setAttribute('aria-pressed', String(on));
+  }
+  // Rappel du copilote : ce que l'Éco a fait gagner la dernière fois vers cette destination.
+  const d = endpoints.destination,
+    trip = d && Number.isFinite(d.lat) ? lastTripTo(d) : null;
+  $('copilotTip').hidden = !(trip && trip.savingAvailable !== false && trip.saving > 0.005);
+  if (!$('copilotTip').hidden)
+    $('copilotTipText').innerHTML =
+      '<b>La dernière fois, l’Éco t’a fait gagner <span class="nowrap">' +
+      f(trip.saving, 2) +
+      ' €</span>.</b> Je compare les trois routes.';
+}
+for (const [id, key] of [
+  ['chipNoTolls', 'noTolls'],
+  ['chipMainAxes', 'forceMainAxes'],
+]) {
+  $(id).onclick = () => {
+    if (nav || $('calculate').disabled) return;
+    profile[key] = !profile[key];
+    invalidateRoutes();
+    save();
+    syncTripChips();
+  };
+}
 // Trois hauteurs : réduit (la carte d'abord), au repos, déplié. Glisser la poignée ou la toucher.
 const HOME_STATES = ['mini', 'rest', 'open'];
 function setHomeState(state) {
@@ -681,6 +858,7 @@ $('detailRelief').onclick = () => {
 const renderClassic = render;
 render = function () {
   renderClassic();
+  document.body.classList.toggle('has-routes', routes.length > 0);
   updateRoutePeek();
   for (const r of routes)
     r.color =
@@ -801,6 +979,7 @@ function updateTripSummary() {
   $('summaryOrigin').textContent = short(endpoints.origin?.label) || 'Départ';
   $('summaryDestination').textContent = short(endpoints.destination?.label) || 'Destination';
   $('summaryMode').textContent = profile.extreme ? 'Extrême' : 'Éco';
+  syncTripChips();
 }
 function setPlannerCollapsed(value) {
   if (!value) setRouteSheetState(false);
@@ -912,6 +1091,7 @@ document.querySelectorAll('.close').forEach((el) => {
   el.setAttribute('aria-label', page ? 'Retour' : 'Fermer');
 });
 $('navigate').innerHTML = 'C’est parti <span>' + HCI('arrow') + '</span>';
+updateRouteStory();
 updateModeUI();
 $('calculate').innerHTML = 'Comparer <span>' + HCI('arrow') + '</span>';
 updateTripSummary();
@@ -919,6 +1099,7 @@ updateTripSummary();
 const invalidateClassic = invalidateRoutes;
 invalidateRoutes = function () {
   invalidateClassic();
+  document.body.classList.remove('has-routes');
   setPlannerCollapsed(false);
   $('routeDetails').hidden = true;
   $('resumeRoutes').hidden = true;

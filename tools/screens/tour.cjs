@@ -157,9 +157,22 @@ async function tour(browser, base, theme) {
   await closeAll();
 
   await click('openSearch', 600);
+  await page.locator('#destination').fill('').catch(() => {});
+  await page.waitForTimeout(500);
+  await shot('recherche-vide');
   await page.locator('#destination').fill('Bayon').catch(() => {});
   await page.waitForTimeout(1200);
   await shot('recherche');
+  await page.evaluate(() => {
+    endpoints.destination = { lat: 43.4929, lon: -1.4748, label: 'Bayonne · Centre' };
+    document.getElementById('destination').value = 'Bayonne · Centre';
+    document.activeElement?.blur();
+    closeSearch();
+    document.body.classList.remove('editing-trip');
+    updateTripSummary();
+  });
+  await page.waitForTimeout(500);
+  await shot('recherche-prete');
   await page.evaluate(async () => {
     endpoints.origin = { lat: 43.318236, lon: -0.356401, label: 'Pau · Place Royale' };
     endpoints.destination = { lat: 43.4929, lon: -1.4748, label: 'Bayonne · Centre' };

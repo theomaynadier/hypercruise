@@ -796,6 +796,10 @@ function searchField(field) {
     $('pickText').textContent =
       'Touche la carte pour choisir ' + (field === 'origin' ? 'le départ' : 'la destination');
   };
+  if (field === 'destination' && text.length < 2 && window.renderSearchShortcuts) {
+    window.renderSearchShortcuts(mapChoice.onclick);
+    return;
+  }
   $('results').append(mapChoice);
   if (text.length < 2) return;
   let status = document.createElement('div');
@@ -823,23 +827,47 @@ function searchField(field) {
             .join(', ');
         let b = document.createElement('button');
         b.className = 'result';
+        const known = window.searchResultExtras?.({ lat: c[1], lon: c[0] }) || null,
+          parts = label.split(/,\s*/),
+          head = parts[0],
+          start = head.toLowerCase().indexOf(text.toLowerCase());
+        const title =
+          start >= 0
+            ? escapeText(head.slice(0, start)) +
+              '<mark>' +
+              escapeText(head.slice(start, start + text.length)) +
+              '</mark>' +
+              escapeText(head.slice(start + text.length))
+            : escapeText(head);
         b.innerHTML =
-          '<span class="result-icon">' +
+          '<span class="result-icon' +
+          (known ? ' known ' + known.color : '') +
+          '">' +
           HCI('pin') +
-          '</span><span class="result-copy">' +
-          escapeText(label) +
-          '</span><span class="result-tail">' +
-          HCI('chevron') +
+          '</span><span class="result-copy"><b>' +
+          title +
+          '</b><small>' +
+          escapeText(known?.sub || parts.slice(1).join(' · ')) +
+          '</small></span><span class="result-tail' +
+          (known?.gain ? ' gain' : '') +
+          '">' +
+          escapeText(known?.gain || known?.km || window.searchDistance?.({ lat: c[1], lon: c[0] }) || '') +
           '</span>';
+        if (known) b.dataset.known = '1';
         b.onclick = () => {
           endpoints[field] = { lat: c[1], lon: c[0], label };
           $(field).value = label;
           closeSearch();
+          window.updateTripSummary?.();
           drawMarkers();
           map.setView([c[1], c[0]], 13);
         };
         $('results').append(b);
       }
+      // Un lieu déjà visité remonte en tête.
+      const firstKnown = $('results').querySelector('[data-known]');
+      if (firstKnown) $('results').prepend(firstKnown);
+      $('results').append(mapChoice);
     } catch (e) {
       if (serial === searchSerial) {
         status.remove();
