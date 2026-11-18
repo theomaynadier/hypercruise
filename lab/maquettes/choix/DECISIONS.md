@@ -25,3 +25,11 @@ Suite de la recherche validée. `npm run lab` → http://localhost:8800/lab/maqu
   sur la colonne pourra ouvrir la liste des compromis sous les colonnes.
 - Un 4ᵉ itinéraire (Variante) : colonne supplémentaire neutre ou défilement horizontal, à dessiner si
   besoin.
+
+## Itération 2 (Théo : « l'intention est bonne mais un peu brouillon »)
+
+Épurée : la feuille ne garde que quatre éléments — la phrase du copilote, trois colonnes à trois lignes
+(rôle en couleur, durée, gain ou « référence »), une ligne de détail du choix avec « Détails », le bouton.
+Retiré : pastilles d'icône et coche des colonnes, péage dans les colonnes, rangée de trois chiffres, lien
+Options (déjà dans la barre du haut via « modifier »). Bulles de carte plus petites, seule la choisie est
+pleine. Capture `design/captures/choix-maquette-2.png`.
