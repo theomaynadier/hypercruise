@@ -1,0 +1,68 @@
+/* Socle commun des maquettes : polices, cadre de téléphone, planche. */
+@font-face {
+  font-family: Jakarta;
+  src: url('../../../app/assets/fonts/PlusJakartaSans.ttf');
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('../../../app/assets/fonts/Barlow-Bold.ttf');
+  font-weight: 700;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('../../../app/assets/fonts/Barlow-Regular.ttf');
+  font-weight: 400;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #e4e7ec;
+  font-family: Jakarta, system-ui, sans-serif;
+}
+.sheet-title {
+  padding: 18px 28px 0;
+  font:
+    700 14px system-ui,
+    sans-serif;
+  color: #5d6b80;
+}
+.sheet-title b {
+  font-size: 22px;
+  color: #0e1726;
+  display: block;
+}
+.phones {
+  display: flex;
+  gap: 22px;
+  padding: 16px 28px 30px;
+  flex-wrap: wrap;
+}
+.phone-wrap h2 {
+  font:
+    600 13px system-ui,
+    sans-serif;
+  color: #5d6b80;
+  margin: 0 0 6px 6px;
+}
+.phone {
+  position: relative;
+  width: 360px;
+  height: 760px;
+  border-radius: 46px;
+  overflow: hidden;
+  border: 7px solid #0d0f13;
+  box-shadow: 0 30px 60px rgba(14, 23, 38, 0.22);
+  background: #eef0f3;
+}
+.map {
+  position: absolute;
+  inset: 0;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}

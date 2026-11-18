@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Maquette C · Éditorial</title>
+    <!-- Piste C : minimalisme éditorial. Blanc, noir, un seul accent (bleu), typo très grande, aucun
+         décor : chiffres en héros, filets fins, boutons texte. Chiffres de démonstration. -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .phone {
+        font-family: Jakarta, sans-serif;
+        color: #0a0a0a;
+      }
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        border-radius: 28px 28px 0 0;
+        padding: 22px 24px 30px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #8a8f98;
+      }
+      .hero {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -1.8px;
+        line-height: 1.02;
+        margin: 6px 0 14px;
+      }
+      .field {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+        border-top: 1px solid #ececec;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .field small {
+        color: #8a8f98;
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .accent {
+        color: #1d4ed8;
+      }
+      .top-row {
+        position: absolute;
+        top: 46px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .word {
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.6px;
+        background: #fff;
+        padding: 6px 12px;
+        border-radius: 10px;
+      }
+      .word i {
+        font-style: normal;
+        color: #1d4ed8;
+      }
+      .chip {
+        background: #fff;
+        border-radius: 10px;
+        padding: 6px 12px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      /* Choix */
+      .opt {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding: 14px 0;
+        border-top: 1px solid #ececec;
+        align-items: baseline;
+      }
+      .opt b {
+        font-size: 22px;
+        letter-spacing: -0.5px;
+      }
+      .opt .big {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .opt small {
+        grid-column: 1 / -1;
+        color: #8a8f98;
+        font-size: 13px;
+      }
+      .opt.sel b,
+      .opt.sel .big {
+        color: #1d4ed8;
+      }
+      .opt.sel {
+        border-top: 2px solid #1d4ed8;
+      }
+      .cta {
+        margin-top: 14px;
+        width: 100%;
+        height: 58px;
+        border-radius: 14px;
+        background: #0a0a0a;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 22px;
+      }
+      /* Guidage */
+      .g-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 46px 22px 16px;
+        border-bottom: 1px solid #ececec;
+        display: flex;
+        gap: 14px;
+        align-items: flex-end;
+      }
+      .g-top .arrow {
+        font-size: 64px;
+        line-height: 0.8;
+        font-weight: 300;
+      }
+      .g-top .d {
+        font-size: 52px;
+        font-weight: 800;
+        letter-spacing: -2.5px;
+        line-height: 0.9;
+      }
+      .g-top .s {
+        font-size: 17px;
+        font-weight: 600;
+        color: #5b616b;
+      }
+      .g-bot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        padding: 16px 22px 28px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid #ececec;
+      }
+      .g-bot div {
+        display: flex;
+        flex-direction: column;
+      }
+      .g-bot b {
+        font-size: 26px;
+        letter-spacing: -0.8px;
+      }
+      .g-bot small {
+        color: #8a8f98;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .g-speed {
+        position: absolute;
+        left: 18px;
+        bottom: 120px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #0a0a0a;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .g-speed small {
+        position: absolute;
+        bottom: -18px;
+        font-size: 11px;
+        color: #8a8f98;
+      }
+      /* Bilan */
+      .bilan {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        padding: 52px 24px;
+      }
+      .bilan .num {
+        font-size: 88px;
+        font-weight: 800;
+        letter-spacing: -5px;
+        line-height: 0.9;
+        margin: 10px 0;
+      }
+      .bilan .num span {
+        color: #1d4ed8;
+      }
+      .rule {
+        height: 6px;
+        background: #ececec;
+        border-radius: 3px;
+        margin: 16px 0 6px;
+        overflow: hidden;
+      }
+      .rule i {
+        display: block;
+        height: 100%;
+        width: 62%;
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>C · Éditorial blanc</b>Minimalisme radical : noir, blanc, un seul bleu, chiffres en héros
+    </div>
+    <main class="phones">
+      <section class="phone-wrap">
+        <h2>Accueil</h2>
+        <div class="phone">
+          <div class="map" data-view="home"></div>
+          <div class="top-row">
+            <span class="word">hyper<i>cruise</i></span
+            ><span class="chip">24,80 € ce mois</span>
+          </div>
+          <div class="sheet">
+            <div class="eyebrow">Bonjour Théo</div>
+            <div class="hero">Où va-t-on<br />aujourd'hui ?</div>
+            <div class="field">Rechercher une adresse <span class="accent">→</span></div>
+            <div class="field">Maison <small>18 min</small></div>
+            <div class="field">Travail <small>11 min</small></div>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Choix</h2>
+        <div class="phone">
+          <div
+            class="map"
+            data-view="choice"
+            data-eco="#1d4ed8"
+            data-pad='{"top":80,"bottom":430,"left":30,"right":30}'
+          ></div>
+          <div class="sheet">
+            <div class="eyebrow">Pau → Bayonne</div>
+            <div class="opt sel">
+              <b>Éco</b><span class="big">−23,60 €</span><small>4 h 35 · 1 h 19 de plus · sans péage</small>
+            </div>
+            <div class="opt">
+              <b>Compromis</b><span class="big">−8,10 €</span><small>3 h 52 · péage 5,20 €</small>
+            </div>
+            <div class="opt">
+              <b>Rapide</b><span class="big">3 h 16</span><small>46,72 € · péage 15,50 €</small>
+            </div>
+            <button class="cta">Démarrer l'Éco <span>→</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Guidage</h2>
+        <div class="phone">
+          <div class="map" data-view="nav" data-route="#1d4ed8" data-top="300"></div>
+          <div class="g-top">
+            <span class="arrow">↰</span>
+            <div>
+              <div class="d">230 m</div>
+              <div class="s">Rue Louis Barthou</div>
+            </div>
+          </div>
+          <div class="g-speed">28<small>limite 30</small></div>
+          <div class="g-bot">
+            <div><small>Arrivée</small><b>14:01</b></div>
+            <div><small>Reste</small><b>4 h 34</b></div>
+            <div><small>Économie</small><b class="accent">3,20 €</b></div>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Bilan</h2>
+        <div class="phone">
+          <div class="bilan">
+            <div class="eyebrow">Novembre</div>
+            <div class="num">24,<span>80</span>€</div>
+            <div class="rule"><i></i></div>
+            <small style="color: #8a8f98">62 % de l'objectif de 40 €</small>
+            <div class="field" style="margin-top: 24px">Trajets en Éco <small>14</small></div>
+            <div class="field">Carburant évité <small>18,6 L</small></div>
+            <div class="field">CO₂ évité <small>43 kg</small></div>
+            <div class="field">Série en cours <small>4 trajets</small></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>

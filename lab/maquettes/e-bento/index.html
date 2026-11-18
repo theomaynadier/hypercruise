@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Maquette E · Bento ludique</title>
+    <!-- Piste E : Material 3 Expressive, formes douces et généreuses, couleurs franches pastel-vives,
+         mascotte omniprésente comme guide, tuiles bento. Chiffres de démonstration. -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .phone {
+        font-family: Jakarta, sans-serif;
+        color: #1a1530;
+        background: #f6f3ff;
+      }
+      .tile {
+        border-radius: 30px;
+        padding: 16px;
+      }
+      .lav {
+        background: #e9e1ff;
+      }
+      .lime {
+        background: #d8ff7a;
+      }
+      .sky {
+        background: #cfe9ff;
+      }
+      .peach {
+        background: #ffe0cc;
+      }
+      .ink {
+        background: #1a1530;
+        color: #fff;
+      }
+      .bottom {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 18px;
+        display: grid;
+        gap: 10px;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .big {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        line-height: 1;
+      }
+      .lbl {
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0.7;
+      }
+      .search {
+        position: absolute;
+        top: 46px;
+        left: 12px;
+        right: 12px;
+        height: 62px;
+        border-radius: 31px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 8px 0 10px;
+        font-weight: 700;
+        color: #6b6585;
+        box-shadow: 0 10px 26px rgba(40, 20, 90, 0.15);
+      }
+      .search img {
+        width: 46px;
+        height: 46px;
+      }
+      .search span {
+        flex: 1;
+      }
+      .search button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #1a1530;
+        color: #fff;
+        font-size: 20px;
+      }
+      .bubble {
+        position: absolute;
+        left: 16px;
+        right: 70px;
+        top: 120px;
+        background: #fff;
+        border-radius: 22px 22px 22px 6px;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(40, 20, 90, 0.12);
+      }
+      .opt {
+        border-radius: 30px;
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .shape {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .flower {
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      }
+      .opt b {
+        font-size: 18px;
+        display: block;
+      }
+      .opt small {
+        font-size: 13px;
+        opacity: 0.75;
+        font-weight: 600;
+      }
+      .opt .v {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+      }
+      .go {
+        height: 60px;
+        border-radius: 30px;
+        background: #1a1530;
+        color: #d8ff7a;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .nav-top {
+        position: absolute;
+        top: 44px;
+        left: 12px;
+        right: 12px;
+        border-radius: 32px;
+        padding: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        background: #1a1530;
+        color: #fff;
+      }
+      .nav-top .arr {
+        width: 64px;
+        height: 64px;
+        border-radius: 22px;
+        background: #d8ff7a;
+        color: #1a1530;
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .nav-top .d {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        line-height: 1;
+      }
+      .nav-bot {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 18px;
+        display: grid;
+        grid-template-columns: 84px 1fr 1fr;
+        gap: 8px;
+      }
+      .nav-bot b {
+        white-space: nowrap;
+        font-size: 22px !important;
+      }
+      .opt small {
+        white-space: nowrap;
+      }
+      .speedo {
+        border-radius: 50%;
+        aspect-ratio: 1;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        font-weight: 800;
+        box-shadow: 0 0 0 6px #d8ff7a inset;
+      }
+      .mascot-nav {
+        position: absolute;
+        right: 18px;
+        bottom: 120px;
+        width: 64px;
+        animation: bob 2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>E · Bento ludique</b>Formes douces, couleurs vives pastel, tuiles bento, mascotte comme guide
+    </div>
+    <main class="phones">
+      <section class="phone-wrap">
+        <h2>Accueil</h2>
+        <div class="phone">
+          <div class="map" data-view="home"></div>
+          <div class="search">
+            <img src="../../../app/assets/mascot.png" alt="" /><span>On file où ?</span><button>→</button>
+          </div>
+          <div class="bottom">
+            <div class="tile ink">
+              <div class="lbl">Ce mois-ci tu as économisé</div>
+              <div class="big" style="color: #d8ff7a">24,80 €</div>
+              <div class="lbl" style="margin-top: 6px">
+                🔥 4 trajets d'affilée · encore 15,20 € pour ton objectif
+              </div>
+            </div>
+            <div class="g2">
+              <div class="tile lav">
+                <div class="lbl">Maison</div>
+                <b style="font-size: 22px">18 min</b>
+              </div>
+              <div class="tile lime">
+                <div class="lbl">Travail</div>
+                <b style="font-size: 22px">11 min</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Choix</h2>
+        <div class="phone">
+          <div
+            class="map"
+            data-view="choice"
+            data-eco="#7b4dff"
+            data-pad='{"top":160,"bottom":400,"left":30,"right":30}'
+          ></div>
+          <div class="bubble">Par l'Éco tu gardes 23,60 € 🎉 pour 1 h 19 de plus</div>
+          <div class="bottom">
+            <div class="opt lime">
+              <span class="shape flower">🌿</span>
+              <div><b>Éco</b><small>4 h 35 · sans péage</small></div>
+              <span class="v">−23,60 €</span>
+            </div>
+            <div class="opt lav">
+              <span class="shape">⚖️</span>
+              <div><b>Compromis</b><small>3 h 52 · péage 5,20 €</small></div>
+              <span class="v">−8,10 €</span>
+            </div>
+            <div class="opt sky">
+              <span class="shape">⚡</span>
+              <div><b>Rapide</b><small>péage 15,50 €</small></div>
+              <span class="v">3 h 16</span>
+            </div>
+            <button class="go">C'est parti en Éco</button>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Guidage</h2>
+        <div class="phone">
+          <div class="map" data-view="nav" data-route="#7b4dff" data-top="300"></div>
+          <div class="nav-top">
+            <div class="arr">↰</div>
+            <div>
+              <div class="d">230 m</div>
+              <div style="opacity: 0.75; font-weight: 600">Rue Louis Barthou</div>
+            </div>
+          </div>
+          <img class="mascot-nav" src="../../../app/assets/mascot.png" alt="" />
+          <div class="nav-bot">
+            <div class="speedo">28</div>
+            <div class="tile peach">
+              <div class="lbl">Arrivée</div>
+              <b style="font-size: 24px">14:01</b>
+            </div>
+            <div class="tile lime">
+              <div class="lbl">Gagné</div>
+              <b style="font-size: 24px">+3,20 €</b>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Bilan</h2>
+        <div class="phone">
+          <div style="padding: 50px 14px; display: grid; gap: 10px">
+            <div class="tile ink" style="display: flex; align-items: center; gap: 10px">
+              <img src="../../../app/assets/mascot.png" style="width: 70px" alt="" />
+              <div>
+                <div class="lbl">Novembre</div>
+                <div class="big" style="color: #d8ff7a">24,80 €</div>
+              </div>
+            </div>
+            <div class="g2">
+              <div class="tile lime">
+                <div class="lbl">Série</div>
+                <div class="big">🔥4</div>
+              </div>
+              <div class="tile lav">
+                <div class="lbl">Carburant évité</div>
+                <div class="big">18,6 L</div>
+              </div>
+            </div>
+            <div class="g2">
+              <div class="tile sky">
+                <div class="lbl">En Éco</div>
+                <div class="big">412 km</div>
+              </div>
+              <div class="tile peach">
+                <div class="lbl">CO₂ évité</div>
+                <div class="big">43 kg</div>
+              </div>
+            </div>
+            <div class="tile lav">
+              <div class="lbl">Badges</div>
+              <div style="font-size: 34px; margin-top: 6px">
+                🥇 🛣️ <span style="opacity: 0.3">🏆 💎</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Maquette D · Néon nuit</title>
+    <!-- Piste D : sombre par défaut, tableau de bord de voiture de sport / jeu de course. Fond quasi noir,
+         lueurs menthe et bleu, jauges, chiffres en Barlow condensé. Chiffres de démonstration. -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .phone {
+        background: #05080e;
+        color: #e8f1ff;
+        font-family: Jakarta, sans-serif;
+      }
+      .num {
+        font-family: Barlow, sans-serif;
+        font-weight: 700;
+      }
+      .glow {
+        color: #2cffb4;
+        text-shadow: 0 0 18px rgba(44, 255, 180, 0.55);
+      }
+      .panel {
+        background: rgba(10, 16, 28, 0.82);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(120, 170, 255, 0.18);
+        box-shadow:
+          0 0 0 1px rgba(44, 255, 180, 0.06),
+          0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(120% 70% at 50% 40%, transparent 50%, rgba(5, 8, 14, 0.85));
+      }
+      .hud-top {
+        position: absolute;
+        top: 44px;
+        left: 14px;
+        right: 14px;
+        border-radius: 22px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hud-top .q {
+        flex: 1;
+        color: #7f93b3;
+        font-weight: 600;
+      }
+      .pill {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(44, 255, 180, 0.12);
+        color: #2cffb4;
+      }
+      .gauge {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 24px;
+        border-radius: 28px;
+        padding: 18px;
+      }
+      .gauge .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .gauge .big {
+        font-size: 58px;
+        line-height: 0.9;
+      }
+      .seg {
+        display: flex;
+        gap: 4px;
+        margin: 14px 0 8px;
+      }
+      .seg i {
+        flex: 1;
+        height: 10px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .seg i.on {
+        background: linear-gradient(90deg, #2b6bff, #2cffb4);
+        box-shadow: 0 0 10px rgba(44, 255, 180, 0.5);
+      }
+      .sub {
+        color: #7f93b3;
+        font-size: 13px;
+      }
+      .go {
+        width: 100%;
+        height: 56px;
+        border-radius: 16px;
+        margin-top: 12px;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #04120c;
+        background: linear-gradient(90deg, #2cffb4, #2bd3ff);
+        box-shadow: 0 0 24px rgba(44, 255, 180, 0.45);
+      }
+      .card {
+        border-radius: 22px;
+        padding: 14px 16px;
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+      .card .t {
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: #7f93b3;
+      }
+      .card .v {
+        font-size: 34px;
+      }
+      .card.sel {
+        border-color: rgba(44, 255, 180, 0.55);
+        box-shadow:
+          0 0 30px rgba(44, 255, 180, 0.18),
+          inset 0 0 0 1px rgba(44, 255, 180, 0.4);
+      }
+      .card.sel .t {
+        color: #2cffb4;
+      }
+      .stack {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 24px;
+      }
+      .banner {
+        position: absolute;
+        top: 44px;
+        left: 12px;
+        right: 12px;
+        border-radius: 22px;
+        padding: 14px 18px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .banner .arr {
+        font-size: 46px;
+        color: #2cffb4;
+        text-shadow: 0 0 16px rgba(44, 255, 180, 0.6);
+      }
+      .banner .d {
+        font-size: 50px;
+        line-height: 0.9;
+      }
+      .dial {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 26px;
+        width: 300px;
+        height: 150px;
+      }
+      .dial svg {
+        width: 100%;
+        height: 100%;
+      }
+      .dial .val {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 6px;
+        text-align: center;
+      }
+      .dial .val b {
+        font-size: 54px;
+        display: block;
+        line-height: 0.85;
+      }
+      .side {
+        position: absolute;
+        bottom: 190px;
+        background: rgba(10, 16, 28, 0.8);
+        border-radius: 16px;
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #7f93b3;
+        text-align: center;
+      }
+      .side b {
+        display: block;
+        font-size: 22px;
+        color: #e8f1ff;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .tl {
+        border-radius: 18px;
+        padding: 14px;
+      }
+      .tl b {
+        font-size: 28px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>D · Néon nuit</b>Sombre par défaut, tableau de bord de voiture de sport, lueurs menthe, jauges
+    </div>
+    <main class="phones">
+      <section class="phone-wrap">
+        <h2>Accueil</h2>
+        <div class="phone">
+          <div class="map" data-view="home" data-mode="night"></div>
+          <div class="vignette"></div>
+          <div class="hud-top panel">
+            <span class="q">Destination…</span><span class="pill">24,80 €</span>
+          </div>
+          <div class="gauge panel">
+            <div class="row">
+              <div>
+                <div class="sub">Économisé ce mois</div>
+                <div class="big num glow">24,80 €</div>
+              </div>
+              <div class="sub" style="text-align: right">
+                objectif<br /><b style="color: #e8f1ff; font-size: 18px">40 €</b>
+              </div>
+            </div>
+            <div class="seg">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ><i class="on"></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="sub">🔥 série de 4 trajets · Maison 18 min · Travail 11 min</div>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Choix</h2>
+        <div class="phone">
+          <div
+            class="map"
+            data-view="choice"
+            data-mode="night"
+            data-eco="#2cffb4"
+            data-pad='{"top":80,"bottom":400,"left":30,"right":30}'
+          ></div>
+          <div class="vignette"></div>
+          <div class="stack">
+            <div class="card panel sel">
+              <div>
+                <div class="t">Éco · recommandé</div>
+                <div class="sub">4 h 35 · sans péage</div>
+              </div>
+              <div class="v num glow">−23,60 €</div>
+            </div>
+            <div class="card panel">
+              <div>
+                <div class="t">Compromis</div>
+                <div class="sub">3 h 52 · péage 5,20 €</div>
+              </div>
+              <div class="v num">−8,10 €</div>
+            </div>
+            <div class="card panel">
+              <div>
+                <div class="t">Rapide</div>
+                <div class="sub">46,72 € dont 15,50 € de péage</div>
+              </div>
+              <div class="v num">3 h 16</div>
+            </div>
+            <button class="go">Lancer l'Éco</button>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Guidage</h2>
+        <div class="phone">
+          <div class="map" data-view="nav" data-mode="night" data-route="#2bd3ff" data-top="300"></div>
+          <div class="vignette"></div>
+          <div class="banner panel">
+            <span class="arr">↰</span>
+            <div>
+              <div class="d num">230 m</div>
+              <div class="sub">Rue Louis Barthou</div>
+            </div>
+          </div>
+          <div class="side" style="left: 18px"><b class="num">14:01</b>arrivée</div>
+          <div class="side" style="right: 18px"><b class="num glow">+3,20 €</b>économisé</div>
+          <div class="dial">
+            <svg viewBox="0 0 300 150">
+              <path
+                d="M20 145 A130 130 0 0 1 280 145"
+                fill="none"
+                stroke="rgba(255,255,255,.08)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 145 A130 130 0 0 1 240 60"
+                fill="none"
+                stroke="url(#gd)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <defs>
+                <linearGradient id="gd">
+                  <stop offset="0" stop-color="#2b6bff" />
+                  <stop offset="1" stop-color="#2cffb4" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="val"><b class="num">28</b><span class="sub">km/h · limite 30</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="phone-wrap">
+        <h2>Bilan</h2>
+        <div class="phone" style="background: radial-gradient(100% 60% at 50% 0%, #0c2a3a, #05080e 70%)">
+          <div style="padding: 54px 20px">
+            <div class="sub">Novembre</div>
+            <div class="num glow" style="font-size: 80px; line-height: 1">24,80 €</div>
+            <div class="seg">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ><i class="on"></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="tiles">
+              <div class="tl panel"><b class="num">🔥 4</b><span class="sub">série</span></div>
+              <div class="tl panel"><b class="num">18,6 L</b><span class="sub">évités</span></div>
+              <div class="tl panel"><b class="num">412 km</b><span class="sub">en Éco</span></div>
+              <div class="tl panel"><b class="num">43 kg</b><span class="sub">CO₂</span></div>
+            </div>
+            <div class="sub" style="margin-top: 16px">Prochain badge : 10 trajets (7/10)</div>
+            <div class="seg">
+              <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i
+              ><i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>
