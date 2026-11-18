@@ -60,6 +60,20 @@ const MAP = {
   speed: 'speedometer',
   coin: 'coin',
   map: 'map-trifold',
+  plus: 'plus',
+  sparkle: 'sparkle',
+  trend: 'trend-up',
+  bell: 'bell',
+  dots: 'dots-three',
+  arrow: 'arrow-right',
+  nav: 'navigation-arrow',
+  school: 'graduation-cap',
+  cart: 'shopping-cart',
+  sport: 'barbell',
+  heart: 'heart',
+  sun: 'sun-horizon',
+  calendar: 'calendar-blank',
+  user: 'user',
 };
 const inner = (file) =>
   fs

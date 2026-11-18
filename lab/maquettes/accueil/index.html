@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hypercruise · accueil</title>
+    <!--
+      Maquette précise de l'accueil (demande de Théo, 2026-11-18 : « trop monochrome, impersonnel, daté »).
+      Une seule direction, cotée au pixel ; décisions dans DECISIONS.md. L'app n'est pas modifiée.
+    -->
+    <link rel="stylesheet" href="../../../app/assets/vendor/maplibre-gl.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="accueil.css" />
+    <script src="icons.js"></script>
+  </head>
+  <body>
+    <div class="sheet-title">
+      <b>Hypercruise · accueil</b>Le copilote, tes lieux en couleur, tes économies dans la phrase — jour,
+      déplié, nuit, premier lancement
+    </div>
+    <main class="phones" id="phones"></main>
+    <script>
+      const I = (n, w = 'fill') => HCIco(n, '', w);
+      const ring = (pct) =>
+        `<div class="ring"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" class="t"/><circle cx="23" cy="23" r="19" class="f" pathLength="100" stroke-dasharray="${pct} 100"/></svg><b>${pct}%</b></div>`;
+      const topBar = `<div class="top">
+          <button class="copilot" aria-label="Menu"><img src="../../../app/assets/mascot.png" alt="" /><i>${I('dots', 'bold')}</i></button>
+          <button class="mapbtn" aria-label="Me localiser">${I('recenter', 'regular')}</button>
+        </div><div class="me"></div>`;
+      const hello = `<div class="hello"><div>
+            <h1>Bonsoir</h1>
+            <p>Ta 306 a déjà économisé <b>17,00 €</b> en novembre.</p>
+          </div>${ring(43)}</div>`;
+      const search = `<div class="search"><span class="go">${I('search', 'bold')}</span><span>Où va-t-on ?</span><button class="pick" aria-label="Choisir sur la carte">${I('map', 'regular')}</button></div>`;
+      const places = `<div class="places">
+          <button class="place home"><span class="badge">${I('home')}</span><span class="eta">12 min</span><span><b>Maison</b><small>Rue Carnot · 6 km</small></span></button>
+          <button class="place work"><span class="badge">${I('work')}</span><span class="eta">24 min</span><span><b>Travail</b><small>Technopole · 19 km</small></span></button>
+        </div>`;
+      const recents = `<div class="section"><b>Récents</b><a>Tout voir</a></div>
+        <div class="recent"><span class="dot" style="background:var(--p1)">${I('pin')}</span><span><b>Bayonne · Centre</b><small>il y a 3 jours · 112 km · Éco</small></span><span class="gain">+14,90 €</span></div>
+        <div class="recent"><span class="dot" style="background:var(--p2)">${I('pin')}</span><span><b>Tarbes</b><small>lundi · 42 km · Compromis</small></span><span class="gain">+2,10 €</span></div>
+        <div class="recent"><span class="dot" style="background:var(--p3)">${I('pin')}</span><span><b>Lourdes</b><small>hier · 45 km</small></span><span class="gain unknown">à confirmer</span></div>`;
+      const month = `<div class="month"><div><small>Novembre · 3 trajets</small><strong>17,00 €</strong></div>
+          <div class="bars"><i style="height:30%"></i><i class="on" style="height:55%"></i><i class="on" style="height:100%"></i><i class="on" style="height:22%"></i></div>
+          <p>43 % de ton objectif de 40 € · encore 23,00 €</p></div>`;
+      const screens = [
+        {
+          title: 'Jour · au repos',
+          mode: 'day',
+          html: `${topBar}<div class="sheet"><div class="grip"></div>${hello}${search}${places}${recents.split('<div class="recent">').slice(0, 3).join('<div class="recent">')}</div>`,
+          note: '<b>Au repos.</b> La carte garde le haut ; la feuille montre la salutation, la recherche, les deux lieux et les deux derniers trajets.',
+        },
+        {
+          title: 'Jour · déplié',
+          mode: 'day',
+          html: `${topBar}<div class="sheet"><div class="grip"></div>${hello}${search}${places}${recents}${month}</div>`,
+          note: '<b>Déplié</b> (glisser vers le haut). Tous les récents et le mois en bloc violet, barres par semaine.',
+        },
+        {
+          title: 'Nuit · au repos',
+          mode: 'night',
+          html: `${topBar}<div class="sheet"><div class="grip"></div>${hello.replace('Bonsoir', 'Bonne nuit')}${search}${places}${recents.split('<div class="recent">').slice(0, 3).join('<div class="recent">')}</div>`,
+          note: '<b>Nuit.</b> Mêmes couleurs de lieux, un cran plus lumineuses sur fond violet très sombre.',
+        },
+        {
+          title: 'Premier lancement',
+          mode: 'day',
+          html: `${topBar}<div class="sheet"><div class="grip"></div><div class="hello"><div><h1>Bienvenue</h1><p>Je suis ton copilote : je cherche la route qui coûte le moins.</p></div>${ring(0)}</div>${search}
+            <div class="places"><button class="place home empty"><span class="badge">${I('home')}</span><span><b>Maison</b><small>Ajouter</small></span></button><button class="place work empty"><span class="badge">${I('work')}</span><span><b>Travail</b><small>Ajouter</small></span></button></div>
+            <div class="intro"><img src="../../../app/assets/mascot.png" alt="" /><span><b>Ton premier trajet t'attend</b>Choisis une destination : je te montre l'Éco, le Compromis et le Rapide, et ce que chacun te coûte.</span></div></div>`,
+          note: "<b>Premier lancement.</b> Lieux en pointillés « Ajouter », le copilote explique en une phrase ce que fait l'app.",
+        },
+      ];
+      const root = document.getElementById('phones');
+      for (const s of screens)
+        root.insertAdjacentHTML(
+          'beforeend',
+          `<section class="phone-wrap"><h2>${s.title}</h2><div class="phone ${s.mode}"><div class="map" data-view="home" data-mode="${s.mode}" data-roads="muted" data-mix="0.6"></div>${s.html}</div><div class="note">${s.note}</div></section>`,
+        );
+    </script>
+    <script src="../../../app/assets/vendor/maplibre-gl-csp.js"></script>
+    <script src="../../../app/assets/hyper-map-style.js"></script>
+    <script src="../../../app/assets/hc-params.js"></script>
+    <script src="../../../app/assets/map-classes.js"></script>
+    <script src="../maps.js"></script>
+  </body>
+</html>

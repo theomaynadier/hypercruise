@@ -1,0 +1,484 @@
+/*
+ * Accueil · maquette précise (labo, 2026-11-18). Écran 360 × 760, cotes en px réels.
+ * Jetons : rôles (vert Éco, jaune Compromis, rouge Rapide, violet marque) + une palette de LIEUX
+ * (corail, ciel, rose, sarcelle) pour que chaque destination ait sa couleur et se reconnaisse sans lire.
+ */
+.phone {
+  --brand: #6d28d9;
+  --brand-2: #8b5cf6;
+  --eco: #16a34a;
+  --eco-ink: #15803d;
+  --ink: #141029;
+  --ink-2: #5f5b74;
+  --ink-3: #8f8aa6;
+  --line: rgba(20, 16, 41, 0.08);
+  --surface: #ffffff;
+  --surface-2: #f4f3f8;
+  --page: #f6f5fa;
+  --shadow-sheet: 0 -14px 40px rgba(20, 16, 41, 0.16);
+  --shadow-float: 0 8px 24px rgba(20, 16, 41, 0.16);
+  /* Lieux : couleur pleine (pastille) et teinte (fond de carte). */
+  --home: #f26b4f;
+  --home-tint: #fff0eb;
+  --work: #0ea5e9;
+  --work-tint: #e7f6fd;
+  --p1: #ec4899;
+  --p2: #14b8a6;
+  --p3: #f26b4f;
+  --hero: #4c1d95;
+  --hero-money: #4ade80;
+  font-family: Jakarta, system-ui, sans-serif;
+  color: var(--ink);
+}
+.phone.night {
+  --eco: #22c55e;
+  --eco-ink: #4ade80;
+  --ink: #f1eeff;
+  --ink-2: #a39cc2;
+  --ink-3: #7b7598;
+  --line: rgba(255, 255, 255, 0.08);
+  --surface: #1a1530;
+  --surface-2: #241d40;
+  --page: #0d0a1d;
+  --shadow-sheet: 0 -14px 40px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --home: #ff7a5c;
+  --home-tint: rgba(255, 122, 92, 0.14);
+  --work: #38bdf8;
+  --work-tint: rgba(56, 189, 248, 0.13);
+  --p1: #f472b6;
+  --p2: #2dd4bf;
+  --p3: #ff7a5c;
+  --hero: #2a1a63;
+  background: #0d0a1d;
+}
+.ico {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* ---------- Haut : copilote (menu) et position ---------- */
+.top {
+  position: absolute;
+  top: 40px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+.copilot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow:
+    var(--shadow-float),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+}
+.copilot img {
+  width: 34px;
+  transform: translateY(1px);
+}
+.copilot i {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.mapbtn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+/* Ma position sur la carte. */
+.me {
+  position: absolute;
+  left: 50%;
+  top: 200px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 4px solid #fff;
+  box-shadow:
+    0 0 0 10px color-mix(in srgb, var(--brand) 18%, transparent),
+    0 3px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+.phone.night .me {
+  border-color: #1a1530;
+  background: var(--brand-2);
+}
+
+/* ---------- Feuille du bas ---------- */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 10px 16px 18px;
+  border-radius: 30px 30px 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+.grip {
+  width: 38px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  margin: 0 auto 14px;
+}
+.phone.night .grip {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Salutation : le copilote parle, l'économie du mois est dans la phrase. */
+.hello {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 12px;
+  margin: 0 2px 14px;
+}
+.hello h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+.hello p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+.hello p b {
+  color: var(--eco-ink);
+  font-weight: 800;
+}
+.ring {
+  position: relative;
+  width: 46px;
+  height: 46px;
+}
+.ring svg {
+  width: 46px;
+  height: 46px;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+.ring .t {
+  stroke: var(--line);
+}
+.phone.night .ring .t {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+.ring .f {
+  stroke: var(--eco);
+  stroke-linecap: round;
+}
+.ring b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Recherche : la seule action principale, la plus grande. */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 8px 0 8px;
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+.search .go {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.search > span:not(.go) {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.search .pick {
+  flex: none;
+  background: transparent;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  font-size: 22px;
+}
+
+/* Lieux : deux cartes de couleur, la pastille porte l'identité. */
+.places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.place {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 20px;
+  text-align: left;
+  color: var(--ink);
+}
+.place.home {
+  background: var(--home-tint);
+}
+.place.work {
+  background: var(--work-tint);
+}
+.badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 22px;
+}
+.home .badge {
+  background: var(--home);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--home) 40%, transparent);
+}
+.work .badge {
+  background: var(--work);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--work) 40%, transparent);
+}
+.place b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.place small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.place .eta {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+/* Lieu pas encore enregistré : contour pointillé, invitation. */
+.place.empty {
+  background: transparent;
+  border: 1.5px dashed color-mix(in srgb, var(--ink-3) 60%, transparent);
+}
+.place.empty .badge {
+  box-shadow: none;
+  opacity: 0.9;
+}
+.place.empty small {
+  color: var(--brand);
+  font-weight: 700;
+}
+.phone.night .place.empty small {
+  color: #c4b5fd;
+}
+
+/* Récents : une couleur par lieu, l'économie du trajet à droite. */
+.section {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 18px 2px 6px;
+}
+.section b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.section a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+}
+.phone.night .section a {
+  color: #c4b5fd;
+}
+.recent {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+}
+.recent + .recent {
+  border-top: 1px solid var(--line);
+}
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 19px;
+}
+.recent b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.gain {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--eco-ink);
+  font-variant-numeric: tabular-nums;
+}
+.gain.unknown {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* Le mois (feuille dépliée) : bloc violet, barres par semaine. */
+.month {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--hero);
+  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: end;
+}
+.month small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ddd6fe;
+}
+.month strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--hero-money);
+  line-height: 1.05;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  height: 52px;
+}
+.bars i {
+  width: 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.bars i.on {
+  background: var(--hero-money);
+}
+.month p {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ddd6fe;
+}
+
+/* Premier lancement : le copilote se présente. */
+.intro {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface));
+}
+.intro img {
+  width: 54px;
+}
+.intro b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.intro span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+/* Planche : notes sous chaque téléphone. */
+.note {
+  width: 360px;
+  margin: 10px 0 0 4px;
+  font:
+    500 12.5px/1.45 system-ui,
+    sans-serif;
+  color: #4b5568;
+}
+.note b {
+  color: #0e1726;
+}
