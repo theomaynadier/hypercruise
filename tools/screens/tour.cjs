@@ -45,11 +45,20 @@ async function mapIdle(page, moving = false) {
 function sampleTrips() {
   const day = 86400000,
     now = Date.now();
+  const where = {
+    'Tarbes': [43.2328, 0.0781],
+    'Bayonne · Centre': [43.4929, -1.4748],
+    'Lourdes': [43.0947, -0.0459],
+  };
   const trip = (n, label, km, saving, available = true) => ({
     id: 'tour-' + n,
     at: new Date(now - n * day).toISOString(),
     label,
-    destination: { lat: 43.49, lon: -1.47, label: label.split(' → ')[1] },
+    destination: {
+      lat: where[label.split(' → ')[1]][0],
+      lon: where[label.split(' → ')[1]][1],
+      label: label.split(' → ')[1],
+    },
     km,
     saving,
     savingAvailable: available,
@@ -70,6 +79,13 @@ async function tour(browser, base, theme) {
       localStorage.setItem('hc.appearance', JSON.stringify(t));
       if (!localStorage.getItem('hc.completed')) {
         localStorage.setItem('hc.completed', JSON.stringify(trips));
+        localStorage.setItem(
+          'hc.places',
+          JSON.stringify({
+            home: { lat: 43.2985, lon: -0.3637, label: 'Rue Carnot · Pau' },
+            work: { lat: 43.3155, lon: -0.3655, label: 'Technopole · Pau' },
+          }),
+        );
         localStorage.setItem(
           'hc.destinations',
           JSON.stringify(trips.map((x) => ({ ...x.destination, at: x.at })).reverse()),
@@ -110,6 +126,12 @@ async function tour(browser, base, theme) {
   };
 
   await shot('accueil');
+  for (const state of ['mini', 'open']) {
+    await page.evaluate((st) => window.setHomeState?.(st), state);
+    await page.waitForTimeout(400);
+    await shot('accueil-' + (state === 'mini' ? 'reduit' : 'deplie'));
+  }
+  await page.evaluate(() => window.setHomeState?.('rest'));
   await click('menuButton');
   await dialogShots('menu');
   await click('menuBilan');

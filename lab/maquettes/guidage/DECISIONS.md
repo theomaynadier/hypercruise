@@ -44,3 +44,9 @@ Capture `design/captures/guidage-maquette-2.png`.
 - **Numéro de route en plaque** (D jaune) devant le nom de rue, comme sur le panneau réel.
 - **Voies plus grandes** à l'approche (38 px).
 Capture `design/captures/guidage-maquette-3.png`.
+
+## Décisions de Théo (2026-11-18)
+
+- **Argent gagné en direct** pendant le guidage : **oui** (fonction nouvelle à intégrer).
+- **Route de guidage à la couleur du mode** (Éco vert, Compromis jaune, Rapide rouge) : **oui, si le rendu
+  est bon** sur la carte réelle — à vérifier sur captures jour/nuit avant de le livrer.

@@ -335,49 +335,142 @@ function renderBilan() {
     $('badges').append(el);
   }
 }
-// Accueil : pastille des économies (anneau d'objectif), raccourcis Maison / Travail et destinations
-// récentes en un geste (les 3 dernières ; l'historique complet reste derrière « Historique »).
+// Accueil (maquette validée, lab/maquettes/accueil) : salutation du copilote avec l'économie du mois
+// dans la phrase, anneau d'objectif, lieux en couleur, récents avec le gain du dernier passage, mois en
+// barres par semaine (feuille dépliée).
 function shortPlace(label) {
   return String(label || '').split(' · ')[0];
 }
+const PLACE_COLORS = ['p1', 'p2', 'p3'];
+function homeGreeting(now) {
+  const h = now.getHours();
+  return h >= 22 || h < 5 ? 'Bonne nuit' : h >= 18 ? 'Bonsoir' : 'Bonjour';
+}
+function vehicleShort() {
+  const name = String(profile.name || '')
+    .split(' · ')[0]
+    .trim();
+  return name ? 'Ta ' + name : 'Ta voiture';
+}
+function relativeDay(at, now = new Date()) {
+  const d = new Date(at),
+    days = Math.round((new Date(now).setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+  if (!Number.isFinite(days)) return '';
+  if (days <= 0) return 'aujourd’hui';
+  if (days === 1) return 'hier';
+  if (days < 7) return 'il y a ' + days + ' jours';
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+// Dernier trajet terminé vers ce lieu (à moins de 300 m), pour afficher ce qu'il a fait gagner.
+function lastTripTo(p) {
+  for (let i = completedTrips.length - 1; i >= 0; i--) {
+    const t = completedTrips[i],
+      d = t.destination;
+    if (d && Number.isFinite(d.lat) && HC.distance([d.lat, d.lon], [p.lat, p.lon]) < 300) return t;
+  }
+  return null;
+}
 function renderHomeSummary(goalPercent, now = new Date()) {
-  $('bilanButton').style.setProperty('--goal', String(Math.round(goalPercent)));
-  $('goalRingLabel').textContent = Math.round(goalPercent) + ' %';
+  const pct = Math.round(goalPercent),
+    monthName = now.toLocaleDateString('fr-FR', { month: 'long' }),
+    total = $('homeSavings').textContent;
+  $('bilanButton').style.setProperty('--goal', String(pct));
+  $('goalRingLabel').textContent = pct + ' %';
   $('bilanButton').setAttribute(
     'aria-label',
-    'Mon bilan · ' +
-      $('homeSavings').textContent +
-      ' ce mois-ci · ' +
-      Math.round(goalPercent) +
-      ' % de l’objectif',
+    'Mon bilan · ' + total + ' ce mois-ci · ' + pct + ' % de l’objectif',
   );
-  const month = 'Économisé en ' + now.toLocaleDateString('fr-FR', { month: 'long' });
-  $('homeHeroLabel').textContent = now.toLocaleDateString('fr-FR', { month: 'long' });
+  $('homeGreeting').textContent = homeGreeting(now);
+  $('homeSentence').firstChild.textContent = vehicleShort() + ' a déjà économisé ';
+  $('homeHeroLabel').textContent = monthName;
+  $('homeMiniSavings').textContent = total;
+  $('homeMini').style.setProperty('--goal', String(pct));
+  const month = 'Économisé en ' + monthName;
   $('bilanMonth').textContent = month;
   $('menuMonth').textContent = month;
-  $('menuSavings').textContent = $('homeSavings').textContent;
+  $('menuSavings').textContent = total;
   $('menuVehicle').textContent = profile.name || '';
-  $('homePlaceSub').textContent = places.home ? shortPlace(places.home.label) : 'Enregistrer';
-  $('workPlaceSub').textContent = places.work ? shortPlace(places.work.label) : 'Enregistrer';
+  $('homePlaceSub').textContent = places.home ? shortPlace(places.home.label) : 'Ajouter';
+  $('workPlaceSub').textContent = places.work ? shortPlace(places.work.label) : 'Ajouter';
+  $('homePlace').classList.toggle('empty', !places.home);
+  $('workPlace').classList.toggle('empty', !places.work);
+  // Récents : une couleur par lieu, le gain du dernier passage (« à confirmer » s'il est inconnu).
   const recents = $('homeRecents');
   recents.replaceChildren();
-  for (const d of destinations.slice(0, 3)) {
-    const b = document.createElement('button');
-    b.className = 'shortcut shortcut-recent';
-    b.setAttribute('role', 'listitem');
-    const icon = document.createElement('span'),
+  destinations.slice(0, 3).forEach((d, i) => {
+    const b = document.createElement('button'),
+      dot = document.createElement('span'),
       copy = document.createElement('span'),
-      sub = document.createElement('small');
-    icon.className = 'shortcut-icon';
-    icon.innerHTML = HCI('pin');
-    copy.className = 'shortcut-copy';
-    copy.textContent = shortPlace(d.label);
-    sub.textContent = String(d.label || '').split(' · ')[1] || 'Récent';
-    copy.append(sub);
-    b.append(icon, copy);
+      name = document.createElement('b'),
+      sub = document.createElement('small'),
+      trip = lastTripTo(d);
+    b.className = 'recent-row';
+    dot.className = 'recent-dot ' + PLACE_COLORS[i % PLACE_COLORS.length];
+    dot.innerHTML = HCI('pin');
+    name.textContent = shortPlace(d.label);
+    sub.textContent = [relativeDay(d.at, now), String(d.label || '').split(' · ')[1]]
+      .filter(Boolean)
+      .join(' · ');
+    copy.className = 'recent-copy';
+    copy.append(name, sub);
+    b.append(dot, copy);
+    if (trip) {
+      const gain = document.createElement('span');
+      gain.className = 'recent-gain' + (trip.savingAvailable === false ? ' unknown' : '');
+      gain.textContent = trip.savingAvailable === false ? 'à confirmer' : '+' + f(trip.saving, 2) + ' €';
+      b.append(gain);
+    }
     b.onclick = () => useDestination(d);
     recents.append(b);
+  });
+  $('homeRecents').hidden = !destinations.length;
+  // Mois (feuille dépliée) : total, barres par semaine du mois, objectif.
+  const weeks = [0, 0, 0, 0, 0];
+  for (const t of completedTrips) {
+    const d = new Date(t.at);
+    if (d.getFullYear() !== now.getFullYear() || d.getMonth() !== now.getMonth()) continue;
+    weeks[Math.min(4, Math.floor((d.getDate() - 1) / 7))] += t.saving || 0;
   }
+  const best = Math.max(...weeks, 0.01),
+    current = Math.min(4, Math.floor((now.getDate() - 1) / 7));
+  $('homeWeeks').replaceChildren(
+    ...weeks.slice(0, current + 1).map((w) => {
+      const bar = document.createElement('i');
+      bar.style.height = Math.max(8, (w / best) * 100) + '%';
+      if (w > 0) bar.className = 'on';
+      return bar;
+    }),
+  );
+  $('homeMonthLabel').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+  $('homeMonthTotal').textContent = total;
+  $('homeMonthGoal').textContent =
+    pct + ' % de ton objectif de ' + f(monthlyGoal, 0) + ' €' + (pct >= 100 ? ' · atteint' : '');
+  if (typeof drawMarkers === 'function' && document.body.classList.contains('home')) drawMarkers();
+}
+// Trois hauteurs : réduit (la carte d'abord), au repos, déplié. Glisser la poignée ou la toucher.
+const HOME_STATES = ['mini', 'rest', 'open'];
+function setHomeState(state) {
+  $('homePanel').dataset.homeState = state;
+  requestAnimationFrame(() => typeof measureOverlays === 'function' && measureOverlays());
+}
+{
+  let start = null;
+  const panel = $('homePanel');
+  panel.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button:not(#homeGrip), input')) return;
+    start = { y: e.clientY, id: e.pointerId };
+  });
+  panel.addEventListener('pointerup', (e) => {
+    if (!start || start.id !== e.pointerId) return;
+    const dy = e.clientY - start.y,
+      i = HOME_STATES.indexOf(panel.dataset.homeState);
+    start = null;
+    if (Math.abs(dy) < 30) return;
+    setHomeState(HOME_STATES[Math.max(0, Math.min(2, i + (dy > 0 ? -1 : 1)))]);
+  });
+  panel.addEventListener('pointercancel', () => (start = null));
+  $('homeGrip').onclick = () => setHomeState(panel.dataset.homeState === 'open' ? 'rest' : 'open');
+  $('homeMini').onclick = () => setHomeState('rest');
 }
 function showBilan() {
   renderBilan();
@@ -422,6 +515,16 @@ function commitCompletedTrip() {
 $('menuButton').onclick = () => modal('mainMenu');
 $('bilanButton').onclick = showBilan;
 $('homeHero').onclick = showBilan;
+$('homePick').onclick = () => {
+  openPlanner();
+  setTimeout(() => {
+    $('destination').blur();
+    closeSearch();
+    pick = 'destination';
+    $('mapPick').hidden = false;
+    $('pickText').textContent = 'Touche la carte pour choisir la destination';
+  }, 120);
+};
 $('openSearch').onclick = openPlanner;
 $('menuPlan').onclick = openPlanner;
 $('closePlanner').onclick = goHome;
@@ -766,7 +869,6 @@ if (window.visualViewport) {
   onViewport();
 }
 const staticIcons = {
-  menuButton: 'menu',
   heading: 'north',
   closePlanner: 'back',
   settingsShortcut: 'settings',

@@ -1429,21 +1429,36 @@ body #settings[open] > * {
 }
 
 /* ======================================================================
- * ACCUEIL (refonte 2) — décisions :
- * - la recherche descend dans la feuille du bas : zone du pouce, on la touche sans changer de prise ;
- * - en haut, deux objets seulement : le menu (gauche) et la pastille des économies avec l'anneau
- *   d'objectif (droite) : la carte reste dégagée ;
- * - raccourcis en tuiles défilantes : Maison, Travail, puis les 3 dernières destinations directement
- *   (un geste au lieu de deux), « Historique » en dernier ;
- * - commandes de carte regroupées en une seule colonne.
+ * ACCUEIL — maquette validée par Théo (lab/maquettes/accueil, 2026-11-18).
+ * Copilote en haut à gauche (menu) ; feuille du bas à trois hauteurs (réduit : carte ≈ 78 % ; au repos ;
+ * déplié) : salutation avec l'économie du mois, anneau d'objectif, recherche en vedette, Maison et
+ * Travail en couleur, récents avec leur gain, mois en barres. Couleurs de lieux distinctes des rôles.
  * ====================================================================== */
+:root {
+  --place-home: #f26b4f;
+  --place-home-tint: #fff0eb;
+  --place-work: #0ea5e9;
+  --place-work-tint: #e7f6fd;
+  --place-p1: #ec4899;
+  --place-p2: #14b8a6;
+  --place-p3: #f26b4f;
+}
+body[data-theme='night'] {
+  --place-home: #ff7a5c;
+  --place-home-tint: rgba(255, 122, 92, 0.14);
+  --place-work: #38bdf8;
+  --place-work-tint: rgba(56, 189, 248, 0.13);
+  --place-p1: #f472b6;
+  --place-p2: #2dd4bf;
+  --place-p3: #ff7a5c;
+}
 body .floating-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
 }
-body #menuButton.brand-button {
+body #menuButton.copilot-button {
+  position: relative;
   display: grid;
   place-items: center;
   width: 52px;
@@ -1452,171 +1467,409 @@ body #menuButton.brand-button {
   padding: 0;
   border: 0;
   border-radius: 50%;
+  background: var(--hc-accent);
+  box-shadow:
+    var(--hc-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+#menuButton.copilot-button img {
+  width: 36px;
+  height: auto;
+  transform: translateY(1px);
+}
+#menuButton .copilot-more {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
   background: var(--hc-surface);
   color: var(--hc-text);
-  box-shadow: var(--hc-shadow);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
-body #menuButton .ui-icon {
-  width: 24px;
-  height: 24px;
-}
-body #bilanButton.savings-pill {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: auto;
-  height: 52px;
-  min-width: 0;
-  margin-left: auto;
-  padding: 4px 16px 4px 4px;
-  border: 0;
-  border-radius: 26px;
-  background: var(--hc-surface);
-  color: var(--hc-text);
-  box-shadow: var(--hc-shadow);
-}
-#bilanButton.savings-pill .goal-ring {
-  position: static;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  transform: rotate(-90deg);
-}
-#bilanButton .goal-ring-fill {
-  stroke: var(--hc-eco);
-  transition: stroke-dasharray 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.savings-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.1;
-}
-.savings-copy strong {
-  color: var(--hc-eco-ink);
-  font-size: 17px;
-  font-weight: 800;
-}
-.savings-copy small {
-  color: var(--hc-text2);
-  font-size: 12px;
-  font-weight: 600;
-}
-/* Le libellé de l'anneau est lu par l'étiquette du bouton : pas affiché. */
-#bilanButton #goalRingLabel {
-  display: none;
+#menuButton .copilot-more .ui-icon {
+  width: 13px;
+  height: 13px;
 }
 
+/* Feuille. */
 body #homePanel.home-sheet {
-  padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 6px 16px calc(16px + env(safe-area-inset-bottom));
   border: 0;
-  border-radius: 28px 28px 0 0;
+  border-radius: 30px 30px 0 0;
   background: var(--hc-surface);
-  box-shadow: 0 -12px 40px rgba(13, 10, 29, 0.16);
+  box-shadow:
+    0 -14px 40px rgba(20, 16, 41, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  touch-action: pan-x;
 }
-body #homePanel .handle {
-  width: 40px;
+body[data-theme='night'] #homePanel.home-sheet {
+  background: linear-gradient(180deg, #1d1736, #16122b);
+  box-shadow:
+    0 -14px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+body #homePanel .home-grip {
+  display: block;
+  width: 60px;
+  height: 22px;
+  margin: 0 auto 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+}
+body #homePanel .home-grip::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 9px;
   height: 5px;
-  margin: 0 auto 12px;
   border-radius: 3px;
   background: var(--hc-line);
 }
-body #homePanel #openSearch.home-search {
-  display: flex;
+body[data-theme='night'] #homePanel .home-grip::after {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Salutation : le copilote parle, l'économie du mois est dans la phrase. */
+.home-hello {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50px;
   align-items: center;
   gap: 12px;
-  width: 100%;
-  height: 58px;
+  margin: 0 2px 14px;
+}
+.home-hello h1 {
   margin: 0;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 18px;
-  background: var(--hc-surface2);
+  color: var(--hc-text);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+.home-hello p {
+  margin: 4px 0 0;
   color: var(--hc-text2);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.money-chip {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hc-eco) 14%, transparent);
+  color: var(--hc-eco-ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
+body #bilanButton.goal-ring-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   box-shadow: none;
 }
-body #homePanel #openSearch .ui-icon {
-  width: 24px;
-  height: 24px;
+#bilanButton .goal-ring {
+  position: absolute;
+  inset: 0;
+  width: 50px;
+  height: 50px;
+  transform: rotate(-90deg);
+}
+#bilanButton .goal-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+#bilanButton .goal-ring-track {
+  stroke: var(--hc-track, rgba(20, 16, 41, 0.1));
+}
+#bilanButton .goal-ring-fill {
+  stroke: var(--hc-eco);
+  stroke-linecap: round;
+  stroke-dasharray: calc(var(--goal, 0) * 1) 100;
+  transition: stroke-dasharray 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#bilanButton #goalRingLabel {
+  display: block;
   color: var(--hc-text);
+  font-size: 11px;
+  font-weight: 800;
 }
-.shortcuts {
+
+/* Recherche en vedette. */
+.home-search-row {
   display: flex;
+  align-items: center;
+  gap: 0;
+  height: 62px;
+  padding: 0 8px;
+  border: 1.5px solid color-mix(in srgb, var(--hc-accent) 22%, var(--hc-line));
+  border-radius: 20px;
+  background: var(--hc-surface);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--hc-accent) 14%, transparent);
+}
+body[data-theme='night'] .home-search-row {
+  background: #241d40;
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+body #homePanel #openSearch.home-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text);
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: none;
+}
+.home-search-go {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--hc-accent);
+  color: #fff;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--hc-accent) 35%, transparent);
+}
+.home-search-go .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+body #homePanel .home-search-pick {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--hc-text2);
+  box-shadow: none;
+}
+.home-search-pick .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Lieux : deux cartes de couleur, la pastille porte l'identité. */
+.home-places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin: 14px -16px 0;
-  padding: 0 16px 2px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 16px;
-  scrollbar-width: none;
+  margin-top: 12px;
 }
-.shortcuts::-webkit-scrollbar {
-  display: none;
-}
-#homeRecents {
-  display: contents;
-}
-body #homePanel .shortcut {
+body #homePanel .place-card {
   display: flex;
-  flex: none;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 10px;
-  width: 112px;
-  min-height: 102px;
+  min-width: 0;
   margin: 0;
-  padding: 12px;
-  border: 0;
-  border-radius: 18px;
-  background: var(--hc-surface2);
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--hc-text) 4%, transparent);
+  border-radius: 20px;
   color: var(--hc-text);
   text-align: left;
   box-shadow: none;
-  scroll-snap-align: start;
 }
-.shortcut-icon {
+body #homePanel .place-home {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--place-home) 18%, var(--hc-surface)),
+    var(--place-home-tint) 70%
+  );
+}
+body #homePanel .place-work {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--place-work) 18%, var(--hc-surface)),
+    var(--place-work-tint) 70%
+  );
+}
+body[data-theme='night'] #homePanel .place-home {
+  background: linear-gradient(150deg, rgba(255, 122, 92, 0.24), rgba(255, 122, 92, 0.08));
+}
+body[data-theme='night'] #homePanel .place-work {
+  background: linear-gradient(150deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.07));
+}
+.place-badge {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--hc-accent) 12%, var(--hc-surface));
-  color: var(--hc-accent);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #fff;
 }
-body[data-theme='night'] .shortcut-icon {
-  color: #c4b5fd;
+.place-badge .ui-icon {
+  width: 23px;
+  height: 23px;
 }
-.shortcut-icon .ui-icon {
-  width: 20px;
-  height: 20px;
+.place-home .place-badge {
+  background: var(--place-home);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--place-home) 40%, transparent);
 }
-.shortcut-recent .shortcut-icon,
-.shortcut-more .shortcut-icon {
-  background: var(--hc-surface);
-  color: var(--hc-text2) !important;
+.place-work .place-badge {
+  background: var(--place-work);
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--place-work) 40%, transparent);
 }
-.shortcut-copy {
+.place-copy {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
+}
+.place-copy b {
+  font-size: 16px;
+  font-weight: 800;
+}
+.place-copy small {
   overflow: hidden;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
+  color: var(--hc-text2);
+  font-size: 12.5px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.shortcut-copy small {
+/* Lieu pas encore enregistré : pointillés, « Ajouter » en violet. */
+body #homePanel .place-card.empty {
+  background: transparent;
+  border: 1.5px dashed color-mix(in srgb, var(--hc-text2) 45%, transparent);
+}
+.place-card.empty .place-badge {
+  box-shadow: none;
+}
+.place-card.empty small {
+  color: var(--hc-accent);
+  font-weight: 700;
+}
+body[data-theme='night'] .place-card.empty small {
+  color: #c4b5fd;
+}
+
+/* Récents. */
+.home-section {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 16px 2px 4px;
+  color: var(--hc-text);
+  font-size: 15px;
+}
+.home-section b {
+  font-weight: 800;
+}
+body #homePanel .home-link {
+  min-height: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--hc-accent);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+}
+body[data-theme='night'] #homePanel .home-link {
+  color: #c4b5fd;
+}
+.home-recents[hidden] {
+  display: none;
+}
+body #homePanel .recent-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  margin: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-text);
+  text-align: left;
+  box-shadow: none;
+}
+body #homePanel .recent-row + .recent-row {
+  border-top: 1px solid var(--hc-line);
+}
+.recent-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+}
+.recent-dot .ui-icon {
+  width: 19px;
+  height: 19px;
+}
+.recent-dot.p1 {
+  background: var(--place-p1);
+}
+.recent-dot.p2 {
+  background: var(--place-p2);
+}
+.recent-dot.p3 {
+  background: var(--place-p3);
+}
+.recent-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.recent-copy b {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent-copy small {
   overflow: hidden;
   color: var(--hc-text2);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent-gain {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hc-eco) 12%, transparent);
+  color: var(--hc-eco-ink);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.recent-gain.unknown {
+  background: transparent;
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 700;
 }
 body #homePanel #resumeRoutes.resume-banner {
   display: grid;
@@ -1624,7 +1877,7 @@ body #homePanel #resumeRoutes.resume-banner {
   align-items: center;
   gap: 12px;
   width: 100%;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   padding: 12px 14px;
   border: 0;
   border-radius: 16px;
@@ -1634,9 +1887,6 @@ body #homePanel #resumeRoutes.resume-banner {
   font-weight: 700;
   text-align: left;
   box-shadow: none;
-}
-body[data-theme='night'] #homePanel #resumeRoutes.resume-banner {
-  color: #c4b5fd;
 }
 body #homePanel #resumeRoutes[hidden] {
   display: none;
@@ -1654,9 +1904,165 @@ body #homePanel #resumeRoutes[hidden] {
   width: 20px;
   height: 20px;
 }
-#resumeRoutes .row-tail .ui-icon {
+
+/* Le mois (déplié). */
+body #homePanel .home-month {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px 12px;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 22px;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(167, 139, 250, 0.35), transparent 55%),
+    var(--hc-hero-bg, #4c1d95);
+  color: #fff;
+  text-align: left;
+  box-shadow: none;
+}
+.home-month-copy small {
+  display: block;
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.home-month-copy strong {
+  display: block;
+  color: var(--hc-hero-money, #4ade80);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+.home-weeks {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 52px;
+}
+.home-weeks i {
+  width: 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.home-weeks i.on {
+  background: var(--hc-hero-money, #4ade80);
+}
+.home-month-goal {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  color: var(--hc-hero-sub, #ddd6fe);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Ligne de l'état réduit. */
+body #homePanel .home-mini {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--hc-text2);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: none;
+}
+.home-mini b {
+  color: var(--hc-eco-ink);
+  font-weight: 800;
+}
+.home-mini-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(var(--hc-eco) calc(var(--goal, 0) * 1%), var(--hc-line) 0);
+  -webkit-mask: radial-gradient(circle, transparent 5px, #000 5.5px);
+  mask: radial-gradient(circle, transparent 5px, #000 5.5px);
+}
+.home-mini-up {
+  margin-left: auto;
+  color: var(--hc-text2);
+  transform: rotate(-90deg);
+}
+.home-mini-up .ui-icon {
   width: 14px;
   height: 14px;
+}
+
+/* Trois hauteurs. */
+#homePanel[data-home-state='mini']
+  :is(.home-hello, .home-places, .home-section, .home-recents, #resumeRoutes, .home-month) {
+  display: none !important;
+}
+#homePanel[data-home-state='mini'] .home-mini {
+  display: flex;
+}
+#homePanel[data-home-state='rest'] .home-month {
+  display: none;
+}
+#homePanel[data-home-state='rest'] .recent-row:nth-child(n + 3) {
+  display: none;
+}
+#homePanel[data-home-state='open'] {
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+}
+
+/* Épingles Maison / Travail sur la carte. */
+.place-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 0;
+}
+.place-pin span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 4px;
+  color: #fff;
+  transform: rotate(-45deg);
+  box-shadow: 0 6px 14px rgba(20, 16, 41, 0.28);
+}
+.place-pin span .ui-icon {
+  width: 17px;
+  height: 17px;
+  transform: rotate(45deg);
+}
+.place-pin-home span {
+  background: var(--place-home);
+}
+.place-pin-work span {
+  background: var(--place-work);
+}
+.place-pin em {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(20, 16, 41, 0.16);
+}
+body[data-theme='night'] .place-pin span {
+  border-color: #1a1530;
+}
+
+/* À l'accueil, seul « me localiser » reste sur la carte, au-dessus de la feuille. */
+body.home #mapControls > :not(#recenter) {
+  display: none !important;
 }
 
 /* Commandes de carte (hors guidage) : une colonne unique, filets entre les boutons. */
@@ -1760,7 +2166,8 @@ body:not(.navigation) #mapControls .map-button + .map-button:not([hidden]) {
   -webkit-tap-highlight-color: transparent;
 }
 :is(
-    .shortcut,
+    .place-card,
+    .recent-row,
     .list-row,
     .primary,
     .secondary,
@@ -1850,17 +2257,6 @@ body dialog[open]::backdrop {
     animation: none !important;
     transition: none !important;
   }
-}
-#bilanButton .goal-ring circle {
-  fill: none;
-  stroke-width: 5;
-}
-#bilanButton .goal-ring-track {
-  stroke: var(--hc-track, rgba(20, 16, 41, 0.1));
-}
-#bilanButton .goal-ring-fill {
-  stroke-linecap: round;
-  stroke-dasharray: calc(var(--goal, 0) * 1) 100;
 }
 
 /* ======================================================================
@@ -2416,4 +2812,7 @@ body #searchPanel .search-fields input,
 body #searchPanel .search-fields input:focus {
   padding: 0 4px;
   outline: none;
+}
+body #homePanel .home-search-go .ui-icon {
+  color: #fff !important;
 }

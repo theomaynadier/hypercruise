@@ -16,43 +16,75 @@
   <body>
     <div id="map"></div>
     <header class="floating-header">
-      <button class="round-button brand-button" id="menuButton" aria-label="Ouvrir le menu">
-        <span data-icon="menu"></span></button
-      ><button id="bilanButton" class="bilan-pill savings-pill" aria-label="Mon bilan">
-        <svg class="goal-ring" viewBox="0 0 44 44" aria-hidden="true">
-          <circle cx="22" cy="22" r="17" class="goal-ring-track" />
-          <circle cx="22" cy="22" r="17" class="goal-ring-fill" pathLength="100" />
-        </svg>
-        <span class="savings-copy"
-          ><strong id="homeSavings" class="money">0,00 €</strong
-          ><small id="homeHeroLabel">ce mois-ci</small></span
-        ><span class="bilan-copy" id="goalRingLabel" hidden>0 %</span>
+      <button class="round-button copilot-button" id="menuButton" aria-label="Ouvrir le menu">
+        <img src="mascot.png" alt="" /><span class="copilot-more" data-icon="more"></span>
       </button>
     </header>
-    <section id="homePanel" class="home-sheet">
-      <div class="handle"></div>
-      <button id="openSearch" class="home-search">
-        <span data-icon="search"></span><span>Où va-t-on ?</span>
-      </button>
-      <div class="shortcuts" role="list">
-        <button id="homePlace" class="shortcut" role="listitem">
-          <span class="shortcut-icon" data-icon="home"></span
-          ><span class="shortcut-copy">Maison<small id="homePlaceSub">Enregistrer</small></span></button
-        ><button id="workPlace" class="shortcut" role="listitem">
-          <span class="shortcut-icon" data-icon="work"></span
-          ><span class="shortcut-copy">Travail<small id="workPlaceSub">Enregistrer</small></span></button
-        ><span id="homeRecents" class="shortcut-recents"></span
-        ><button id="recentPlaces" class="shortcut shortcut-more" role="listitem">
-          <span class="shortcut-icon" data-icon="history"></span
-          ><span class="shortcut-copy">Historique<small>Tout voir</small></span>
+    <section id="homePanel" class="home-sheet" data-home-state="rest">
+      <button
+        id="homeGrip"
+        class="handle home-grip"
+        type="button"
+        aria-label="Agrandir ou réduire le panneau"
+      ></button>
+      <div class="home-hello">
+        <div class="home-hello-copy">
+          <h1 id="homeGreeting">Bonjour</h1>
+          <p id="homeSentence">
+            Ta voiture a déjà économisé <b id="homeSavings" class="money-chip">0,00 €</b> en
+            <span id="homeHeroLabel">ce mois</span>.
+          </p>
+        </div>
+        <button id="bilanButton" class="goal-ring-button" aria-label="Mon bilan">
+          <svg class="goal-ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="19" class="goal-ring-track" />
+            <circle cx="23" cy="23" r="19" class="goal-ring-fill" pathLength="100" />
+          </svg>
+          <span id="goalRingLabel">0 %</span>
         </button>
       </div>
+      <div class="home-search-row">
+        <button id="openSearch" class="home-search">
+          <span class="home-search-go" data-icon="search"></span><span>Où va-t-on ?</span></button
+        ><button
+          id="homePick"
+          class="home-search-pick"
+          type="button"
+          aria-label="Choisir la destination sur la carte"
+        >
+          <span data-icon="map2d"></span>
+        </button>
+      </div>
+      <button id="homeMini" class="home-mini" type="button" aria-label="Ouvrir le panneau">
+        <span class="home-mini-ring"></span><b id="homeMiniSavings">0,00 €</b> économisés<span
+          class="home-mini-up"
+          data-icon="chevron"
+        ></span>
+      </button>
+      <div class="home-places">
+        <button id="homePlace" class="place-card place-home">
+          <span class="place-badge" data-icon="home"></span
+          ><span class="place-copy"><b>Maison</b><small id="homePlaceSub">Ajouter</small></span></button
+        ><button id="workPlace" class="place-card place-work">
+          <span class="place-badge" data-icon="work"></span
+          ><span class="place-copy"><b>Travail</b><small id="workPlaceSub">Ajouter</small></span>
+        </button>
+      </div>
+      <div class="home-section">
+        <b>Récents</b><button id="recentPlaces" class="home-link" type="button">Tout voir</button>
+      </div>
+      <div id="homeRecents" class="home-recents"></div>
       <button id="resumeRoutes" class="resume-banner" hidden>
         <span class="row-icon" data-icon="route"></span
         ><span class="row-copy">Revoir mes itinéraires<small>Dernière comparaison</small></span
         ><span class="row-tail" data-icon="chevron"></span>
       </button>
-      <button id="homeHero" class="home-hero" type="button" hidden aria-hidden="true"></button>
+      <button id="homeHero" class="home-month" type="button" aria-label="Ouvrir mon bilan">
+        <span class="home-month-copy"
+          ><small id="homeMonthLabel">Ce mois-ci</small><strong id="homeMonthTotal">0,00 €</strong></span
+        ><span id="homeWeeks" class="home-weeks" aria-hidden="true"></span>
+        <span id="homeMonthGoal" class="home-month-goal"></span>
+      </button>
     </section>
 
     <section id="searchPanel" class="search-panel">

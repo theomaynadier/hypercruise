@@ -192,7 +192,27 @@ window.onLocalProgress = (text) => {
 };
 function drawMarkers() {
   markers.clearLayers();
-  if (document.body.classList.contains('home')) return;
+  if (document.body.classList.contains('home')) {
+    // Accueil : Maison et Travail épinglés dans leur couleur (mêmes que leurs cartes).
+    for (const [key, icon, label] of [
+      ['home', 'home', 'Maison'],
+      ['work', 'work', 'Travail'],
+    ]) {
+      const p = typeof places !== 'undefined' && places?.[key];
+      if (!p || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
+      markers.addLayer(
+        L.marker([p.lat, p.lon], {
+          icon: L.divIcon({
+            className: 'place-pin place-pin-' + key,
+            html: '<span>' + HCI(icon) + '</span><em>' + label + '</em>',
+            iconSize: [80, 64],
+            iconAnchor: [40, 44],
+          }),
+        }),
+      );
+    }
+    return;
+  }
   for (let [field, p] of Object.entries(endpoints))
     if (p && (!nav || field === 'destination'))
       markers.addLayer(
