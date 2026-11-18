@@ -112,3 +112,15 @@ Méthode (Théo veut des décisions argumentées, pas des menus d'options — vo
 5. Ne pas ajouter les **fonctions nouvelles** vues dans les maquettes (économie en direct pendant le
    guidage, gains sur Maison/Travail, série, répartition des choix) sans accord de Théo : ce sont du
    calcul et des données nouvelles, pas de la D.A.
+
+### Avancement
+
+- [x] **0.8.78 — palette et icônes, guidage.** Palette réduite dans `hc-params.js` (variante
+      `hc-2027-genereux-tirets`, partie `ui`) et replis `:root` de `theme.css` ; icônes Phosphor regular
+      (MIT) embarquées dans `icons-ui.js` (`tools/icons/build-app-icons.cjs`, mêmes noms que `HCI`) ;
+      guidage repris dans `theme.css` (bandeau violet nuit, flèche sur aplat turquoise, bas sobre, nuit
+      violette qui neutralise les anciennes surfaces bleu-gris de `design.css`). Vérifié : `npm test`,
+      `npm run test:ui` 7/7, captures jour/nuit. **Pas encore vu sur téléphone.**
+- [ ] Retours de Théo sur l'APK 0.8.78 (guidage).
+- [ ] Choix d'itinéraire, puis accueil, menus/réglages, bilan. Les anciennes règles de nuit de
+      `design.css` (vers la ligne 2640, `#202c3a`, `#30445b`) recolorent encore ces écrans.

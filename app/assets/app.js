@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.77';
+const PLANNER_CACHE_VERSION = '0.8.78';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -1121,7 +1121,7 @@ function startNavigation(demo) {
   // Guidage réel : le service Android garde GPS et voix actifs écran éteint (absent des faux ponts).
   if (N && !demo) N.setNavigating?.(true);
   $('voice').innerHTML = HCI(profile.voice ? 'sound' : 'muted');
-  $('navMode').textContent = demo ? 'DÉMO · POSITION SIMULÉE' : 'GPS · EN ATTENTE';
+  $('navMode').textContent = demo ? 'Démo · position simulée' : 'GPS · en attente';
   $('speed').textContent = '—';
   $('navTop').classList.remove('cruise-instruction');
   $('turnDistance').textContent = '—';
@@ -1502,7 +1502,7 @@ function positionForNav(p, demo) {
   nav.travelHeading.observe(p);
   nav.lastGps = Date.now();
   nav.lastPosition = p;
-  $('navMode').textContent = demo ? 'DÉMO · POSITION SIMULÉE' : 'GPS · ±' + Math.round(p.accuracy) + ' m';
+  $('navMode').textContent = demo ? 'Démo · position simulée' : 'GPS · ±' + Math.round(p.accuracy) + ' m';
   $('speed').textContent = p.speed == null ? '—' : Math.round(p.speed);
   updateNavigationRoad();
   if (!demo && p.accuracy > 50) {
@@ -1597,7 +1597,7 @@ window.onBackground = () => {
     stopNavigation();
     toast('Démo arrêtée pendant que l’app était en arrière-plan.');
   } else if (nav) {
-    $('navMode').textContent = 'GPS · REPRISE EN ATTENTE';
+    $('navMode').textContent = 'GPS · reprise en attente';
     nav.lastGps = 0;
   }
 };

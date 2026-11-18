@@ -9,21 +9,27 @@
  */
 :root {
   /* Valeurs de secours si hc-params.js est absent. */
-  --hc-accent: #0068ed;
-  --hc-accent-deep: #0052bd;
+  /* Grammaire des couleurs : violet = marque et action, turquoise = Éco et argent gagné, ambre =
+     Compromis, bleu = Rapide. Deux nuances par rôle : aplat et encre (texte). */
+  --hc-accent: #6d28d9;
+  --hc-accent-deep: #5b21b6;
   --hc-accent-fg: #fff;
-  --hc-eco: #00d991;
-  --hc-eco-ink: #08795c;
-  --hc-text: #142337;
-  --hc-text2: #66758c;
-  --hc-line: #e9eef5;
+  --hc-eco: #14b8a6;
+  --hc-eco-ink: #0f766e;
+  --hc-comp: #d97706;
+  --hc-comp-ink: #b45309;
+  --hc-fast: #2563eb;
+  --hc-danger: #e11d48;
+  --hc-text: #141029;
+  --hc-text2: #5f5b74;
+  --hc-line: rgba(20, 16, 41, 0.09);
   --hc-surface: #fff;
-  --hc-surface2: #f3f6fa;
-  --hc-banner-bg: #0e1a2e;
+  --hc-surface2: #f4f3f8;
+  --hc-banner-bg: #1a1040;
   --hc-banner-fg: #fff;
-  --hc-banner-sub: #9fb0c8;
-  --hc-radius: 20px;
-  --hc-radius-large: 32px;
+  --hc-banner-sub: #cfc6f5;
+  --hc-radius: 18px;
+  --hc-radius-large: 28px;
   /* Jetons hérités de design.css, ramenés à la D.A. */
   --blue: var(--hc-accent);
   --action: var(--hc-accent);
@@ -247,4 +253,235 @@ body[data-theme='night']
 body[data-theme='night'] #routeCards .route-card.active {
   background: var(--hc-card-selected-bg);
   border: var(--hc-card-selected-border);
+}
+
+/* ======================================================================
+ * Guidage (refonte 2027, étape 1) — décisions : docs/DEMAIN.md « Refonte de l'interface ».
+ * Bandeau violet nuit ; flèche de manœuvre sur aplat turquoise ; bas d'écran sobre : arrivée en
+ * grand, actions neutres, seule la puce Éco est colorée ; icônes au trait (icons-ui.js).
+ * ====================================================================== */
+.navigation #navTop {
+  padding: 14px 16px 10px;
+  border-radius: 26px;
+}
+.navigation #navTop .instruction {
+  gap: 14px;
+  align-items: center;
+}
+.navigation #navTop #turnIcon {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  border-radius: 18px;
+  background: var(--hc-eco);
+  color: #042f2e;
+  display: grid;
+  place-items: center;
+}
+.navigation #navTop #turnIcon svg {
+  width: 38px;
+  height: 38px;
+  color: #042f2e;
+}
+.navigation #navTop #turnDistance {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+.navigation #navTop #instruction {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hc-banner-sub);
+  margin-top: 2px;
+}
+.navigation #navTop .nav-label {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 10px;
+  padding-top: 8px;
+}
+.navigation #navTop #navMode {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--hc-banner-sub);
+  opacity: 0.85;
+}
+.navigation #navTop #voice {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.navigation #navTop #voice .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.navigation #navBottom {
+  border-radius: 26px;
+  padding: 14px 16px 12px;
+}
+.navigation #navBottom .nav-eyebrow {
+  display: none;
+}
+.navigation #navBottom #arrival {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--hc-text);
+}
+.navigation #navBottom #remainingTime,
+.navigation #navBottom #remainingKm {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hc-text2);
+}
+.navigation .nav-bottom-actions {
+  gap: 8px;
+  margin-top: 12px;
+}
+.navigation .nav-bottom-actions button {
+  background: var(--hc-surface2);
+  border: 0;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--hc-text);
+}
+.navigation .nav-bottom-actions .ui-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--hc-text2);
+}
+.navigation .nav-eco-chip {
+  background: color-mix(in srgb, var(--hc-eco) 15%, transparent);
+  color: var(--hc-eco-ink);
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.navigation .nav-eco-chip .ui-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--hc-eco-ink);
+}
+.navigation #stopNav {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: color-mix(in srgb, var(--hc-danger) 10%, transparent);
+  color: var(--hc-danger);
+}
+.navigation #stopNav .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Vitesse : pastille blanche nette, panneau de limitation en coin. */
+.navigation #navSpeedBubble {
+  background: var(--hc-surface);
+  border: 0;
+  box-shadow: 0 8px 22px rgba(20, 16, 41, 0.18);
+}
+.navigation #navSpeedBubble strong {
+  color: var(--hc-text);
+  font-weight: 800;
+}
+#navSpeedBubble #speedLimit {
+  font-family: inherit;
+  border-color: var(--hc-danger);
+  color: #141029;
+}
+
+/* Boutons sur la carte : pastilles blanches, icône au trait couleur du texte. */
+.navigation #mapControls button,
+.navigation .map-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  box-shadow: 0 6px 18px rgba(20, 16, 41, 0.14);
+}
+.navigation #mapControls .ui-icon {
+  width: 24px;
+  height: 24px;
+}
+.ui-icon {
+  fill: currentColor;
+}
+
+/* Nuit : mêmes formes, surfaces violettes sombres. */
+body[data-theme='night'].navigation #navBottom,
+body[data-theme='night'].navigation #mapControls button,
+body[data-theme='night'].navigation #navSpeedBubble {
+  background: var(--hc-surface);
+  color: var(--hc-text);
+}
+body[data-theme='night'].navigation #navSpeedBubble strong {
+  color: var(--hc-text);
+}
+body[data-theme='night'] {
+  background: #0d0a1d;
+}
+
+/* Nuit : neutralise les anciennes surfaces bleu-gris de design.css (#202c3a, #30445b, #19443f). */
+body[data-theme='night'].navigation #navTop {
+  background: linear-gradient(180deg, var(--hc-banner-bg2, var(--hc-banner-bg)), var(--hc-banner-bg));
+  color: var(--hc-banner-fg);
+  border: 0;
+}
+body[data-theme='night'].navigation :is(#voice) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 0;
+}
+body[data-theme='night'].navigation .nav-bottom-actions :is(#stepsButton, #navMore) {
+  background: var(--hc-surface2);
+  color: var(--hc-text);
+  border: 0;
+}
+body[data-theme='night'].navigation .nav-bottom-actions .ui-icon {
+  color: var(--hc-text2);
+}
+body[data-theme='night'].navigation .nav-eco-chip {
+  background: color-mix(in srgb, var(--hc-eco) 16%, transparent);
+  color: var(--hc-eco-ink);
+}
+body[data-theme='night'].navigation #navDriveMode {
+  background: transparent;
+  color: inherit;
+}
+body[data-theme='night'].navigation .nav-eco-chip .ui-icon {
+  color: var(--hc-eco-ink);
+}
+body[data-theme='night'].navigation #navSpeedBubble #speedAdvice {
+  background: var(--hc-surface2);
+  color: var(--hc-text2);
+  border-color: transparent;
+}
+body[data-theme='night'].navigation #navBottom {
+  border: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.navigation #navTop #navMode {
+  text-transform: none;
+  letter-spacing: 0;
+}
+/* Bas de guidage plus aéré : la bulle de vitesse et son conseil remontent d'autant. */
+.navigation #navSpeedBubble {
+  bottom: calc(var(--overlay-height, 160px) + 34px);
+}
+.navigation #mapControls :is(button, .ui-icon, svg) {
+  color: var(--hc-text);
 }
