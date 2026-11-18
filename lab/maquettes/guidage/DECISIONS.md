@@ -36,3 +36,11 @@ Ce qui fait la différence d'Hypercruise rendu visible en conduisant :
 - **Arrivée fêtée** : médaille qui se remplit autour du copilote, gain en très gros, litres en moins et
   total du mois, badge « Objectif du mois atteint ».
 Capture `design/captures/guidage-maquette-2.png`.
+
+## Itération 3 (avis demandé par Théo)
+
+- **Bouton « arrêter » retiré de la barre du bas** : en bas à gauche, sous le pouce, un appui involontaire
+  coupait le guidage en roulant. « Terminer le trajet » reste dans les options, isolé en rouge.
+- **Numéro de route en plaque** (D jaune) devant le nom de rue, comme sur le panneau réel.
+- **Voies plus grandes** à l'approche (38 px).
+Capture `design/captures/guidage-maquette-3.png`.

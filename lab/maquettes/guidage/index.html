@@ -35,7 +35,6 @@
         <div class="side"><span>${I('recenter', 'regular')}</span></div>`;
       // Barre du bas : arrêter · arrivée · économie en cours · options.
       const navbar = (saved = '+3,20 €') => `<div class="navbar">
-          <span class="stop">${I('close', 'bold')}</span>
           <div class="eta"><b>14:01</b><span>dans 4 h 34</span></div>
           <div class="live"><b>${saved}</b><span>${I('leaf')}en Éco</span></div>
           <span class="opts">${I('dots', 'bold')}</span>
@@ -68,7 +67,7 @@
           title: 'Lève le pied (au-dessus du conseil)',
           mode: 'day',
           map: 'nav',
-          html: `${banner('1,2', 'km', 'D 817 · Rue Louis Barthou', 'Bd des Pyrénées', 10)}${hud(92, 80, 90, true)}${navbar('+2,90 €')}`,
+          html: `${banner('1,2', 'km', '<span class="plaque">D 817</span>Rue Louis Barthou', 'Bd des Pyrénées', 10)}${hud(92, 80, 90, true)}${navbar('+2,90 €')}`,
           note: "<b>Coaching Éco.</b> Au-dessus du conseil, la pastille passe à l'orange et le copilote le dit en trois mots (déjà calculé par l'app : « Conseil 80 »).",
         },
         {
