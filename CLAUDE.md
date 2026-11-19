@@ -15,5 +15,6 @@ Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul)
 - Dire ce qui a été vérifié et comment. « Les tests passent » ne vaut pas « ça marche sur la route » :
   aucun essai téléphone n'est possible depuis cette machine.
 - Feuille de route et méthode : `docs/PLAN.md` (par où continuer, dans quel ordre, comment mesurer).
+- Théorie des modes (Rapide, Éco, Compromis, Extremiling, Variante), cahier des charges du moteur : `docs/MOTEUR-MODES.md`.
 - Prochaine session, gestes dans l’ordre : `docs/DEMAIN.md`.
 - Refonte visuelle : `docs/DESIGN.md`. **Toute évolution de D.A. passe par le labo** (`npm run lab`, `lab/README.md`) et la validation explicite de Théo avant de toucher `app/assets/`.
