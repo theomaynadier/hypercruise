@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.85';
+const PLANNER_CACHE_VERSION = '0.8.86';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -1927,13 +1927,28 @@ function updateVehicleDirection(p, m) {
 }
 function followCamera(p, m, now = performance.now()) {
   if (!nav || !nav.follow) return;
-  const pose = m ? nav.motion.pose(m.progress) : p,
-    heading = nav.headingUp ? directionFor(pose, m) : 0;
+  const pose = m ? nav.motion.pose(m.progress) : p;
+  // Cap de la caméra (0.8.86, retour de Théo sur les grands virages) : on vise ≈ 1,8 s de route devant
+  // (18 à 70 m) au lieu du petit segment sous le véhicule. Dans une courbe faite de nombreux segments,
+  // le cap varie alors d'un seul mouvement continu ; la flèche du véhicule garde le cap exact.
+  let heading = nav.headingUp ? directionFor(pose, m) : 0;
+  if (nav.headingUp && pose.snapped && Number.isFinite(pose.progress) && nav.route?.cumulative) {
+    const total = nav.route.cumulative.at(-1),
+      v = Math.max(5, (nav.lastPosition?.speed || 30) / 3.6),
+      look = Math.max(18, Math.min(70, v * 1.8)),
+      a = HC.pointAt(nav.route, Math.max(0, pose.progress - 6)),
+      b = HC.pointAt(nav.route, Math.min(total, pose.progress + look));
+    if (HC.distance(a, b) > 5) heading = HC.bearing(a, b);
+  }
   const dt = nav.cameraTime == null ? 1000 : Math.min(100, now - nav.cameraTime);
   nav.cameraTime = now;
   if (nav.heading == null) nav.heading = heading;
-  else
-    nav.heading = (nav.heading + HC.angleDelta(nav.heading, heading) * (1 - Math.exp(-dt / 180)) + 360) % 360;
+  else {
+    // Lissage doux et rotation plafonnée (≈ 70°/s) : pas de coup de fouet dans les épingles.
+    const step = HC.angleDelta(nav.heading, heading) * (1 - Math.exp(-dt / 320)),
+      limit = 0.07 * dt;
+    nav.heading = (nav.heading + Math.max(-limit, Math.min(limit, step)) + 360) % 360;
+  }
   const top = $('navTop').getBoundingClientRect().bottom + 8,
     bottom = $('navBottom').getBoundingClientRect().top - 75,
     available = Math.max(160, bottom - top),

@@ -491,27 +491,18 @@
         (512 * Math.pow(2, z))
       );
     }
+    // Inclinaison selon la largeur visible : une seule courbe continue de 7 km (à plat) à 700 m (pleine
+    // inclinaison). Avant 0.8.86 : quatre paliers lissés séparément, la pente s'arrêtait à chaque palier
+    // pendant un zoom au doigt (« accrocs », retour de Théo). Même allure : 32 % à 5 km, ≈ 85 % à 2 km.
     pitchForZoom(z, latitude) {
       const width = this.visibleWidthMeters(z, latitude),
-        limit = this.navigationMode ? 55 : 60,
-        stops = [
-          [7000, 0],
-          [5000, 0.32],
-          [2000, 0.75],
-          [700, 1],
-        ];
+        limit = this.navigationMode ? 55 : 60;
       if (width >= 7000) return 0;
       if (width <= 700) return limit;
-      for (let i = 1; i < stops.length; i++) {
-        const a = stops[i - 1],
-          b = stops[i];
-        if (width >= b[0]) {
-          let t = Math.log(a[0] / width) / Math.log(a[0] / b[0]);
-          t = t * t * (3 - 2 * t);
-          return limit * (a[1] + (b[1] - a[1]) * t);
-        }
-      }
-      return limit;
+      // Exposant choisi pour garder 32 % à 5 km (repère des tests depuis 0.8.6x).
+      const t = Math.log(7000 / width) / Math.log(10),
+        k = Math.log(0.68) / Math.log(1 - Math.log(1.4) / Math.log(10));
+      return limit * (1 - Math.pow(1 - t, k));
     }
     transformCamera(next) {
       if (this.cameraWrite || this.freeCamera || !this.m) return {};
