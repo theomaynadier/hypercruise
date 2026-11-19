@@ -173,3 +173,19 @@ chaque `DECISIONS.md`), puis intégrées :
 - [ ] Reste : choix entre plusieurs compromis et 4ᵉ itinéraire dans les colonnes ; « carburant en moins »
       du bilan (litres non enregistrés par trajet) ; voies conseillées (données de voies) ; bande claire
       sur la carte Travail de nuit.
+
+### 0.8.82 — compromis et animations (retour de Théo : « masterclass », mais compromis moche, interface à animer)
+
+- [x] **Compromis** : entrée « Trouver un compromis » (ligne jaune) ; options en cartes avec une jauge
+      « part des péages du Rapide » (Éco à gauche, Rapide à droite) ; « Conseillé » en pastille jaune ;
+      « Chercher d'autres compromis » en lien violet, icône qui tourne et carte fantôme pendant la recherche ;
+      colonne Compromis choisie → « autres choix » ouvre la liste. Capture `design/captures/app-0882-compromis.png`.
+- [x] **Animations** : fermeture des feuilles (redescendent) et des pages (repartent à droite) avant
+      `close()` ; ouverture avec léger rebond, contenu en cascade ; accueil : changement de hauteur animé
+      (FLIP) et blocs qui apparaissent ; pliage/dépliage du choix réanimé (le correctif « sans animation
+      quand le contenu change » l'avait coupé) ; colonnes en cascade ; bandeau de guidage qui descend ;
+      carte d'arrivée qui monte, gain qui « pop ». Tout ≤ 0,3 s, coupé si le système réduit les animations.
+- [x] Le panneau de choix ne saute plus à la fin du calcul : la phrase du copilote est là dès le début
+      (« Je compare les routes… »). C'était aussi la cause d'un test instable (poignée qui bouge).
+- Vérifié : 35/35, navigateur 7/7 (deux passes), visite 72 captures. **Pas vu sur téléphone** (fluidité
+  des animations à juger sur l'appareil).

@@ -189,6 +189,11 @@ async function tour(browser, base, theme) {
   });
   await page.waitForTimeout(300);
   await shot('choix-bas');
+  await page.evaluate(() => document.querySelector('.compromise-explorer > .compromise-more, .compromise-group > .route-card')?.click());
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => document.getElementById('compromiseChoices')?.scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(300);
+  await shot('compromis');
   await click('routeDetails');
   await dialogShots('detail');
   await closeAll();

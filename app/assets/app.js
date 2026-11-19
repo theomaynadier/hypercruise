@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.81';
+const PLANNER_CACHE_VERSION = '0.8.82';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -404,7 +404,9 @@ function render() {
         'beforeend',
         '<span class="compromise-expand">' +
           escapeText(r.compromiseChoice?.label || 'Compromis') +
-          ' · Voir les compromis <span aria-hidden="true">⌄</span></span>',
+          ' · autres compromis<span class="compromise-expand-caret" aria-hidden="true">' +
+          HCI('chevron') +
+          '</span></span>',
       );
       const group = document.createElement('section');
       group.className = 'compromise-group';
@@ -2299,12 +2301,14 @@ function renderCompromiseChoices() {
   head.className = 'compromise-caption';
   const ref = reference?.route && HC.costBreakdown(reference.route, profile);
   const central = compromiseState.options.some((r) => r.compromiseChoice?.recommended);
-  head.textContent =
-    ref?.complete && ref.tollEuros > 0
+  head.innerHTML =
+    '<img src="mascot.png" alt="" /><span>' +
+    (ref?.complete && ref.tollEuros > 0
       ? central
         ? 'Équilibré : un vrai mélange proche de la moitié des péages.'
         : 'Pas encore de compromis proche de la moitié des péages. Voici les variantes connues.'
-      : 'Plusieurs équilibres entre durée, carburant et confort.';
+      : 'Plusieurs équilibres entre durée, carburant et confort.') +
+    '</span>';
   panel.append(head);
   const comparable = !!reference?.route && routes.some((r) => r.selectionRole === 'economy');
   const available = comparable ? compromiseState.options : [],
@@ -2318,23 +2322,34 @@ function renderCompromiseChoices() {
     button.className = 'compromise-option' + (selected ? ' selected' : '');
     button.setAttribute('aria-pressed', String(selected));
     button.dataset.choice = choice.id || 'alternative';
+    // Jauge : où se place ce compromis entre l'Éco (aucun péage) et le Rapide (tous les péages).
+    const share =
+      q.complete && ref?.complete && ref.tollEuros > 0
+        ? Math.max(0, Math.min(1, q.tollEuros / ref.tollEuros))
+        : null;
+    const ecoRoute = routes.find((r) => r.selectionRole === 'economy'),
+      saved = ecoRoute ? Math.round((ecoRoute.seconds - option.seconds) / 60) : null;
     button.innerHTML =
       '<span class="compromise-option-copy"><strong>' +
       escapeText(choice.label || 'Autre compromis') +
-      '</strong>' +
-      (choice.recommended ? '<small class="compromise-recommended">Recommandé</small>' : '') +
-      '<span>' +
+      (choice.recommended ? ' <small class="compromise-recommended">Conseillé</small>' : '') +
+      '</strong><span>' +
       mins(option.seconds) +
-      ' · ' +
-      f(option.km, 0) +
-      ' km</span><small>' +
+      (saved > 0 ? ' · ' + saved + ' min de moins que l’Éco' : ' · ' + f(option.km, 0) + ' km') +
+      '</span><small>' +
       (reference?.route && option.seconds > reference.route.seconds
         ? '+' + Math.round((option.seconds - reference.route.seconds) / 60) + ' min vs Rapide'
         : 'Durée estimée') +
-      '</small></span><span class="compromise-option-cost"><strong>' +
+      '</small>' +
+      (share == null
+        ? ''
+        : '<span class="compromise-gauge" aria-hidden="true"><i style="width:' +
+          Math.round(share * 100) +
+          '%"></i></span>') +
+      '</span><span class="compromise-option-cost"><strong>' +
       (q.complete ? f(q.tollEuros, 2) + ' €' : '—') +
       '</strong><small>' +
-      (q.complete ? 'péages estimés' : 'péages à confirmer') +
+      (q.complete ? 'de péage' : 'péages à confirmer') +
       '</small><span>' +
       (q.complete ? 'Total ' + f(q.totalEuros, 2) + ' €' : 'Carburant ' + f(q.fuelEuros, 2) + ' €') +
       '</span></span><span class="compromise-option-check" aria-hidden="true">' +
@@ -2363,12 +2378,20 @@ function renderCompromiseChoices() {
   more.type = 'button';
   more.className = 'compromise-more';
   more.disabled = compromiseState.busy;
-  more.textContent =
-    available.length > shown.length
-      ? 'Voir les autres compromis (' + (available.length - shown.length) + ')'
+  more.classList.toggle('busy', compromiseState.busy);
+  more.innerHTML =
+    '<span class="compromise-more-icon">' +
+    HCI(available.length > shown.length ? 'list' : 'search') +
+    '</span><span>' +
+    (available.length > shown.length
+      ? 'Voir ' +
+        (available.length - shown.length) +
+        ' autre' +
+        (available.length - shown.length > 1 ? 's' : '')
       : compromiseState.busy
-        ? 'Recherche en cours…'
-        : 'Rechercher d’autres compromis';
+        ? 'Je cherche…'
+        : 'Chercher d’autres compromis') +
+    '</span>';
   more.onclick = () => {
     if (available.length > shown.length) {
       compromiseState.visible += 3;
@@ -2389,8 +2412,13 @@ function renderCompromiseExplorer() {
   group.className = 'compromise-explorer';
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'compromise-more';
-  button.textContent = 'Chercher un compromis';
+  button.className = 'compromise-more compromise-start';
+  button.innerHTML =
+    '<span class="compromise-start-icon">' +
+    HCI('balance') +
+    '</span><span class="compromise-start-copy"><b>Trouver un compromis</b><small>Moins de péages que le Rapide, plus rapide que l’Éco</small></span><span class="compromise-start-tail">' +
+    HCI('chevron') +
+    '</span>';
   button.setAttribute('aria-expanded', String(compromiseState.open));
   button.setAttribute('aria-controls', 'compromiseChoices');
   button.onclick = () => {

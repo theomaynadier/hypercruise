@@ -62,13 +62,29 @@ function updateRoutePeek() {
     money.className = 'compare-money' + (r.isBaseline ? ' reference' : '');
     money.textContent = r.isBaseline ? 'référence' : saving === '—' ? label || 'à confirmer' : saving;
     b.append(head, time, money);
-    b.onclick = () => select(i);
+    // Compromis déjà choisi : une deuxième touche ouvre la liste des compromis (panneau déplié).
+    b.onclick = () => {
+      if (r.selectionRole === 'compromise' && i === chosen) {
+        setRouteSheetState(true);
+        if (!compromiseState.open) openCompromises(i);
+        setTimeout(
+          () => $('compromiseChoices')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+          260,
+        );
+      } else select(i);
+    };
+    if (r.selectionRole === 'compromise' && i === chosen) {
+      const more = document.createElement('span');
+      more.className = 'compare-more';
+      more.textContent = 'autres choix';
+      b.append(more);
+    }
     peek.append(b);
   });
   updateRouteStory();
   // Le contenu change (phrase, routes qui arrivent) : nouvelle hauteur sans animation, pour que la
   // poignée ne glisse pas sous le doigt. L'animation reste pour plier / déplier.
-  if (typeof sizeRouteSheet === 'function') {
+  if (typeof sizeRouteSheet === 'function' && !routeSheetToggling) {
     const panel = $('routePanel');
     panel.classList.add('sheet-dragging');
     sizeRouteSheet();
@@ -90,13 +106,19 @@ function updateRouteStory() {
   const name = ROLE_NAMES[routeRole(r)] || r?.tag || 'ce trajet';
   $('navigate').innerHTML =
     (r ? 'Démarrer en ' + name : 'C’est parti') + ' <span>' + HCI('arrow') + '</span>';
-  $('routeSay').hidden = $('routeLine').hidden = !r || document.body.classList.contains('calculating');
+  $('routeSay').hidden = $('routeLine').hidden = !r;
   if (!r) return;
+  // Pendant le calcul, la phrase dit qu'on compare : même hauteur, le panneau ne saute pas à la fin.
+  if (document.body.classList.contains('calculating')) {
+    $('routeSayText').innerHTML =
+      '<b>Je compare les routes…</b> Tu peux déjà partir en ' + escapeText(name) + '.';
+  }
   const gain = (x) => (x ? HC.savings(x, reference, profile) : null),
     dt = (x) => (x && fast ? Math.round((x.seconds - fast.seconds) / 60) : null),
     span = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min');
   let html;
-  if (r.isBaseline) {
+  if (document.body.classList.contains('calculating')) html = $('routeSayText').innerHTML;
+  else if (r.isBaseline) {
     const g = gain(eco),
       m = -dt(eco);
     html =
@@ -145,7 +167,9 @@ function sizeRouteSheet() {
     (routeSheetExpanded ? bounds.open : bounds.closed) + 'px',
   );
 }
+let routeSheetToggling = false;
 function setRouteSheetState(expanded) {
+  routeSheetToggling = true;
   routeSheetExpanded = !!expanded;
   const panel = $('routePanel'),
     grip = $('routeSheetHandle');
@@ -156,6 +180,8 @@ function setRouteSheetState(expanded) {
   $('routeSheetContent').inert = !expanded;
   $('routeSheetContent').setAttribute('aria-hidden', String(!expanded));
   updateRoutePeek();
+  routeSheetToggling = false;
+  $('routePanel').classList.remove('sheet-dragging');
   sizeRouteSheet();
   if (typeof measureOverlays === 'function') measureOverlays();
 }
@@ -268,6 +294,34 @@ if (!Array.isArray(destinations)) destinations = [];
 if (!Array.isArray(completedTrips)) completedTrips = [];
 if (!places || typeof places !== 'object') places = {};
 if (!Number.isFinite(monthlyGoal) || monthlyGoal < 1) monthlyGoal = 40;
+function reducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+// Fermeture animée : la feuille redescend, la page repart à droite (220 ms), puis close() réel.
+// `open` reste vrai pendant l'animation ; data-closing permet de l'ignorer.
+{
+  const nativeClose = HTMLDialogElement.prototype.close;
+  HTMLDialogElement.prototype.close = function (value) {
+    if (!this.open || this.dataset.closing) return;
+    if (reducedMotion()) return nativeClose.call(this, value);
+    this.dataset.closing = '1';
+    const done = () => {
+      clearTimeout(timer);
+      this.removeEventListener('animationend', done);
+      delete this.dataset.closing;
+      nativeClose.call(this, value);
+    };
+    const timer = setTimeout(done, 260);
+    this.addEventListener('animationend', done);
+    this._finishClose = done;
+  };
+  // Réouverture pendant la fermeture : on termine la fermeture d'abord (sinon showModal échoue).
+  const nativeShow = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () {
+    if (this.dataset.closing) this._finishClose?.();
+    return nativeShow.call(this);
+  };
+}
 function closePanels() {
   document.querySelectorAll('dialog[open]').forEach((d) => d.close());
 }
@@ -710,7 +764,20 @@ function renderBilanDetails(now = new Date()) {
 // Trois hauteurs : réduit (la carte d'abord), au repos, déplié. Glisser la poignée ou la toucher.
 const HOME_STATES = ['mini', 'rest', 'open'];
 function setHomeState(state) {
-  $('homePanel').dataset.homeState = state;
+  const panel = $('homePanel'),
+    from = panel.getBoundingClientRect().height,
+    previous = panel.dataset.homeState;
+  panel.dataset.homeState = state;
+  const to = panel.getBoundingClientRect().height;
+  if (previous !== state && from && to && Math.abs(to - from) > 2 && !reducedMotion()) {
+    panel.animate([{ height: from + 'px' }, { height: to + 'px' }], {
+      duration: 280,
+      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    });
+    panel.classList.remove('home-reveal');
+    void panel.offsetWidth;
+    panel.classList.add('home-reveal');
+  }
   requestAnimationFrame(() => typeof measureOverlays === 'function' && measureOverlays());
 }
 {
