@@ -454,7 +454,7 @@ que son seuil par heure gagnée.
 | Mode | Seuil | En clair |
 |---|---|---|
 | Rapide | aucun | le temps d'abord |
-| Compromis | 20 €/h | paie une section si elle fait gagner au moins 3 min par euro |
+| Compromis | 20 €/h, ou le prix de l'heure du Rapide s'il est plus élevé | paie une section si elle fait gagner au moins 3 min par euro ; quand l'autoroute entière coûte plus cher que ça à l'heure (A65 : 35 €/h), le Compromis doit rester une meilleure affaire que le Rapide |
 | Éco | **10 €/h** | une heure perdue doit rapporter au moins 10 € (1 min ↔ 0,17 €), à peu près un SMIC horaire net : une économie qui rapporte moins que ça ne vaut pas le temps du conducteur moyen |
 | Extremiling | 5 €/h, **à partir d'Éco** | chaque pas au-delà d'Éco doit rapporter au moins 5 €/h ; on s'arrête au premier qui rapporte moins |
 
@@ -585,8 +585,12 @@ conducteur du quotidien qui compte chaque euro de péage et de carburant.
   5,25) : chaque choix plus lent doit rapporter au moins 10 € par heure perdue (§4.9).
 - **Péages** : Éco paie une section seulement si elle coûte moins de 10 € par heure gagnée (rare, mais
   ça arrive : petite barrière qui évite un long détour). Sinon il reste dans la famille gratuite.
-- **Garde-fou de durée** : `T_E ≤ 1,5 × T_Rapide + 10 min`. Avec la règle du rendement il ne devrait
-  presque jamais servir ; il protège contre une durée mal estimée.
+- **Garde-fou de durée** : `T_E ≤ 2 × T_Rapide + 15 min` (implémenté en 0.8.90). La première idée,
+  1,5 × Rapide + 10 min, écartait la route gratuite Pau → Biarritz (151 min contre 75,5) alors qu'elle
+  rapporte 11,9 €/h : les durées simulées sur petites routes sont encore pessimistes (§4.9, leçon 3).
+- **Carte Éco montrée seulement si elle rapporte au moins 5 €/h** face au Rapide (implémenté en
+  0.8.90) : choisie avec le seuil de 10 €/h, mais pas retirée si elle rapporte entre 5 et 10 €/h, pour
+  le conducteur qui compte chaque euro. En dessous de 5 €/h, le tracé reste visible comme Variante.
 - **Allure** : la vitesse qui rapporte au moins 10 €/h avec la voiture de l'utilisateur (§4.10), bornée
   par la limite et par les planchers (100 sur autoroute, 90 sur voie rapide, 70 sur route). Avec une
   voiture courante : environ 110 sur autoroute, 90 sur voie rapide, 80-90 sur route.
@@ -610,7 +614,9 @@ conducteur du quotidien qui compte chaque euro de péage et de carburant.
   puis rejoué.
 - **Règles propres** :
   - chaque section payante gardée coûte au plus `v_C` par heure gagnée (proposé : 20 €/h, soit au
-    moins 3 min gagnées par euro) ;
+    moins 3 min gagnées par euro), ou au plus le prix de l'heure du Rapide face à Éco quand il est plus
+    élevé (0.8.90, appliqué au tracé entier faute de graphe des échangeurs : avec 20 €/h fixes, le banc
+    perdait le Compromis Pau → Bordeaux à 27,8 €/h alors que l'A65 entière coûte 35 €/h) ;
   - allure : celle qui rapporte au moins 20 €/h (130 avec une voiture sobre, environ 115 avec une
     voiture courante) ;
   - chaque portion gratuite qui remplace l'autoroute économise ≥ 0,50 € ;
@@ -679,9 +685,9 @@ demande (« Autre route »).
 
 | | Rapide | Compromis | Éco | Extremiling |
 |---|---|---|---|---|
-| Seuil de rendement (§4.9) | aucun | paie si ≤ 20 €/h gagnée | 10 €/h | 5 €/h au-delà d'Éco |
+| Seuil de rendement (§4.9) | aucun | paie si ≤ max(20 €/h, prix de l'heure du Rapide) | 10 €/h (carte dès 5 €/h) | 5 €/h au-delà d'Éco |
 | Famille (§4.11) | les deux | payante | gratuite, sauf péage < 10 €/h gagnée | gratuite, sauf péage < 5 €/h gagnée |
-| Plafond de durée | — | `t < 0,75` | 1,5 × Rapide + 10 min | 1,8 × Rapide + 15 min |
+| Plafond de durée | — | `t < 0,75` | 2 × Rapide + 15 min ; carte si ≥ 5 €/h | 1,8 × Rapide + 15 min |
 | Allure (§4.10) | vitesse pratiquée, légale | palier ≥ 20 €/h | palier ≥ 10 €/h, planchers 100 / 90 / 70 | palier ≥ 5 €/h, planchers 90 / 70 |
 | Rue résidentielle | +40 s/km | 0,30 €/km | 0,30 €/km | 0,30 €/km |
 | `unclassified` lente | +15 s/km | 0,10 €/km | 0,10 €/km | 0,05 €/km si fluide, sinon 0,15 |
@@ -933,6 +939,21 @@ décisions fausses (§4.9, leçon 3).
 Le temps de calcul (EX-30 à EX-33) s'améliore surtout aux étapes 3 et 4, quand les recherches de
 découverte disparaissent.
 
+### État au 2026-11-19 au matin (0.8.90, nuit de travail autonome)
+
+| Étape | État | Ce qui est fait |
+|---|---|---|
+| 0 | **Fait** | `tools/xray/` (radiographie, 46 trajets, cartes HTML), état zéro dans `docs/bench/xray-0.8.89.*` |
+| 1 | **En partie** | `route-quality.js` : demi-tours, boucles et contournements locaux dominés écartés des rôles. Le contre-sens n'a été trouvé sur aucun tracé du corpus (0 m sur 147 tracés) : le défaut terrain vient d'ailleurs (guidage, recalcul, ou cas hors corpus) |
+| 2 | **En partie** | Profil `.brf` : petites routes 5 fois plus pénalisées, traversées d'agglomération pénalisées. Pas encore de coût de manœuvre (Java) |
+| 2 bis | À faire | Les durées restent pessimistes sur petites routes : la règle de rendement en tient compte par un garde-fou large |
+| 3 | **En partie** | `mode-objectives.js` : seuils Éco 10 €/h (carte dès 5 €/h), Compromis, Extremiling 5 €/h. Pas encore l'allure par rendement ni les deux familles affichées |
+| 4 à 7 | À faire | — |
+
+Correctifs trouvés en mesurant : un trajet vers un centre-ville piéton (Montpellier) échouait
+entièrement ; les profils `.brf` corrigés n'arrivaient jamais sur un téléphone déjà installé.
+Détail et chiffres : `docs/notes/0.8.90.md`.
+
 ---
 
 ## 11. Décisions pour Théo
@@ -943,7 +964,7 @@ minute perdue, Extremiling au rendement. Reste à confirmer :
 
 | # | Question | Ma proposition |
 |---|---|---|
-| D1 | Seuil d'Éco | 10 €/h (1 min de plus doit économiser ≥ 0,17 €), garde-fou 1,5 × Rapide + 10 min |
+| D1 | Seuil d'Éco | 10 €/h pour choisir, carte montrée dès 5 €/h, garde-fou 2 × Rapide + 15 min (appliqué en 0.8.90) |
 | D1b | Seuils de Compromis et d'Extremiling | 20 €/h et 5 €/h au-delà d'Éco |
 | D1c | Planchers d'allure acceptables | Éco : 100 autoroute, 90 voie rapide, 70 route. Extremiling : 90 autoroute, 70 route |
 | D2 | Éco doit-il passer ailleurs que Rapide ? (question ouverte de l'AUDIT) | Non : Éco est le meilleur pour son objectif ; s'il coïncide avec Rapide, une seule carte « Rapide = Éco » |

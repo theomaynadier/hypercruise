@@ -16,5 +16,7 @@ Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul)
   aucun essai téléphone n'est possible depuis cette machine.
 - Feuille de route et méthode : `docs/PLAN.md` (par où continuer, dans quel ordre, comment mesurer).
 - Théorie des modes (Rapide, Éco, Compromis, Extremiling, Variante), cahier des charges du moteur : `docs/MOTEUR-MODES.md`.
+- Radiographie des itinéraires (défauts mesurés sur 46 trajets, cartes HTML) : `node tools/xray/xray.cjs`, puis
+  `node tools/xray/compare.cjs avant.json après.json`. À lancer avant/après tout changement du choix des itinéraires.
 - Prochaine session, gestes dans l’ordre : `docs/DEMAIN.md`.
 - Refonte visuelle : `docs/DESIGN.md`. **Toute évolution de D.A. passe par le labo** (`npm run lab`, `lab/README.md`) et la validation explicite de Théo avant de toucher `app/assets/`.

@@ -6,6 +6,14 @@
 > implémenter et itérer sur l'APK. Voir la section « Refonte de l'interface » plus bas. La partie carte
 > (0.8.77) est validée et intégrée : ne pas y toucher.
 
+> **Moteur des modes (branche `moteur-modes-theorie`, 0.8.90, nuit du 2026-11-19).** Théorie et règles de
+> Théo : [MOTEUR-MODES.md](MOTEUR-MODES.md). Ce qui a été fait cette nuit et mesuré :
+> [notes/0.8.90.md](notes/0.8.90.md). Suite dans l'ordre : (1) que Théo essaie l'APK dev sur 3 trajets connus
+> et exporte une trace d'un cas de sens interdit ou de mini-rue ; (2) durées réalistes (étape 2 bis,
+> calibrage sur ses traces) ; (3) allure par rendement et familles avec / sans péage affichées ;
+> (4) graphe des échangeurs pour le Compromis ; (5) vraies variantes ; (6) Gourette → Pau (AUDIT n° 19).
+> Toujours mesurer avec `node tools/xray/xray.cjs` avant / après.
+
 Pour le modèle qui reprend. Contexte et raisons : [PLAN.md](PLAN.md). Défauts connus et ce qui est
 vérifié : [AUDIT.md](AUDIT.md). Mesures de référence : [bench/0.8.75.md](bench/0.8.75.md).
 

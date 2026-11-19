@@ -92,6 +92,21 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 - Les erreurs d'export ou de sauvegarde s'affichaient comme des erreurs GPS.
 - Un écart d'exactement 0,25 € pouvait être refusé par arrondi flottant.
 
+### Moteur des modes (0.8.90, nuit du 2026-11-19, mesuré sur 46 trajets)
+
+- **Destination en zone piétonne** : le centre de Montpellier tombe sur un « îlot » sans accès voiture ;
+  la parade cherchait un accès à 80-120 m avec 4 s de calcul, trop peu pour 480 km : **calcul en
+  échec complet**. Accès cherché jusqu'à 500 m, budget normal du Rapide. Pau → Montpellier calcule.
+- **Relance du Rapide** : le message « killed by thread-priority-watchdog » n'était pas reconnu
+  comme un dépassement de délai ; budget du Rapide croissant avec la distance (6,5 à 20 s).
+- **Profils `.brf` jamais mis à jour sur le téléphone** (ancien n° 10) : comparés au contenu de l'APK à
+  chaque démarrage du moteur, remplacés s'ils diffèrent.
+- **Petites routes et villages** : pénalités de recherche 5 fois plus fortes (résidentielle ≈ 0,30 €/km,
+  service ≈ 1 €/km), traversées d'agglomération pénalisées ; demi-tours, boucles et contournements
+  locaux dominés écartés des rôles (`route-quality.js`).
+- **Règles de rendement de Théo** (`mode-objectives.js`) : Éco choisi à 10 €/h et montré dès 5 €/h ;
+  Compromis à 20 €/h au plus (ou mieux que le Rapide) ; Extremiling refusé sous 5 €/h au-delà d'Éco.
+
 ## 3. Défauts confirmés, non corrigés (par priorité)
 
 | # | Défaut | Pourquoi pas maintenant |
@@ -103,7 +118,6 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | 7 | « Forcer les gros axes » n'est pas appliqué au choix final lors d'un recalcul | Dépend du profil natif ; à vérifier sur banc |
 | 8 | Trafic : une section sans observation compte comme fluide dans les comparaisons de durée | Demande une notion de couverture dans `traffic-engine.js` |
 | 9 | Annonces vocales : une annonce coupe la précédente, pas de file | Java + JS, à écouter sur téléphone |
-| 10 | Profils de routage copiés une seule fois sur le téléphone (`routing-policy-0868`) : un profil corrigé n'est jamais mis à jour | À traiter au prochain changement réel des `.brf` |
 | 11 | Performance en guidage : mesures de mise en page à chaque image, `currentRoadAt` et `roadMatch` à chaque fix, trace GPS entière re-sérialisée toutes les 15 s | À mesurer sur téléphone avant d'optimiser |
 | 12 | Téléchargement des cartes sans reprise : une dalle de 450 Mo repart de zéro | Fonctionnalité à part |
 | 13 | Trajets courts : masquer les variantes dominées fait faire un peu plus de recherches au planificateur (Pau urbain 16 → 25 jobs, 2,9 → 4,3 s sur PC) sans trouver mieux | Coût faible ; à revoir avec l'étape B du plan |
@@ -112,6 +126,11 @@ fin ; `configChanges` élargi pour qu'un changement de thème système ne détru
 | 16 | Bulles radar : deux bulles voisines peuvent se chevaucher et cacher le marqueur d'arrivée (vu sur émulateur, Pau → Bayonne) | Le placement n'évite que les panneaux, pas les autres bulles ni les marqueurs |
 | 17 | Le moteur garde les tracés bruts du dernier plan normal 10 min (quelques Mo) pour Extremiling | Mémoire à surveiller sur téléphone à petit tas |
 | 18 | Extremiling reste long sur les longs trajets (47 s PC, ≈ 60 s émulateur) : ses recherches propres (sans péage, hybrides) tournent jusqu'à leur plafond | Étape B : les borner par le gain attendu |
+| 19 | **Gourette → Pau échoue** : le Rapide est trouvé mais ses deux rejeux (110 et 130) renvoient « Reference replay unavailable » (`RoutingEngine.java:1803`) ; l'aller fonctionne | Débogage Java du rejeu au départ de la station ; cas réel à reproduire seul |
+| 20 | Arrivée voiture jusqu'à 600 m d'une destination piétonne : l'écart (`snapping`) n'est pas affiché à l'utilisateur | Texte d'interface à passer par le labo |
+| 21 | En ville, plus de variantes : celles d'avant venaient des cercles interdits (crochets de 1 à 3 km) et sont écartées ; il manque une vraie méthode de variantes (pénalité sur les tracés déjà choisis) | MOTEUR-MODES étape 5 |
+| 22 | Durées simulées pessimistes sur petites routes (Pau → Biarritz gratuit : 2 h 31 simulées, plutôt 1 h 50 en vrai) | MOTEUR-MODES étape 2 bis, puis traces de Théo |
+| 23 | Le contre-sens signalé par Théo n'apparaît sur aucun des 147 tracés du corpus : il vient d'un cas hors corpus, du recalcul ou du guidage | Trace exportée ou adresse du cas réel |
 
 ## 4. Dette de structure
 
