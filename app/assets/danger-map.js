@@ -1,8 +1,13 @@
 /* Map badges are anchored to broad route zones, never to a device coordinate. */
 (function (root) {
   'use strict';
+  // Radar : boîtier arrondi et deux ondes (trait fin), lisible à 14 px. Pas de vitesse affichée sur la
+  // carte (elle reste dans le détail au toucher et pour les lecteurs d'écran).
   const camera =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="7" height="10" rx="2"/><path d="M7.5 10V7m7-3a10 10 0 0 1 6 9m-6-5a6 6 0 0 1 2 5M6 15h3"/></svg>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="11" height="8" rx="2.5"/><circle cx="8.5" cy="12" r="1.6"/><path d="M17.5 9.5a4 4 0 0 1 0 5M20 7.5a7 7 0 0 1 0 9"/></svg>';
+  // Fin de zone : même radar, barré.
+  const endIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="11" height="8" rx="2.5"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/><path d="M3 4l18 16"/></svg>';
   function create(map) {
     const host = document.createElement('div');
     host.className = 'danger-map';
@@ -11,6 +16,7 @@
     let route = null,
       zones = [],
       nodes = [],
+      ends = [],
       progress = null,
       frame = 0;
     const project = (p) => (map.m ? map.m.project([p[1], p[0]]) : map.latLngToContainerPoint(p));
@@ -26,52 +32,59 @@
         ]
           .filter((e) => !e.hidden && getComputedStyle(e).display !== 'none')
           .map((e) => e.getBoundingClientRect());
-      zones.forEach((z, i) => {
-        const node = nodes[i];
-        node.hidden = true;
-        if (progress != null && progress > z.to) return;
-        // A zone can extend beyond the view. Use a visible portion of that zone;
-        // quantized boundaries and route positions never expose the source point.
-        const from = progress == null ? z.from : Math.max(z.from, progress),
-          anchors = [(from + z.to) / 2, from, z.to];
-        let hit = null;
-        for (const d of anchors) {
-          const p = project(root.HC.pointAt(route, d));
-          // La bulle est posée au-dessus de sa pointe (translate -50 %, -100 %) : on teste tout son
-          // rectangle, pas seulement la pointe, sinon elle peut passer sous le menu ou un panneau.
-          const w = node._w || 200,
-            h = node._h || 56,
+      // Repères FIXES sur le tracé (Théo : la bulle ne doit pas suivre la flèche) : la pastille radar
+      // au début de la zone, un repère « fin de zone » à la fin. Un repère dépassé disparaît. Deux
+      // pastilles trop proches à l'écran se regroupent (petit chiffre) et se séparent au zoom.
+      const gap = 44,
+        visible = (p) => {
+          const r = 18,
             box = {
-              left: p.x + size.left - w / 2,
-              right: p.x + size.left + w / 2,
-              top: p.y + size.top - h,
-              bottom: p.y + size.top,
+              left: p.x + size.left - r,
+              right: p.x + size.left + r,
+              top: p.y + size.top - r,
+              bottom: p.y + size.top + r,
             };
-          if (
-            blocked.some(
-              (b) =>
-                box.left < b.right + 6 &&
-                box.right > b.left - 6 &&
-                box.top < b.bottom + 6 &&
-                box.bottom > b.top - 6,
-            ) ||
-            p.x < 26 ||
-            p.x > size.width - 26 ||
-            p.y < 30 ||
-            p.y > size.height - 26 ||
-            placed.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 90)
-          )
-            continue;
-          hit = p;
-          break;
+          return (
+            p.x >= 14 &&
+            p.x <= size.width - 14 &&
+            p.y >= 14 &&
+            p.y <= size.height - 14 &&
+            !blocked.some(
+              (b) => box.left < b.right && box.right > b.left && box.top < b.bottom && box.bottom > b.top,
+            )
+          );
+        };
+      zones.forEach((z, i) => {
+        const node = nodes[i],
+          end = ends[i];
+        node.hidden = true;
+        end.hidden = true;
+        node._count = 1;
+        // Début : fixe au début de la zone, jusqu'à la sortie de la zone (derrière toi une fois entré).
+        if (progress == null || progress <= z.to) {
+          const p = project(root.HC.pointAt(route, z.from));
+          if (visible(p)) {
+            const near = placed.find((q) => q.node && Math.hypot(q.x - p.x, q.y - p.y) < gap);
+            if (near) {
+              near.node._count++;
+              near.node.querySelector('.danger-count').textContent = String(near.node._count);
+            } else {
+              placed.push({ x: p.x, y: p.y, node });
+              node.hidden = false;
+              node.querySelector('.danger-count').textContent = '';
+              node.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%)';
+            }
+          }
         }
-        if (!hit) return;
-        placed.push(hit);
-        node.hidden = false;
-        node.style.transform = 'translate(' + hit.x + 'px,' + hit.y + 'px) translate(-50%,-100%)';
-        // Taille réelle mémorisée pour les prochains placements (une bulle cachée mesure 0).
-        node._w = node.offsetWidth || node._w;
-        node._h = node.offsetHeight || node._h;
+        // Fin : en guidage seulement (sur l'aperçu, la pastille suffit), tant qu'elle n'est pas dépassée.
+        if (progress != null && progress <= z.to) {
+          const p = project(root.HC.pointAt(route, z.to));
+          if (visible(p) && !placed.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 28)) {
+            placed.push({ x: p.x, y: p.y, node: null });
+            end.hidden = false;
+            end.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%)';
+          }
+        }
         const distance =
             progress == null ? z.to - z.from : Math.max(0, (progress >= z.from ? z.to : z.from) - progress),
           km = (Math.ceil(distance / 100) / 10).toLocaleString('fr-FR');
@@ -82,11 +95,6 @@
               ? km + ' km restants'
               : 'Dans ' + km + ' km';
         if (z.speed) node.querySelector('small').textContent += ' · ' + z.speed + ' km/h publiés';
-        node.style.maxWidth = Math.min(340, size.width - 24) + 'px';
-        const half = Math.min(node.offsetWidth, size.width - 16) / 2,
-          x = Math.max(half + 8, Math.min(size.width - half - 8, hit.x)),
-          y = Math.max(node.offsetHeight + 8, hit.y);
-        node.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-100%)';
         node.setAttribute(
           'aria-label',
           'Zone radar · ' +
@@ -113,8 +121,9 @@
             b.type = 'button';
             b.className = 'danger-map-badge';
             b.innerHTML =
+              '<i class="danger-dot">' +
               camera +
-              '<span>Zone radar</span>' +
+              '</i><span class="danger-count" aria-hidden="true"></span><span class="danger-label">Zone radar</span>' +
               (z.speed
                 ? '<b class="radar-speed" title="Vitesse publiée dans la zone · pas une limite en direct">' +
                   z.speed +
@@ -127,6 +136,15 @@
             };
             host.append(b);
             return b;
+          });
+          ends = zones.map(() => {
+            const e = document.createElement('span');
+            e.className = 'danger-end';
+            e.setAttribute('aria-hidden', 'true');
+            e.innerHTML = endIcon;
+            e.hidden = true;
+            host.append(e);
+            return e;
           });
         }
         schedule();

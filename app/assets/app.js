@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.84';
+const PLANNER_CACHE_VERSION = '0.8.85';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -909,6 +909,7 @@ map.on('click', (e) => {
   pick = null;
   $('mapPick').hidden = true;
   drawMarkers();
+  window.updateTripSummary?.();
 });
 $('cancelPick').onclick = () => {
   pick = null;
@@ -2455,7 +2456,9 @@ function chooseCompromise(option) {
   const active = document.querySelector('.compromise-option[aria-pressed="true"]');
   active?.focus({ preventScroll: true });
 }
-async function searchCompromises() {
+// auto : lancée seule après un calcul (Théo : « priorise les compromis aux variantes ») ; la liste
+// reste fermée, le compromis trouvé prend la place de la variante.
+async function searchCompromises(auto = false) {
   if (compromiseState.busy || nav || HC.rules(profile).extreme) return;
   const eco = routes.find((r) => r.selectionRole === 'economy');
   if (!eco || !reference?.route) return;
@@ -2473,7 +2476,7 @@ async function searchCompromises() {
     context = { eco, reference, options: state.options, round: state.round };
   state.busy = true;
   state.searched = true;
-  state.open = true;
+  if (!auto) state.open = true;
   renderCompromiseChoices();
   const endpointsKey = JSON.stringify([endpoints.origin, endpoints.destination]),
     profileKey = HC.rules(profile).key;
@@ -2505,7 +2508,18 @@ async function searchCompromises() {
     state.options = result.options;
     state.round++;
     state.progress = '';
-    const recommended = state.options.find((r) => r.compromiseChoice?.recommended),
+    // Un compromis passe avant une variante : le conseillé, sinon le moins cher, prend sa place. La
+    // variante ne reste que s'il n'y a pas de compromis (moins de trois vrais résultats).
+    const hasVariant = routes.some((r) => r.selectionRole === 'variant'),
+      cheapest = state.options
+        .slice()
+        .sort(
+          (a, b) =>
+            (HC.costBreakdown(a, profile).totalEuros ?? Infinity) -
+            (HC.costBreakdown(b, profile).totalEuros ?? Infinity),
+        )[0],
+      recommended =
+        state.options.find((r) => r.compromiseChoice?.recommended) || (hasVariant ? cheapest : null),
       current = routes[chosen];
     if (recommended && compromiseIndex() < 0 && current?.selectionRole !== 'variant') {
       const index = routes.findIndex((r) => r.selectionRole === 'variant');

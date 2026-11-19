@@ -146,7 +146,7 @@ async function tour(browser, base, theme) {
   await click('bilanTrips');
   await dialogShots('trajets');
   await closeAll();
-  await click('homePlace');
+  await page.evaluate(() => editPlace('home'));
   await dialogShots('maison');
   await closeAll();
   await click('settingsButton');

@@ -204,3 +204,24 @@ Décision : **tout ce qui guide est bleu** (route, flèche du virage, barre d'ap
 l'approche) ; **la couleur du mode est dans la barre du bas** (liseré, teinte, puce avec son icône,
 argent gagné). La décision « route à la couleur du mode si ça rend bien » de Théo : ça ne rend pas bien
 hors ville, donc non retenu.
+
+### 0.8.84 – 0.8.85 — retours de Théo sur téléphone (2026-11-19)
+
+- [x] Plein écran bord à bord (S24 Ultra) : barres système transparentes, marges passées à la page
+      (`Native.safeArea()` / `onSafeArea`, variables `--safe-*`) ; seul le clavier réduit la WebView.
+- [x] Zoom de page désactivé (viewport + `setSupportZoom(false)`), la carte garde son pincement.
+- [x] Transition recherche : directement la page (plus d'étape intermédiaire), la barre s'agrandit en page,
+      la page se replie dans le panneau départ/arrivée.
+- [x] Compromis avant variantes : recherche de compromis lancée seule après un calcul quand une variante
+      occupe la 3ᵉ place ; le compromis (conseillé, sinon le moins cher) la remplace.
+- [x] Radars : pastilles discrètes posées sur le tracé (icône radar au trait, pas de vitesse) ; pastille
+      FIXE au début de la zone, repère « fin de zone » fixe à la fin (plus rien qui suit la flèche) ; radars
+      proches regroupés avec un chiffre, séparés au zoom. Test ajusté (badge au début de la zone).
+- [x] Maison / Travail : appui long → modifier (remplacer, chercher un autre lieu, supprimer) ; Réglages ›
+      Mes lieux.
+- [x] Accueil déplié : le dernier bloc (mois) entier au-dessus de la barre de gestes.
+- [x] Barre de guidage : km masqués quand l'argent gagné est affiché (plus de texte coupé).
+- [x] Flèches sur le tracé : seulement le prochain virage quand il est à l'écran (plus de flèche qui suit
+      le conducteur), ruban plus épais (corps 11 px, pointe 16 × 24), contour et ombre. Tests ajustés.
+- [ ] À faire ensuite : à-coups d'inclinaison au zoom manuel ; fluidité dans les grands virages ; bouton
+      Itinéraires en guidage ; chargement progressif (3 colonnes, texte qui défile) ; passe de bugs.

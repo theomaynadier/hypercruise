@@ -398,6 +398,7 @@ function useDestination(p) {
   document.body.classList.remove('home');
   drawMarkers();
   map.setView([p.lat, p.lon], 13);
+  savePlaceTarget();
   measureOverlays();
 }
 function showHistory(trips = false) {
@@ -450,14 +451,32 @@ function chooseFavourite(key) {
     useDestination(places[key]);
     return;
   }
+  editPlace(key);
+}
+// Modifier Maison / Travail (appui long sur la carte de l'accueil, ou Réglages › Mes lieux) :
+// remplacer par la destination actuelle, chercher un autre lieu, ou supprimer.
+function editPlace(key) {
   pendingPlace = key;
-  $('placeTitle').textContent = key === 'home' ? 'Enregistrer Maison' : 'Enregistrer Travail';
-  const p = endpoints.destination;
-  $('placeDescription').textContent = p
-    ? 'Destination actuelle : ' + p.label
-    : 'Choisis d’abord une destination par recherche ou sur la carte.';
+  const name = key === 'home' ? 'Maison' : 'Travail',
+    saved = places[key],
+    p = endpoints.destination;
+  $('placeTitle').textContent = saved ? 'Modifier ' + name : 'Enregistrer ' + name;
+  $('placeDescription').textContent = saved
+    ? 'Actuellement : ' + saved.label + (p ? '. Destination actuelle : ' + p.label + '.' : '.')
+    : p
+      ? 'Destination actuelle : ' + p.label
+      : 'Cherche le lieu : il sera enregistré comme ' + name + '.';
+  $('savePlace').hidden = !p;
   $('savePlace').disabled = !p;
+  $('savePlace').textContent = saved
+    ? 'Remplacer par la destination actuelle'
+    : 'Enregistrer la destination actuelle';
+  $('removePlace').hidden = !saved;
   modal('placeDialog');
+}
+function renderPlaceSettings() {
+  $('settingsHomeSub').textContent = places.home ? shortPlace(places.home.label) : 'Ajouter';
+  $('settingsWorkSub').textContent = places.work ? shortPlace(places.work.label) : 'Ajouter';
 }
 function renderBilan() {
   const now = new Date(),
@@ -961,21 +980,82 @@ $('menuDiagnostics').onclick = () => {
   showDiagnostic();
 };
 $('menuAbout').onclick = () => modal('info');
-$('homePlace').onclick = () => chooseFavourite('home');
-$('workPlace').onclick = () => chooseFavourite('work');
+// Appui long (≈ 0,55 s) sur Maison / Travail : proposer de modifier, sans lancer le trajet.
+for (const [id, key] of [
+  ['homePlace', 'home'],
+  ['workPlace', 'work'],
+]) {
+  const el = $(id);
+  let timer = 0,
+    longPressed = false,
+    start = null;
+  el.addEventListener('pointerdown', (e) => {
+    longPressed = false;
+    start = [e.clientX, e.clientY];
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      longPressed = true;
+      navigator.vibrate?.(15);
+      editPlace(key);
+    }, 550);
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) clearTimeout(timer);
+  });
+  for (const t of ['pointerup', 'pointercancel', 'pointerleave'])
+    el.addEventListener(t, () => clearTimeout(timer));
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.onclick = (e) => {
+    if (longPressed) {
+      longPressed = false;
+      e.preventDefault();
+      return;
+    }
+    chooseFavourite(key);
+  };
+}
+$('settingsHome').onclick = () => editPlace('home');
+$('settingsWork').onclick = () => editPlace('work');
+$('removePlace').onclick = () => {
+  if (!pendingPlace) return;
+  delete places[pendingPlace];
+  UIStore.write('hc.places', places);
+  renderBilan();
+  renderPlaceSettings();
+  $('placeDialog').close();
+  toast((pendingPlace === 'home' ? 'Maison' : 'Travail') + ' supprimé.');
+};
 $('savePlace').onclick = () => {
   if (pendingPlace && endpoints.destination) {
     places[pendingPlace] = { ...endpoints.destination };
     UIStore.write('hc.places', places);
     renderBilan();
+    renderPlaceSettings();
     $('placeDialog').close();
-    toast('Lieu enregistré.');
+    toast((pendingPlace === 'home' ? 'Maison' : 'Travail') + ' enregistré.');
   }
 };
+// « Chercher un autre lieu » : la prochaine destination choisie est enregistrée pour ce lieu.
+let placeTarget = null;
 $('choosePlace').onclick = () => {
+  placeTarget = { key: pendingPlace, before: JSON.stringify(endpoints.destination || null) };
+  $('placeDialog').close();
   openPlanner();
-  toast('Choisis le lieu, puis touche à nouveau Maison ou Travail pour l’enregistrer.');
+  $('destination').value = '';
+  toast(
+    'Cherche le lieu : il sera enregistré comme ' + (pendingPlace === 'home' ? 'Maison' : 'Travail') + '.',
+  );
 };
+function savePlaceTarget() {
+  const d = endpoints.destination;
+  if (!placeTarget || !d || !Number.isFinite(d.lat) || JSON.stringify(d) === placeTarget.before) return;
+  places[placeTarget.key] = { ...d };
+  UIStore.write('hc.places', places);
+  toast((placeTarget.key === 'home' ? 'Maison' : 'Travail') + ' enregistré : ' + shortPlace(d.label) + '.');
+  placeTarget = null;
+  renderBilan();
+  renderPlaceSettings();
+}
 // Réglages : carte véhicule (résumé du profil enregistré) ; la toucher déplie le formulaire.
 function renderVehicleCard() {
   $('vehicleCardName').textContent = profile.name || 'Mon véhicule';
@@ -997,6 +1077,7 @@ $('settingsButton').onclick = () => {
   closePanels();
   openSettings();
   renderVehicleCard();
+  renderPlaceSettings();
   $('vehicleEdit').open = false;
   $('trafficSelected').hidden = true;
   $('settings').scrollTop = 0;
@@ -1137,6 +1218,17 @@ calculate = async function () {
     }, 0);
   }
   if (routes.length && !nav && !example && !calculationError && endpoints.destination) rememberDestination();
+  // Compromis avant variante : recherche lancée seule quand une variante occupe la troisième place.
+  if (
+    routes.length &&
+    !nav &&
+    !calculationError &&
+    !HC.rules(profile).extreme &&
+    routes.some((r) => r.selectionRole === 'variant') &&
+    compromiseIndex() < 0 &&
+    !compromiseState.searched
+  )
+    setTimeout(() => !nav && searchCompromises(true), 400);
   measureOverlays();
 };
 // Affichage partiel (Rapide seul) pendant le calcul : montrer la carte et la liste.
@@ -1243,6 +1335,7 @@ function updateTripSummary() {
   $('summaryDestination').textContent = short(endpoints.destination?.label) || 'Destination';
   $('summaryMode').textContent = profile.extreme ? 'Extrême' : 'Éco';
   syncTripChips();
+  savePlaceTarget();
 }
 function setPlannerCollapsed(value) {
   if (!value) setRouteSheetState(false);

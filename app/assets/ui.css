@@ -4421,3 +4421,182 @@ body.editing-trip #searchPanel.morph-in > * {
 body:not(.editing-trip):not(.home):not(.navigation) #searchPanel {
   animation: hc-fade 0.24s 0.1s ease backwards;
 }
+
+/* ======================================================================
+ * RADARS SUR LA CARTE (Théo : bulles « dégueulasses », « tracées à l'arrache »).
+ * Pastille ronde discrète posée sur le tracé, icône radar au trait, pas de vitesse ; plusieurs radars
+ * proches → une pastille avec un chiffre, qui se séparent au zoom. Toucher : détail en étiquette.
+ * ====================================================================== */
+body .danger-map-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: auto;
+  max-width: none !important;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+body .danger-map-badge::after,
+body .danger-map-badge:after {
+  display: none !important;
+}
+.danger-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #f59e0b;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: #b45309;
+  box-shadow: 0 2px 6px rgba(20, 16, 41, 0.25);
+}
+body[data-theme='night'] .danger-dot {
+  color: #fbbf24;
+  background: #241d40;
+}
+.danger-dot svg {
+  width: 15px;
+  height: 15px;
+}
+.danger-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #b45309;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+.danger-count:empty {
+  display: none;
+}
+/* Texte et vitesse : lus par les lecteurs d'écran, montrés seulement au toucher. */
+body .danger-map-badge .danger-label,
+body .danger-map-badge .radar-speed {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+body .danger-map-badge small {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  display: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #1f1250;
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 12px rgba(20, 16, 41, 0.3);
+}
+body .danger-map-badge.expanded small {
+  display: block;
+  animation: hc-fade 0.18s ease;
+}
+/* En guidage, un cran plus visible (on approche). */
+body.navigation .danger-dot {
+  width: 30px;
+  height: 30px;
+}
+body.navigation .danger-dot svg {
+  width: 17px;
+  height: 17px;
+}
+/* Accueil déplié : sous le copilote, et le dernier bloc (le mois) entier au-dessus de la barre de gestes. */
+#homePanel[data-home-state='open'] {
+  max-height: calc(100dvh - var(--safe-top) - 80px) !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(28px + var(--safe-bottom)) !important;
+}
+#homePanel[data-home-state='open'] .home-month {
+  margin-bottom: 4px;
+}
+/* Réglages › Mes lieux, et suppression d'un lieu. */
+#settings .settings-places {
+  order: 2;
+}
+#settings #profileForm {
+  order: 3;
+}
+#settings .settings-places .list-group {
+  padding: 0 4px;
+}
+.row-icon.place-ic-home {
+  color: var(--place-home) !important;
+}
+.row-icon.place-ic-work {
+  color: var(--place-work) !important;
+}
+body dialog .danger-text {
+  border-color: color-mix(in srgb, var(--hc-danger) 35%, transparent) !important;
+  color: var(--hc-danger) !important;
+}
+body dialog#placeDialog :is(.primary, .secondary) {
+  width: 100%;
+  margin-top: 10px;
+}
+body dialog#placeDialog [hidden] {
+  display: none;
+}
+/* Fin de zone radar : petit repère gris, radar barré, fixe sur le tracé. */
+.danger-end {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #9ca3af;
+  border-radius: 50%;
+  background: var(--hc-surface);
+  color: #6b7280;
+  box-shadow: 0 2px 5px rgba(20, 16, 41, 0.22);
+  pointer-events: none;
+}
+.danger-end[hidden] {
+  display: none;
+}
+.danger-end svg {
+  width: 13px;
+  height: 13px;
+}
+body[data-theme='night'] .danger-end {
+  background: #241d40;
+  color: #a39cc2;
+  border-color: #6b6488;
+}
+/* Barre de guidage : avec l'argent gagné, la ligne ne garde que la puce et la durée (les km sont dans la
+   feuille de route) ; rien n'est coupé, même avec « Compromis ». */
+body.navigation #navBottom:has(#navLive:not([hidden])) :is(#remainingKm, .nav-trip-meta > i) {
+  display: none;
+}
+body.navigation #navBottom .nav-trip-meta {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+body.navigation #navBottom .nav-eco-chip {
+  flex: none;
+}
