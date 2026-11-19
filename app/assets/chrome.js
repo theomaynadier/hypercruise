@@ -53,7 +53,33 @@ function updateRoutePeek() {
     return;
   }
   peek.classList.add('route-compare');
-  peek.style.setProperty('--columns', String(Math.min(routes.length, 4)));
+  // Chargement progressif : le Rapide arrive seul ; les places de l'Éco et du Compromis sont déjà là,
+  // avec un texte qui défile (compteur qui roule) jusqu'à l'arrivée de leur résultat.
+  const waiting =
+    document.body.classList.contains('calculating') && routes.every((r) => r.partial || r.isBaseline);
+  peek.style.setProperty('--columns', String(waiting ? 3 : Math.min(routes.length, 4)));
+  if (waiting)
+    for (const [mode, name] of [
+      ['eco', 'Éco'],
+      ['comp', 'Compromis'],
+    ]) {
+      const slot = document.createElement('div');
+      slot.className = 'compare-option role-' + mode + ' loading';
+      slot.setAttribute('aria-busy', 'true');
+      slot.setAttribute('aria-label', name + ' : calcul en cours');
+      const words = ['carburant', 'péages', 'relief', 'virages', 'trafic', 'allure'],
+        roll = words
+          .concat(words[0])
+          .map((w) => '<span>' + w + '</span>')
+          .join('');
+      slot.innerHTML =
+        '<span class="compare-role">' +
+        name +
+        '</span><span class="compare-roll" aria-hidden="true"><span class="compare-roll-track">' +
+        roll +
+        '</span></span><span class="compare-roll-label">je calcule…</span>';
+      peek.append(slot);
+    }
   const cards = [...$('routeCards').querySelectorAll('.route-card')];
   routes.forEach((r, i) => {
     const role = routeRole(r),

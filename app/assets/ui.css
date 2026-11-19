@@ -4639,3 +4639,57 @@ body.navigation #navBottom .nav-eco-chip {
 .nav-routes-list .compare-option:disabled:not(.active) {
   opacity: 0.55;
 }
+
+/* ======================================================================
+ * CHARGEMENT PROGRESSIF (demande de Théo) : places Éco et Compromis visibles dès le début ; dedans, un
+ * texte qui défile verticalement en continu, en ligne droite, comme un compteur qui roule.
+ * ====================================================================== */
+.compare-option.loading {
+  border-style: dashed !important;
+  background: var(--hc-surface) !important;
+}
+.compare-roll {
+  position: relative;
+  display: block;
+  height: 26px;
+  margin-top: 2px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+}
+.compare-roll-track {
+  display: flex;
+  flex-direction: column;
+  animation: hc-roll 4.2s linear infinite;
+}
+.compare-roll-track span {
+  height: 26px;
+  color: var(--hc-text);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+/* 6 mots + la répétition du premier : on remonte de 6 lignes, la boucle est invisible. */
+@keyframes hc-roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-156px);
+  }
+}
+.compare-roll-label {
+  color: var(--hc-text2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.compare-option.role-comp.loading .compare-roll-track {
+  animation-delay: -2.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .compare-roll-track {
+    animation: none;
+  }
+}

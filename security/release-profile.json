@@ -1,5 +1,5 @@
 {
-  "version": "0.8.87",
+  "version": "0.8.88",
   "variant": "selective",
   "R8": "release, shrink, optimize, obfuscate",
   "terser": {
