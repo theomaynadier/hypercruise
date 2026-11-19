@@ -274,6 +274,9 @@
       // Pau → Montpellier (345 km) était coupé sur PC ; un téléphone, ≈ 4 fois plus lent, est coupé
       // bien plus tôt. La relance unique (18 s) reconnaît maintenant aussi l'arrêt par le chien de garde.
       fastCap: clamp(6500, 20000, (noTolls || noHighways ? 9500 : 6500) + km * 25),
+      // Relance unique du Rapide après un arrêt faute de temps : sur l'émulateur Android (≈ 4 fois plus
+      // lent que le PC), la recherche Pau → Montpellier prend ≈ 30 s ; 18 s fixes la faisaient échouer.
+      fastRetry: clamp(18000, 60000, 18000 + km * 100),
       pairReserve: (roadKm) => clamp(650, 2200, roadKm * 3),
       extraEstimate: (firstMs, roadKm) => Math.max(900, firstMs * 0.85) + clamp(650, 2200, roadKm * 3) + 400,
     };
@@ -786,7 +789,7 @@
                 p.noHighways,
                 p.noTolls,
                 1,
-                18000,
+                Math.min(cfg.fastRetry, remaining() - 10000),
                 '',
                 '',
                 0,
@@ -863,6 +866,24 @@
                   '',
                 );
                 if (t.error?.includes('no track found') && !bestTargetProbe) bestTargetProbe = points;
+                // Pas un îlot, seulement coupé faute de temps : ce point est accessible, on le relance une
+                // fois avec le budget long plutôt que d'essayer d'autres points voisins.
+                if (!t.names.length && /timeout|terminated|killed|watchdog/i.test(t.error || '') && remaining() > 15000) {
+                  attempts++;
+                  const longer = await request(
+                    'single',
+                    'fastSnap' + attempts,
+                    'fast',
+                    130,
+                    p.noHighways,
+                    p.noTolls,
+                    1,
+                    Math.min(cfg.fastRetry, remaining() - 10000),
+                    '',
+                  );
+                  t.names = longer.names;
+                  t.error = longer.error;
+                }
                 if (t.names.length) {
                   const f = data.get(t.names[0]).features[0],
                     end = f.geometry.coordinates.at(-1),
