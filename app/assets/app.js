@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.88';
+const PLANNER_CACHE_VERSION = '0.8.89';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -2482,7 +2482,8 @@ async function searchCompromises(auto = false) {
     HC.distance(anchor.coordinates[0], [endpoints.origin.lat, endpoints.origin.lon]) > 300 ||
     HC.distance(anchor.coordinates.at(-1), [endpoints.destination.lat, endpoints.destination.lon]) > 300
   ) {
-    toast('Recalcule l’itinéraire avant de rechercher des compromis pour ces lieux.');
+    // Recherche automatique : silencieuse (le message ne concerne qu'une demande explicite).
+    if (!auto) toast('Recalcule l’itinéraire avant de rechercher des compromis pour ces lieux.');
     return;
   }
   const state = compromiseState,

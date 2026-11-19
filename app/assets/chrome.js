@@ -1563,8 +1563,10 @@ function renderNavRoutes() {
   }
   $('navRoutesSay').innerHTML =
     'Je reste sur ' +
-    withArticle(ROLE_NAMES[current]).replace(/^L’|^Le |^La /, (a) => a.toLowerCase()) +
-    '. Tu peux changer : je repars de ta position.';
+    (current === 'eco' ? 'l’' : 'le ') +
+    '<b>' +
+    escapeText(ROLE_NAMES[current]) +
+    '</b>. Tu peux changer : je repars de ta position.';
 }
 function switchNavMode(mode, candidate) {
   const session = nav;
@@ -1596,13 +1598,7 @@ function switchNavMode(mode, candidate) {
       routes = [candidate];
       chosen = 0;
       drawLines();
-      toast(
-        'Tu suis maintenant ' +
-          withArticle(ROLE_NAMES[mode])
-            .replace(/<\/?b>/g, '')
-            .toLowerCase() +
-          '.',
-      );
+      toast('Tu suis maintenant ' + (mode === 'eco' ? 'l’' : 'le ') + ROLE_NAMES[mode] + '.');
       return;
     }
   }

@@ -225,3 +225,19 @@ hors ville, donc non retenu.
       le conducteur), ruban plus épais (corps 11 px, pointe 16 × 24), contour et ombre. Tests ajustés.
 - [ ] À faire ensuite : à-coups d'inclinaison au zoom manuel ; fluidité dans les grands virages ; bouton
       Itinéraires en guidage ; chargement progressif (3 colonnes, texte qui défile) ; passe de bugs.
+
+### 0.8.86 – 0.8.89 — fluidité, itinéraires en route, chargement progressif, passe de bugs (2026-11-19)
+
+- [x] Zoom manuel : inclinaison en une courbe continue (plus de paliers → plus d'accrocs). 32 % à 5 km.
+- [x] Grands virages : la caméra vise ≈ 1,8 s de route devant, lissage 320 ms, ≤ 70°/s. Mesure sur 2 km
+      de démo (60 i/s) : rotation max 311 → 70°/s, secousses p95 3,78 → 0,77, max 29 → 2,1.
+- [x] Itinéraires en guidage (options › Itinéraires) : Éco / Compromis / Rapide, chiffres du départ ;
+      bascule immédiate si encore sur le tracé, sinon recalcul depuis la position dans le mode choisi
+      (`session.forceFast`, raison `mode_changed` dans la trace). **Recalcul non essayé sur route.**
+- [x] Chargement progressif : places Éco et Compromis visibles dès que le Rapide arrive, texte qui défile
+      verticalement (compteur qui roule) jusqu'au résultat.
+- [x] Passe de bugs : `node tools/screens/scenarios.cjs` (30 cas × jour/nuit, format S24, marges simulées).
+      Corrigé : message « Recalcule l'itinéraire… » qui apparaissait après chaque calcul (recherche de
+      compromis automatique désormais silencieuse) ; libellés du changement de mode. Aucune erreur JS.
+      À surveiller sur téléphone : repli du panneau de choix pendant que la recherche de compromis tourne
+      (animation qui peut démarrer en retard si le téléphone est chargé).
