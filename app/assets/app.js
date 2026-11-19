@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.82';
+const PLANNER_CACHE_VERSION = '0.8.83';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -442,8 +442,12 @@ function syncDangerMap(progress = null) {
 // Puce du mode en guidage : même couleur que le rôle choisi (Rapide rouge, Compromis jaune, sinon vert).
 function syncDriveModeRole() {
   const text = $('navDriveMode').textContent;
-  $('navDriveMode').closest('.nav-eco-chip').dataset.role =
-    text === 'Rapide' ? 'fast' : text === 'Compromis' ? 'comp' : text === 'Variante' ? 'variant' : 'eco';
+  const chip = $('navDriveMode').closest('.nav-eco-chip'),
+    role =
+      text === 'Rapide' ? 'fast' : text === 'Compromis' ? 'comp' : text === 'Variante' ? 'variant' : 'eco';
+  chip.dataset.role = role;
+  const icon = chip.querySelector('[data-icon]');
+  if (icon) icon.innerHTML = HCI({ fast: 'speed', comp: 'balance', variant: 'route', eco: 'leaf' }[role]);
 }
 // Rôle d'un itinéraire pour l'interface : Éco vert, Compromis jaune, Rapide rouge ; la variante est neutre.
 function routeRole(r) {
@@ -479,9 +483,11 @@ function drawLines() {
       look = (night && R.night) || R.day || {};
     let l = L.polyline(r.coordinates, {
       // Comparaison : chaque tracé dans la couleur de son rôle. Guidage : tracé validé (hc-params).
-      // Guidage : la couleur du mode suivi (Éco vert, Compromis jaune, Rapide rouge), décision de Théo.
+      // Guidage : une seule couleur, le bleu validé (hc-params). Essai du 2026-11-19 : à la couleur du
+      // mode, le vert et le jaune se confondent avec les routes secondaires et tertiaires du fond, et le
+      // rouge avec les bouchons. La couleur du mode est dans la barre du bas.
       color: nav
-        ? roleColor(routeRole(r)) || look.color || (night ? '#3d7bff' : '#0850f8')
+        ? look.color || (night ? '#3d7bff' : '#0850f8')
         : r.rank === 'pending'
           ? night
             ? '#74859b'

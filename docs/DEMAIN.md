@@ -189,3 +189,18 @@ chaque `DECISIONS.md`), puis intégrées :
       (« Je compare les routes… »). C'était aussi la cause d'un test instable (poignée qui bouge).
 - Vérifié : 35/35, navigateur 7/7 (deux passes), visite 72 captures. **Pas vu sur téléphone** (fluidité
   des animations à juger sur l'appareil).
+
+### 0.8.83 — couleur de la route en guidage : analyse et décision (2026-11-19)
+
+Question de Théo : route à la couleur du mode, ou une seule couleur ? Comparé sur captures (jour, nuit,
+ville, campagne ; `design/captures/guidage-couleurs-analyse.png`) :
+- en ville (rues grises) les quatre couleurs se lisent ;
+- **en campagne, le jaune (Compromis) se fond dans les routes tertiaires jaunes du fond, le vert (Éco)
+  dans les secondaires vertes** ; le rouge (Rapide) ressort mais c'est la couleur des bouchons dessinés
+  sur la route et des alertes ;
+- seul le bleu validé (0.8.77) reste distinct partout, et va avec la flèche du véhicule.
+
+Décision : **tout ce qui guide est bleu** (route, flèche du virage, barre d'approche, bandeau à
+l'approche) ; **la couleur du mode est dans la barre du bas** (liseré, teinte, puce avec son icône,
+argent gagné). La décision « route à la couleur du mode si ça rend bien » de Théo : ça ne rend pas bien
+hors ville, donc non retenu.

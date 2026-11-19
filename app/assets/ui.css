@@ -4305,3 +4305,55 @@ body.navigation #navTop {
     animation: none !important;
   }
 }
+
+/* ======================================================================
+ * GUIDAGE — couleurs (analyse du 2026-11-19, captures jour/nuit, ville et campagne).
+ * Tout ce qui GUIDE suit la route, en bleu validé (flèche du virage, barre d'approche, bandeau à
+ * l'approche) : « suis le bleu ». La couleur du MODE (Éco vert, Compromis jaune, Rapide rouge) est dans
+ * la barre du bas : liseré, puce du mode, argent gagné.
+ * ====================================================================== */
+body.navigation {
+  --guide: var(--hc-route, #1f5bff);
+}
+.navigation #navTop #turnIcon {
+  background: var(--guide);
+  box-shadow:
+    0 6px 16px color-mix(in srgb, var(--guide) 50%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.nav-approach i {
+  background: var(--guide);
+  box-shadow: 0 0 10px var(--guide);
+}
+.navigation #navTop.imminent {
+  background: radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.25), transparent 55%), var(--guide) !important;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--guide) 45%, transparent);
+}
+.navigation #navTop.imminent #turnIcon {
+  color: var(--guide);
+}
+.navigation #navTop.imminent #turnIcon svg {
+  color: var(--guide);
+}
+/* Barre du bas : liseré et teinte légère à la couleur du mode. */
+body.navigation #navBottom {
+  border: 2px solid color-mix(in srgb, var(--mode) 60%, transparent) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mode) 7%, var(--hc-surface)),
+    var(--hc-surface) 60%
+  ) !important;
+}
+body[data-theme='night'].navigation #navBottom {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mode) 12%, var(--hc-surface)),
+    var(--hc-surface) 60%
+  ) !important;
+}
+body.nav-arrived #navBottom {
+  border-color: transparent !important;
+}
+.arrival-medal {
+  border-color: var(--mode);
+}
