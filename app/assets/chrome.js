@@ -1,5 +1,17 @@
 'use strict';
 
+// Plein écran bord à bord : l'app Android transmet les marges du système (barre d'état, barre de
+// gestes, encoche) en px CSS ; la page décale ses panneaux avec --safe-top / --safe-bottom.
+window.onSafeArea = (o) => {
+  for (const k of ['top', 'bottom', 'left', 'right'])
+    document.documentElement.style.setProperty('--safe-' + k, Math.max(0, Number(o?.[k]) || 0) + 'px');
+  if (typeof measureOverlays === 'function') measureOverlays();
+};
+try {
+  const initial = JSON.parse(window.Native?.safeArea?.() || '{}');
+  if (initial && initial.top != null) window.onSafeArea(initial);
+} catch (_) {}
+
 // Route drawer: only the grip owns the drag; route-card scrolling stays native.
 let routeSheetExpanded = false,
   routeSheetDrag = null,
@@ -328,6 +340,8 @@ function closePanels() {
 function openPlanner() {
   setPlannerCollapsed(false);
   closePanels();
+  // Directement la page de saisie (sans passer 0,1 s par le panneau départ/arrivée).
+  document.body.classList.add('editing-trip');
   document.body.classList.remove('home');
   drawMarkers();
   drawLines();
@@ -760,6 +774,78 @@ function renderBilanDetails(now = new Date()) {
     row.onclick = () => showHistory(true);
     list.append(row);
   });
+}
+// Transition recherche (Théo : « ça transitionne bizarrement ») : la page de saisie naît de la barre
+// « Où va-t-on ? » (ou du panneau départ/arrivée) et s'y replie. Une forme de la couleur des panneaux
+// passe d'un rectangle à l'autre (clip-path), le contenu apparaît en fondu par-dessus.
+let morphAnchor = null;
+function morphAnchorRect() {
+  const el = document.body.classList.contains('home')
+    ? document.querySelector('.home-search-row')
+    : document.body.classList.contains('editing-trip')
+      ? null
+      : $('searchPanel');
+  const r = el?.getBoundingClientRect();
+  return r && r.width > 0 && r.height > 0
+    ? { top: r.top, left: r.left, right: r.right, bottom: r.bottom }
+    : null;
+}
+function morphShape(from, to, target = null) {
+  if (!from || !to || reducedMotion()) return;
+  const W = innerWidth,
+    H = innerHeight,
+    clip = (r, radius) =>
+      'inset(' +
+      Math.max(0, r.top) +
+      'px ' +
+      Math.max(0, W - r.right) +
+      'px ' +
+      Math.max(0, H - r.bottom) +
+      'px ' +
+      Math.max(0, r.left) +
+      'px round ' +
+      radius +
+      'px)';
+  const full = (r) => r.top <= 1 && r.bottom >= H - 1;
+  // Ouverture : la page elle-même naît du rectangle de départ. Fermeture : une forme derrière le
+  // panneau se replie sur lui.
+  const ghost = target || document.createElement('div');
+  if (!target) {
+    ghost.className = 'morph-ghost';
+    document.body.append(ghost);
+  }
+  ghost
+    .animate([{ clipPath: clip(from, full(from) ? 0 : 22) }, { clipPath: clip(to, full(to) ? 0 : 22) }], {
+      duration: 300,
+      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    })
+    .finished.finally(() => target || ghost.remove());
+}
+{
+  let editing = document.body.classList.contains('editing-trip');
+  new MutationObserver(() => {
+    const now = document.body.classList.contains('editing-trip');
+    if (now === editing) {
+      morphAnchor = morphAnchorRect() || morphAnchor;
+      return;
+    }
+    editing = now;
+    const page = { top: 0, left: 0, right: innerWidth, bottom: innerHeight };
+    if (now) {
+      morphShape(morphAnchor, page, $('searchPanel'));
+      $('searchPanel').classList.remove('morph-in');
+      void $('searchPanel').offsetWidth;
+      $('searchPanel').classList.add('morph-in');
+    } else
+      requestAnimationFrame(() => {
+        const target = morphAnchorRect();
+        morphShape(page, target);
+        morphAnchor = target;
+      });
+  }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // Position de départ tenue à jour (la barre de l'accueil bouge avec la feuille).
+  new ResizeObserver(() => (morphAnchor = morphAnchorRect() || morphAnchor)).observe($('homePanel'));
+  addEventListener('load', () => (morphAnchor = morphAnchorRect()));
 }
 // Trois hauteurs : réduit (la carte d'abord), au repos, déplié. Glisser la poignée ou la toucher.
 const HOME_STATES = ['mini', 'rest', 'open'];

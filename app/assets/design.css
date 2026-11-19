@@ -130,7 +130,7 @@ svg.ui-icon {
   stroke: none;
 }
 .floating-header {
-  top: max(14px, env(safe-area-inset-top));
+  top: max(14px, var(--safe-top));
   left: 16px;
   right: 16px;
 }
@@ -171,7 +171,7 @@ svg.ui-icon {
   background: #fff;
 }
 .home-sheet {
-  padding: 0 20px max(14px, env(safe-area-inset-bottom));
+  padding: 0 20px max(14px, var(--safe-bottom));
 }
 .handle {
   background: #d9e0e9;
@@ -2145,7 +2145,7 @@ label small {
 #trafficButton {
   position: fixed;
   left: 80px;
-  top: max(14px, env(safe-area-inset-top));
+  top: max(14px, var(--safe-top));
   right: auto;
   bottom: auto;
   width: 48px;
@@ -2397,7 +2397,7 @@ label small {
 /* Header and planner have separate rows, including after an input gets focus. */
 body:not(.navigation) .floating-header {
   display: flex;
-  top: max(14px, env(safe-area-inset-top));
+  top: max(14px, var(--safe-top));
   z-index: 530;
 }
 body:not(.home):not(.navigation) #searchPanel {
@@ -2463,7 +2463,7 @@ body:not(.navigation) #results {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 0 17px max(12px, env(safe-area-inset-bottom));
+  padding: 0 17px max(12px, var(--safe-bottom));
   transition: height 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 525;
 }

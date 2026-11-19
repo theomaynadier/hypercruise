@@ -51,15 +51,29 @@ public class MainActivity extends Activity implements LocationListener {
             return;
         }
         WebView.setWebContentsDebuggingEnabled(false);
-        getWindow().setStatusBarColor(0xfff5f7fb);
-        getWindow().setNavigationBarColor(0xffFFFFFF);
-        getWindow()
-            .getDecorView()
-            .setSystemUiVisibility(
-                android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
-                android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-            );
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        // Plein écran bord à bord (format réel du téléphone, ex. S24 Ultra 19,5:9) : la page passe sous la
+        // barre d'état et la barre de gestes ; leurs marges sont transmises à la page (variables CSS
+        // --safe-*), qui décale ses panneaux. Seul le clavier réduit la WebView.
+        android.view.Window w = getWindow();
+        w.setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        w.setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            w.setStatusBarContrastEnforced(false);
+            w.setNavigationBarContrastEnforced(false);
+        }
+        WindowManager.LayoutParams attrs = w.getAttributes();
+        attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        w.setAttributes(attrs);
+        int uiFlags =
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        if (android.os.Build.VERSION.SDK_INT >= 30) w.setDecorFitsSystemWindows(false);
+        else uiFlags |=
+            android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+            android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+            android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+        w.getDecorView().setSystemUiVisibility(uiFlags);
+        w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         trafficTomTom = new TrafficTomTom(this);
         engine = new LocalEngine(this);
         web = new WebView(this);
@@ -67,24 +81,46 @@ public class MainActivity extends Activity implements LocationListener {
         frame.setBackgroundColor(0xfff8faf8);
         frame.addView(web, new android.widget.FrameLayout.LayoutParams(-1, -1));
         setContentView(frame);
-        if (android.os.Build.VERSION.SDK_INT >= 35) {
-            frame.setOnApplyWindowInsetsListener((v, insets) -> {
-                v.setPadding(
-                    insets.getSystemWindowInsetLeft(),
-                    insets.getSystemWindowInsetTop(),
-                    insets.getSystemWindowInsetRight(),
-                    insets.getSystemWindowInsetBottom()
+        frame.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top, bottom, left, right, ime;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(
+                    android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout()
                 );
-                return insets;
-            });
-            frame.requestApplyInsets();
-        }
+                top = bars.top;
+                bottom = bars.bottom;
+                left = bars.left;
+                right = bars.right;
+                ime = insets.getInsets(android.view.WindowInsets.Type.ime()).bottom;
+            } else {
+                top = insets.getStableInsetTop();
+                bottom = insets.getStableInsetBottom();
+                left = insets.getStableInsetLeft();
+                right = insets.getStableInsetRight();
+                ime = Math.max(0, insets.getSystemWindowInsetBottom() - bottom);
+            }
+            // Clavier ouvert : la WebView rétrécit au-dessus (comme avant) ; sinon elle occupe tout l'écran.
+            v.setPadding(0, 0, 0, ime > 0 ? ime : 0);
+            float d = getResources().getDisplayMetrics().density;
+            safeAreaJson =
+                "{\"top\":" + Math.round(top / d) +
+                ",\"bottom\":" + Math.round((ime > 0 ? 0 : bottom) / d) +
+                ",\"left\":" + Math.round(left / d) +
+                ",\"right\":" + Math.round(right / d) + "}";
+            js("window.onSafeArea&&onSafeArea(" + safeAreaJson + ")");
+            return insets;
+        });
+        frame.requestApplyInsets();
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        // Interface d'app : pas de zoom de page (la carte garde son propre pincement).
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
         s.setUserAgentString(s.getUserAgentString() + " " + AppInfo.USER_AGENT);
         web.addJavascriptInterface(new Bridge(), "Native");
         web.setWebViewClient(
@@ -356,13 +392,19 @@ public class MainActivity extends Activity implements LocationListener {
         );
     }
 
+    private volatile String safeAreaJson = "{}";
+
     public class Bridge {
+
+        /** Marges du système (barre d'état, barre de gestes, encoche) en px CSS. */
+        @JavascriptInterface
+        public String safeArea() {
+            return safeAreaJson;
+        }
 
         @JavascriptInterface
         public void setAppearance(boolean night) {
             ui.post(() -> {
-                getWindow().setStatusBarColor(night ? 0xff171f2a : 0xfff8faf8);
-                getWindow().setNavigationBarColor(night ? 0xff171f2a : 0xffffffff);
                 int flags = getWindow().getDecorView().getSystemUiVisibility(), light =
                     android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
                     android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
