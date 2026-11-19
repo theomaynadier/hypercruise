@@ -244,6 +244,8 @@
     const tollProvider = root.HCTolls || (typeof require === 'function' ? require('./toll-cost.js') : null);
     r.tollQuote = tollProvider?.quote(r, { vehicleClass: Number(p.tollClass || 1) });
     if (guidance) guidance.apply(r);
+    // Outil de radiographie (tools/xray) : reçoit les tags bruts du moteur. Absent dans l'application.
+    if (typeof root.HCRouteHook === 'function') root.HCRouteHook(r, prop);
     return r;
   }
   const clamp = (lo, hi, x) => Math.max(lo, Math.min(hi, x));
@@ -268,7 +270,10 @@
       ecoTime,
       maxExtra: km < 35 ? 6 : km < 150 ? 3 : 1,
       maxCandidates: km < 35 ? 8 : km < 150 ? 6 : 4,
-      fastCap: noTolls || noHighways ? 9500 : 6500,
+      // Budget de la recherche Rapide, croissant avec la distance à vol d'oiseau (km) : à 6,5 s fixes,
+      // Pau → Montpellier (345 km) était coupé sur PC ; un téléphone, ≈ 4 fois plus lent, est coupé
+      // bien plus tôt. La relance unique (18 s) reconnaît maintenant aussi l'arrêt par le chien de garde.
+      fastCap: clamp(6500, 20000, (noTolls || noHighways ? 9500 : 6500) + km * 25),
       pairReserve: (roadKm) => clamp(650, 2200, roadKm * 3),
       extraEstimate: (firstMs, roadKm) => Math.max(900, firstMs * 0.85) + clamp(650, 2200, roadKm * 3) + 400,
     };
@@ -772,7 +777,7 @@
               p.extreme ? {} : { scout: true, heuristic: cfg.fastH },
             );
             // One bounded retry of a failed reference search, never a journey-duration cap.
-            if (!q.names.length && /timeout|terminated/i.test(q.error || '') && remaining() > 25000)
+            if (!q.names.length && /timeout|terminated|killed|watchdog/i.test(q.error || '') && remaining() > 25000)
               q = await request(
                 'single',
                 'fast',
@@ -824,16 +829,24 @@
               const scales = [111320 * Math.cos((lat * Math.PI) / 180), 111320];
               let attempts = 0,
                 bestTargetProbe = null;
-              for (const [east, north] of [
-                [80, 0],
-                [-80, 0],
-                [0, 80],
-                [0, -80],
-                [120, 80],
-                [-120, -80],
-                [120, -80],
-                [-120, 80],
-              ]) {
+              // Destination dans une zone piétonne (centre de Montpellier) : chercher un accès voiture
+              // en anneaux de plus en plus larges, jusqu'à 500 m. Un essai qui n'est pas un îlot reçoit
+              // le budget normal du Rapide : à 4 s fixes, un long trajet était coupé avant d'aboutir.
+              const rings = [];
+              for (const r of [80, 160, 320, 500])
+                for (const [e, n] of [
+                  [1, 0],
+                  [-1, 0],
+                  [0, 1],
+                  [0, -1],
+                  [0.7, 0.7],
+                  [-0.7, -0.7],
+                  [0.7, -0.7],
+                  [-0.7, 0.7],
+                ])
+                  if (r <= 160 || Math.abs(e) !== 0.7) rings.push([e * r, n * r]);
+              const probeMs = () => Math.min(Math.max(4000, cfg.fastCap), remaining() * 0.3);
+              for (const [east, north] of rings) {
                 if (remaining() < 4000 || control.killed) break;
                 attempts++;
                 points =
@@ -846,7 +859,7 @@
                   p.noHighways,
                   p.noTolls,
                   1,
-                  Math.min(4000, remaining() * 0.2),
+                  probeMs(),
                   '',
                 );
                 if (t.error?.includes('no track found') && !bestTargetProbe) bestTargetProbe = points;
@@ -854,7 +867,7 @@
                   const f = data.get(t.names[0]).features[0],
                     end = f.geometry.coordinates.at(-1),
                     metres = C.distance([lat, lon], [end[1], end[0]]);
-                  if (metres <= 250) {
+                  if (metres <= 600) {
                     snapping = {
                       requested: [lat, lon],
                       roadArrival: [end[1], end[0]],
@@ -895,7 +908,7 @@
                     p.noHighways,
                     p.noTolls,
                     1,
-                    Math.min(4000, remaining() * 0.2),
+                    probeMs(),
                     '',
                   );
                   if (t.names.length) {
@@ -904,7 +917,7 @@
                       end = f.geometry.coordinates.at(-1),
                       a = C.distance([original[0][1], original[0][0]], [start[1], start[0]]),
                       b = C.distance([lat, lon], [end[1], end[0]]);
-                    if (a <= 250 && b <= 250) {
+                    if (a <= 600 && b <= 600) {
                       snapping = {
                         origin: {
                           requested: [original[0][1], original[0][0]],

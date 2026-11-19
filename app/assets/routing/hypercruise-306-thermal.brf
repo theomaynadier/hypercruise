@@ -271,13 +271,21 @@ assign strong_axes_seconds =
   else if highway=unclassified then ( if strong_through_road then 240 else 480 )
   else if highway=tertiary|tertiary_link then ( if strong_through_road then 30 else 90 )
   else 0
+# Désagréments en litres équivalents par km (docs/MOTEUR-MODES.md §5.6, 1 L ≈ 1,75 €) :
+# rue de service ≈ 1 €/km, zone de rencontre ≈ 0,70 €/km, résidentielle ≈ 0,30 €/km,
+# petite route lente ≈ 0,10 €/km, petite route traversante ≈ 0,035 €/km, voie étroite ≈ +0,26 €/km,
+# traversée d'agglomération sur un axe ≈ 0,14 €/km. Ils orientent la recherche, jamais le réservoir.
+assign agglomeration_axis =
+  and highway=primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|trunk|trunk_link|unclassified
+      ( and not equal maxspeed_explicit 999 not greater maxspeed_explicit 50 )
 assign road_fuel_preference =
-  add ( if highway=service then 0.14
-    else if or highway=living_street living_street=yes then 0.12
-    else if highway=residential then 0.035
-    else if highway=unclassified then ( if and mapped_through_road not equal maxspeed_explicit 999 then 0.004 else if lanes=2|3|4|5|6 then 0.004 else 0.012 ) else 0 )
-  add ( if narrow_two_way then 0.08 else 0 )
-      ( if smoothness=bad|poor|rough then 0.04 else 0 )
+  add ( if highway=service then 0.57
+    else if or highway=living_street living_street=yes then 0.40
+    else if highway=residential then 0.17
+    else if highway=unclassified then ( if and mapped_through_road not equal maxspeed_explicit 999 then 0.02 else if lanes=2|3|4|5|6 then 0.02 else 0.057 ) else 0 )
+  add ( if narrow_two_way then 0.15 else 0 )
+  add ( if smoothness=bad|poor|rough then 0.06 else 0 )
+      ( if agglomeration_axis then 0.08 else 0 )
 assign thermal_preference_lpkm = add ( if toll=yes then lab_toll_disutility_lpkm else 0 )
   add ( if prefer_main_axes then road_fuel_preference else 0 )
       ( if force_main_axes then add strong_axes_fuel ( if narrow_two_way then 0.3 else 0 ) else 0 )

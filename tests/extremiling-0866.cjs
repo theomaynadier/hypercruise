@@ -10,7 +10,9 @@ let checks=0;function check(v,message){assert(v,message);checks++;}
 const eco=variant(23.02,4*3600+29*60),bad=variant(23.11,5*3600+59*60);
 let result=X.choose([bad,eco],eco,p);check(result.route===eco,'reported dominated Extremiling rejected');check(result.fallback,'Eco fallback disclosed');
 for(const [euros,seconds] of [[23.02,21540],[24,17000],[24,13000],[23.019,21540]])check(X.choose([variant(euros,seconds)],eco,p).route===eco,'no slower costly or unrounded pseudo-saving');
-const good=variant(21.5,17500);result=X.choose([eco,bad,good],eco,p);check(result.route===good,'actual lower cost and fuel accepted');check(result.diagnostic.extraSavingEuros>1.5,'reported real extra gain');
+// 0.8.90 (règle de Théo, docs/MOTEUR-MODES.md §4.9) : 1,52 € pour +23 min (4 €/h) est refusé ; pour +11 min (8,3 €/h) retenu.
+const slowGood=variant(21.5,17500);check(X.choose([eco,slowGood],eco,p).route===eco,'saving at 4 EUR/h refused (Theo rule 0.8.90)');
+const good=variant(21.5,16800);result=X.choose([eco,bad,good],eco,p);check(result.route===good,'actual lower cost and fuel accepted');check(result.diagnostic.extraSavingEuros>1.5,'reported real extra gain');
 const faster=variant(23.02,14000);check(X.choose([faster,eco],eco,p).route===faster,'same cost faster route retained');
 const traffic=variant(22,18000,{traffic:{closedAhead:true,extraLiters:0}});check(X.choose([traffic,eco],eco,p).route===eco,'closed route rejected');
 const unknown=variant(20,18000);unknown.roads.toll=true;unknown.roads.segments[0].toll=true;check(!C.costBreakdown(unknown,p).complete,'unknown toll fixture');check(X.choose([unknown,eco],eco,p).route===eco,'unknown price cannot claim lower cost');check(X.choose([good,unknown],unknown,p).route===unknown,'unknown baseline keeps comparison uncertain');

@@ -76,7 +76,22 @@
     let economy = null,
       compromise = null,
       timeTradeoff = null;
-    if (p.extreme) economy = eligible.slice().sort((a, b) => a.L - b.L || a.T - b.T)[0];
+    if (p.extreme) {
+      // Extremiling (règle de rendement, docs/MOTEUR-MODES.md §4.9) : le moins cher en comptant le
+      // temps à 5 €/h, pas le minimum absolu de carburant (qui coûte des heures pour quelques centimes).
+      const O = root.HCModeObjectives || (typeof require === 'function' ? require('./mode-objectives.js') : null),
+        priced = eligible.filter((c) => c.cost.complete);
+      economy =
+        O && priced.length === eligible.length
+          ? priced
+              .slice()
+              .sort(
+                (a, b) =>
+                  O.generalized(a.cost.totalEuros, a.T, O.extremiling.valueOfTime) -
+                    O.generalized(b.cost.totalEuros, b.T, O.extremiling.valueOfTime) || a.L - b.L,
+              )[0]
+          : eligible.slice().sort((a, b) => a.L - b.L || a.T - b.T)[0];
+    }
     else {
       const gainMin = Math.max(0.25, refCost.totalEuros * 0.05),
         options = pool
@@ -249,16 +264,38 @@
     const choices = eco.filter(
       (r) => finite(r) && r.cost <= fast.cost - minEcoGain + EPS && distinct(r, fast),
     );
-    const E = [...choices].sort((a, b) => a.cost - b.cost || cmp(a, b))[0];
+    // Éco (règle de rendement, docs/MOTEUR-MODES.md §4.9) : le moins cher en comptant le temps à
+    // 10 €/h, sous le garde-fou de durée, et seulement s'il rapporte au moins 5 €/h face au Rapide.
+    // Sans objectifs chargés : l'ancien Éco, le moins cher sans regarder le temps.
+    const O = objectives();
+    let E;
+    if (O) {
+      const cap = O.eco.durationCap(fast.time),
+        g = (r) => O.generalized(r.cost / 100, r.time, O.eco.valueOfTime);
+      const pick = choices.filter((r) => r.time <= cap).sort((a, b) => g(a) - g(b) || cmp(a, b))[0];
+      const rend = pick ? O.rendement(fast.cost / 100, fast.time, pick.cost / 100, pick.time) : null;
+      E = pick && (rend === null || rend >= O.eco.minRendement) ? pick : null;
+      if (!E && choices.length)
+        return { cards: [{ ...fast, role: 'fast' }], score: null, reason: 'no-eco-worth-the-time' };
+    } else E = [...choices].sort((a, b) => a.cost - b.cost || cmp(a, b))[0];
     if (!E) return { cards: [{ ...fast, role: 'fast' }], score: null, reason: 'no-distinct-saving-route' };
     // A useful middle saves money over Fast and time over Eco, on another road.
     // The actual endpoints set the scales, never a fixed +25%, x2 or minutes cap.
+    // Prix de l'heure gagnée en prenant le Rapide plutôt qu'Éco (€/h).
+    const rapideRate =
+      E.time > fast.time ? (fast.cost - E.cost) / 100 / ((E.time - fast.time) / 3600) : Infinity;
     const middle = normal.filter(
       (r) =>
         finite(r) &&
         r.cost <= fast.cost - minGain + EPS &&
         r.cost >= E.cost + minPairGain - EPS &&
         r.time < E.time &&
+        // Chaque euro payé en plus d'Éco doit faire gagner assez de temps : au plus 20 € par heure
+        // gagnée, ou du moins une meilleure affaire que le Rapide quand l'autoroute entière coûte plus
+        // cher que ça à l'heure (péages très chers : A65 Pau → Bordeaux, 35 €/h).
+        (!O ||
+          (r.cost - E.cost) / 100 <=
+            (Math.max(O.compromise.maxPricePerHourSaved, rapideRate) * (E.time - r.time)) / 3600 + EPS) &&
         distinct(r, fast) &&
         distinct(r, E),
     );
@@ -288,12 +325,23 @@
     };
   }
 
+  function objectives() {
+    return root.HCModeObjectives || (typeof require === 'function' ? require('./mode-objectives.js') : null);
+  }
+  function qualityModule() {
+    return root.HCRouteQuality || (typeof require === 'function' ? require('./route-quality.js') : null);
+  }
   function create(C, S, select = selectJoint) {
     return {
       ...S,
       allowance: () => Infinity,
       select(candidates, p) {
         if (p.extreme) {
+          const quality = qualityModule();
+          if (quality && candidates.length > 1) {
+            const fastest = [...candidates].sort((a, b) => a.normal.seconds - b.normal.seconds)[0];
+            candidates = candidates.filter((c) => c === fastest || quality.check(c.normal, fastest.normal).ok);
+          }
           const result = S.select(candidates, p),
             fast = result.cards.find((c) => c.role === 'fast');
           result.cards = result.cards.filter(
@@ -322,6 +370,18 @@
             priceRank(a) - priceRank(b) ||
             a.name.localeCompare(b.name),
         )[0];
+        // Qualité du tracé (docs/MOTEUR-MODES.md §4.8) : un candidat avec demi-tour, boucle ou
+        // contournement local face au plus rapide ne reçoit aucun rôle. Le plus rapide reste l'ancre.
+        const quality = qualityModule();
+        let qualityRejected = [];
+        if (quality) {
+          qualityRejected = candidates
+            .filter((c) => c !== anchor)
+            .map((c) => ({ name: c.name, ...quality.check(c.normal, anchor.normal) }))
+            .filter((q) => !q.ok);
+          const rejected = new Set(qualityRejected.map((q) => q.name));
+          candidates = candidates.filter((c) => !rejected.has(c.name));
+        }
         const comfortLimit = Math.max(0.1, Math.min(...candidates.map(S.localShare)) + 0.05);
         const pool = candidates.filter((c) => c === anchor || S.localShare(c) <= comfortLimit),
           byId = new Map(pool.map((c) => [c.name, c]));
@@ -442,6 +502,7 @@
           reference: anchor,
           complete: cards.length + dominated >= 3,
           hiddenDominatedVariants: dominated,
+          qualityRejected: qualityRejected.map((q) => ({ name: q.name, reasons: q.reasons })),
           reason: result.reason || null,
           comfortLimit,
           jointRegret: result.score,

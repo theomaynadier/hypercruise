@@ -9,11 +9,13 @@ function route(liters,seconds,id,roadClass='primary'){
  Object.assign(r,{seconds,originalSeconds:seconds,toll:false,tollEvents:[],mode:'eco'});r.nativeFuel.liters=liters;r.coordinates=r.coordinates.map(q=>[q[0]+id*.0001,q[1]]);r.roads.toll=false;r.roads.segments=r.roads.segments.map(s=>({...s,toll:false,roadClass,narrow:false}));return r;
 }
 let checks=0;function check(v,label){assert(v,label);checks++;}
-const eco=route(10,10000,0),duplicates=Array.from({length:5},()=>({...eco})),lessFuel=route(8,13000,1),second=route(9,12000,2),fourth=route(9.5,11000,3),fifth=route(9.6,10500,4),sixth=route(9.7,10400,5),closed=route(1,3000,6);closed.traffic={closedAhead:true};
+// 0.8.90 (règle de Théo, docs/MOTEUR-MODES.md §4.9) : un corridor moins cher doit rapporter ≥ 5 €/h face à Éco.
+// L'ancien cas (8 L à 13 000 s : 3,50 € pour 50 min, 4,2 €/h) est maintenant refusé ; 11 000 s (12,6 €/h) est retenu.
+const eco=route(10,10000,0),duplicates=Array.from({length:5},()=>({...eco})),lessFuel=route(8,11000,1),slowLessFuel=route(8,13000,8),second=route(9,12000,2),fourth=route(9.5,11000,3),fifth=route(9.6,10500,4),sixth=route(9.7,10400,5),closed=route(1,3000,6);closed.traffic={closedAhead:true};
 let seeds=X.seeds([...duplicates,eco,second,fourth,fifth,sixth,lessFuel,closed],eco,p);
 check(seeds[0]===eco,'Eco replay first');check(seeds.includes(lessFuel),'fuel frontier replayed beyond first three');check(seeds.length===6,'six distinct candidates available');check(!seeds.includes(closed),'closed candidate not replayed');check(new Set(seeds.map(r=>JSON.stringify(r.coordinates))).size===seeds.length,'duplicate geometry does not waste replays');
 const shortcut=route(2,9000,7,'residential');check(!X.seeds([eco,shortcut],eco,{...p,forceMainAxes:true}).includes(shortcut),'strong main axes retained');
-const selected=X.choose([eco,second,lessFuel],eco,p);check(selected.route===lessFuel,'already evaluated cheaper Eco corridor eligible');check(selected.diagnostic.drivingPolicy==='eco','Eco allure reported truthfully for existing cheaper corridor');
+const selected=X.choose([eco,second,lessFuel],eco,p);check(selected.route===lessFuel,'already evaluated cheaper Eco corridor eligible');check(X.choose([eco,slowLessFuel],eco,p).route===eco,'cheaper corridor at 4.2 EUR/h refused (Theo rule 0.8.90)');check(selected.diagnostic.drivingPolicy==='eco','Eco allure reported truthfully for existing cheaper corridor');
 lessFuel.mode='extreme';check(X.choose([lessFuel],eco,p).diagnostic.drivingPolicy==='adaptive-70','adaptive allure distinguished');
 const data=JSON.parse(fs.readFileSync('tests/fixtures/cycle13/hc-fast-v130.json'));
 async function contract(profile){

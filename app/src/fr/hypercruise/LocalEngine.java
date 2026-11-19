@@ -40,7 +40,16 @@ public final class LocalEngine {
             .put("downloadBase", MapStore.BASE);
     }
 
+    // Profils vérifiés une fois par processus : une mise à jour de l'application tue le processus.
+    private static volatile boolean profilesChecked;
+
+    /**
+     * Copie les profils de routage embarqués dans le dossier du moteur. Un fichier déjà présent est
+     * remplacé s'il diffère de celui de l'APK : sans cela, un profil corrigé n'arrivait jamais sur un
+     * téléphone qui avait déjà installé les cartes (AUDIT n° 10).
+     */
     private void profiles() throws Exception {
+        if (profilesChecked && profiles.exists()) return;
         if (!profiles.exists() && !profiles.mkdirs()) throw new IOException(
             "Espace de stockage indisponible"
         );
@@ -49,17 +58,35 @@ public final class LocalEngine {
             "hypercruise-306-thermal.brf",
             "hypercruise-reference-temps.brf",
         }) {
+            byte[] bundled;
+            try (InputStream in = context.getAssets().open("routing/" + name)) {
+                bundled = readAll(in);
+            }
             File file = new File(profiles, name);
-            if (file.exists()) continue;
-            try (
-                InputStream in = context.getAssets().open("routing/" + name);
-                OutputStream out = new FileOutputStream(file)
-            ) {
-                byte[] b = new byte[8192];
-                int n;
-                while ((n = in.read(b)) != -1) out.write(b, 0, n);
+            if (file.exists() && file.length() == bundled.length) {
+                byte[] current;
+                try (InputStream in = new FileInputStream(file)) {
+                    current = readAll(in);
+                }
+                if (Arrays.equals(current, bundled)) continue;
+            }
+            File tmp = new File(profiles, name + ".tmp");
+            try (OutputStream out = new FileOutputStream(tmp)) {
+                out.write(bundled);
+            }
+            if (!tmp.renameTo(file)) {
+                if (!file.delete() || !tmp.renameTo(file)) throw new IOException("Profil de routage non installé");
             }
         }
+        profilesChecked = true;
+    }
+
+    private static byte[] readAll(InputStream in) throws IOException {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        byte[] b = new byte[8192];
+        int n;
+        while ((n = in.read(b)) != -1) buffer.write(b, 0, n);
+        return buffer.toByteArray();
     }
 
     public JSONObject install(Progress progress) throws Exception {

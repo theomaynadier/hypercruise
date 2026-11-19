@@ -52,8 +52,15 @@
     }
     return out;
   }
+  // Demi-tour ou boucle au milieu du trajet : pas de rôle (docs/MOTEUR-MODES.md §4.8).
+  function clean(r) {
+    const q = root.HCRouteQuality || (typeof require === 'function' ? require('./route-quality.js') : null);
+    if (!q || !r?.coordinates?.length) return true;
+    const d = q.defects(r);
+    return !d.uTurns.length && !d.loops.length;
+  }
   function choose(routes, eco, p) {
-    routes = axisPool(routes, p);
+    routes = axisPool(routes, p).filter((r) => r === eco || clean(r));
     const base = metrics(eco, p);
     let route = eco;
     // Keep the real Eco result unless a fully evaluated alternative improves
@@ -68,7 +75,19 @@
         (q.cost < base.cost - 0.005 || (q.seconds < base.seconds - 1 && q.cost <= base.cost + 1e-9))
       );
     });
-    if (eligible.length) route = eligible.sort((a, b) => compare(a, b, p))[0];
+    // Règle de rendement (docs/MOTEUR-MODES.md §4.9) : on s'éloigne d'Éco vers moins cher tant que
+    // ça rapporte au moins 5 €/h ; Éco reste candidat, donc un pas qui rapporte moins est refusé.
+    const O = root.HCModeObjectives || (typeof require === 'function' ? require('./mode-objectives.js') : null);
+    if (eligible.length && O && base.complete) {
+      const g = (r) => {
+        const q = metrics(r, p);
+        return O.generalized(q.cost, q.seconds, O.extremiling.valueOfTime);
+      };
+      const best = [eco, ...eligible.filter((r) => r !== eco)].sort(
+        (a, b) => g(a) - g(b) || compare(a, b, p),
+      )[0];
+      route = best;
+    } else if (eligible.length) route = eligible.sort((a, b) => compare(a, b, p))[0];
     const chosen = metrics(route, p),
       fallback = route === eco;
     return {

@@ -1,5 +1,7 @@
 {
   "unit": [
+    "mode-objectives-0890.cjs",
+    "route-quality-0890.cjs",
     "reroute-heading.cjs",
     "dominated-variants.cjs",
     "map-params.cjs",
