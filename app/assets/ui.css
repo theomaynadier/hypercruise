@@ -4600,3 +4600,42 @@ body.navigation #navBottom .nav-trip-meta {
 body.navigation #navBottom .nav-eco-chip {
   flex: none;
 }
+/* Itinéraires en guidage : les trois modes en colonnes (même composant que le choix). */
+.nav-routes-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.nav-routes-list .compare-option:disabled {
+  opacity: 1;
+}
+.nav-routes-list .compare-option.active::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--hc-text2);
+}
+.nav-routes-say {
+  margin-top: 4px;
+}
+.nav-routes-list .compare-option.active.role-eco {
+  border-color: var(--hc-eco) !important;
+  background: color-mix(in srgb, var(--hc-eco) 10%, var(--hc-surface)) !important;
+}
+.nav-routes-list .compare-option.active.role-comp {
+  border-color: var(--hc-comp) !important;
+  background: color-mix(in srgb, var(--hc-comp) 12%, var(--hc-surface)) !important;
+}
+.nav-routes-list .compare-option.active.role-fast {
+  border-color: var(--hc-fast) !important;
+  background: color-mix(in srgb, var(--hc-fast) 8%, var(--hc-surface)) !important;
+}
+.nav-routes-list .compare-option:disabled:not(.active) {
+  opacity: 0.55;
+}

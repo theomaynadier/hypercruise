@@ -1244,6 +1244,8 @@ startNavigation = function (demo) {
   closePanels();
   startClassic(demo);
   if (nav) {
+    nav.alternatives = routes.slice();
+    nav.reference = reference;
     // Une variante grise n'est pas un gain certifié : elle n'alimente pas « Mon bilan ».
     nav.bilanGain =
       nav.route.selectionRole === 'variant'
@@ -1487,6 +1489,116 @@ if (window.HCVectorUnavailable)
 
 $('stopNav').innerHTML = HCI('close');
 $('navMore').onclick = () => modal('navOptions');
+// Itinéraires en guidage (Théo : « il suivra le mode en question prioritairement mais propose les
+// autres »). Les itinéraires comparés au départ sont gardés ; en choisir un autre bascule tout de suite
+// si le véhicule est encore sur son tracé, sinon recalcule depuis la position actuelle dans ce mode.
+const MODE_OF = (r) => (r.isBaseline ? 'fast' : r.selectionRole === 'compromise' ? 'comp' : routeRole(r));
+function renderNavRoutes() {
+  const session = nav;
+  if (!session) return;
+  const current = session.forceFast
+    ? 'fast'
+    : session.drivingMode === 'compromise'
+      ? 'comp'
+      : session.drivingMode === 'fast'
+        ? 'fast'
+        : MODE_OF(session.route);
+  const list = $('navRoutesList'),
+    known = session.alternatives || [];
+  list.replaceChildren();
+  for (const mode of ['eco', 'comp', 'fast']) {
+    const r = known.find((x) => MODE_OF(x) === mode),
+      g = r && !r.isBaseline && session.reference ? HC.savings(r, session.reference, profile) : null,
+      b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'compare-option role-' + mode + (mode === current ? ' active' : '');
+    b.setAttribute('aria-pressed', String(mode === current));
+    b.innerHTML =
+      '<span class="compare-role">' +
+      escapeText(ROLE_NAMES[mode]) +
+      '</span><strong class="compare-time">' +
+      (r ? escapeText(mins(r.seconds)) : '—') +
+      '</strong><span class="compare-money' +
+      (mode === 'fast' ? ' reference' : '') +
+      '">' +
+      (mode === current
+        ? 'en cours'
+        : mode === 'fast'
+          ? 'référence'
+          : g?.available
+            ? '+' + f(g.euros, 2) + ' €'
+            : r
+              ? 'à confirmer'
+              : 'à calculer') +
+      '</span>';
+    b.disabled = mode === current || (session.demo && !r);
+    b.onclick = () => switchNavMode(mode, r);
+    list.append(b);
+  }
+  $('navRoutesSay').innerHTML =
+    'Je reste sur ' +
+    withArticle(ROLE_NAMES[current]).replace(/^L’|^Le |^La /, (a) => a.toLowerCase()) +
+    '. Tu peux changer : je repars de ta position.';
+}
+function switchNavMode(mode, candidate) {
+  const session = nav;
+  if (!session || session.arrived) return;
+  $('navRoutes').close();
+  // 1) Encore sur le tracé comparé : bascule immédiate (aussi en démo).
+  const latest = session.lastPosition;
+  if (candidate && latest) {
+    const motion = new HCNavMotion(candidate),
+      match = motion.match(latest, session.travelHeading?.heading(latest.time));
+    if (match && match.meters < 25) {
+      motion.push(latest, match, performance.now());
+      session.route = candidate;
+      session.motion = motion;
+      session.camera = new HCNavCamera();
+      session.progress = match.progress;
+      session.lastMatch = match;
+      session.step = 0;
+      session.cruiseStep = null;
+      session.announced = new Set();
+      session.drivingMode = HCReroutePolicy.intent(candidate);
+      session.forceFast = mode === 'fast' ? true : null;
+      session.bilanGain =
+        candidate.selectionRole === 'variant'
+          ? { available: false }
+          : HC.savings(candidate, reference, profile);
+      $('navDriveMode').textContent = ROLE_NAMES[mode];
+      syncDriveModeRole();
+      routes = [candidate];
+      chosen = 0;
+      drawLines();
+      toast(
+        'Tu suis maintenant ' +
+          withArticle(ROLE_NAMES[mode])
+            .replace(/<\/?b>/g, '')
+            .toLowerCase() +
+          '.',
+      );
+      return;
+    }
+  }
+  // 2) Sinon : recalcul depuis la position actuelle, en suivant ce mode.
+  if (session.demo) {
+    toast('En démo, le changement n’est possible qu’au départ du trajet.');
+    return;
+  }
+  if (!latest || latest.accuracy > 30 || Date.now() - latest.time > 15000) {
+    toast('Attends une position GPS récente et précise pour changer d’itinéraire.');
+    return;
+  }
+  session.drivingMode = mode === 'comp' ? 'compromise' : mode === 'fast' ? 'fast' : 'eco';
+  session.forceFast = mode === 'fast' ? true : mode === 'eco' ? false : null;
+  $('navDriveMode').textContent = ROLE_NAMES[mode];
+  syncDriveModeRole();
+  recalculateNavigation(latest, true, 'mode_changed');
+}
+$('navRoutesButton').onclick = () => {
+  renderNavRoutes();
+  modal('navRoutes');
+};
 $('navSummary').onclick = () => !nav?.arrived && $('stepsButton').click();
 
 // Guidage (maquette lab/maquettes/guidage, itération 3 ; décisions de Théo du 2026-11-18).

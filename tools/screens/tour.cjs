@@ -213,6 +213,9 @@ async function tour(browser, base, theme) {
   await click('navMore');
   await dialogShots('options-guidage');
   await closeAll();
+  await page.evaluate(() => document.getElementById('navRoutesButton').click());
+  await dialogShots('itineraires-guidage');
+  await closeAll();
   await click('stepsButton');
   await dialogShots('feuille-de-route');
   await closeAll();

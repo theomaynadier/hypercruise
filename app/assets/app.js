@@ -1,6 +1,6 @@
 'use strict';
 // Version du cache de planification : un plan enregistré par une autre version est recalculé.
-const PLANNER_CACHE_VERSION = '0.8.86';
+const PLANNER_CACHE_VERSION = '0.8.87';
 const $ = (id) => document.getElementById(id),
   N = window.Native;
 let profile = { ...HC.defaults },
@@ -1256,7 +1256,7 @@ function startNavigation(demo) {
     }, 3000);
   }
 }
-async function recalculateNavigation(p, manualTraffic = false) {
+async function recalculateNavigation(p, manualTraffic = false, reason = null) {
   const session = nav;
   if (!session || session.demo || session.arrived || session.rerouting.busy) return;
   session.rerouting.begin();
@@ -1274,7 +1274,7 @@ async function recalculateNavigation(p, manualTraffic = false) {
       from,
       destination,
       session.rerouteProfile,
-      !!session.route.isBaseline,
+      session.forceFast ?? !!session.route.isBaseline,
       heading,
       session.drivingMode || HCReroutePolicy.intent(session.route),
       session.route.routingStrategy,
@@ -1318,7 +1318,7 @@ async function recalculateNavigation(p, manualTraffic = false) {
         ? 'Compromis'
         : session.drivingMode === 'extreme'
           ? 'Extremiling'
-          : next.isBaseline
+          : next.isBaseline || session.drivingMode === 'fast'
             ? 'Rapide'
             : 'Éco';
     syncDriveModeRole();
@@ -1336,7 +1336,7 @@ async function recalculateNavigation(p, manualTraffic = false) {
         from,
         km: next.km,
         litersEstimated: next.energy?.liters,
-        reason: manualTraffic ? 'traffic_requested' : 'off_route',
+        reason: reason || (manualTraffic ? 'traffic_requested' : 'off_route'),
       });
       persistTrace();
     }
