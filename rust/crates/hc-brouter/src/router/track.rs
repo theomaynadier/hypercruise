@@ -6,7 +6,7 @@ use super::message::{MessageData, ThermalAccounting};
 use super::path::{ElemId, Elements};
 use super::voice::{self, VoiceHint, VoiceHintProcessor};
 use crate::mapaccess::waypoint::MatchedWaypoint;
-use std::collections::HashMap;
+use rustc_hash::FxHashMap as HashMap;
 
 #[derive(Clone, Debug, Default)]
 pub struct VoiceHintList {
@@ -45,7 +45,7 @@ impl Default for OsmTrack {
     fn default() -> Self {
         Self {
             nodes: Vec::new(),
-            nodes_map: HashMap::new(),
+            nodes_map: HashMap::default(),
             detour_map: None,
             voice_hints: None,
             end_point: None,
@@ -77,7 +77,7 @@ impl OsmTrack {
     }
 
     pub fn register_detour_for_id(&mut self, id: i64, detour: ElemId) {
-        self.detour_map.get_or_insert_with(HashMap::new).entry(id).or_default().push(detour);
+        self.detour_map.get_or_insert_with(HashMap::default).entry(id).or_default().push(detour);
     }
 
     pub fn copy_detours(&mut self, source: &OsmTrack) {
@@ -106,7 +106,7 @@ impl OsmTrack {
         self.nodes_map.contains_key(&id)
     }
 
-    pub fn node_ids(&self) -> std::collections::HashSet<i64> {
+    pub fn node_ids(&self) -> rustc_hash::FxHashSet<i64> {
         self.nodes_map.keys().copied().collect()
     }
 

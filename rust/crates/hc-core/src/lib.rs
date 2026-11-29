@@ -9,6 +9,7 @@ pub mod build;
 pub mod clock;
 pub mod compare;
 pub mod costs;
+pub mod extreme;
 pub mod geo;
 pub mod js;
 pub mod js_compat;

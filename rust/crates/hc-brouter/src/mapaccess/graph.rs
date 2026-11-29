@@ -9,7 +9,7 @@
 use super::rd5::{DecodedCell, LinkTarget, TurnRestriction};
 use crate::util::byte_reader::ByteDataReader;
 use crate::util::cheap_ruler;
-use std::collections::HashMap;
+use rustc_hash::FxHashMap as HashMap;
 use std::sync::Arc;
 
 pub type NodeId = u32;
@@ -60,7 +60,8 @@ impl Node {
 #[derive(Clone, Debug, Default)]
 pub struct Link {
     pub description: Option<Arc<[u8]>>,
-    pub geometry: Option<Arc<[u8]>>,
+    /// Plage (début, longueur) dans `Graph::geom`.
+    pub geometry: Option<(u32, u32)>,
     pub n1: Option<NodeId>,
     pub n2: Option<NodeId>,
     pub previous: Option<LinkId>,
@@ -179,6 +180,8 @@ pub fn decode_geometry(geometry: &[u8], source: (i32, i32, i16), target: (i32, i
 pub struct Graph {
     pub nodes: Vec<Node>,
     pub links: Vec<Link>,
+    /// Géométries des liens, bout à bout (une allocation pour tout le graphe).
+    pub geom: Vec<u8>,
     hmap: HashMap<(i32, i32), NodeId>,
     pub nodes_created: i32,
     pub maxmem: i64,
@@ -199,7 +202,8 @@ impl Default for Graph {
         Self {
             nodes: Vec::new(),
             links: Vec::new(),
-            hmap: HashMap::new(),
+            geom: Vec::new(),
+            hmap: HashMap::default(),
             nodes_created: 0,
             maxmem: 0,
             currentmaxmem: 4_000_000,
@@ -230,6 +234,11 @@ impl Graph {
     #[inline]
     pub fn link(&self, l: LinkId) -> &Link {
         &self.links[l as usize]
+    }
+
+    /// Géométrie codée d'un lien.
+    pub fn link_geometry(&self, l: LinkId) -> Option<&[u8]> {
+        self.links[l as usize].geometry.map(|(s, n)| &self.geom[s as usize..(s + n) as usize])
     }
 
     #[inline]
@@ -331,7 +340,7 @@ impl Graph {
         linklon: i32,
         linklat: i32,
         description: Option<Arc<[u8]>>,
-        geometry: Option<Arc<[u8]>>,
+        geometry: Option<(u32, u32)>,
         is_reverse: bool,
     ) {
         let (ilon, ilat) = (self.nodes[this as usize].ilon, self.nodes[this as usize].ilat);
@@ -402,14 +411,14 @@ impl Graph {
             let node = ids[n];
             {
                 let nd = &mut self.nodes[node as usize];
-                for tr in &dn.turn_restrictions {
+                for tr in cell.restrictions_of(dn) {
                     nd.restrictions.insert(0, tr.clone());
                 }
                 nd.selev = dn.selev;
                 nd.description = dn.description.clone();
             }
             let (ilon, ilat) = (dn.ilon, dn.ilat);
-            for dl in &dn.links {
+            for dl in cell.links_of(dn) {
                 let (target_lon, target_lat) = match dl.target {
                     LinkTarget::Internal(i) => (cell.nodes[i].ilon, cell.nodes[i].ilat),
                     LinkTarget::External { ilon, ilat } => (ilon, ilat),
@@ -419,7 +428,7 @@ impl Graph {
                     let start_way = m.check_start_way(dl.way_tags.as_deref());
                     if !dl.is_reverse {
                         if m.start(ilon, ilat, target_lon, target_lat, start_way) {
-                            for &(x, y) in &dl.transfer {
+                            for &(x, y) in cell.transfer_of(dl) {
                                 m.transfer_node(x, y);
                             }
                             m.end();
@@ -432,7 +441,8 @@ impl Graph {
                             // Précédence Java conservée : (geometry != null && A) || B.
                             let matches = (lk.geometry.is_some() && p1 == Some((ilon, ilat)) && p2 == Some((target_lon, target_lat)))
                                 || (p2 == Some((ilon, ilat)) && p1 == Some((target_lon, target_lat)));
-                            if let (true, Some(g)) = (matches, &lk.geometry) {
+                            if let (true, Some((gs, gn))) = (matches, lk.geometry) {
+                                let g = &self.geom[gs as usize..(gs + gn) as usize];
                                 // Java décode depuis un nœud cible neuf (selev = Short.MIN_VALUE).
                                 let src = (ilon, ilat, self.nodes[node as usize].selev);
                                 for t in decode_geometry(g, src, (target_lon, target_lat, i16::MIN), true) {
@@ -444,7 +454,14 @@ impl Graph {
                     }
                 }
                 let Some(tags) = &dl.way_tags else { continue };
-                let geometry: Option<Arc<[u8]>> = dl.geometry.as_ref().map(|g| Arc::from(g.as_slice()));
+                let gbytes = cell.geometry_of(dl);
+                let geometry = if gbytes.is_empty() {
+                    None
+                } else {
+                    let start = self.geom.len() as u32;
+                    self.geom.extend_from_slice(gbytes);
+                    Some((start, gbytes.len() as u32))
+                };
                 match dl.target {
                     LinkTarget::Internal(i) => {
                         let lk = if self.node_link_unused(node) {

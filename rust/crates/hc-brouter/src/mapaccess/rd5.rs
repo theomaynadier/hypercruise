@@ -171,17 +171,38 @@ impl OsmFile {
         lat_idx: i32,
         way_validator: Option<&mut dyn TagValueValidator>,
     ) -> io::Result<Option<DecodedCell>> {
-        let ab = self.raw_cell(lon_idx, lat_idx)?;
-        if ab.is_empty() {
-            return Ok(None);
+        let mut raw = Vec::new();
+        let mut cell = DecodedCell::default();
+        Ok(self.decode_cell_into(lon_idx, lat_idx, way_validator, true, &mut raw, &mut cell)?.then_some(cell))
+    }
+
+    /// Comme `decode_cell`, dans des tampons réutilisés ; faux si la case est vide.
+    pub fn decode_cell_into(
+        &self,
+        lon_idx: i32,
+        lat_idx: i32,
+        way_validator: Option<&mut dyn TagValueValidator>,
+        want_transfer: bool,
+        raw: &mut Vec<u8>,
+        cell: &mut DecodedCell,
+    ) -> io::Result<bool> {
+        let sub = self.sub_idx(lon_idx, lat_idx);
+        let start = self.pos(sub - 1);
+        let end = self.pos(sub);
+        let size = end - start;
+        if size <= 0 {
+            return Ok(false);
         }
-        let mut bc = BitReader::new(&ab);
-        let cell = decode_cell(&mut bc, lon_idx, lat_idx, self.divisor, way_validator);
+        raw.clear();
+        raw.resize(size as usize, 0);
+        self.pf.file.read_exact_at(raw, (self.file_offset + start as i64) as u64)?;
+        let mut bc = BitReader::new(raw);
+        decode_cell_into(&mut bc, lon_idx, lat_idx, self.divisor, way_validator, want_transfer, cell);
         let read_bytes = ((bc.reading_bit_position() + 7) >> 3) as usize;
-        if read_bytes != ab.len() - 4 {
-            check_crc(&ab)?;
+        if read_bytes != raw.len() - 4 {
+            check_crc(raw)?;
         }
-        Ok(Some(cell))
+        Ok(true)
     }
 
     /// Contrôle seul de la somme du micro-cache (`PhysicalFile.checkFileIntegrity`).
@@ -223,6 +244,7 @@ pub enum LinkTarget {
     External { ilon: i32, ilat: i32 },
 }
 
+/// Lien décodé ; `geometry` et `transfer` sont des plages dans les tampons de la case.
 #[derive(Clone, Debug)]
 pub struct DecodedLink {
     pub target: LinkTarget,
@@ -230,10 +252,10 @@ pub struct DecodedLink {
     /// `None` : voie filtrée par le validateur (pas de lien créé, mais la géométrie a été lue).
     pub way_tags: Option<Arc<[u8]>>,
     pub access_type: i32,
-    /// Géométrie intermédiaire codée (dlon, dlat, dele) en varints signés, liens directs seulement.
-    pub geometry: Option<Vec<u8>>,
+    /// Géométrie intermédiaire codée (dlon, dlat, dele) en varints signés (vide : aucune).
+    pub geometry: std::ops::Range<u32>,
     /// Points intermédiaires absolus (pour l'appariement des points de passage).
-    pub transfer: Vec<(i32, i32)>,
+    pub transfer: std::ops::Range<u32>,
 }
 
 #[derive(Clone, Debug)]
@@ -242,13 +264,45 @@ pub struct DecodedNode {
     pub ilat: i32,
     pub selev: i16,
     pub description: Option<Arc<[u8]>>,
-    pub turn_restrictions: Vec<TurnRestriction>,
-    pub links: Vec<DecodedLink>,
+    pub restrictions: std::ops::Range<u32>,
+    pub links: std::ops::Range<u32>,
 }
 
+/// Case décodée en tableaux plats, réutilisables d'une case à l'autre (pas d'allocation par nœud).
 #[derive(Clone, Debug, Default)]
 pub struct DecodedCell {
     pub nodes: Vec<DecodedNode>,
+    pub links: Vec<DecodedLink>,
+    pub restrictions: Vec<TurnRestriction>,
+    pub geom: Vec<u8>,
+    pub transfer: Vec<(i32, i32)>,
+    faid: Vec<i32>,
+}
+
+impl DecodedCell {
+    pub fn clear(&mut self) {
+        self.nodes.clear();
+        self.links.clear();
+        self.restrictions.clear();
+        self.geom.clear();
+        self.transfer.clear();
+    }
+
+    pub fn links_of(&self, n: &DecodedNode) -> &[DecodedLink] {
+        &self.links[n.links.start as usize..n.links.end as usize]
+    }
+
+    pub fn restrictions_of(&self, n: &DecodedNode) -> &[TurnRestriction] {
+        &self.restrictions[n.restrictions.start as usize..n.restrictions.end as usize]
+    }
+
+    pub fn geometry_of(&self, l: &DecodedLink) -> &[u8] {
+        &self.geom[l.geometry.start as usize..l.geometry.end as usize]
+    }
+
+    pub fn transfer_of(&self, l: &DecodedLink) -> &[(i32, i32)] {
+        &self.transfer[l.transfer.start as usize..l.transfer.end as usize]
+    }
 }
 
 fn expand_table() -> &'static [[i64; 1024]; 3] {
@@ -295,7 +349,7 @@ fn varint_signed(out: &mut Vec<u8>, v: i32) {
     }
 }
 
-/// Décode un micro-cache dans l'ordre exact de `DirectWeaver`.
+/// Décode un micro-cache dans l'ordre exact de `DirectWeaver` (nouvelle case).
 pub fn decode_cell(
     bc: &mut BitReader,
     lon_idx: i32,
@@ -303,6 +357,23 @@ pub fn decode_cell(
     divisor: i32,
     way_validator: Option<&mut dyn TagValueValidator>,
 ) -> DecodedCell {
+    let mut out = DecodedCell::default();
+    decode_cell_into(bc, lon_idx, lat_idx, divisor, way_validator, true, &mut out);
+    out
+}
+
+/// Décode un micro-cache dans `out` (vidé d'abord). `want_transfer` : garder les points
+/// intermédiaires pour l'apparieur de points de passage.
+pub fn decode_cell_into(
+    bc: &mut BitReader,
+    lon_idx: i32,
+    lat_idx: i32,
+    divisor: i32,
+    way_validator: Option<&mut dyn TagValueValidator>,
+    want_transfer: bool,
+    out: &mut DecodedCell,
+) {
+    out.clear();
     let cellsize = 1_000_000 / divisor;
     let id64_base = ((lon_idx.wrapping_mul(cellsize) as i64) << 32) | (lat_idx.wrapping_mul(cellsize) as i64 & 0xffff_ffff);
     let way_tag_coder = TagValueCoder::new(bc, way_validator);
@@ -314,28 +385,28 @@ pub fn decode_cell(
     let trans_ele_diff = NoisyDiffCoder::new(bc);
 
     let size = bc.decode_noisy_number(5) as usize;
-    let mut faid = vec![0i32; size];
-    bc.decode_sorted_array(&mut faid, 0, size as i32, 29, 0);
+    out.faid.clear();
+    out.faid.resize(size, 0);
+    bc.decode_sorted_array(&mut out.faid, 0, size as i32, 29, 0);
     let t = expand_table();
-    let mut nodes: Vec<DecodedNode> = faid
-        .iter()
-        .map(|&id32| {
-            let id = id64_base + t[0][(id32 & 1023) as usize] + t[1][((id32 >> 10) & 1023) as usize] + t[2][((id32 >> 20) & 1023) as usize];
-            DecodedNode {
-                ilon: (id >> 32) as i32,
-                ilat: id as i32,
-                selev: 0,
-                description: None,
-                turn_restrictions: Vec::new(),
-                links: Vec::new(),
-            }
-        })
-        .collect();
+    for i in 0..size {
+        let id32 = out.faid[i];
+        let id = id64_base + t[0][(id32 & 1023) as usize] + t[1][((id32 >> 10) & 1023) as usize] + t[2][((id32 >> 20) & 1023) as usize];
+        out.nodes.push(DecodedNode {
+            ilon: (id >> 32) as i32,
+            ilat: id as i32,
+            selev: 0,
+            description: None,
+            restrictions: 0..0,
+            links: 0..0,
+        });
+    }
 
     let _netdatasize = bc.decode_noisy_number(10);
     let mut selev = 0i32;
     for n in 0..size {
-        let (ilon, ilat) = (nodes[n].ilon, nodes[n].ilat);
+        let (ilon, ilat) = (out.nodes[n].ilon, out.nodes[n].ilat);
+        let tr_start = out.restrictions.len() as u32;
         let mut tr_exceptions: i16 = 0;
         loop {
             let feature_id = bc.decode_var_bits();
@@ -356,34 +427,40 @@ pub fn decode_cell(
                     to_lat: ilat + bc.decode_noisy_diff(10),
                 };
                 tr_exceptions = 0;
-                nodes[n].turn_restrictions.push(tr);
+                out.restrictions.push(tr);
             } else {
                 for _ in 0..bitsize {
                     bc.decode_bit();
                 }
             }
         }
+        out.nodes[n].restrictions = tr_start..out.restrictions.len() as u32;
         selev += node_ele_diff.decode_signed_value(bc);
-        nodes[n].selev = selev as i16;
-        nodes[n].description = node_tag_coder.decode_tag_value_set(bc).map(|w| w.data.clone());
+        out.nodes[n].selev = selev as i16;
+        out.nodes[n].description = node_tag_coder.decode_tag_value_set(bc).map(|w| w.data.clone());
 
+        let links_start = out.links.len() as u32;
         let links = bc.decode_noisy_number(1);
         for _ in 0..links {
             let node_idx = (n as i32 + node_idx_diff.decode_signed_value(bc)) as usize;
             let mut is_reverse = false;
             let (mut dlon_rem, mut dlat_rem);
             if node_idx != n {
-                dlon_rem = nodes[node_idx].ilon - ilon;
-                dlat_rem = nodes[node_idx].ilat - ilat;
+                dlon_rem = out.nodes[node_idx].ilon - ilon;
+                dlat_rem = out.nodes[node_idx].ilat - ilat;
             } else {
                 is_reverse = bc.decode_bit();
                 dlon_rem = ext_lon_diff.decode_signed_value(bc);
                 dlat_rem = ext_lat_diff.decode_signed_value(bc);
             }
-            let way_tags = way_tag_coder.decode_tag_value_set(bc).cloned();
+            let way_tags = way_tag_coder.decode_tag_value_set(bc);
+            let (access_type, way_tags) = match way_tags {
+                Some(w) => (w.access_type, Some(w.data.clone())),
+                None => (0, None),
+            };
             let (linklon, linklat) = (ilon + dlon_rem, ilat + dlat_rem);
-            let mut geometry = Vec::new();
-            let mut transfer = Vec::new();
+            let geom_start = out.geom.len() as u32;
+            let transfer_start = out.transfer.len() as u32;
             if !is_reverse {
                 let transcount = bc.decode_var_bits();
                 let mut count = transcount + 1;
@@ -395,25 +472,27 @@ pub fn decode_cell(
                     count -= 1;
                     let elediff = trans_ele_diff.decode_signed_value(bc);
                     if way_tags.is_some() {
-                        varint_signed(&mut geometry, dlon);
-                        varint_signed(&mut geometry, dlat);
-                        varint_signed(&mut geometry, elediff);
+                        varint_signed(&mut out.geom, dlon);
+                        varint_signed(&mut out.geom, dlat);
+                        varint_signed(&mut out.geom, elediff);
                     }
-                    transfer.push((linklon - dlon_rem, linklat - dlat_rem));
+                    if want_transfer {
+                        out.transfer.push((linklon - dlon_rem, linklat - dlat_rem));
+                    }
                 }
             }
             let target = if node_idx != n { LinkTarget::Internal(node_idx) } else { LinkTarget::External { ilon: linklon, ilat: linklat } };
-            nodes[n].links.push(DecodedLink {
+            out.links.push(DecodedLink {
                 target,
                 is_reverse,
-                access_type: way_tags.as_ref().map_or(0, |w| w.access_type),
-                way_tags: way_tags.map(|w| w.data),
-                geometry: (!geometry.is_empty()).then_some(geometry),
-                transfer,
+                access_type,
+                way_tags,
+                geometry: geom_start..out.geom.len() as u32,
+                transfer: transfer_start..out.transfer.len() as u32,
             });
         }
+        out.nodes[n].links = links_start..out.links.len() as u32;
     }
-    DecodedCell { nodes }
 }
 
 #[cfg(test)]

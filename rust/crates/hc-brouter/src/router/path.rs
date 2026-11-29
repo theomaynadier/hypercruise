@@ -9,7 +9,7 @@ use super::model::{KinematicModel, advance_elevation_lag, braking_envelope, curv
 use crate::mapaccess::graph::{Graph, LinkId, NodeId, TransferNode, decode_geometry, is_turn_forbidden};
 use crate::util::angle::CheapAngleMeter;
 use crate::util::cheap_ruler;
-use std::collections::{HashMap, HashSet};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 pub type ElemId = u32;
 pub type PathId = u32;
@@ -216,7 +216,7 @@ impl ThermalCurvePlan {
         }
         let mut speed = vec![model.vmax; n];
         let mut distance = vec![0.0; n];
-        let mut positions: HashMap<i64, Vec<i32>> = HashMap::new();
+        let mut positions: HashMap<i64, Vec<i32>> = HashMap::default();
         let mut meter = CheapAngleMeter::default();
         let dist = |a: (i32, i32), b: (i32, i32)| (cheap_ruler::distance(a.0, a.1, b.0, b.1).round()).max(1.0) as i32;
         for i in 0..n {
@@ -273,7 +273,7 @@ pub fn create_pre_path(rc: &mut RoutingContext, g: &Graph, origin: &Path, link: 
     let is_reverse = lk.is_reverse(Some(source));
     rc.way.evaluate(rc.inverse_direction ^ is_reverse, description);
     let t = g.node(target);
-    let transfer = lk.geometry.as_ref().map(|geo| decode_geometry(geo, (s.ilon, s.ilat, s.selev), (t.ilon, t.ilat, t.selev), is_reverse));
+    let transfer = g.link_geometry(link).map(|geo| decode_geometry(geo, (s.ilon, s.ilat, s.selev), (t.ilon, t.ilat, t.selev), is_reverse));
     let (lon2, lat2) = match transfer.as_ref().and_then(|v| v.first()) {
         Some(tn) => (tn.ilon, tn.ilat),
         None => (t.ilon, t.ilat),
@@ -460,7 +460,7 @@ fn add_additional_penalty(
     }
     p.set_bit(IS_ON_DESTINATION_BIT, new_destination);
 
-    let transfer: Vec<TransferNode> = match &lk.geometry {
+    let transfer: Vec<TransferNode> = match g.link_geometry(link) {
         Some(geo) => decode_geometry(geo, (sn.ilon, sn.ilat, sn.selev), (tn.ilon, tn.ilat, tn.selev), is_reverse),
         None => Vec::new(),
     };

@@ -75,7 +75,7 @@ pub fn consumption(route: &Route, p: &Profile) -> Consumption {
             ..Consumption::default()
         };
     }
-    let traffic = route.traffic_extra_liters.filter(|x| x.is_finite()).map_or(0.0, |x| x.max(0.0));
+    let traffic = route.traffic.as_ref().and_then(|t| t.extra_liters).filter(|x| x.is_finite()).map_or(0.0, |x| x.max(0.0));
     let liters = nf.liters + traffic;
     Consumption {
         complete: true,

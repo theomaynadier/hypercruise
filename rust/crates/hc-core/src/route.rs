@@ -144,9 +144,17 @@ pub struct Route {
     pub diagnostic: Diagnostic,
     pub toll_quote: Option<TollQuote>,
     pub guidance_policy: i32,
-    /// `route.traffic.extraLiters` : surcoût de carburant dû au trafic.
-    #[serde(skip)]
-    pub traffic_extra_liters: Option<f64>,
+    /// `route.traffic` : effet du trafic sur ce trajet (absent sans données).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub traffic: Option<TrafficEffect>,
+}
+
+/// Partie de `route.traffic` lue par le choix des modes.
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TrafficEffect {
+    pub extra_liters: Option<f64>,
+    pub closed_ahead: bool,
 }
 
 impl Route {

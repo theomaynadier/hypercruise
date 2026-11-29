@@ -346,7 +346,7 @@ pub fn route(data: &Value, label: &str, p: &Profile, mode: &str, seconds: Option
         },
         toll_quote: None,
         guidance_policy: 0,
-        traffic_extra_liters: None,
+        traffic: None,
     };
     if mode == "extreme" && ((p.no_highways && r.roads.segments.iter().any(|s| s.road_class == "motorway")) || (p.no_tolls && toll)) {
         return err("Extremiling rejeté : voie rapide ou péage interdit");

@@ -32,6 +32,16 @@ pub fn number_to_string(v: f64) -> String {
     format!("{mant}e{}{}", if e >= 0 { "+" } else { "-" }, e.abs())
 }
 
+/// Comparateur JS enchaîné `a || b || c` : la première différence non nulle et non NaN décide.
+pub fn chain(diffs: &[f64]) -> std::cmp::Ordering {
+    for &d in diffs {
+        if d != 0.0 && !d.is_nan() {
+            return if d < 0.0 { std::cmp::Ordering::Less } else { std::cmp::Ordering::Greater };
+        }
+    }
+    std::cmp::Ordering::Equal
+}
+
 /// Clé de tri des chaînes JS (`<` sur des chaînes compare les unités UTF-16).
 pub fn utf16_cmp(a: &str, b: &str) -> std::cmp::Ordering {
     a.encode_utf16().cmp(b.encode_utf16())

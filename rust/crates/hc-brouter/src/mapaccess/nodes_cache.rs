@@ -5,10 +5,10 @@
 //! mémoire des micro-caches de Java restent à zéro et ne déclenchent jamais de ménage.
 
 use super::graph::{Graph, LinkMatcher, NodeId};
-use super::rd5::{OsmFile, PhysicalFile};
+use super::rd5::{DecodedCell, OsmFile, PhysicalFile};
 use super::waypoint::{MatchedWaypoint, NodePairSet, Pos, WAYPOINT_TYPE_DIRECT, WaypointMatcher};
 use crate::expressions::ExpressionContext;
-use std::collections::{HashMap, HashSet};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::io;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -31,6 +31,8 @@ pub struct NodesCache {
     lookup_version: i16,
     pub detailed: bool,
     pub waypoint_matcher: Option<WaypointMatcher>,
+    raw: Vec<u8>,
+    cell: DecodedCell,
     pub first_file_access_failed: bool,
     pub first_file_access_name: Option<String>,
 }
@@ -45,12 +47,14 @@ impl NodesCache {
         Self {
             segment_dir,
             file_cache: old.map(|o| o.file_cache).unwrap_or_default(),
-            osm_files: HashMap::new(),
-            decoded: HashSet::new(),
+            osm_files: HashMap::default(),
+            decoded: HashSet::default(),
             graph,
             lookup_version,
             detailed,
             waypoint_matcher: None,
+            raw: Vec::new(),
+            cell: DecodedCell::default(),
             first_file_access_failed: false,
             first_file_access_name: None,
         }
@@ -97,9 +101,10 @@ impl NodesCache {
             return Ok(true);
         }
         self.decoded.insert(cell);
-        if let Some(decoded) = osmf.decode_cell(cell.0, cell.1, Some(way_ctx))? {
+        let want_transfer = self.waypoint_matcher.is_some();
+        if osmf.decode_cell_into(cell.0, cell.1, Some(way_ctx), want_transfer, &mut self.raw, &mut self.cell)? {
             let matcher = self.waypoint_matcher.as_mut().map(|m| m as &mut dyn LinkMatcher);
-            self.graph.weave(&decoded, matcher);
+            self.graph.weave(&self.cell, matcher);
         }
         Ok(true)
     }

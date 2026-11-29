@@ -178,7 +178,10 @@ pub fn route_from(v: &Value) -> Route {
         },
         toll_quote: quote_from(&v["tollQuote"]),
         guidance_policy: v["guidancePolicy"].as_i64().unwrap_or(0) as i32,
-        traffic_extra_liters: opt_num(&v["traffic"]["extraLiters"]),
+        traffic: v["traffic"].is_object().then(|| crate::route::TrafficEffect {
+            extra_liters: opt_num(&v["traffic"]["extraLiters"]),
+            closed_ahead: b(&v["traffic"]["closedAhead"]),
+        }),
     }
 }
 

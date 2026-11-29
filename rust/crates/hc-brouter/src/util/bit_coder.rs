@@ -14,6 +14,58 @@ struct Tables {
     reverse_byte: [i32; 256],
 }
 
+/// Tables de lecture calculées à la compilation (mêmes valeurs que le bloc statique Java).
+const fn read_tables() -> ([i32; 4096], [i32; 4096], [i32; 256]) {
+    let mut vl_values = [0i32; 4096];
+    let mut vl_length = [0i32; 4096];
+    let mut i = 0;
+    while i < 4096 {
+        // decodeVarBits2 sur un tampon de 14 bits valant 0x1000 + i, lus bit de poids faible d'abord.
+        let mut b = 0x1000 + i as i32;
+        let mut used = 0;
+        let mut range = 0i32;
+        loop {
+            let bit = b & 1;
+            b >>= 1;
+            used += 1;
+            if bit != 0 {
+                break;
+            }
+            range = 2 * range + 1;
+        }
+        let mut value = 0i32;
+        let mut im = 1i32;
+        while (value | im) <= range {
+            if b & 1 != 0 {
+                value |= im;
+            }
+            b >>= 1;
+            used += 1;
+            im <<= 1;
+        }
+        vl_values[i] = range + value;
+        vl_length[i] = used;
+        i += 1;
+    }
+    let mut reverse = [0i32; 256];
+    let mut x = 0;
+    while x < 256 {
+        let mut r = 0;
+        let mut k = 0;
+        while k < 8 {
+            if x & (1 << k) != 0 {
+                r |= 1 << (7 - k);
+            }
+            k += 1;
+        }
+        reverse[x] = r;
+        x += 1;
+    }
+    (vl_values, vl_length, reverse)
+}
+
+static READ: ([i32; 4096], [i32; 4096], [i32; 256]) = read_tables();
+
 fn tables() -> &'static Tables {
     static T: OnceLock<Tables> = OnceLock::new();
     T.get_or_init(|| {
@@ -83,14 +135,14 @@ macro_rules! decoding {
         }
 
         pub fn decode_var_bits(&mut self) -> i32 {
-            let t = tables();
+            let (vl_values, vl_length, _) = &READ;
             self.fill_buffer();
             let b12 = (self.b & 0xfff) as usize;
-            let len = t.vl_length[b12];
+            let len = vl_length[b12];
             if len <= 12 {
                 self.b = ushr(self.b, len as u32);
                 self.bits -= len;
-                return t.vl_values[b12];
+                return vl_values[b12];
             }
             if len <= 23 {
                 let len2 = len >> 1;
@@ -103,7 +155,7 @@ macro_rules! decoding {
             }
             if self.b & 0xff_ffff != 0 {
                 self.b = ushr(self.b, 12);
-                let len3 = 1 + (t.vl_length[(self.b & 0xfff) as usize] >> 1);
+                let len3 = 1 + (vl_length[(self.b & 0xfff) as usize] >> 1);
                 self.b = ushr(self.b, len3 as u32);
                 let len2 = 11 + len3;
                 self.bits -= len2 + 1;
@@ -158,7 +210,7 @@ macro_rules! decoding {
         }
 
         pub fn decode_bits_reverse(&mut self, mut count: i32) -> i32 {
-            let rb = &tables().reverse_byte;
+            let rb = &READ.2;
             self.fill_buffer();
             let mut value = 0i32;
             while count > 8 {
@@ -314,6 +366,14 @@ mod tests {
         for i in (0..100_000).step_by(13) {
             assert_eq!(r.decode_var_bits(), i);
         }
+    }
+
+    #[test]
+    fn tables_compilees_identiques() {
+        let t = tables();
+        assert_eq!(READ.0, t.vl_values);
+        assert_eq!(READ.1, t.vl_length);
+        assert_eq!(READ.2, t.reverse_byte);
     }
 
     #[test]

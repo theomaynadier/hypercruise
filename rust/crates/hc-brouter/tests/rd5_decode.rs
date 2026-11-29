@@ -56,11 +56,12 @@ fn toutes_les_cases_se_decodent_jusqu_au_crc() {
                         cells += 1;
                         nodes += cell.nodes.len();
                         for n in &cell.nodes {
+                            let nl = cell.links_of(n);
                             let cs = 1_000_000 / div;
                             assert_eq!((n.ilon / cs, n.ilat / cs), (lon_idx, lat_idx), "nœud hors de sa case");
-                            links += n.links.len();
+                            links += nl.len();
                             idsum += (((n.ilon as i64) << 32) | n.ilat as i64) % 1_000_003;
-                            external += n.links.iter().filter(|l| matches!(l.target, LinkTarget::External { .. })).count();
+                            external += nl.iter().filter(|l| matches!(l.target, LinkTarget::External { .. })).count();
                         }
                     }
                 }

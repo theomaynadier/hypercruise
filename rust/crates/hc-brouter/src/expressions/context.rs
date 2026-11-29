@@ -13,7 +13,7 @@ use std::sync::Arc;
 type ExprId = usize;
 
 /// Résultats par jeu de tags : sorties du sens direct puis du sens inverse.
-type ResultCache = HashMap<Arc<[u8]>, Arc<[f32]>>;
+type ResultCache = rustc_hash::FxHashMap<Arc<[u8]>, Arc<[f32]>>;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Op {
@@ -236,7 +236,7 @@ impl ExpressionContext {
             model_class: None,
             no_start_ways: Vec::new(),
             decode_forbidden: true,
-            cache: cached.then(HashMap::new),
+            cache: cached.then(ResultCache::default),
             current_vars: Arc::from(Vec::new()),
             current_offset: 0,
             foreign_vars: Vec::new(),

@@ -13,7 +13,7 @@ use crate::mapaccess::graph::{HolderId, LinkId, NodeId};
 use crate::mapaccess::nodes_cache::{FileCache, NodesCache};
 use crate::mapaccess::waypoint::{MatchedWaypoint, NodePairSet, Pos, WAYPOINT_TYPE_DIRECT, WAYPOINT_TYPE_MEETING};
 use crate::util::sorted_heap::SortedHeap;
-use std::collections::HashSet;
+use rustc_hash::FxHashSet as HashSet;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
