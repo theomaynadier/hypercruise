@@ -158,7 +158,7 @@ fn java_whitespace(c: char) -> bool {
 }
 
 /// `Float.parseFloat` pour les jetons d'un profil (suffixe f/d toléré comme en Java).
-fn java_parse_float(s: &str) -> Option<f32> {
+pub fn java_parse_float(s: &str) -> Option<f32> {
     let t = s.trim_matches(|c: char| c <= ' ');
     let t = t.strip_suffix(['f', 'F', 'd', 'D']).unwrap_or(t);
     match t {

@@ -29,11 +29,14 @@ pub struct Node {
     pub restrictions: Vec<TurnRestriction>,
     pub visit_id: i32,
     pub firstlink: Option<LinkId>,
+    /// En Java, `OsmNode` hérite d'`OsmLink` : l'objet nœud peut servir de lien. Index de ce
+    /// « lien-nœud » s'il a déjà servi (sa description est lue par `KinematicPrePath`).
+    pub self_link: Option<LinkId>,
 }
 
 impl Node {
     fn new(ilon: i32, ilat: i32) -> Self {
-        Self { ilon, ilat, selev: i16::MIN, description: None, restrictions: Vec::new(), visit_id: 0, firstlink: None }
+        Self { ilon, ilat, selev: i16::MIN, description: None, restrictions: Vec::new(), visit_id: 0, firstlink: None, self_link: None }
     }
 
     pub fn is_hollow(&self) -> bool {
@@ -250,6 +253,26 @@ impl Graph {
         self.links.len() as LinkId - 1
     }
 
+    /// L'objet nœud utilisé comme lien (créé à la première utilisation).
+    pub fn node_as_link(&mut self, n: NodeId) -> LinkId {
+        if let Some(l) = self.nodes[n as usize].self_link {
+            return l;
+        }
+        let l = self.new_link(None, None);
+        self.nodes[n as usize].self_link = Some(l);
+        l
+    }
+
+    /// `node.isLinkUnused()`.
+    pub fn node_link_unused(&self, n: NodeId) -> bool {
+        self.nodes[n as usize].self_link.is_none_or(|l| self.links[l as usize].is_unused())
+    }
+
+    /// `node.descriptionBitmap` : description du lien-nœud.
+    pub fn node_link_description(&self, n: NodeId) -> Option<&Arc<[u8]>> {
+        self.nodes[n as usize].self_link.and_then(|l| self.links[l as usize].description.as_ref())
+    }
+
     /// Itère les liens d'un nœud dans l'ordre Java (`firstlink`, puis `getNext`).
     pub fn links_of(&self, n: NodeId) -> LinkIter<'_> {
         LinkIter { g: self, node: n, cur: self.nodes[n as usize].firstlink }
@@ -338,7 +361,7 @@ impl Graph {
                 None => {
                     let t = self.new_hollow_node(linklon, linklat);
                     self.hmap_put(t);
-                    let lk = self.new_link(None, None);
+                    let lk = self.node_as_link(t);
                     self.add_link(this, lk, is_reverse, t);
                     link = Some(lk);
                     t
@@ -424,7 +447,13 @@ impl Graph {
                 let geometry: Option<Arc<[u8]>> = dl.geometry.as_ref().map(|g| Arc::from(g.as_slice()));
                 match dl.target {
                     LinkTarget::Internal(i) => {
-                        let lk = self.new_link(None, None);
+                        let lk = if self.node_link_unused(node) {
+                            self.node_as_link(node)
+                        } else if self.node_link_unused(ids[i]) {
+                            self.node_as_link(ids[i])
+                        } else {
+                            self.new_link(None, None)
+                        };
                         self.links[lk as usize].description = Some(tags.clone());
                         self.links[lk as usize].geometry = geometry;
                         self.add_link(node, lk, dl.is_reverse, ids[i]);

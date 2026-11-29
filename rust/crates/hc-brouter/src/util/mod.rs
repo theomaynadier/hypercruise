@@ -8,6 +8,7 @@ pub mod bit_coder;
 pub mod byte_reader;
 pub mod cheap_ruler;
 pub mod crc32;
+pub mod sorted_heap;
 
 /// `x >>> n` de Java pour un `int`.
 #[inline]
