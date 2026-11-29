@@ -4,15 +4,18 @@
 use crate::geo::{Geometry, LatLon};
 use crate::speed_limit::SpeedSegment;
 use crate::tolls::TollQuote;
+use serde::Serialize;
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TollEvent {
     pub distance: f64,
     pub point: LatLon,
 }
 
 /// Tronçon homogène (une ligne de messages BRouter).
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct RoadSegment {
     pub base_seconds: f64,
     pub base_liters: f64,
@@ -31,7 +34,8 @@ pub struct RoadSegment {
     pub limit: f64,
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Roads {
     pub status: String,
     pub version: i32,
@@ -45,10 +49,12 @@ pub struct Roads {
     pub urban_known: bool,
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Step {
     pub begin: usize,
     pub end: usize,
+    #[serde(rename = "type")]
     pub kind: i32,
     pub instruction: String,
     pub length: Option<f64>,
@@ -59,13 +65,14 @@ pub struct Step {
     pub guidance_angle: Option<f64>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
 pub struct ElevationSample {
     pub distance: f64,
     pub height: f64,
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Elevation {
     pub status: String,
     pub interpolated_samples: usize,
@@ -78,7 +85,8 @@ pub struct Elevation {
     pub source: String,
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct NativeFuel {
     pub liters: f64,
     pub physical_key: String,
@@ -86,20 +94,25 @@ pub struct NativeFuel {
 }
 
 /// `plan` : règles du profil (`HC.rules`) et allure du trajet.
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Plan {
     pub extreme: bool,
     pub no_highways: bool,
     pub no_tolls: bool,
+    /// Absent du JS quand faux (`...(p.forceMainAxes ? { forceMainAxes: true } : {})`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub force_main_axes: bool,
     pub cruise: f64,
     pub key: String,
     pub habitual: bool,
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Diagnostic {
     /// Kilomètres par classe de voie, dans l'ordre d'apparition (objet JS).
+    #[serde(serialize_with = "crate::route::pairs_as_object")]
     pub classes: Vec<(String, f64)>,
     pub signals: u32,
     pub stops: u32,
@@ -107,12 +120,14 @@ pub struct Diagnostic {
     pub displayed_ascent: f64,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Route {
     pub toll_events: Vec<TollEvent>,
     pub speed_limits: Vec<SpeedSegment>,
     pub label: String,
     pub mode: String,
+    #[serde(flatten)]
     pub geom: Geometry,
     pub km: f64,
     pub seconds: f64,
@@ -129,6 +144,9 @@ pub struct Route {
     pub diagnostic: Diagnostic,
     pub toll_quote: Option<TollQuote>,
     pub guidance_policy: i32,
+    /// `route.traffic.extraLiters` : surcoût de carburant dû au trafic.
+    #[serde(skip)]
+    pub traffic_extra_liters: Option<f64>,
 }
 
 impl Route {
@@ -139,4 +157,13 @@ impl Route {
     pub fn cumulative(&self) -> &[f64] {
         &self.geom.cumulative
     }
+}
+
+pub fn pairs_as_object<S: serde::Serializer>(v: &[(String, f64)], s: S) -> Result<S::Ok, S::Error> {
+    use serde::ser::SerializeMap;
+    let mut m = s.serialize_map(Some(v.len()))?;
+    for (k, x) in v {
+        m.serialize_entry(k, x)?;
+    }
+    m.end()
 }

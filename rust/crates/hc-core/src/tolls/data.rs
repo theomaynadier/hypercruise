@@ -4,12 +4,15 @@ use serde::Deserialize;
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-#[derive(Clone, Debug, Deserialize, PartialEq, Default)]
+#[derive(Clone, Debug, Deserialize, serde::Serialize, PartialEq, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Station {
     pub key: String,
     pub label: String,
+    /// Absents des gares virtuelles (interconnexion A64/A65).
+    #[serde(skip_serializing_if = "is_zero")]
     pub lat: f64,
+    #[serde(skip_serializing_if = "is_zero")]
     pub lon: f64,
     pub kind: String,
     #[serde(default)]
@@ -54,6 +57,10 @@ pub struct Station {
     pub transit_cents: Option<f64>,
     #[serde(default)]
     pub osm_node: Option<f64>,
+}
+
+fn is_zero(v: &f64) -> bool {
+    *v == 0.0
 }
 
 #[derive(Clone, Debug, Deserialize)]

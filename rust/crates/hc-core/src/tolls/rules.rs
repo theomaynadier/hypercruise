@@ -166,7 +166,8 @@ pub fn schedule_match(text: &str, t: &ParisTime) -> bool {
     false
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Charge {
     pub label: String,
     pub cents: f64,

@@ -106,3 +106,79 @@ fn tolls_quote() {
     hc_core::clock::set_fixed(None);
     eprintln!("tolls.quote : {checked} devis identiques");
 }
+
+fn opt(v: &Value) -> Option<f64> {
+    if v.is_null() || v.get("$undef").is_some() { None } else { Some(num(v)) }
+}
+
+#[test]
+fn costs() {
+    use hc_core::costs;
+    use hc_core::js_compat::{profile_from, route_from};
+    let mut n = 0;
+    for c in oracle("HC.rules") {
+        let p = profile_from(&c["args"][0]);
+        let r = costs::rules(&p);
+        assert_eq!(r.key, c["result"]["key"].as_str().unwrap());
+        assert_eq!(r.cruise, num(&c["result"]["cruise"]));
+        n += 1;
+    }
+    for c in oracle("HC.allowed") {
+        let (r, p) = (route_from(&c["args"][0]), profile_from(&c["args"][1]));
+        assert_eq!(costs::allowed(&r, &p), c["result"].as_bool().unwrap(), "allowed");
+        n += 1;
+    }
+    for c in oracle("HC.consumption") {
+        let (r, p) = (route_from(&c["args"][0]), profile_from(&c["args"][1]));
+        let g = costs::consumption(&r, &p);
+        let w = &c["result"];
+        assert_eq!(g.complete, w["complete"].as_bool().unwrap());
+        assert!(same_f64(g.liters, num(&w["liters"])), "litres {} / {}", g.liters, w["liters"]);
+        if g.complete {
+            assert!(same_f64(g.cost, num(&w["cost"])) && same_f64(g.per100, num(&w["per100"])), "{g:?} / {w}");
+        }
+        n += 1;
+    }
+    for name in ["HC.costBreakdown", "HCTolls.total"] {
+        for c in oracle(name) {
+            hc_core::clock::set_fixed(c["now"].as_f64());
+            let (r, p) = (route_from(&c["args"][0]), profile_from(&c["args"][1]));
+            let g = costs::cost_breakdown(&r, &p);
+            let w = &c["result"];
+            assert_eq!(g.complete, w["complete"].as_bool().unwrap(), "{name}");
+            assert_eq!(g.total_euros, opt(&w["totalEuros"]), "{name} total");
+            assert_eq!(g.fuel_euros, opt(&w["fuelEuros"]), "{name} carburant");
+            assert_eq!(g.toll_euros, opt(&w["tollEuros"]), "{name} péage");
+            n += 1;
+        }
+    }
+    hc_core::clock::set_fixed(None);
+    eprintln!("coûts : {n} cas identiques");
+}
+
+#[test]
+fn route_build() {
+    use hc_core::build::route;
+    use hc_core::js_compat::profile_from;
+    let cases = oracle("route.build");
+    let mut ok = 0;
+    for (k, c) in cases.iter().enumerate() {
+        hc_core::clock::set_fixed(c["now"].as_f64());
+        let a = &c["args"];
+        let p = profile_from(&a[2]);
+        let got = route(&a[0], a[1].as_str().unwrap(), &p, a[3].as_str().unwrap(), a[4].as_f64());
+        let w = &c["result"];
+        if let Some(e) = w.get("$error") {
+            assert_eq!(got.err().as_deref(), e.as_str(), "cas {k}");
+            ok += 1;
+            continue;
+        }
+        let g = serde_json::to_value(got.unwrap_or_else(|e| panic!("cas {k} : {e}"))).unwrap();
+        if let Some(d) = hc_core::compare::diff(&g, w, "route") {
+            panic!("cas {k} : {d}");
+        }
+        ok += 1;
+    }
+    hc_core::clock::set_fixed(None);
+    eprintln!("route : {ok} trajets identiques");
+}

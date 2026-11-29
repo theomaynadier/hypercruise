@@ -9,18 +9,22 @@ use data::{DATA, Station, TollData};
 use rules::{Billing, Charge, EvalOptions};
 
 /// Gare rapprochée du tracé (`{...station, distance, meters}` en JS).
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PlazaEvent {
+    #[serde(flatten)]
     pub st: Station,
     pub distance: f64,
     pub meters: f64,
     pub position_match: Option<&'static str>,
+    #[serde(rename = "virtual")]
     pub is_virtual: bool,
     pub transition: Option<String>,
     pub sequence: Option<i32>,
 }
 
-#[derive(Clone, Debug, PartialEq, Default)]
+#[derive(Clone, Debug, PartialEq, Default, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct TollQuote {
     pub status: &'static str,
     pub complete: bool,

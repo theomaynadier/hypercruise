@@ -176,7 +176,68 @@ pub fn route_from(v: &Value) -> Route {
             modeled_ascent: num(&v["diagnostic"]["modeledAscent"]),
             displayed_ascent: num(&v["diagnostic"]["displayedAscent"]),
         },
-        toll_quote: None,
+        toll_quote: quote_from(&v["tollQuote"]),
         guidance_policy: v["guidancePolicy"].as_i64().unwrap_or(0) as i32,
+        traffic_extra_liters: opt_num(&v["traffic"]["extraLiters"]),
     }
+}
+
+/// Profil JS (`{...HC.defaults, ...options}`) → `Profile`.
+pub fn profile_from(v: &Value) -> crate::profile::Profile {
+    let d = crate::profile::Profile::default();
+    let f = |k: &str, dv: f64| opt_num(&v[k]).unwrap_or(dv);
+    let bo = |k: &str, dv: bool| v[k].as_bool().unwrap_or(dv);
+    crate::profile::Profile {
+        name: v["name"].as_str().map_or(d.name.clone(), str::to_string),
+        base: f("base", d.base),
+        price: f("price", d.price),
+        toll_class: f("tollClass", d.toll_class),
+        voice: bo("voice", d.voice),
+        no_tolls: bo("noTolls", d.no_tolls),
+        mass: f("mass", d.mass),
+        calibration_mass: f("calibrationMass", d.calibration_mass),
+        fuel_energy: f("fuelEnergy", d.fuel_energy),
+        crr: f("crr", d.crr),
+        cd_a: f("cdA", d.cd_a),
+        air_density: f("airDensity", d.air_density),
+        aux_power: f("auxPower", d.aux_power),
+        idle_rate: f("idleRate", d.idle_rate),
+        urban_stops: f("urbanStops", d.urban_stops),
+        low_speed_loss: f("lowSpeedLoss", d.low_speed_loss),
+        engine_power: f("enginePower", d.engine_power),
+        drive_efficiency: f("driveEfficiency", d.drive_efficiency),
+        high_load_loss: f("highLoadLoss", d.high_load_loss),
+        heading_up: bo("headingUp", d.heading_up),
+        no_highways: bo("noHighways", d.no_highways),
+        force_main_axes: bo("forceMainAxes", d.force_main_axes),
+        extreme: bo("extreme", d.extreme),
+        flat_priority: f("flatPriority", d.flat_priority),
+        urban_priority: f("urbanPriority", d.urban_priority),
+        small_priority: f("smallPriority", d.small_priority),
+    }
+}
+
+/// `route.tollQuote` (champs lus par le métier : statut, complétude, montant, raison).
+pub fn quote_from(v: &Value) -> Option<crate::tolls::TollQuote> {
+    if !v.is_object() || v.get("$undef").is_some() {
+        return None;
+    }
+    let status: &'static str = match v["status"].as_str() {
+        Some("priced") => "priced",
+        Some("no-mapped-toll") => "no-mapped-toll",
+        _ => "unknown",
+    };
+    Some(crate::tolls::TollQuote {
+        status,
+        complete: b(&v["complete"]),
+        euros: v["euros"].as_f64(),
+        cents: v["cents"].as_f64(),
+        reason: v["reason"].as_str().map(str::to_string),
+        version: s(&v["version"]),
+        vehicle_class: v["vehicleClass"].as_i64().unwrap_or(1) as i32,
+        source: s(&v["source"]),
+        time_dependent: b(&v["timeDependent"]),
+        estimate: b(&v["estimate"]),
+        ..crate::tolls::TollQuote::default()
+    })
 }

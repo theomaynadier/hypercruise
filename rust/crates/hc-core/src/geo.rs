@@ -8,8 +8,9 @@ use std::sync::OnceLock;
 
 pub type LatLon = [f64; 2];
 
-/// Fonctions transcendantes de V8 (fdlibm) : la crate `libm` (musl, issue de fdlibm) donne les
-/// mêmes bits, ce que ne garantit pas la libm du système.
+/// Fonctions transcendantes de V8 : `Math.sin`/`Math.cos` viennent de la glibc (V8 ≥ 11,
+/// `--use-libm-trig-functions`), `Math.atan2` de fdlibm (crate `libm`, issue de musl/fdlibm).
+/// Sous Linux, `f64::sin`/`f64::cos` appellent la glibc : mêmes bits que Node.
 pub mod m {
     pub use libm::{atan2, cos, sin};
 }
@@ -79,6 +80,16 @@ pub struct Geometry {
     pub coordinates: Vec<LatLon>,
     pub cumulative: Vec<f64>,
     grid: OnceLock<Result<Grid, String>>,
+}
+
+impl serde::Serialize for Geometry {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut st = s.serialize_struct("Geometry", 2)?;
+        st.serialize_field("coordinates", &self.coordinates)?;
+        st.serialize_field("cumulative", &self.cumulative)?;
+        st.end()
+    }
 }
 
 impl Clone for Geometry {

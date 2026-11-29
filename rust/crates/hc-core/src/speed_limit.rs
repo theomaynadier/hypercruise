@@ -190,7 +190,8 @@ pub fn comfort(tags: &str) -> Option<f64> {
     cap.is_finite().then_some(cap)
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SpeedSegment {
     pub from: f64,
     pub to: f64,
