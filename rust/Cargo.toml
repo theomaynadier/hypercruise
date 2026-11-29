@@ -1,0 +1,28 @@
+# Réécriture Rust d'Hypercruise (voir rust/README.md et docs/PLAN-RUST.md).
+[workspace]
+resolver = "3"
+members = ["crates/hc-brouter", "crates/hc-core", "crates/hc-map", "crates/hc-ui"]
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.93"
+license = "MIT"
+repository = "https://github.com/theomaynadier/hypercruise"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Le moteur de routage est lent en debug : les tests de parité compilent hc-brouter optimisé.
+[profile.dev.package.hc-brouter]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+strip = true
+panic = "abort"

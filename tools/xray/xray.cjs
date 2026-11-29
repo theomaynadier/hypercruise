@@ -46,6 +46,18 @@ const key = (r) => crypto.createHash('sha1').update(JSON.stringify(r.coordinates
 const tagStore = new Map();
 global.HCRouteHook = (r, prop) => tagStore.set(key(r), { messages: prop.messages, source: r.label });
 
+/* ---------- bande d'enregistrement (oracle de la réécriture Rust) ----------
+ * XRAY_TAPE=<dossier> : chaque appel au moteur (requête + réponse) est ajouté à
+ * <dossier>/<trajet>[-extreme].jsonl. Le moteur Rust rejoue ces requêtes et compare ses réponses.
+ */
+function tape(trip, extreme, kind, payload, result) {
+  const dir = process.env.XRAY_TAPE;
+  if (!dir) return;
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `${trip.name}${extreme ? '-extreme' : ''}.jsonl`);
+  fs.appendFileSync(file, JSON.stringify({ kind, payload, result }) + '\n');
+}
+
 /* ---------- moteur ---------- */
 
 function startEngine() {
@@ -123,6 +135,7 @@ async function plan(engine, trip, extreme) {
   const log = [];
   const request = async (kind, payload) => {
     const result = await engine.call(kind, payload);
+    tape(trip, extreme, kind, payload, result);
     if (kind === 'localJob') {
       jobs++;
       log.push({ tag: payload.tag, op: payload.op, mode: payload.mode, nogo: payload.nogo || '', ms: result.ms, status: result.status, error: result.error || undefined, from: payload.from, to: payload.to });

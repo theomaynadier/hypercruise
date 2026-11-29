@@ -41,3 +41,6 @@ tools/traffic-geometry/
 # Fichier régénéré par tests/navigation-0814.cjs
 /tests/navigation-ui-0814.cjs
 design/references/
+
+# Réécriture Rust
+rust/target/
