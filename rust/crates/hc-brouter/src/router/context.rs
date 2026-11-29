@@ -100,11 +100,17 @@ pub struct RoutingContext {
     pub ilonshortest: i32,
     pub has_direct_routing: bool,
     pub lab_alt_penalty: f64,
+    /// Nom du profil (`getProfileName`), pour le nom des tracés.
+    pub profile_name: String,
+    pub total_mass: f64,
+    pub default_c_r: f64,
+    pub s_c_x: f64,
 }
 
 impl RoutingContext {
     /// `ProfileCache.parseProfile` + `readGlobalConfig` : contextes déjà analysés, modèle initialisé.
     pub fn new(
+        profile_name: &str,
         mut way: ExpressionContext,
         mut node: ExpressionContext,
         mut key_values: HashMap<String, String>,
@@ -140,6 +146,10 @@ impl RoutingContext {
             turn_instruction_mode: if ti_mode != 1 { ti_mode } else { 0 },
             turn_instruction_catching_range: g("turnInstructionCatchingRange", 40.0) as f64,
             turn_instruction_roundabouts: g("turnInstructionRoundabouts", if foot_mode { 0.0 } else { 1.0 }) != 0.0,
+            profile_name: profile_name.to_string(),
+            total_mass: g("totalMass", 90.0) as f64,
+            default_c_r: g("C_r", 0.01) as f64,
+            s_c_x: g("S_C_x", 0.5 * 0.45) as f64,
             lab_alt_penalty: key_values.get("lab_alt_penalty").map_or(1.0, |v| v.parse::<f64>().unwrap_or(1.0)),
             way,
             node,

@@ -335,6 +335,11 @@ pub struct PathEnv<'a> {
 
 static SEG: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(1);
 
+/// `OsmPath.seg = 1` (compteur des segments « directs », global comme en Java).
+pub fn reset_segment_counter() {
+    SEG.store(1, std::sync::atomic::Ordering::Relaxed);
+}
+
 /// `createPath(origin, link, refTrack, detailMode)`.
 pub fn create_path(rc: &mut RoutingContext, g: &Graph, elems: &mut Elements, origin: &mut Path, link: LinkId, env: &PathEnv) -> Path {
     if origin.my_element.is_none() {
