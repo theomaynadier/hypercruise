@@ -91,7 +91,7 @@ fn cell_of(p: LatLon) -> (i64, i64) {
     ((p[0] / CELL_LAT).floor() as i64, (p[1] / CELL_LON).floor() as i64)
 }
 
-fn near<'a>(g: &'a HashMap<(i64, i64), Vec<QSample>>, p: LatLon) -> impl Iterator<Item = &'a QSample> {
+fn near(g: &HashMap<(i64, i64), Vec<QSample>>, p: LatLon) -> impl Iterator<Item = &QSample> {
     let (i, j) = cell_of(p);
     (-1..=1).flat_map(move |di| (-1..=1).flat_map(move |dj| g.get(&(i + di, j + dj)).into_iter().flatten()))
 }
@@ -135,7 +135,7 @@ pub fn defects(route: &Route) -> Defects {
             for o in candidates {
                 if q.s - o.s >= 500.0 && meters(q.p, o.p) < 20.0 {
                     let h = turn(heading(q.s), heading(o.s));
-                    if (h < 45.0 || h > 135.0) && found.loops.last().is_none_or(|&x| q.s - x > 300.0) {
+                    if !(45.0..=135.0).contains(&h) && found.loops.last().is_none_or(|&x| q.s - x > 300.0) {
                         found.loops.push(q.s);
                     }
                 }
