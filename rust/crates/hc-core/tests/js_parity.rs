@@ -182,3 +182,88 @@ fn route_build() {
     hc_core::clock::set_fixed(None);
     eprintln!("route : {ok} trajets identiques");
 }
+
+#[test]
+fn main_axes_and_mix_seeds() {
+    use hc_core::js_compat::route_from;
+    let cases = oracle("route.build");
+    let (mut a, mut b) = (0, 0);
+    for (k, c) in cases.iter().enumerate() {
+        let x = &c["extra"];
+        if !x.is_object() {
+            continue;
+        }
+        let r = route_from(&c["result"]);
+        let m = serde_json::to_value(hc_core::main_axes::metrics(&r)).unwrap();
+        if let Some(d) = hc_core::compare::diff(&m, &x["mainAxes"], "mainAxes") {
+            panic!("cas {k} : {d}");
+        }
+        a += 1;
+        let s = serde_json::to_value(hc_core::mix_seeds::seeds(&r, 5)).unwrap();
+        if let Some(d) = hc_core::compare::diff(&s, &x["mixSeeds"], "mixSeeds") {
+            panic!("cas {k} : {d}");
+        }
+        b += x["mixSeeds"].as_array().map_or(0, Vec::len);
+    }
+    eprintln!("main-axes : {a} trajets, mix-seeds : {b} graines identiques");
+}
+
+#[test]
+fn route_quality() {
+    use hc_core::js_compat::route_from;
+    use hc_core::quality;
+    let mut n = 0;
+    for c in oracle("HCRouteQuality.defects") {
+        let r = route_from(&c["args"][0]);
+        let g = serde_json::to_value(quality::defects(&r)).unwrap();
+        if let Some(d) = hc_core::compare::diff(&g, &c["result"], "defects") {
+            panic!("{d}");
+        }
+        n += 1;
+    }
+    for c in oracle("HCRouteQuality.check") {
+        let r = route_from(&c["args"][0]);
+        let reference = c["args"].get(1).filter(|v| v.is_object() && v.get("$undef").is_none()).map(route_from);
+        let g = serde_json::to_value(quality::check(&r, reference.as_ref())).unwrap();
+        if let Some(d) = hc_core::compare::diff(&g, &c["result"], "check") {
+            panic!("{d}");
+        }
+        n += 1;
+    }
+    for c in oracle("HCRouteQuality.localDetours") {
+        let (r, reference) = (route_from(&c["args"][0]), route_from(&c["args"][1]));
+        let g = serde_json::to_value(quality::local_detours(&r, &reference)).unwrap();
+        if let Some(d) = hc_core::compare::diff(&g, &c["result"], "localDetours") {
+            panic!("{d}");
+        }
+        n += 1;
+    }
+    // Contrôles des trajets de l'oracle routes.cjs contre le Rapide de la même bande.
+    let mut flagged = 0;
+    for (k, c) in oracle("route.build").iter().enumerate() {
+        let x = &c["extra"];
+        if !x.is_object() {
+            continue;
+        }
+        hc_core::clock::set_fixed(c["now"].as_f64());
+        let r = route_from(&c["result"]);
+        let reference = x["reference"].as_array().map(|a| {
+            hc_core::build::route(
+                &a[0],
+                a[1].as_str().unwrap(),
+                &hc_core::js_compat::profile_from(&a[2]),
+                a[3].as_str().unwrap(),
+                a[4].as_f64(),
+            )
+            .unwrap()
+        });
+        let g = serde_json::to_value(quality::check(&r, reference.as_ref())).unwrap();
+        if let Some(d) = hc_core::compare::diff(&g, &x["quality"], "check") {
+            panic!("trajet {k} : {d}");
+        }
+        flagged += !x["quality"]["ok"].as_bool().unwrap() as usize;
+        n += 1;
+    }
+    hc_core::clock::set_fixed(None);
+    eprintln!("route-quality : {n} cas identiques ({flagged} tracés refusés)");
+}
