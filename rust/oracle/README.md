@@ -39,6 +39,10 @@ temps machine : ils ne servent pas de référence.
   identiques **bit à bit**, ainsi que 480 évaluations de nœuds et les descriptions de tags. Trois
   oracles : profil thermique, profil temps, profil thermique avec réglages injectés
   (`avoid_toll`, `vmax=110`, `lab_driving_policy=1`, `force_main_axes`).
+- `crates/hc-brouter/tests/graph_parity.rs` : graphe. Pour Pau, Biarritz, Toulouse et Gourette :
+  appariement du point au réseau (crosspoint, nœuds, rayon et écart d'angle bit à bit), puis
+  parcours en largeur de 4 000 nœuds avec chargement des cases à la demande et nettoyage des
+  impasses (mode 2) : mêmes nœuds, mêmes liens dans le même ordre, même compteur `nodesCreated`.
 
 ## Régénérer les oracles Java
 
@@ -53,4 +57,9 @@ done
 java -cp build/session-0849/classes:$J ExprOracle app/assets/routing app/assets/routing/hypercruise-306-thermal.brf \
   data/maps/benchmark-data/W5_N40.rd5 179 133 avoid_toll=1 avoid_motorways=0 vmax=110 lab_driving_policy=1 \
   force_main_axes=1 > rust/oracle/expressions/hypercruise-306-thermal-pau-kv.jsonl
+for spec in "pau -0.356401 43.318236" "biarritz -1.558755 43.483364" "toulouse 1.444 43.6045" "gourette -0.3369 42.9603"; do
+  set -- $spec
+  java -cp build/session-0849/classes:$J GraphOracle app/assets/routing app/assets/routing/hypercruise-306-thermal.brf \
+    data/maps/benchmark-data $2 $3 4000 > rust/oracle/graph/$1.jsonl
+done
 ```

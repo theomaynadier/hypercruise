@@ -186,6 +186,9 @@ struct Tokenizer<'a> {
 #[derive(Clone)]
 pub struct ExpressionContext {
     pub kind: ContextKind,
+    /// Versions de `lookups.dat` (contrôlées à l'ouverture des RD5).
+    pub lookup_version: i16,
+    pub lookup_minor_version: i16,
     lookup: LookupTable,
     lookup_idx_used: Vec<bool>,
     lookup_data: Vec<i32>,
@@ -217,6 +220,8 @@ impl ExpressionContext {
         let n = lookup.len();
         Self {
             kind,
+            lookup_version: meta.lookup_version,
+            lookup_minor_version: meta.lookup_minor_version,
             lookup,
             lookup_idx_used: vec![false; n],
             lookup_data: vec![0; n],
@@ -685,39 +690,7 @@ impl ExpressionContext {
 
     /// Décode un jeu de tags BRouter dans `ld` (`BExpressionContext.decode`).
     pub fn decode_into(&self, ld: &mut [i32], inverse: bool, ab: &[u8]) {
-        let mut ctx = BitReader::new(ab);
-        ld[0] = if inverse { 2 } else { 0 };
-        let mut inum = 1usize;
-        loop {
-            let mut delta = ctx.decode_var_bits();
-            if delta == 0 {
-                break;
-            }
-            if inum + delta as usize > ld.len() {
-                break;
-            }
-            while delta > 1 {
-                ld[inum] = 0;
-                inum += 1;
-                delta -= 1;
-            }
-            let dd = ctx.decode_var_bits();
-            let mut d = if dd == 7 {
-                1
-            } else if dd < 7 {
-                dd + 2
-            } else {
-                dd + 1
-            };
-            if d as usize >= self.lookup.values[inum].len() && d < 1000 {
-                d = 1;
-            }
-            ld[inum] = d;
-            inum += 1;
-        }
-        for v in &mut ld[inum..] {
-            *v = 0;
-        }
+        decode_lookup(&self.lookup, ld, inverse, ab);
     }
 
     fn evaluate_into(&mut self, out: &mut Vec<f32>) {
@@ -847,8 +820,69 @@ impl ExpressionContext {
         self.lookup.names.iter().zip(&self.lookup_idx_used).filter(|(_, u)| **u).map(|(n, _)| n.as_str()).collect::<Vec<_>>().join(",")
     }
 
+    /// Copie de ce qu'il faut pour `checkStartWay`, utilisable pendant le décodage des cases.
+    pub fn start_way_checker(&self) -> StartWayChecker {
+        StartWayChecker { lookup: self.lookup.clone(), no_start_ways: self.no_start_ways.clone() }
+    }
+
     pub fn build_in_count(&self) -> usize {
         self.build_in_idx.len()
+    }
+}
+
+/// `checkStartWay` détaché du contexte (l'apparieur en a besoin pendant que le contexte filtre les tags).
+#[derive(Clone, Debug)]
+pub struct StartWayChecker {
+    lookup: LookupTable,
+    no_start_ways: Vec<(usize, i32)>,
+}
+
+impl StartWayChecker {
+    pub fn check(&self, ab: Option<&[u8]>) -> bool {
+        let Some(ab) = ab else { return true };
+        if self.no_start_ways.is_empty() {
+            return true;
+        }
+        let mut ld = vec![0; 512.max(self.lookup.len())];
+        decode_lookup(&self.lookup, &mut ld, false, ab);
+        !self.no_start_ways.iter().any(|&(k, v)| ld[k] == v)
+    }
+}
+
+/// `BExpressionContext.decode` sur une table donnée.
+pub fn decode_lookup(lookup: &LookupTable, ld: &mut [i32], inverse: bool, ab: &[u8]) {
+    let mut ctx = BitReader::new(ab);
+    ld[0] = if inverse { 2 } else { 0 };
+    let mut inum = 1usize;
+    loop {
+        let mut delta = ctx.decode_var_bits();
+        if delta == 0 {
+            break;
+        }
+        if inum + delta as usize > ld.len() {
+            break;
+        }
+        while delta > 1 {
+            ld[inum] = 0;
+            inum += 1;
+            delta -= 1;
+        }
+        let dd = ctx.decode_var_bits();
+        let mut d = if dd == 7 {
+            1
+        } else if dd < 7 {
+            dd + 2
+        } else {
+            dd + 1
+        };
+        if d as usize >= lookup.values[inum].len() && d < 1000 {
+            d = 1;
+        }
+        ld[inum] = d;
+        inum += 1;
+    }
+    for v in &mut ld[inum..] {
+        *v = 0;
     }
 }
 

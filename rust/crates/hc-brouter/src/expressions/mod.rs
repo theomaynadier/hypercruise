@@ -6,7 +6,7 @@
 pub mod context;
 pub mod lookup;
 
-pub use context::{ContextKind, ExpressionContext, ParseError, way_var};
+pub use context::{ContextKind, ExpressionContext, ParseError, StartWayChecker, way_var};
 pub use lookup::{LookupMeta, LookupTable};
 
 /// Charge `lookups.dat` et un profil, comme `ProfileCache.parseProfile` : contexte des voies (avec
