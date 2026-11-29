@@ -61,14 +61,21 @@ function tape(trip, extreme, kind, payload, result) {
 /* ---------- moteur ---------- */
 
 function startEngine() {
-  const child = cp.spawn('java', [
-    '-Xmx768m',
-    '-cp',
-    'build/session-0849/classes:tests/traffic-native/lib/json-20240303.jar',
-    'SessionRunner0849',
-    path.resolve('build/session-0849/data'),
-    assets,
-  ]);
+  // XRAY_ENGINE=rust : moteur Rust (rust/target/release/hc-engine), même protocole que le runner Java.
+  const child =
+    process.env.XRAY_ENGINE === 'rust'
+      ? cp.spawn(path.resolve('rust/target/release/hc-engine'), [
+          path.resolve('build/session-0849/data/segments'),
+          path.join(assets, 'routing'),
+        ])
+      : cp.spawn('java', [
+          '-Xmx768m',
+          '-cp',
+          'build/session-0849/classes:tests/traffic-native/lib/json-20240303.jar',
+          'SessionRunner0849',
+          path.resolve('build/session-0849/data'),
+          assets,
+        ]);
   const pending = [];
   let ready;
   const opened = new Promise((r) => (ready = r));

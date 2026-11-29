@@ -101,9 +101,17 @@ fn diff_route(a: &Value, b: &Value) -> Option<String> {
 
 fn main() {
     let mut total = (0, 0, 0);
-    for path in std::env::args().skip(1) {
-        let mut engine = LocalEngine::new(files());
-        engine.session_budget = false;
+    // « trajet-extreme » réutilise les tracés gardés par « trajet » (begin avec `reuse`) : comme
+    // l'outil xray, on rejoue les deux dans le même moteur, le plan normal d'abord.
+    let mut paths: Vec<String> = std::env::args().skip(1).collect();
+    paths.sort_by_key(|p| (p.replace("-extreme.jsonl", ".jsonl"), p.ends_with("-extreme.jsonl")));
+    let mut engine = LocalEngine::new(files());
+    engine.session_budget = false;
+    for path in paths {
+        if !path.ends_with("-extreme.jsonl") {
+            engine = LocalEngine::new(files());
+            engine.session_budget = false;
+        }
         let text = std::fs::read_to_string(&path).unwrap();
         let (mut same, mut differ, mut skipped) = (0, 0, 0);
         for (n, line) in text.lines().enumerate() {
