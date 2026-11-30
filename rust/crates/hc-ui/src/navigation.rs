@@ -5,7 +5,7 @@ use crate::icons;
 use crate::theme::{self, *};
 use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, Sense, Shape, Stroke, Vec2};
 use hc_core::build::bearing;
-use hc_core::nav::{Fix, Guidance, Matcher, guidance};
+use hc_core::nav::{Fix, Guidance, Matcher, SpeedState, demo_speed, guidance, live_cost, road_rows, speed_advice, step_rows};
 use hc_core::planner::PlanError;
 use hc_core::profile::Profile;
 use hc_core::reroute::{RerouteContext, Rerouted};
@@ -52,6 +52,15 @@ pub struct NavSession {
     note: Option<(String, Instant)>,
     zoom: f64,
     controls_open: bool,
+    /// Vitesse courante de la démo (km/h) : suit le conseil du tronçon.
+    cur_kmh: f64,
+    /// Caméra libre (l'utilisateur a déplacé la carte) ; sinon la vue suit le véhicule.
+    free: bool,
+    /// Zoom automatique selon la vitesse ; coupé dès que l'utilisateur zoome.
+    auto_zoom: bool,
+    /// Panneau « Le trajet » : 0 fermé, 1 étapes, 2 routes.
+    panel: u8,
+    price: f64,
     /// Gain estimé face au Rapide (€), s'il est connu.
     pub saving: Option<f64>,
     pub origin_label: String,
@@ -91,6 +100,11 @@ impl NavSession {
             note: None,
             zoom: 16.0,
             controls_open: false,
+            cur_kmh: 0.0,
+            free: false,
+            auto_zoom: true,
+            panel: std::env::var("HC_NAVPANEL").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
+            price: 1.75,
             saving: None,
             origin_label: String::new(),
             recorded: false,
@@ -151,7 +165,8 @@ impl NavSession {
             return;
         }
         let total = self.g.total;
-        self.sim_progress = (self.sim_progress + self.avg_speed * self.speed_mult * dt).min(total);
+        self.cur_kmh = demo_speed(&self.route, self.sim_progress);
+        self.sim_progress = (self.sim_progress + self.cur_kmh / 3.6 * self.speed_mult * dt).min(total);
         self.virtual_ms += dt * self.speed_mult * 1000.0;
         let on_route = self.route.geom.point_at(self.sim_progress);
         let ahead = self.route.geom.point_at((self.sim_progress + 5.0).min(total));
@@ -160,14 +175,7 @@ impl NavSession {
         let side = (h - 90.0).to_radians();
         let k = self.deviate / 111_320.0;
         let p = [on_route[0] + k * side.cos(), on_route[1] + k * side.sin() / on_route[0].to_radians().cos()];
-        let fix = Fix {
-            lat: p[0],
-            lon: p[1],
-            accuracy: 5.0,
-            speed: self.avg_speed * self.speed_mult * 3.6,
-            bearing: Some(h),
-            time_ms: self.virtual_ms,
-        };
+        let fix = Fix { lat: p[0], lon: p[1], accuracy: 5.0, speed: self.cur_kmh, bearing: Some(h), time_ms: self.virtual_ms };
         self.pos = p;
         self.heading = h;
         match self.matcher.match_fix(&self.route, &fix, Some(h)) {
@@ -209,15 +217,20 @@ impl NavSession {
     /// Dessine la carte suiveuse, le bandeau de manœuvre et la carte du bas. Renvoie `true` pour quitter.
     pub fn ui(&mut self, ui: &mut egui::Ui, map: &mut MapView, backend: &Arc<Mutex<Backend>>, profile: &Profile) -> bool {
         let ctx = ui.ctx().clone();
+        self.price = profile.price;
         self.step(&ctx, backend, profile);
         let size = ui.available_size();
         // Zoom selon la vitesse, lissé ; véhicule dans le tiers bas de l'écran.
-        let kmh = self.avg_speed * 3.6;
-        let want = (17.3 - kmh / 55.0).clamp(14.6, 17.4);
-        self.zoom += (want - self.zoom) * 0.05;
-        map.locked = true;
-        map.zoom = self.zoom;
-        map.follow(self.pos, self.heading, f64::from(size.y) * 0.2);
+        let kmh = if self.cur_kmh > 0.0 { self.cur_kmh } else { self.avg_speed * 3.6 };
+        if self.auto_zoom && !self.free {
+            let want = (17.3 - kmh / 55.0).clamp(14.6, 17.4);
+            self.zoom += (want - self.zoom) * 0.05;
+        }
+        map.locked = false;
+        if !self.free {
+            map.zoom = self.zoom;
+            map.follow(self.pos, self.heading, f64::from(size.y) * 0.2);
+        }
         let done_idx = self.route.geom.cumulative.partition_point(|&c| c <= self.g.progress).min(self.points.len());
         let (behind, ahead) = self.points.split_at(done_idx.saturating_sub(1).min(self.points.len()));
         let overlays = [
@@ -226,7 +239,15 @@ impl NavSession {
         ];
         let dest = self.points.last().copied();
         let markers: Vec<(LatLon, Color32, &str)> = dest.map(|d| vec![(d, DANGER, "")]).unwrap_or_default();
-        let (_, rect) = map.show(ui, size, &overlays, &markers);
+        let (resp, rect) = map.show(ui, size, &overlays, &markers);
+        if !self.free && resp.dragged() {
+            self.free = true;
+            map.rotation = 0.0;
+        }
+        if (map.zoom - self.zoom).abs() > 1e-6 {
+            self.zoom = map.zoom;
+            self.auto_zoom = false;
+        }
         let painter = ui.painter_at(rect);
         // Véhicule : flèche pointant vers le haut de l'écran (cap en haut).
         let c = map.project(rect, self.pos);
@@ -319,13 +340,27 @@ impl NavSession {
             FontId::new(15.0, bold_family()),
             TEXT2,
         );
-        let litres = self.route.native_fuel.liters * g.remaining_m / g.total.max(1.0);
+        let cost = live_cost(&self.route, self.price, g.progress);
+        let money = |v: f64| format!("{v:.2} €").replace('.', ",");
         painter.text(
             Pos2::new(card.min.x + 150.0, card.min.y + 30.0),
             Align2::LEFT_CENTER,
-            format!("≈ {litres:.1} L").replace('.', ","),
+            format!("≈ {:.1} L · {}", cost.liters, money(cost.fuel_euros)).replace('.', ","),
             FontId::new(15.0, bold_family()),
             ECO_INK,
+        );
+        // Péages à venir ; inconnu reste « à confirmer », jamais 0.
+        let toll_txt = match (cost.toll_euros, cost.total_euros) {
+            (Some(t), Some(all)) if t > 0.0 => format!("Péages {} · Reste {}", money(t), money(all)),
+            (Some(_), Some(all)) => format!("Sans péage · Reste {}", money(all)),
+            _ => "Péages à confirmer".to_string(),
+        };
+        painter.text(
+            Pos2::new(card.min.x + 150.0, card.min.y + 58.0),
+            Align2::LEFT_CENTER,
+            toll_txt,
+            FontId::new(13.5, bold_family()),
+            TEXT2,
         );
         // Boutons de la carte.
         let mut open_controls = false;
@@ -345,6 +380,9 @@ impl NavSession {
             painter.galley(Pos2::new(r.left() + 38.0, r.center().y - gl.size().y / 2.0), gl, TEXT);
             if resp.clicked() && icon == 1 {
                 open_controls = true;
+            }
+            if resp.clicked() && icon == 0 {
+                self.panel = if self.panel == 0 { 1 } else { 0 };
             }
             x = r.right() + 8.0;
         }
@@ -367,8 +405,22 @@ impl NavSession {
         // Vitesse et limitation, route courante.
         let sp = Pos2::new(card.left() + 56.0, card.top() - 52.0);
         painter.circle_filled(sp + Vec2::new(0.0, 3.0), 42.0, Color32::from_black_alpha(36));
-        painter.circle(sp, 42.0, SURFACE, Stroke::new(4.0, ECO));
+
         let speed = if self.paused || g.arrived { 0.0 } else { kmh };
+        let sa = speed_advice(&self.route, g.progress, speed);
+        let ring = match sa.state {
+            SpeedState::Orange => Color32::from_rgb(0xF5, 0x9E, 0x0B),
+            SpeedState::Red => Color32::from_rgb(0xE5, 0x4B, 0x4B),
+            _ => ECO,
+        };
+        painter.circle(sp, 42.0, SURFACE, Stroke::new(4.0, ring));
+        if let Some(a) = sa.advice {
+            let (label, v) = if sa.over_limit { ("Limite", sa.limit.unwrap_or(a)) } else { ("Éco", a) };
+            let r = Rect::from_center_size(sp + Vec2::new(0.0, 50.0), Vec2::new(78.0, 24.0));
+            painter.rect_filled(r, 12.0, if sa.over_limit { DANGER } else { ECO });
+            painter.text(r.center(), Align2::CENTER_CENTER, format!("{label} {v:.0}"), FontId::new(13.0, bold_family()), Color32::WHITE);
+        }
+
         painter.text(sp - Vec2::new(0.0, 5.0), Align2::CENTER_CENTER, format!("{speed:.0}"), FontId::new(32.0, xbold_family()), TEXT);
         painter.text(sp + Vec2::new(0.0, 22.0), Align2::CENTER_CENTER, "km/h", FontId::new(11.5, bold_family()), TEXT2);
         if let Some(l) = g.limit {
@@ -408,6 +460,26 @@ impl NavSession {
                     });
                 });
         }
+        // Recentrage : caméra libre ou zoom manuel.
+        if self.free || !self.auto_zoom {
+            let c = Pos2::new(rect.right() - 44.0, card.top() - 40.0);
+            let r = Rect::from_center_size(c, Vec2::splat(54.0));
+            let resp = ui.interact(r, ui.id().with("recenter"), Sense::click());
+            painter.circle_filled(c + Vec2::new(0.0, 3.0), 27.0, Color32::from_black_alpha(36));
+            painter.circle_filled(c, 27.0, if resp.hovered() { ACCENT_SOFT } else { SURFACE });
+            icons::locate(&painter, c, 10.0, BLUE);
+            if resp.clicked() {
+                self.free = false;
+                self.auto_zoom = true;
+            }
+        }
+        if self.panel != 0
+            && let Some(pt) = self.trip_panel(&ctx, rect, col_w, card.top())
+        {
+            self.free = true;
+            map.rotation = 0.0;
+            map.set_view(pt, map.zoom.max(15.0));
+        }
         if g.arrived {
             let r = Rect::from_center_size(rect.center(), Vec2::new(360.0, 100.0));
             painter.rect_filled(r, 24.0, ECO);
@@ -426,6 +498,103 @@ impl NavSession {
             painter.text(r.center() + Vec2::new(0.0, 18.0), Align2::CENTER_CENTER, gain, FontId::new(15.0, bold_family()), Color32::WHITE);
         }
         quit
+    }
+}
+
+impl NavSession {
+    /// Liste des étapes / routes du trajet ; renvoie le point à montrer si une ligne est cliquée.
+    fn trip_panel(&mut self, ctx: &egui::Context, rect: Rect, col_w: f32, card_top: f32) -> Option<LatLon> {
+        let mut pick = None;
+        let progress = self.g.progress;
+        let h = (card_top - rect.top() - 150.0).clamp(160.0, 520.0);
+        egui::Area::new(egui::Id::new("nav-trip"))
+            .fixed_pos(Pos2::new(rect.left() + 12.0, card_top - 12.0 - 70.0))
+            .pivot(Align2::LEFT_BOTTOM)
+            .show(ctx, |ui| {
+                theme::card().show(ui, |ui| {
+                    ui.set_width(col_w - 40.0);
+                    ui.horizontal(|ui| {
+                        if theme::chip(ui, "Étapes", self.panel == 1).clicked() {
+                            self.panel = 1;
+                        }
+                        if theme::chip(ui, "Routes", self.panel == 2).clicked() {
+                            self.panel = 2;
+                        }
+                    });
+                    egui::ScrollArea::vertical().max_height(h).show(ui, |ui| {
+                        if self.panel == 1 {
+                            for r in step_rows(&self.route).into_iter().filter(|r| r.at + 12.0 >= progress) {
+                                let done = false;
+                                let col = if done { TEXT2 } else { TEXT };
+                                let (rr, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 44.0), Sense::click());
+                                let p = ui.painter_at(rr);
+                                if resp.hovered() {
+                                    p.rect_filled(rr, 12.0, ACCENT_SOFT);
+                                }
+                                draw_maneuver(&p, rr.left_center() + Vec2::new(24.0, 2.0), r.kind, col, 0.5);
+                                let mut t = r.instruction.clone();
+                                if t.ends_with('.') {
+                                    t.pop();
+                                }
+                                p.text(
+                                    rr.left_center() + Vec2::new(54.0, -8.0),
+                                    Align2::LEFT_CENTER,
+                                    t,
+                                    FontId::new(14.5, bold_family()),
+                                    col,
+                                );
+                                let d =
+                                    if done { "fait".to_string() } else { format!("dans {}", fmt_distance((r.at - progress).max(0.0))) };
+                                p.text(rr.left_center() + Vec2::new(54.0, 12.0), Align2::LEFT_CENTER, d, FontId::proportional(12.5), TEXT2);
+                                if resp.clicked() {
+                                    pick = Some(r.point);
+                                }
+                            }
+                        } else {
+                            for r in road_rows(&self.route).into_iter().filter(|r| r.to >= progress) {
+                                let done = false;
+                                let col = if done { TEXT2 } else { TEXT };
+                                let (rr, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 44.0), Sense::click());
+                                let p = ui.painter_at(rr);
+                                if resp.hovered() {
+                                    p.rect_filled(rr, 12.0, ACCENT_SOFT);
+                                }
+                                let name = if r.name.is_empty() { road_label(&r.class) } else { r.name.clone() };
+                                let name = if name.is_empty() { "Route sans numéro".to_string() } else { name };
+                                p.text(
+                                    rr.left_center() + Vec2::new(14.0, -8.0),
+                                    Align2::LEFT_CENTER,
+                                    name,
+                                    FontId::new(14.5, bold_family()),
+                                    col,
+                                );
+                                let len = format!("{:.1} km", (r.to - r.from) / 1000.0).replace('.', ",");
+                                let sub = if r.toll { format!("{len} · péage") } else { len };
+                                p.text(
+                                    rr.left_center() + Vec2::new(14.0, 12.0),
+                                    Align2::LEFT_CENTER,
+                                    sub,
+                                    FontId::proportional(12.5),
+                                    TEXT2,
+                                );
+                                let at =
+                                    if done { "fait".to_string() } else { format!("dans {}", fmt_distance((r.from - progress).max(0.0))) };
+                                p.text(
+                                    rr.right_center() - Vec2::new(12.0, 0.0),
+                                    Align2::RIGHT_CENTER,
+                                    at,
+                                    FontId::proportional(12.5),
+                                    TEXT2,
+                                );
+                                if resp.clicked() {
+                                    pick = self.route.geom.point_at(r.from).into();
+                                }
+                            }
+                        }
+                    });
+                });
+            });
+        pick
     }
 }
 

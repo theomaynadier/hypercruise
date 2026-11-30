@@ -248,7 +248,13 @@ impl App {
                 match *r {
                     Ok(res) => {
                         self.show(res, false);
-                        if std::mem::take(&mut self.auto_nav) {
+                        let want_eco = std::env::var("HC_AUTONAV").is_ok_and(|v| v == "eco");
+                        let eco = self.items.iter().position(|i| i.role == Role::Eco);
+                        if self.auto_nav && (!want_eco || eco.is_some()) {
+                            self.auto_nav = false;
+                            if want_eco && let Some(i) = eco {
+                                self.selected = i;
+                            }
                             self.start_nav();
                         } else if std::env::var_os("HC_AUTODETAIL").is_some() {
                             self.screen = Screen::Detail;

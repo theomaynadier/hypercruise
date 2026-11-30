@@ -196,3 +196,232 @@ pub fn guidance(route: &Route, progress: f64) -> Guidance {
         arrived: remaining_m <= ARRIVAL_M,
     }
 }
+
+/// `HCNavPolicy.target` : vitesse conseillée (km/h) pour une limitation donnée. Éco lève le pied
+/// au-dessus de 80 ; Compromis revient à mi-chemin du plafond normal ; Rapide/référence suit la limite.
+pub fn speed_target(limit: f64, route: &Route, comfort_cap: f64, expressway: bool) -> Option<f64> {
+    if !(limit > 0.0) {
+        return None;
+    }
+    if route.mode == "reference" || route.mode == "fast" {
+        return Some(limit);
+    }
+    let eco = if limit > 120.0 {
+        110.0
+    } else if limit > 110.0 {
+        105.0
+    } else if limit > 100.0 {
+        100.0
+    } else if limit > 90.0 {
+        95.0
+    } else if limit > 80.0 {
+        85.0
+    } else {
+        limit
+    };
+    let normal = 130.0f64.min(limit).min(comfort_cap);
+    let capped = eco.min(normal);
+    if route.plan.extreme || route.mode == "extreme" {
+        // Le JS laisse le plafond Éco sur voie rapide quand `extremiling.drivingPolicy == 'adaptive-70'` ;
+        // cette politique n'est pas portée dans `Route` : on garde le plafond 70 partout (prudent).
+        let _ = expressway;
+        return Some(70.0f64.min(capped));
+    }
+    Some(if route.mode == "compromise" { normal.min(capped.max(((capped + normal) / 10.0).floor() * 5.0)) } else { capped })
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SpeedState {
+    /// Pas de limitation connue ou GPS invalide.
+    Neutral,
+    Green,
+    Orange,
+    Red,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SpeedAdvice {
+    pub state: SpeedState,
+    pub limit: Option<f64>,
+    /// Conseil (km/h), absent pour Rapide/référence ou limite inconnue.
+    pub advice: Option<f64>,
+    pub over_limit: bool,
+}
+
+/// Conseil de vitesse à `progress` mètres : limitation cartographiée, plafond de confort, voie rapide.
+/// `speed` en km/h.
+pub fn speed_advice(route: &Route, progress: f64, speed: f64) -> SpeedAdvice {
+    let neutral = SpeedAdvice { state: SpeedState::Neutral, limit: None, advice: None, over_limit: false };
+    let Some(row) = route
+        .speed_limits
+        .iter()
+        .find(|s| progress >= s.from && progress < s.to)
+        .or_else(|| route.speed_limits.last().filter(|s| progress >= s.from && progress <= s.to))
+    else {
+        return neutral;
+    };
+    let Some(limit) = row.value.map(|v| v as f64).filter(|v| (5.0..=150.0).contains(v)) else {
+        return neutral;
+    };
+    let expressway = route.roads.segments.iter().find(|s| progress >= s.from && progress < s.to).is_some_and(|s| s.expressway);
+    let advice = speed_target(limit, route, row.comfort_cap.filter(|c| c.is_finite()).unwrap_or(f64::INFINITY), expressway);
+    let over_limit = speed > limit;
+    let state = if !speed.is_finite() || speed < 0.0 {
+        SpeedState::Neutral
+    } else if speed > limit + 5.0 {
+        SpeedState::Red
+    } else if over_limit || advice.is_some_and(|a| speed > a) {
+        SpeedState::Orange
+    } else {
+        SpeedState::Green
+    };
+    let shown = if route.mode == "reference" || route.mode == "fast" { None } else { advice };
+    SpeedAdvice { state, limit: Some(limit), advice: shown, over_limit }
+}
+
+/// Vitesse (km/h) que suit la démo à `progress` : le conseil du tronçon (comme un conducteur qui suit
+/// le guidage), sinon la vitesse moyenne du trajet plafonnée.
+pub fn demo_speed(route: &Route, progress: f64) -> f64 {
+    let total = route.cumulative().last().copied().unwrap_or(0.0);
+    let average = if route.seconds > 0.0 { (total / route.seconds * 3.6).min(if route.plan.extreme { 65.0 } else { 90.0 }) } else { 50.0 };
+    let a = speed_advice(route, progress, 0.0);
+    match (a.advice, a.limit) {
+        (Some(adv), Some(lim)) if adv > 0.0 => adv.min(lim),
+        _ => average,
+    }
+}
+
+/// Coût restant (carburant estimé + péages à venir).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct LiveCost {
+    pub liters: f64,
+    pub fuel_euros: f64,
+    /// Péages encore à payer ; `None` si le tarif du trajet est inconnu (jamais compté comme 0).
+    pub toll_euros: Option<f64>,
+    pub total_euros: Option<f64>,
+}
+
+pub fn live_cost(route: &Route, price: f64, progress: f64) -> LiveCost {
+    let total = route.cumulative().last().copied().unwrap_or(0.0).max(1.0);
+    let ahead = ((total - progress) / total).clamp(0.0, 1.0);
+    let liters = route.native_fuel.liters * ahead;
+    let fuel_euros = liters * price;
+    let toll_euros = match &route.toll_quote {
+        Some(q) if q.complete => Some(
+            q.charges
+                .as_ref()
+                .map_or(q.euros.unwrap_or(0.0), |cs| cs.iter().filter(|c| c.to > progress).map(|c| c.cents).sum::<f64>() / 100.0),
+        ),
+        Some(_) => None,
+        None if !route.toll && !route.roads.toll => Some(0.0),
+        None => None,
+    };
+    LiveCost { liters, fuel_euros, toll_euros, total_euros: toll_euros.map(|t| t + fuel_euros) }
+}
+
+/// Étape de la liste : manœuvre avec sa distance depuis le départ.
+#[derive(Clone, Debug, PartialEq)]
+pub struct StepRow {
+    pub kind: i32,
+    pub instruction: String,
+    pub at: f64,
+    pub length: f64,
+    pub point: LatLon,
+}
+
+pub fn step_rows(route: &Route) -> Vec<StepRow> {
+    let (cum, c) = (route.cumulative(), route.coordinates());
+    route
+        .steps
+        .iter()
+        .filter(|s| s.begin < cum.len() && s.begin < c.len())
+        .map(|s| StepRow {
+            kind: s.kind,
+            instruction: s.instruction.clone(),
+            at: cum[s.begin],
+            length: s.length.unwrap_or_else(|| cum.get(s.end).copied().unwrap_or(cum[s.begin]) - cum[s.begin]),
+            point: c[s.begin],
+        })
+        .collect()
+}
+
+/// Route empruntée sur un tronçon continu (même numéro, ou à défaut même classe).
+#[derive(Clone, Debug, PartialEq)]
+pub struct RoadRow {
+    pub name: String,
+    pub class: String,
+    pub from: f64,
+    pub to: f64,
+    pub toll: bool,
+}
+
+pub fn road_rows(route: &Route) -> Vec<RoadRow> {
+    let mut rows: Vec<RoadRow> = Vec::new();
+    for s in &route.roads.segments {
+        let name = if s.road_ref.is_empty() { String::new() } else { s.road_ref.clone() };
+        match rows.last_mut() {
+            Some(r) if r.name == name && (!name.is_empty() || r.class == s.road_class) => {
+                r.to = s.to;
+                r.toll |= s.toll;
+            }
+            _ => rows.push(RoadRow { name, class: s.road_class.clone(), from: s.from, to: s.to, toll: s.toll }),
+        }
+    }
+    // Les tronçons très courts sans numéro ne sont que du bruit : on les fond dans le précédent.
+    let mut out: Vec<RoadRow> = Vec::new();
+    for r in rows {
+        match out.last_mut() {
+            Some(p) if r.name.is_empty() && r.to - r.from < 300.0 => {
+                p.to = r.to;
+                p.toll |= r.toll;
+            }
+            _ => out.push(r),
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+mod advice_tests {
+    use super::*;
+
+    fn route(mode: &str) -> Route {
+        Route { mode: mode.into(), ..Route::default() }
+    }
+
+    #[test]
+    fn eco_advice_matches_js_table() {
+        let eco = route("eco");
+        for (limit, want) in [(130.0, 110.0), (110.0, 100.0), (100.0, 95.0), (90.0, 85.0), (80.0, 80.0), (50.0, 50.0)] {
+            assert_eq!(speed_target(limit, &eco, f64::INFINITY, false), Some(want), "limite {limit}");
+        }
+        assert_eq!(speed_target(130.0, &eco, 100.0, false), Some(100.0), "plafond de confort");
+        assert_eq!(speed_target(0.0, &eco, f64::INFINITY, false), None);
+    }
+
+    #[test]
+    fn fast_follows_limit_and_compromise_sits_between() {
+        assert_eq!(speed_target(130.0, &route("fast"), 90.0, false), Some(130.0));
+        // limite 130 : éco 110, normal 130 → max(110, floor(240/10)*5=120) = 120
+        assert_eq!(speed_target(130.0, &route("compromise"), f64::INFINITY, false), Some(120.0));
+        assert_eq!(
+            speed_target(
+                130.0,
+                &Route { plan: crate::route::Plan { extreme: true, ..Default::default() }, ..route("eco") },
+                f64::INFINITY,
+                false
+            ),
+            Some(70.0)
+        );
+    }
+
+    #[test]
+    fn unknown_toll_is_never_zero() {
+        let mut r = route("eco");
+        r.toll = true;
+        assert_eq!(live_cost(&r, 1.75, 0.0).toll_euros, None);
+        assert_eq!(live_cost(&r, 1.75, 0.0).total_euros, None);
+        r.toll = false;
+        assert_eq!(live_cost(&r, 1.75, 0.0).toll_euros, Some(0.0));
+    }
+}
