@@ -248,6 +248,9 @@ impl App {
                 match *r {
                     Ok(res) => {
                         self.show(res, false);
+                        if std::env::var_os("HC_AUTOEXPORT").is_some() {
+                            let _ = self.export_gpx(self.selected).map(|p| eprintln!("[export] {}", p.display()));
+                        }
                         let want_eco = std::env::var("HC_AUTONAV").is_ok_and(|v| v == "eco");
                         let eco = self.items.iter().position(|i| i.role == Role::Eco);
                         if self.auto_nav && (!want_eco || eco.is_some()) {
@@ -255,7 +258,7 @@ impl App {
                             if want_eco && let Some(i) = eco {
                                 self.selected = i;
                             }
-                            self.start_nav();
+                            self.start_nav_with(!std::env::var("HC_AUTONAV").is_ok_and(|v| v == "gps"));
                         } else if std::env::var_os("HC_AUTODETAIL").is_some() {
                             self.screen = Screen::Detail;
                         }
@@ -366,7 +369,12 @@ impl App {
         }
     }
 
+    /// Guidage réel si la plateforme fournit une position, sinon démo simulée.
     fn start_nav(&mut self) {
+        self.start_nav_with(crate::platform::location().is_none());
+    }
+
+    fn start_nav_with(&mut self, demo: bool) {
         if let Some(j) = self.job.take() {
             // Le guidage prime : on arrête la recherche d'améliorations.
             j.cancel.store(true, Ordering::Relaxed);
@@ -389,7 +397,7 @@ impl App {
             (Some(a), Some(b)) if f.cost.complete && it.cost.complete => Some(a - b),
             _ => None,
         });
-        let mut nav = NavSession::new(it.route.clone(), title, it.color, dest, intent);
+        let mut nav = NavSession::new(it.route.clone(), title, it.color, dest, intent, !demo);
         nav.saving = saving;
         nav.origin_label = self.from.text.clone();
         self.nav = Some(nav);
@@ -763,6 +771,12 @@ impl App {
         ui.add_space(6.0);
         if theme::primary_button(ui, label, !self.items.is_empty()).clicked() {
             self.start_nav();
+        }
+        if !self.items.is_empty()
+            && crate::platform::location().is_some()
+            && theme::secondary_button(ui, "Essayer en démo (position simulée)").clicked()
+        {
+            self.start_nav_with(true);
         }
         ui.add_space(2.0);
         ui.label(body("Estimations calculées localement : pas une garantie de consommation.", 12.0));

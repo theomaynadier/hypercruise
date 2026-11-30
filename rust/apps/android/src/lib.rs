@@ -1,6 +1,8 @@
 //! Point d'entrée Android : `NativeActivity` → `android_main` → eframe.
 #![cfg(target_os = "android")]
 
+mod bridge;
+
 use android_activity::AndroidApp;
 
 // Allocateur mimalloc : bien plus rapide que scudo (Android) pour les millions de petites allocations du moteur.
@@ -24,6 +26,9 @@ fn android_main(app: AndroidApp) {
             unsafe { std::env::set_var("HC_SEGMENTS", ext.join("segments")) };
         }
     }
+
+    hc_ui::platform::set_location(Box::new(bridge::AndroidLocation::new(app.clone())));
+    hc_ui::platform::set_audio(Box::new(bridge::AndroidAudio::new(app.clone())));
 
     let options = eframe::NativeOptions { android_app: Some(app), ..Default::default() };
     if let Err(e) = eframe::run_native("Hypercruise", options, Box::new(|cc| Ok(Box::new(Shell(hc_ui::App::new(&cc.egui_ctx)))))) {

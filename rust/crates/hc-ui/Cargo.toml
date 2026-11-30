@@ -13,3 +13,4 @@ hc-map = { path = "../hc-map" }
 reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls", "query", "json"] }
 serde_json.workspace = true
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+include_dir = "0.7.4"

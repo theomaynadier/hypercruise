@@ -5,6 +5,7 @@ pub mod engine;
 mod icons;
 mod navigation;
 pub mod places;
+pub mod platform;
 mod store;
 mod theme;
 

@@ -12,6 +12,8 @@ crate-type = ["cdylib"]
 
 [target.'cfg(target_os = "android")'.dependencies]
 hc-ui = { path = "../../crates/hc-ui" }
+hc-core = { path = "../../crates/hc-core" }
+jni = "0.22"
 eframe = { version = "0.35.0", default-features = false, features = ["android-native-activity", "default_fonts", "wgpu"] }
 android-activity = { version = "0.6", features = ["native-activity"] }
 android_logger = "0.15"

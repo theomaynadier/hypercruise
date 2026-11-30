@@ -4,6 +4,9 @@
 #[global_allocator]
 static ALLOC: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
+mod audio;
+mod gps;
+
 struct Shell(hc_ui::App, bool, u32, f64, std::time::Instant);
 
 impl eframe::App for Shell {
@@ -21,7 +24,23 @@ impl eframe::App for Shell {
     }
 }
 
+/// Installe l'audio et la position : rejeu GPX d'essai, sinon `gpsd` s'il répond, sinon démo simulée.
+fn install_platform() {
+    hc_ui::platform::set_audio(Box::new(audio::Rodio::new()));
+    if let Ok(path) = std::env::var("HC_GPS_GPX") {
+        let kmh = std::env::var("HC_GPS_SPEED").ok().and_then(|v| v.parse().ok()).unwrap_or(60.0);
+        if let Some(r) = gps::Replay::from_gpx(&path, kmh) {
+            hc_ui::platform::set_location(Box::new(r));
+            return;
+        }
+    }
+    if gps::gpsd_present() {
+        hc_ui::platform::set_location(Box::new(gps::Gpsd::new()));
+    }
+}
+
 fn main() -> eframe::Result {
+    install_platform();
     eframe::run_native(
         "Hypercruise",
         eframe::NativeOptions {

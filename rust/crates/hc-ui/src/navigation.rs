@@ -2,6 +2,7 @@
 
 use crate::engine::Backend;
 use crate::icons;
+use crate::platform::{self, GpsState};
 use crate::theme::{self, *};
 use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, Sense, Shape, Stroke, Vec2};
 use hc_core::build::bearing;
@@ -10,6 +11,7 @@ use hc_core::planner::PlanError;
 use hc_core::profile::Profile;
 use hc_core::reroute::{RerouteContext, Rerouted};
 use hc_core::route::Route;
+use hc_core::voice::{self, Announced};
 use hc_map::{LatLon, MapView, Overlay};
 use serde_json::{Value, json};
 use std::sync::mpsc::{Receiver, channel};
@@ -67,10 +69,22 @@ pub struct NavSession {
     /// Le trajet terminé est déjà dans le bilan.
     pub recorded: bool,
     started_at: String,
+    /// Position réelle (GPS de la plateforme) plutôt que simulée.
+    gps: bool,
+    announced: Announced,
+    voice_on: bool,
+    voice_warned: bool,
+    last_fix: Option<Instant>,
+    gps_lost: bool,
+    started_voice: bool,
+    arrived_voice: bool,
 }
 
 impl NavSession {
-    pub fn new(route: Route, title: String, color: Color32, to: Value, intent: Intent) -> Self {
+    pub fn new(route: Route, title: String, color: Color32, to: Value, intent: Intent, gps: bool) -> Self {
+        if gps && let Some(l) = platform::location() {
+            l.start();
+        }
         let points = route.coordinates().to_vec();
         let avg = if route.seconds > 0.0 { route.cumulative().last().copied().unwrap_or(0.0) / route.seconds } else { 15.0 };
         let pos = points.first().copied().unwrap_or([0.0, 0.0]);
@@ -93,7 +107,7 @@ impl NavSession {
             last_frame: None,
             pos,
             heading,
-            matched: Some(0.0),
+            matched: if gps { None } else { Some(0.0) },
             lost_since_ms: None,
             g,
             rerouting: None,
@@ -105,6 +119,14 @@ impl NavSession {
             auto_zoom: true,
             panel: std::env::var("HC_NAVPANEL").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
             price: 1.75,
+            gps,
+            announced: Announced::default(),
+            voice_on: true,
+            voice_warned: false,
+            last_fix: None,
+            gps_lost: false,
+            started_voice: false,
+            arrived_voice: false,
             saving: None,
             origin_label: String::new(),
             recorded: false,
@@ -138,6 +160,7 @@ impl NavSession {
         self.g = guidance(&route, 0.0);
         self.route = route;
         self.matcher.reset();
+        self.announced.clear();
         self.sim_progress = 0.0;
         self.deviate = 0.0;
         self.lost_since_ms = None;
@@ -157,9 +180,18 @@ impl NavSession {
                 Ok(out) => {
                     self.note = Some(("Nouvel itinéraire calculé".into(), Instant::now()));
                     self.set_route(out.route);
+                    self.say("recalculated");
                 }
                 Err(e) => self.note = Some((format!("Recalcul impossible : {}", e.message), Instant::now())),
             }
+        }
+        if !self.started_voice {
+            self.started_voice = true;
+            self.say(if self.gps { "start" } else { "demo" });
+        }
+        if self.gps {
+            self.step_gps(ctx, backend, profile);
+            return;
         }
         if self.paused || self.g.arrived {
             return;
@@ -183,6 +215,7 @@ impl NavSession {
                 self.matched = Some(m.progress);
                 self.lost_since_ms = None;
                 self.g = guidance(&self.route, m.progress);
+                self.announce();
             }
             None => {
                 self.matched = None;
@@ -193,6 +226,92 @@ impl NavSession {
             }
         }
         ctx.request_repaint();
+    }
+
+    /// Joue un clip si la voix est active ; prévient une fois si la lecture est impossible.
+    fn say(&mut self, id: &str) {
+        if self.voice_on && !platform::play(id) && !self.voice_warned {
+            self.voice_warned = true;
+            self.note = Some(("Annonce audio indisponible. Le guidage visuel reste actif.".into(), Instant::now()));
+        }
+    }
+
+    /// Annonce vocale de la prochaine manœuvre (`HCGuidanceVoice.cue`), et de l'arrivée.
+    fn announce(&mut self) {
+        if self.g.arrived {
+            if !std::mem::replace(&mut self.arrived_voice, true) {
+                self.say("arrive");
+            }
+            return;
+        }
+        let cum = self.route.cumulative();
+        let steps = &self.route.steps;
+        if steps.is_empty() {
+            return;
+        }
+        let mut current = 0;
+        for (i, st) in steps.iter().enumerate() {
+            if cum.get(st.begin).is_some_and(|&c| c <= self.g.progress + 8.0) {
+                current = i;
+            } else {
+                break;
+            }
+        }
+        let next = (current + 1).min(steps.len() - 1);
+        let st = &steps[next];
+        let Some(&at) = cum.get(st.begin) else { return };
+        let distance = (at - self.g.progress).max(0.0);
+        let cue = voice::cue(st.kind, st.exit, &st.instruction, distance, self.cur_kmh, next, &mut self.announced);
+        if let Some(c) = cue {
+            self.say(&c.id);
+        }
+    }
+
+    /// Position réelle : dernier point GPS, calage sur le trajet, perte/retour du signal.
+    fn step_gps(&mut self, ctx: &egui::Context, backend: &Arc<Mutex<Backend>>, profile: &Profile) {
+        ctx.request_repaint_after(std::time::Duration::from_millis(250));
+        if self.g.arrived {
+            return;
+        }
+        if let Some(fix) = platform::location().and_then(|l| l.take_fix()) {
+            self.last_fix = Some(Instant::now());
+            if std::mem::take(&mut self.gps_lost) {
+                self.say("gps_found");
+            }
+            self.pos = [fix.lat, fix.lon];
+            self.cur_kmh = fix.speed.max(0.0);
+            self.virtual_ms = fix.time_ms;
+            // Le cap GPS n'est fiable qu'en mouvement ; à l'arrêt on garde le dernier.
+            let moving = fix.speed > 3.0;
+            if let Some(b) = fix.bearing.filter(|_| moving) {
+                self.heading = b;
+            }
+            let heading = if moving { fix.bearing } else { None };
+            match self.matcher.match_fix(&self.route, &fix, heading) {
+                Some(m) => {
+                    self.matched = Some(m.progress);
+                    self.lost_since_ms = None;
+                    self.g = guidance(&self.route, m.progress);
+                    self.announce();
+                }
+                None => {
+                    self.matched = None;
+                    // Précision trop faible : ce n'est pas une sortie de route.
+                    if fix.accuracy <= 50.0 {
+                        let since = *self.lost_since_ms.get_or_insert(fix.time_ms);
+                        if fix.time_ms - since >= 4000.0 && self.rerouting.is_none() {
+                            self.start_reroute(ctx, backend, profile);
+                        }
+                    }
+                }
+            }
+        } else if let Some(t) = self.last_fix
+            && t.elapsed().as_secs() >= 8
+            && !self.gps_lost
+        {
+            self.gps_lost = true;
+            self.say("gps_lost");
+        }
     }
 
     fn start_reroute(&mut self, ctx: &egui::Context, backend: &Arc<Mutex<Backend>>, profile: &Profile) {
@@ -218,10 +337,11 @@ impl NavSession {
     pub fn ui(&mut self, ui: &mut egui::Ui, map: &mut MapView, backend: &Arc<Mutex<Backend>>, profile: &Profile) -> bool {
         let ctx = ui.ctx().clone();
         self.price = profile.price;
+        self.voice_on = profile.voice;
         self.step(&ctx, backend, profile);
         let size = ui.available_size();
         // Zoom selon la vitesse, lissé ; véhicule dans le tiers bas de l'écran.
-        let kmh = if self.cur_kmh > 0.0 { self.cur_kmh } else { self.avg_speed * 3.6 };
+        let kmh = if self.gps || self.cur_kmh > 0.0 { self.cur_kmh } else { self.avg_speed * 3.6 };
         if self.auto_zoom && !self.free {
             let want = (17.3 - kmh / 55.0).clamp(14.6, 17.4);
             self.zoom += (want - self.zoom) * 0.05;
@@ -289,13 +409,7 @@ impl NavSession {
             painter.text(top.min + Vec2::new(104.0, 66.0), Align2::LEFT_TOP, text, FontId::new(19.0, bold_family()), fg);
         }
         painter.line_segment([top.min + Vec2::new(20.0, 94.0), top.max - Vec2::new(20.0, 30.0)], Stroke::new(1.0, fg.gamma_multiply(0.18)));
-        painter.text(
-            top.min + Vec2::new(20.0, 108.0),
-            Align2::LEFT_CENTER,
-            "DÉMO · POSITION SIMULÉE",
-            FontId::new(12.0, bold_family()),
-            sub,
-        );
+        painter.text(top.min + Vec2::new(20.0, 108.0), Align2::LEFT_CENTER, self.status_label(), FontId::new(12.0, bold_family()), sub);
         if let Some(t) = &g.then {
             let r = Rect::from_min_size(top.left_bottom() + Vec2::new(14.0, 8.0), Vec2::new(190.0, 40.0));
             painter.rect_filled(r, 14.0, BANNER);
@@ -378,7 +492,7 @@ impl NavSession {
                 icons::sliders(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT);
             }
             painter.galley(Pos2::new(r.left() + 38.0, r.center().y - gl.size().y / 2.0), gl, TEXT);
-            if resp.clicked() && icon == 1 {
+            if resp.clicked() && icon == 1 && !self.gps {
                 open_controls = true;
             }
             if resp.clicked() && icon == 0 {
@@ -436,7 +550,7 @@ impl NavSession {
             painter.galley(r.center() - gl.size() / 2.0, gl, Color32::WHITE);
         }
         // Commandes de simulation.
-        if self.controls_open {
+        if self.controls_open && !self.gps {
             egui::Area::new(egui::Id::new("nav-controls"))
                 .fixed_pos(Pos2::new(card.left() + 14.0, card.top() - 12.0))
                 .pivot(Align2::LEFT_BOTTOM)
@@ -502,6 +616,23 @@ impl NavSession {
 }
 
 impl NavSession {
+    fn status_label(&self) -> &'static str {
+        if !self.gps {
+            "DÉMO · POSITION SIMULÉE"
+        } else if self.gps_lost {
+            "GPS PERDU · EN ATTENTE DU SIGNAL"
+        } else if self.last_fix.is_none() {
+            match platform::location().map(|l| l.state()) {
+                Some(GpsState::Unavailable) => "GPS INDISPONIBLE",
+                _ => "RECHERCHE DU GPS…",
+            }
+        } else if self.matched.is_none() {
+            "HORS DU TRAJET"
+        } else {
+            "GPS"
+        }
+    }
+
     /// Liste des étapes / routes du trajet ; renvoie le point à montrer si une ligne est cliquée.
     fn trip_panel(&mut self, ctx: &egui::Context, rect: Rect, col_w: f32, card_top: f32) -> Option<LatLon> {
         let mut pick = None;
@@ -659,4 +790,15 @@ fn draw_maneuver(p: &egui::Painter, c: Pos2, kind: i32, color: Color32, k: f32) 
     p.line_segment([knee, tip], Stroke::new(7.0 * scale, color));
     let head = [tip + rot(Vec2::new(0.0, -11.0), angle), tip + rot(Vec2::new(-11.0, 2.0), angle), tip + rot(Vec2::new(11.0, 2.0), angle)];
     p.add(Shape::convex_polygon(head.to_vec(), color, Stroke::NONE));
+}
+
+impl Drop for NavSession {
+    fn drop(&mut self) {
+        if self.gps
+            && let Some(l) = platform::location()
+        {
+            l.stop();
+        }
+        platform::stop_audio();
+    }
 }

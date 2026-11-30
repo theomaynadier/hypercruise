@@ -299,6 +299,9 @@ impl App {
                 }
             }
         });
+        if p.voice && theme::secondary_button(ui, "Tester la voix").clicked() {
+            crate::platform::play("preview");
+        }
         section(ui, "Mes lieux");
         let dest = self.to.place.clone();
         for (key, label) in [("home", "Maison"), ("work", "Travail")] {

@@ -10,3 +10,6 @@ description = "Hypercruise : GPS qui compare Éco, Compromis et Rapide (carburan
 hc-ui = { path = "../../crates/hc-ui" }
 eframe = { version = "0.35.0", default-features = true }
 mimalloc = "0.1"
+rodio = { version = "0.23.0", default-features = false, features = ["playback", "vorbis"] }
+hc-core = { version = "0.1.0-alpha.2", path = "../../crates/hc-core" }
+serde_json.workspace = true

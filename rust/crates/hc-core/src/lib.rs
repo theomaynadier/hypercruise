@@ -25,3 +25,4 @@ pub mod route;
 pub mod selector;
 pub mod speed_limit;
 pub mod tolls;
+pub mod voice;
