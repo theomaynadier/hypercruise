@@ -482,3 +482,211 @@ impl App {
         }
     }
 }
+
+/// Trace GPX (`<trk>`) d'une route.
+fn gpx(name: &str, points: &[hc_map::LatLon]) -> String {
+    let esc = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
+    let mut out = String::from(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"Hypercruise RS\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n",
+    );
+    out.push_str(&format!("<trk><name>{}</name><trkseg>\n", esc(name)));
+    for p in points {
+        out.push_str(&format!("<trkpt lat=\"{:.6}\" lon=\"{:.6}\"/>\n", p[0], p[1]));
+    }
+    out.push_str("</trkseg></trk>\n</gpx>\n");
+    out
+}
+
+fn stat_tile(ui: &mut egui::Ui, w: f32, value: &str, label: &str) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::new(w, 58.0), Sense::hover());
+    ui.painter().rect_filled(rect, CornerRadius::same(14), SURFACE2);
+    ui.painter().text(rect.center() - Vec2::new(0.0, 9.0), Align2::CENTER_CENTER, value, FontId::new(17.0, xbold_family()), TEXT);
+    ui.painter().text(
+        rect.center() + Vec2::new(0.0, 14.0),
+        Align2::CENTER_CENTER,
+        label,
+        FontId::new(11.5, FontFamily::Proportional),
+        TEXT2,
+    );
+}
+
+fn fmt_m(m: f64) -> String {
+    if m >= 1000.0 { format!("{:.1} km", m / 1000.0).replace('.', ",") } else { format!("{} m", (m / 10.0).round() as i64 * 10) }
+}
+
+impl App {
+    /// Exporte la route choisie en GPX dans `<données>/exports` ; renvoie le chemin.
+    pub(super) fn export_gpx(&self, i: usize) -> Result<std::path::PathBuf, String> {
+        let it = self.items.get(i).ok_or("Aucune route")?;
+        let dir = store::data_dir().join("exports");
+        std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+        let name = format!("hypercruise-{}.gpx", chrono::Local::now().format("%Y%m%d-%H%M%S"));
+        let path = dir.join(name);
+        let title = format!("{} → {} ({})", self.from.text, self.to.text, it.title);
+        std::fs::write(&path, gpx(&title, &it.points)).map_err(|e| e.to_string())?;
+        Ok(path)
+    }
+
+    pub(super) fn detail_panel(&mut self, ui: &mut egui::Ui) {
+        let Some(it) = self.items.get(self.selected) else {
+            self.screen = Screen::Choice;
+            return;
+        };
+        let (title, route, cost) = (it.title.clone(), it.route.clone(), it.cost.clone());
+        let fast = self.items.iter().find(|i| i.role == Role::Fast).map(|i| i.cost.clone());
+        if self.header(ui, "Détail de la route", Some(title), true) {
+            self.screen = Screen::Choice;
+            return;
+        }
+        ui.add_space(8.0);
+        // Gain total face au Rapide.
+        let gain = match (&fast, cost.total_euros, cost.complete) {
+            (Some(f), Some(c), true) if f.complete => f.total_euros.map(|t| t - c),
+            _ => None,
+        };
+        ui.label(xbold(
+            match gain {
+                Some(g) => format!("{}{}", if g >= 0.0 { "+" } else { "−" }, euros(g.abs())),
+                None => "—".into(),
+            },
+            30.0,
+        ));
+        ui.label(body("Gain total estimé vs Le plus rapide", 13.0));
+        ui.add_space(8.0);
+        let w = (ui.available_width() - 16.0) / 3.0;
+        ui.horizontal(|ui| {
+            stat_tile(ui, w, &format!("{:.0} km", route.km), "distance");
+            stat_tile(ui, w, &duration(route.seconds), "durée estimée");
+            stat_tile(ui, w, &format!("{:.1} L", route.native_fuel.liters).replace('.', ","), "carburant estimé");
+        });
+        ui.add_space(8.0);
+        let money = |v: Option<f64>, ok: bool| if ok { v.map_or("à confirmer".to_string(), euros) } else { "à confirmer".to_string() };
+        egui::Grid::new("detail-costs").num_columns(2).spacing([16.0, 6.0]).show(ui, |ui| {
+            ui.label(body("Carburant", 14.0));
+            ui.label(bold(money(cost.fuel_euros, true), 14.0));
+            ui.end_row();
+            ui.label(body("Péages", 14.0));
+            ui.label(bold(money(cost.toll_euros, cost.complete), 14.0));
+            ui.end_row();
+            ui.label(body("Total", 14.0));
+            ui.label(bold(money(cost.total_euros, cost.complete), 14.0));
+            ui.end_row();
+            ui.label(body("Dénivelé positif", 14.0));
+            ui.label(bold(format!("{:.0} m", route.elevation.ascent), 14.0));
+            ui.end_row();
+            ui.label(body("Rues urbaines identifiées", 14.0));
+            ui.label(bold(format!("{:.1} km", route.roads.urban_km).replace('.', ","), 14.0));
+            ui.end_row();
+        });
+        // Péages.
+        ui.add_space(10.0);
+        ui.label(bold("Péages", 15.0));
+        let q = &cost.toll;
+        ui.label(body(
+            if q.complete {
+                format!("Péages estimés : {} (classe {})", q.euros.map_or("—".into(), euros), q.vehicle_class)
+            } else {
+                format!("Péages à confirmer · {}", q.reason.clone().unwrap_or_else(|| "données incomplètes".into()))
+            },
+            13.5,
+        ));
+        match q.charges.as_deref() {
+            Some(c) if !c.is_empty() => {
+                for ch in c {
+                    ui.horizontal(|ui| {
+                        ui.label(body(if ch.label.is_empty() { "Barrière de péage" } else { &ch.label }, 13.5));
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            ui.label(bold(euros(ch.cents / 100.0), 13.5))
+                        });
+                    });
+                }
+            }
+            _ => {
+                ui.label(body(
+                    if q.complete {
+                        "Aucun paiement de péage identifié sur ce tracé."
+                    } else {
+                        "Aucun total fiable disponible pour ce tracé."
+                    },
+                    13.0,
+                ));
+            }
+        }
+        for seg in route.roads.segments.iter().filter(|s| s.km >= 0.1 && (s.road_class == "motorway" || s.expressway)).take(8) {
+            let name = if seg.road_ref.is_empty() {
+                if seg.road_class == "motorway" { "Autoroute" } else { "Voie rapide" }
+            } else {
+                seg.road_ref.as_str()
+            };
+            ui.label(body(
+                format!(
+                    "{name} · du km {:.1} au km {:.1} · {}",
+                    seg.from / 1000.0,
+                    seg.to / 1000.0,
+                    if seg.toll { "portion payante" } else { "sans péage cartographié" }
+                )
+                .replace('.', ","),
+                12.5,
+            ));
+        }
+        // Profil d'altitude.
+        let e = &route.elevation;
+        if e.status == "ready" && e.samples.len() > 1 {
+            ui.add_space(10.0);
+            ui.label(bold("Profil d'altitude", 15.0));
+            ui.label(body(format!("D+ {:.0} m · D− {:.0} m · max {:.0} m", e.ascent, e.descent, e.max), 13.0));
+            let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 120.0), Sense::hover());
+            ui.painter().rect_filled(rect, CornerRadius::same(12), SURFACE2);
+            let span = (e.max - e.min).max(20.0);
+            let total = e.samples.last().map_or(1.0, |s| s.distance).max(1.0);
+            let pad = 10.0;
+            let pts: Vec<Pos2> = e
+                .samples
+                .iter()
+                .map(|s| {
+                    Pos2::new(
+                        rect.left() + pad + (s.distance / total) as f32 * (rect.width() - 2.0 * pad),
+                        rect.bottom() - pad - ((s.height - e.min) / span) as f32 * (rect.height() - 2.0 * pad),
+                    )
+                })
+                .collect();
+            let base = rect.bottom() - pad;
+            for w in pts.windows(2) {
+                let quad = vec![w[0], w[1], Pos2::new(w[1].x, base), Pos2::new(w[0].x, base)];
+                ui.painter().add(egui::Shape::convex_polygon(quad, ECO_SOFT, Stroke::NONE));
+            }
+            ui.painter().add(egui::Shape::line(pts, Stroke::new(2.0, ECO)));
+            ui.label(body(format!("0 km · {:.0} m min. → {:.0} km", e.min, route.km), 12.0));
+        }
+        // Étapes.
+        ui.add_space(10.0);
+        ui.label(bold(format!("Étapes ({})", route.steps.len()), 15.0));
+        for (n, s) in route.steps.iter().enumerate() {
+            ui.horizontal(|ui| {
+                ui.label(body(format!("{}.", n + 1), 13.0));
+                ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    ui.label(bold(if s.instruction.is_empty() { "Continuer" } else { &s.instruction }, 13.5));
+                    if let Some(l) = s.length {
+                        ui.label(body(fmt_m(l), 12.0));
+                    }
+                });
+            });
+        }
+        // Exports et départ.
+        ui.add_space(10.0);
+        if theme::secondary_button(ui, "Exporter en GPX").clicked() {
+            self.export_msg = Some(match self.export_gpx(self.selected) {
+                Ok(p) => format!("GPX enregistré : {}", p.display()),
+                Err(e) => format!("Export impossible : {e}"),
+            });
+        }
+        if let Some(m) = &self.export_msg {
+            ui.label(body(m, 12.0));
+        }
+        ui.add_space(8.0);
+        if theme::primary_button(ui, "Choisir cette route", true).clicked() {
+            self.start_nav();
+        }
+    }
+}

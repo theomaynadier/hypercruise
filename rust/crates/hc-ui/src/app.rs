@@ -74,6 +74,7 @@ enum Screen {
     Settings,
     Bilan,
     History,
+    Detail,
 }
 
 fn hex(s: &str, default: Color32) -> Color32 {
@@ -123,6 +124,7 @@ pub struct App {
     /// Historique : trajets terminés (vrai) ou destinations (faux).
     trips_view: bool,
     about_open: bool,
+    export_msg: Option<String>,
 }
 
 impl App {
@@ -169,6 +171,7 @@ impl App {
             store,
             trips_view: std::env::var("HC_SCREEN").is_ok_and(|v| v == "trips"),
             about_open: false,
+            export_msg: None,
         }
     }
 
@@ -247,6 +250,8 @@ impl App {
                         self.show(res, false);
                         if std::mem::take(&mut self.auto_nav) {
                             self.start_nav();
+                        } else if std::env::var_os("HC_AUTODETAIL").is_some() {
+                            self.screen = Screen::Detail;
                         }
                     }
                     Err(e) if e.cancelled => {}
@@ -745,6 +750,11 @@ impl App {
             Some(Role::Variant) => "Démarrer cette variante",
             _ => "Démarrer en Compromis",
         };
+        if !self.items.is_empty() && theme::secondary_button(ui, "Détails de la route").clicked() {
+            self.export_msg = None;
+            self.screen = Screen::Detail;
+        }
+        ui.add_space(6.0);
         if theme::primary_button(ui, label, !self.items.is_empty()).clicked() {
             self.start_nav();
         }
@@ -773,7 +783,7 @@ impl App {
                 self.map.shift_px(Vec2::new(0.0, size.y * 0.22));
             }
         }
-        let show_routes = self.screen == Screen::Choice;
+        let show_routes = matches!(self.screen, Screen::Choice | Screen::Detail);
         let overlays: Vec<Overlay> = if show_routes {
             self.items
                 .iter()
@@ -838,7 +848,7 @@ impl App {
         } else {
             (rect.left_bottom() + Vec2::new(10.0, -10.0), Align2::LEFT_BOTTOM, rect.width() - 20.0, rect.height() * 0.62)
         };
-        egui::Area::new(egui::Id::new("panel"))
+        egui::Area::new(egui::Id::new(("panel", self.screen as u8, self.job.is_some())))
             .fixed_pos(pos)
             .pivot(pivot)
             .default_size(Vec2::new(width, max_h))
@@ -860,6 +870,7 @@ impl App {
                                 Screen::Settings => self.settings_panel(ui),
                                 Screen::Bilan => self.bilan_panel(ui),
                                 Screen::History => self.history_panel(ui),
+                                Screen::Detail => self.detail_panel(ui),
                             }
                         });
                 });
