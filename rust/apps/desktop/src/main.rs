@@ -1,5 +1,9 @@
 //! Hypercruise bureau : l'interface partagée dans une fenêtre eframe.
 
+// Allocateur mimalloc : le moteur fait des millions de petites allocations (≈ −5 % de temps en un fil, plus en parallèle).
+#[global_allocator]
+static ALLOC: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 struct Shell(hc_ui::App, bool, u32, f64, std::time::Instant);
 
 impl eframe::App for Shell {

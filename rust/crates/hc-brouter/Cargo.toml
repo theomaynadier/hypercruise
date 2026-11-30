@@ -12,3 +12,4 @@ rustc-hash = "2"
 [dev-dependencies]
 serde_json.workspace = true
 rustc-hash = "2"
+mimalloc = "0.1"

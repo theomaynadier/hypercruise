@@ -73,6 +73,13 @@ L'arène des chemins ne se vidait jamais : pic de 1,5 Go (1 fil) / 3,1 Go (4 fil
 (file ouverte, bordure, détenteurs des liens encore utilisés) tous les ≈ 400 k chemins, sans changer l'ordre d'exploration (`SortedHeap::map_values`).
 Plafond du cache de cases réglable (`HC_CELL_CACHE_MB`, 256 Mo par défaut).
 
+## Allocateur (2026-11-30)
+
+mimalloc comme allocateur global des binaires (`apps/desktop`, `apps/android`) et du banc : `hc-freeFast` 16,7 s → 15,6-16,0 s (≈ −5 % en un fil ; le moteur fait
+5,9 M allocations). Compile pour Android (cargo-ndk) ; attendu plus net face à scudo, à mesurer sur téléphone. Profil callgrind (balance, froid) : plat — décodage des cases 40-50 %
+(dont ≈ 25 % = évaluation du profil par description : `access_type` ×2, avant/arrière), `create_path` 27 %, `add_additional_penalty` 6,6 % en propre. Piste restante peu chère :
+évaluer l'arrière paresseusement (≈ −3 %).
+
 ## Reste à faire (par ordre de gain attendu)
 
 1. Graphe persistant (base immuable + état de recherche) : supprime le tissage répété (≈ 120 ms par job `fixed`).

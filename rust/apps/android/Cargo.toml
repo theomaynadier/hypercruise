@@ -16,3 +16,4 @@ eframe = { version = "0.35.0", default-features = false, features = ["android-na
 android-activity = { version = "0.6", features = ["native-activity"] }
 android_logger = "0.15"
 log = "0.4"
+mimalloc = "0.1"

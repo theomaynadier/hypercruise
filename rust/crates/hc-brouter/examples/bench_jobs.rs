@@ -21,18 +21,19 @@ unsafe impl GlobalAlloc for Counting {
     unsafe fn alloc(&self, l: Layout) -> *mut u8 {
         ALLOCS.fetch_add(1, Relaxed);
         BYTES.fetch_add(l.size() as u64, Relaxed);
-        unsafe { System.alloc(l) }
+        unsafe { MI.alloc(l) }
     }
     unsafe fn dealloc(&self, p: *mut u8, l: Layout) {
-        unsafe { System.dealloc(p, l) }
+        unsafe { MI.dealloc(p, l) }
     }
     unsafe fn realloc(&self, p: *mut u8, l: Layout, n: usize) -> *mut u8 {
         ALLOCS.fetch_add(1, Relaxed);
         BYTES.fetch_add(n as u64, Relaxed);
-        unsafe { System.realloc(p, l, n) }
+        unsafe { MI.realloc(p, l, n) }
     }
 }
 
+static MI: mimalloc::MiMalloc = mimalloc::MiMalloc;
 #[global_allocator]
 static A: Counting = Counting;
 

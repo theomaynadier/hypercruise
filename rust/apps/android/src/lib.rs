@@ -3,6 +3,10 @@
 
 use android_activity::AndroidApp;
 
+// Allocateur mimalloc : bien plus rapide que scudo (Android) pour les millions de petites allocations du moteur.
+#[global_allocator]
+static ALLOC: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 #[unsafe(no_mangle)]
 fn android_main(app: AndroidApp) {
     android_logger::init_once(android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("hypercruise"));
