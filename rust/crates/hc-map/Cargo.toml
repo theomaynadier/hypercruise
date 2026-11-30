@@ -11,3 +11,8 @@ lyon_tessellation = "1"
 reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls"] }
 flate2 = "1"
 dirs = "6"
+
+# Android : pas de vérificateur « plateforme » (il exigerait du code Java) → racines webpki embarquées.
+[target.'cfg(target_os = "android")'.dependencies]
+rustls = { version = "0.23", default-features = false, features = ["std", "aws-lc-rs"] }
+webpki-roots = "1.0.12"

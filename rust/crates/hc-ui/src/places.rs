@@ -10,7 +10,7 @@ pub struct Place {
 }
 
 pub fn search(query: &str) -> Result<Vec<Place>, String> {
-    let client = reqwest::blocking::Client::builder()
+    let client = hc_map::net::client_builder()
         .user_agent("Hypercruise")
         .timeout(std::time::Duration::from_secs(10))
         .build()

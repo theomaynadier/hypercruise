@@ -641,7 +641,13 @@ impl RoutingEngine {
             if f < 0.0 {
                 continue;
             }
-            let name = if anytime_on { format!("any{cfi}") } else if cfi == 0 { "pass0".to_string() } else { "pass1".to_string() };
+            let name = if anytime_on {
+                format!("any{cfi}")
+            } else if cfi == 0 {
+                "pass0".to_string()
+            } else {
+                "pass1".to_string()
+            };
             let name = name.as_str();
             let mut attempt = self.find_track(name, start, Some(end), track.as_ref(), ref_track, false);
             if corridor_used && matches!(attempt, Ok(None)) {
@@ -654,7 +660,8 @@ impl RoutingEngine {
                 Ok(t) => t,
                 Err(e) => {
                     // Délai dépassé à partir du deuxième niveau : le tracé déjà trouvé est le résultat.
-                    let timed_out = matches!(&e, EngineError::Illegal(m) if m.contains("timeout") || m.contains("thread-priority-watchdog"));
+                    let timed_out =
+                        matches!(&e, EngineError::Illegal(m) if m.contains("timeout") || m.contains("thread-priority-watchdog"));
                     if anytime_on && track.is_some() && timed_out && !self.terminated.load(Ordering::Relaxed) {
                         break;
                     }

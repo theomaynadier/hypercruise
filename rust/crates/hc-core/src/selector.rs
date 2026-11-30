@@ -202,10 +202,7 @@ pub fn choices(items: &[Item], fast: Option<&Route>, eco: Option<&Route>, p: &Pr
         .enumerate()
         .map(|(bi, b)| {
             pool.iter().enumerate().any(|(ai, a)| {
-                ai != bi
-                    && secs(a) <= secs(b)
-                    && a.cost.total <= b.cost.total
-                    && (secs(a) < secs(b) || a.cost.total < b.cost.total)
+                ai != bi && secs(a) <= secs(b) && a.cost.total <= b.cost.total && (secs(a) < secs(b) || a.cost.total < b.cost.total)
             })
         })
         .collect();
@@ -255,9 +252,7 @@ pub fn choices(items: &[Item], fast: Option<&Route>, eco: Option<&Route>, p: &Pr
             }
             let (nt, nc) = normalized(q);
             let keep = if target.id == "balanced" {
-                nt < 0.75
-                    && nc < 0.75
-                    && (if f.toll > 0.0 { toll_ratio(q) > 0.25 && toll_ratio(q) < 0.75 } else { nc > 0.25 && nc < 0.75 })
+                nt < 0.75 && nc < 0.75 && (if f.toll > 0.0 { toll_ratio(q) > 0.25 && toll_ratio(q) < 0.75 } else { nc > 0.25 && nc < 0.75 })
             } else if let Some(rec) = recommended {
                 if target.id == "economy" {
                     if f.toll > 0.0 { q.cost.toll < rec.cost.toll - 0.01 } else { q.cost.total < rec.cost.total - 0.05 }
@@ -449,12 +444,7 @@ struct Joint {
 }
 
 /// `selectJoint` : Éco puis Compromis choisis ensemble, sans plafond de durée fixe (règle de rendement).
-fn select_joint(
-    normal: &[Row],
-    eco: &[Row],
-    names: &[&str],
-    dist: &mut dyn FnMut(usize, usize) -> Res<bool>,
-) -> Res<Joint> {
+fn select_joint(normal: &[Row], eco: &[Row], names: &[&str], dist: &mut dyn FnMut(usize, usize) -> Res<bool>) -> Res<Joint> {
     let (min_gain, min_eco_gain, min_pair_gain) = (25.0, 25.0, 25.0);
     let pareto = |rows: &[Row]| -> Vec<usize> {
         (0..rows.len())
@@ -517,11 +507,7 @@ fn select_joint(
     };
     let e = &eco[e_i];
     let e_cost = e.cost.unwrap_or(f64::NAN);
-    let rapide_rate = if e.time > fast.time {
-        (fast_cost - e_cost) / 100.0 / ((e.time - fast.time) / 3600.0)
-    } else {
-        f64::INFINITY
-    };
+    let rapide_rate = if e.time > fast.time { (fast_cost - e_cost) / 100.0 / ((e.time - fast.time) / 3600.0) } else { f64::INFINITY };
     let mut middle: Vec<usize> = Vec::new();
     for &i in &normal_idx {
         let r = &normal[i];
@@ -530,8 +516,7 @@ fn select_joint(
             && c <= fast_cost - min_gain + EPS
             && c >= e_cost + min_pair_gain - EPS
             && r.time < e.time
-            && (c - e_cost) / 100.0
-                <= objectives::compromise::MAX_PRICE_PER_HOUR_SAVED.max(rapide_rate) * (e.time - r.time) / 3600.0 + EPS
+            && (c - e_cost) / 100.0 <= objectives::compromise::MAX_PRICE_PER_HOUR_SAVED.max(rapide_rate) * (e.time - r.time) / 3600.0 + EPS
             && dist(r.family, fast.family)?
             && dist(r.family, e.family)?
         {
@@ -637,8 +622,7 @@ pub fn select(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
     let idx = kept;
     let shares: Vec<f64> = idx.iter().map(|&i| local_share(&candidates[i].active)).collect();
     let comfort_limit = 0.1f64.max(shares.iter().copied().fold(f64::INFINITY, f64::min) + 0.05);
-    let pool: Vec<usize> =
-        idx.iter().zip(&shares).filter(|&(&c, &s)| c == anchor || s <= comfort_limit).map(|(&c, _)| c).collect();
+    let pool: Vec<usize> = idx.iter().zip(&shares).filter(|&(&c, &s)| c == anchor || s <= comfort_limit).map(|(&c, _)| c).collect();
 
     let row = |c: usize, eco: bool| {
         let cand = &candidates[c];

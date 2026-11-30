@@ -144,7 +144,13 @@ impl MapView {
     }
 
     /// Gestes (glisser, molette, double-clic) puis peinture. Renvoie la réponse pour les menus contextuels.
-    pub fn show(&mut self, ui: &mut egui::Ui, size: Vec2, overlays: &[Overlay], markers: &[(LatLon, Color32, &str)]) -> (egui::Response, Rect) {
+    pub fn show(
+        &mut self,
+        ui: &mut egui::Ui,
+        size: Vec2,
+        overlays: &[Overlay],
+        markers: &[(LatLon, Color32, &str)],
+    ) -> (egui::Response, Rect) {
         let (response, painter) = ui.allocate_painter(size, egui::Sense::click_and_drag());
         let rect = response.rect;
         let s = world_size(self.zoom);
@@ -247,7 +253,11 @@ impl MapView {
                 m.vertices.extend(b.verts.iter().map(|(p, nrm)| {
                     let pos = rot(c, Pos2::new(origin.x + p[0] * tp, origin.y + p[1] * tp), sn, cs);
                     let (nx, ny) = (nrm[0] * half, nrm[1] * half);
-                    Vertex { pos: Pos2::new(pos.x + nx * cs - ny * sn, pos.y + nx * sn + ny * cs), uv: egui::epaint::WHITE_UV, color: b.color }
+                    Vertex {
+                        pos: Pos2::new(pos.x + nx * cs - ny * sn, pos.y + nx * sn + ny * cs),
+                        uv: egui::epaint::WHITE_UV,
+                        color: b.color,
+                    }
                 }));
                 m.indices.extend(b.idx.iter().map(|i| i + base));
             }
@@ -320,7 +330,13 @@ impl MapView {
             let p = self.project(rect, *ll);
             painter.circle(p, 9.0, *color, Stroke::new(3.0, Color32::WHITE));
             if !text.is_empty() {
-                painter.text(p + Vec2::new(13.0, -13.0), egui::Align2::LEFT_BOTTOM, *text, egui::FontId::proportional(13.0), Color32::from_rgb(20, 16, 41));
+                painter.text(
+                    p + Vec2::new(13.0, -13.0),
+                    egui::Align2::LEFT_BOTTOM,
+                    *text,
+                    egui::FontId::proportional(13.0),
+                    Color32::from_rgb(20, 16, 41),
+                );
             }
         }
         painter.text(

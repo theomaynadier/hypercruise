@@ -68,7 +68,14 @@ pub fn expand(p: &Painter, c: Pos2, r: f32, col: Color32) {
 }
 
 pub fn speaker(p: &Painter, c: Pos2, r: f32, col: Color32) {
-    let pts = vec![c + Vec2::new(-r, -r * 0.4), c + Vec2::new(-r * 0.3, -r * 0.4), c + Vec2::new(r * 0.3, -r), c + Vec2::new(r * 0.3, r), c + Vec2::new(-r * 0.3, r * 0.4), c + Vec2::new(-r, r * 0.4)];
+    let pts = vec![
+        c + Vec2::new(-r, -r * 0.4),
+        c + Vec2::new(-r * 0.3, -r * 0.4),
+        c + Vec2::new(r * 0.3, -r),
+        c + Vec2::new(r * 0.3, r),
+        c + Vec2::new(-r * 0.3, r * 0.4),
+        c + Vec2::new(-r, r * 0.4),
+    ];
     p.add(egui::Shape::convex_polygon(pts, col, Stroke::NONE));
     p.line_segment([c + Vec2::new(r * 0.7, -r * 0.5), c + Vec2::new(r * 0.9, r * 0.5)], s(col));
 }

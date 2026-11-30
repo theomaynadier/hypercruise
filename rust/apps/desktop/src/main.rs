@@ -28,6 +28,8 @@ fn main() -> eframe::Result {
                 .with_min_inner_size([640.0, 480.0]),
             ..Default::default()
         },
-        Box::new(|cc| Ok(Box::new(Shell(hc_ui::App::new(&cc.egui_ctx), std::env::var_os("HC_PERF").is_some(), 0, 0.0, std::time::Instant::now())))),
+        Box::new(|cc| {
+            Ok(Box::new(Shell(hc_ui::App::new(&cc.egui_ctx), std::env::var_os("HC_PERF").is_some(), 0, 0.0, std::time::Instant::now())))
+        }),
     )
 }

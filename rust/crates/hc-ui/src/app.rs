@@ -119,7 +119,10 @@ impl App {
         theme::apply(ctx);
         let img = egui::ColorImage::from_rgba_unmultiplied([160, 160], include_bytes!("../assets/mascot160.rgba"));
         let mascot = Some(ctx.load_texture("mascot", img, egui::TextureOptions::LINEAR));
-        let backend = Backend { native: EngineNative::new(segments_dir()), planner: Planner { parallel: crate::engine::default_parallelism(), ..Planner::default() } };
+        let backend = Backend {
+            native: EngineNative::new(segments_dir()),
+            planner: Planner { parallel: crate::engine::default_parallelism(), ..Planner::default() },
+        };
         Self {
             map: MapView::new(ctx.clone()),
             backend: Arc::new(Mutex::new(backend)),
@@ -264,7 +267,13 @@ impl App {
             eprintln!("[plan] {:.1} s, {} candidats, {} requêtes moteur", res.elapsed_ms / 1000.0, res.candidates, res.jobs.len());
             for r in &res.routes {
                 let c = cost_breakdown(&r.route, &self.profile);
-                eprintln!("[plan] carte {:<10} {:>6.0} s {:>6.1} km coût {:?} €", r.selection_role, r.route.seconds, r.route.km, c.total_euros.map(|x| (x * 100.0).round() / 100.0));
+                eprintln!(
+                    "[plan] carte {:<10} {:>6.0} s {:>6.1} km coût {:?} €",
+                    r.selection_role,
+                    r.route.seconds,
+                    r.route.km,
+                    c.total_euros.map(|x| (x * 100.0).round() / 100.0)
+                );
             }
             for j in &res.jobs {
                 eprintln!("[plan]   {:<26} {:<7} {:>7.0} ms", j.tag, j.op, j.ms);
@@ -411,7 +420,10 @@ impl App {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 Self::endpoint_row(ui, "Départ", &mut self.from, false);
                 let r = ui.min_rect();
-                ui.painter().line_segment([Pos2::new(r.left() + 11.0, r.bottom() - 2.0), Pos2::new(r.left() + 11.0, r.bottom() + 12.0)], Stroke::new(2.0, Color32::from_rgb(0xC9, 0xBC, 0xEA)));
+                ui.painter().line_segment(
+                    [Pos2::new(r.left() + 11.0, r.bottom() - 2.0), Pos2::new(r.left() + 11.0, r.bottom() + 12.0)],
+                    Stroke::new(2.0, Color32::from_rgb(0xC9, 0xBC, 0xEA)),
+                );
                 ui.add(egui::Separator::default().spacing(4.0));
                 Self::endpoint_row(ui, "Arrivée", &mut self.to, true);
                 r.right_center()
@@ -443,7 +455,13 @@ impl App {
                     if label.chars().count() > 46 {
                         label = label.chars().take(45).collect::<String>() + "…";
                     }
-                    ui.painter().text(rect.left_center() + Vec2::new(36.0, 0.0), Align2::LEFT_CENTER, label, FontId::new(14.5, bold_family()), TEXT);
+                    ui.painter().text(
+                        rect.left_center() + Vec2::new(36.0, 0.0),
+                        Align2::LEFT_CENTER,
+                        label,
+                        FontId::new(14.5, bold_family()),
+                        TEXT,
+                    );
                     if resp.clicked() {
                         pick = Some(i);
                     }
@@ -461,7 +479,12 @@ impl App {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
             let p = &mut self.profile;
-            for (label, flag) in [("Sans péage", &mut p.no_tolls), ("Sans autoroute", &mut p.no_highways), ("Gros axes", &mut p.force_main_axes), ("Extremiling", &mut p.extreme)] {
+            for (label, flag) in [
+                ("Sans péage", &mut p.no_tolls),
+                ("Sans autoroute", &mut p.no_highways),
+                ("Gros axes", &mut p.force_main_axes),
+                ("Extremiling", &mut p.extreme),
+            ] {
                 if theme::chip(ui, label, *flag).clicked() {
                     *flag = !*flag;
                 }
@@ -548,8 +571,23 @@ impl App {
             Role::Variant => TEXT2,
         };
         let p = ui.painter();
-        p.rect_filled(rect, CornerRadius::same(16), if sel { tint } else if resp.hovered() { SURFACE2 } else { SURFACE });
-        p.rect_stroke(rect, CornerRadius::same(16), Stroke::new(if sel { 2.0 } else { 1.0 }, if sel { accent } else { LINE }), StrokeKind::Inside);
+        p.rect_filled(
+            rect,
+            CornerRadius::same(16),
+            if sel {
+                tint
+            } else if resp.hovered() {
+                SURFACE2
+            } else {
+                SURFACE
+            },
+        );
+        p.rect_stroke(
+            rect,
+            CornerRadius::same(16),
+            Stroke::new(if sel { 2.0 } else { 1.0 }, if sel { accent } else { LINE }),
+            StrokeKind::Inside,
+        );
         let l = rect.left() + 14.0;
         // pastille de rôle
         let g = p.layout_no_wrap(label.to_string(), FontId::new(12.5, bold_family()), chip_fg);
@@ -612,30 +650,34 @@ impl App {
         {
             let step = j.progress.clone();
             let mut stop = false;
-            egui::Frame::new().fill(ACCENT_SOFT).corner_radius(CornerRadius::same(14)).inner_margin(egui::Margin::symmetric(12, 8)).show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                ui.horizontal(|ui| {
-                    ui.vertical(|ui| {
-                        ui.spacing_mut().item_spacing.y = 1.0;
-                        ui.label(bold("Je cherche de meilleures routes…", 14.0));
-                        ui.label(body(step, 12.0));
+            egui::Frame::new().fill(ACCENT_SOFT).corner_radius(CornerRadius::same(14)).inner_margin(egui::Margin::symmetric(12, 8)).show(
+                ui,
+                |ui| {
+                    ui.set_width(ui.available_width());
+                    ui.horizontal(|ui| {
+                        ui.vertical(|ui| {
+                            ui.spacing_mut().item_spacing.y = 1.0;
+                            ui.label(bold("Je cherche de meilleures routes…", 14.0));
+                            ui.label(body(step, 12.0));
+                        });
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if theme::chip(ui, "Arrêter", false).clicked() {
+                                stop = true;
+                            }
+                        });
                     });
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if theme::chip(ui, "Arrêter", false).clicked() {
-                            stop = true;
-                        }
-                    });
-                });
-                let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 4.0), Sense::hover());
-                ui.painter().rect_filled(rect, CornerRadius::same(2), Color32::from_rgb(0xD9, 0xCE, 0xF3));
-                let t = (ui.input(|i| i.time) * 0.9).fract() as f32;
-                let w = rect.width() * 0.3;
-                let x = rect.left() + (rect.width() + w) * t - w;
-                let bar = Rect::from_min_max(Pos2::new(x.max(rect.left()), rect.top()), Pos2::new((x + w).min(rect.right()), rect.bottom()));
-                if bar.width() > 0.0 {
-                    ui.painter().rect_filled(bar, CornerRadius::same(2), ACCENT);
-                }
-            });
+                    let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 4.0), Sense::hover());
+                    ui.painter().rect_filled(rect, CornerRadius::same(2), Color32::from_rgb(0xD9, 0xCE, 0xF3));
+                    let t = (ui.input(|i| i.time) * 0.9).fract() as f32;
+                    let w = rect.width() * 0.3;
+                    let x = rect.left() + (rect.width() + w) * t - w;
+                    let bar =
+                        Rect::from_min_max(Pos2::new(x.max(rect.left()), rect.top()), Pos2::new((x + w).min(rect.right()), rect.bottom()));
+                    if bar.width() > 0.0 {
+                        ui.painter().rect_filled(bar, CornerRadius::same(2), ACCENT);
+                    }
+                },
+            );
             if stop {
                 j.cancel.store(true, Ordering::Relaxed);
                 self.job = None;
@@ -713,7 +755,11 @@ impl App {
         }
         let show_routes = self.screen == Screen::Choice;
         let overlays: Vec<Overlay> = if show_routes {
-            self.items.iter().enumerate().map(|(i, it)| Overlay { points: &it.points, color: it.color, width: 7.0, selected: i == self.selected }).collect()
+            self.items
+                .iter()
+                .enumerate()
+                .map(|(i, it)| Overlay { points: &it.points, color: it.color, width: 7.0, selected: i == self.selected })
+                .collect()
         } else {
             Vec::new()
         };
@@ -735,7 +781,11 @@ impl App {
             let Some(ll) = pick else { return };
             let label = format!("Point sur la carte ({:.4}, {:.4})", ll[0], ll[1]);
             if ui.button("Départ ici").clicked() {
-                self.from = Endpoint { text: label.clone(), place: Some(Place { label: label.clone(), lat: ll[0], lon: ll[1] }), ..Endpoint::default() };
+                self.from = Endpoint {
+                    text: label.clone(),
+                    place: Some(Place { label: label.clone(), lat: ll[0], lon: ll[1] }),
+                    ..Endpoint::default()
+                };
                 self.screen = Screen::Plan;
                 ui.close();
             }
@@ -747,18 +797,21 @@ impl App {
         });
         let ctx = ui.ctx().clone();
         // Boutons de carte (zoom), à droite.
-        egui::Area::new(egui::Id::new("map-buttons")).fixed_pos(Pos2::new(rect.right() - 16.0, rect.bottom() - 28.0)).pivot(Align2::RIGHT_BOTTOM).show(&ctx, |ui| {
-            ui.spacing_mut().item_spacing.y = 10.0;
-            if theme::round_button(ui, 46.0, |p, c| icons::plus(p, c, 8.0, TEXT)).clicked() {
-                self.map.zoom_by(1.0);
-            }
-            if theme::round_button(ui, 46.0, |p, c| icons::minus(p, c, 8.0, TEXT)).clicked() {
-                self.map.zoom_by(-1.0);
-            }
-            if show_routes && theme::round_button(ui, 46.0, |p, c| icons::expand(p, c, 8.0, TEXT)).clicked() {
-                self.fit_pending = true;
-            }
-        });
+        egui::Area::new(egui::Id::new("map-buttons"))
+            .fixed_pos(Pos2::new(rect.right() - 16.0, rect.bottom() - 28.0))
+            .pivot(Align2::RIGHT_BOTTOM)
+            .show(&ctx, |ui| {
+                ui.spacing_mut().item_spacing.y = 10.0;
+                if theme::round_button(ui, 46.0, |p, c| icons::plus(p, c, 8.0, TEXT)).clicked() {
+                    self.map.zoom_by(1.0);
+                }
+                if theme::round_button(ui, 46.0, |p, c| icons::minus(p, c, 8.0, TEXT)).clicked() {
+                    self.map.zoom_by(-1.0);
+                }
+                if show_routes && theme::round_button(ui, 46.0, |p, c| icons::expand(p, c, 8.0, TEXT)).clicked() {
+                    self.fit_pending = true;
+                }
+            });
         // Panneau flottant.
         let (pos, pivot, width, max_h) = if wide {
             (rect.left_top() + Vec2::new(16.0, 16.0), Align2::LEFT_TOP, PANEL_W, rect.height() - 32.0)
@@ -768,13 +821,17 @@ impl App {
         egui::Area::new(egui::Id::new("panel")).fixed_pos(pos).pivot(pivot).order(egui::Order::Middle).show(&ctx, |ui| {
             theme::card().show(ui, |ui| {
                 ui.set_width(width - 32.0);
-                egui::ScrollArea::vertical().id_salt(("panel", self.screen as u8, self.job.is_some())).max_height(max_h - 40.0).auto_shrink([false, true]).show(ui, |ui| {
-                    ui.set_width(width - 32.0);
-                    match self.screen {
-                        Screen::Plan => self.plan_panel(ui, &ctx),
-                        Screen::Choice => self.choice_panel(ui),
-                    }
-                });
+                egui::ScrollArea::vertical()
+                    .id_salt(("panel", self.screen as u8, self.job.is_some()))
+                    .max_height(max_h - 40.0)
+                    .auto_shrink([false, true])
+                    .show(ui, |ui| {
+                        ui.set_width(width - 32.0);
+                        match self.screen {
+                            Screen::Plan => self.plan_panel(ui, &ctx),
+                            Screen::Choice => self.choice_panel(ui),
+                        }
+                    });
             });
         });
     }

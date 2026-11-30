@@ -131,7 +131,7 @@ pub fn choose<'a>(routes: &[&'a Route], eco: &'a Route, p: &Profile) -> Choice<'
                 return std::ptr::eq(*r, eco);
             }
             let (qc, bc) = (q.cost.unwrap_or(f64::NAN), base.cost.unwrap_or(f64::NAN));
-            qc <= bc + 1e-9 && q.liters <= base.liters + 1e-9 && (qc < bc - 0.005 || (q.seconds < base.seconds - 1.0 && qc <= bc + 1e-9))
+            qc <= bc + 1e-9 && q.liters <= base.liters + 1e-9 && (qc < bc - 0.005 || q.seconds < base.seconds - 1.0)
         })
         .collect();
     if !eligible.is_empty() && base.complete {

@@ -87,7 +87,8 @@ fn context(files: &EngineFiles, profile: &str, params: &HashMap<String, String>)
     }
     let text = files.profiles.get(profile).ok_or_else(|| format!("profil inconnu : {profile}"))?;
     // `lab_anytime` est une liste (« 2,1.4 ») : lue par le moteur, pas injectée dans le profil.
-    let kv_list: Vec<(String, String)> = kv.iter().filter(|(k, _)| k.as_str() != "lab_anytime").map(|(k, v)| (k.clone(), v.clone())).collect();
+    let kv_list: Vec<(String, String)> =
+        kv.iter().filter(|(k, _)| k.as_str() != "lab_anytime").map(|(k, v)| (k.clone(), v.clone())).collect();
     let (way, node) = load_profile(&files.lookups, text, &kv_list).map_err(|e| e.0)?;
     let mut rc = RoutingContext::new(profile, way, node, kv, files.memory)?;
     rc.start_direction = start_direction;
@@ -315,9 +316,11 @@ impl Session {
     }
 }
 
+type JobsOutput = (Vec<Result<Value, String>>, Vec<HashMap<String, RouteResult>>);
+
 /// Jobs lancés en arrière-plan par `spawn_jobs`.
 pub struct PendingJobs {
-    handle: std::thread::JoinHandle<(Vec<Result<Value, String>>, Vec<HashMap<String, RouteResult>>)>,
+    handle: std::thread::JoinHandle<JobsOutput>,
 }
 
 pub struct LocalEngine {

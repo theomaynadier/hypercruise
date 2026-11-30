@@ -78,8 +78,20 @@ pub fn policy(km: f64, no_tolls: bool, no_highways: bool, budget_ms: f64) -> Res
         balance_time: 8.0,
         eco_h,
         eco_time,
-        max_extra: if km < 35.0 { 6 } else if km < 150.0 { 3 } else { 1 },
-        max_candidates: if km < 35.0 { 8 } else if km < 150.0 { 6 } else { 4 },
+        max_extra: if km < 35.0 {
+            6
+        } else if km < 150.0 {
+            3
+        } else {
+            1
+        },
+        max_candidates: if km < 35.0 {
+            8
+        } else if km < 150.0 {
+            6
+        } else {
+            4
+        },
         fast_cap: clamp(6500.0, 20000.0, (if restricted { 9500.0 } else { 6500.0 }) + km * 25.0),
         fast_retry: clamp(18000.0, 60000.0, 18000.0 + km * 100.0),
     })
@@ -511,7 +523,12 @@ impl Run<'_> {
         if self.snapshot.is_none() || ev.sel.cards.is_empty() {
             return;
         }
-        let sig: String = ev.sel.cards.iter().map(|c| format!("{}:{}:{:.0};", c.role, ev.pool.get(c.candidate).map_or("", |x| x.name.as_str()), c.seconds)).collect();
+        let sig: String = ev
+            .sel
+            .cards
+            .iter()
+            .map(|c| format!("{}:{}:{:.0};", c.role, ev.pool.get(c.candidate).map_or("", |x| x.name.as_str()), c.seconds))
+            .collect();
         if sig == self.last_sig {
             return;
         }
@@ -696,7 +713,14 @@ impl Run<'_> {
         for ((r, tw), res) in sp.prepared.into_iter().zip(results) {
             finished.push(Some(self.finish(r, tw, res)?));
         }
-        Ok(sp.order.into_iter().map(|o| o.and_then(|i| finished.get_mut(i).and_then(Option::take)).unwrap_or_else(|| Resp { status: "budget".into(), ..Resp::default() })).collect())
+        Ok(sp
+            .order
+            .into_iter()
+            .map(|o| {
+                o.and_then(|i| finished.get_mut(i).and_then(Option::take))
+                    .unwrap_or_else(|| Resp { status: "budget".into(), ..Resp::default() })
+            })
+            .collect())
     }
 
     /// Plusieurs jobs indépendants lancés ensemble (le moteur les répartit sur ses cœurs).
@@ -718,7 +742,10 @@ impl Run<'_> {
         for ((r, tw, _), res) in prepared.into_iter().zip(results) {
             finished.push(Some(self.finish(r, tw, res)?));
         }
-        Ok(order.into_iter().map(|o| o.and_then(|i| finished[i].take()).unwrap_or_else(|| Resp { status: "budget".into(), ..Resp::default() })).collect())
+        Ok(order
+            .into_iter()
+            .map(|o| o.and_then(|i| finished[i].take()).unwrap_or_else(|| Resp { status: "budget".into(), ..Resp::default() }))
+            .collect())
     }
 
     /// `evaluate(candidates)` : rejoue chaque tracé nouveau à 110 et 130 km/h, puis choisit les cartes.
@@ -746,8 +773,16 @@ impl Run<'_> {
                         let (no_h, no_t) = (self.p.no_highways || name == "extreme", self.p.no_tolls || name == "extreme");
                         let max = (3000.0f64).min(self.remaining());
                         reqs.push(
-                            Req::new("fixed", format!("{name}-v{}", n(speed)), if speed == 130.0 { "fast" } else { "thermal" }, speed, no_h, no_t, max)
-                                .last(full),
+                            Req::new(
+                                "fixed",
+                                format!("{name}-v{}", n(speed)),
+                                if speed == 130.0 { "fast" } else { "thermal" },
+                                speed,
+                                no_h,
+                                no_t,
+                                max,
+                            )
+                            .last(full),
                         );
                     }
                 }
@@ -780,8 +815,16 @@ impl Run<'_> {
                 let (no_h, no_t) = (self.p.no_highways || name == "extreme", self.p.no_tolls || name == "extreme");
                 let max = (3000.0f64).min(self.remaining());
                 self.request(
-                    Req::new("fixed", format!("{name}-v{}", n(speed)), if speed == 130.0 { "fast" } else { "thermal" }, speed, no_h, no_t, max)
-                        .last(full),
+                    Req::new(
+                        "fixed",
+                        format!("{name}-v{}", n(speed)),
+                        if speed == 130.0 { "fast" } else { "thermal" },
+                        speed,
+                        no_h,
+                        no_t,
+                        max,
+                    )
+                    .last(full),
                 )?;
             }
             if self.data.contains_key(&format!("{full}-v110")) && self.data.contains_key(&format!("{full}-v130")) {
@@ -893,10 +936,12 @@ fn choose_parent(pool: &[Candidate], sel: &Selection, p: &Profile) -> Res<usize>
 type Res<T> = Result<T, String>;
 
 fn parse_points(p: &str) -> Vec<[f64; 2]> {
-    p.split('|').map(|s| {
-        let mut it = s.split(',').map(|x| x.parse::<f64>().unwrap_or(f64::NAN));
-        [it.next().unwrap_or(f64::NAN), it.next().unwrap_or(f64::NAN)]
-    }).collect()
+    p.split('|')
+        .map(|s| {
+            let mut it = s.split(',').map(|x| x.parse::<f64>().unwrap_or(f64::NAN));
+            [it.next().unwrap_or(f64::NAN), it.next().unwrap_or(f64::NAN)]
+        })
+        .collect()
 }
 
 fn xy(from: &Value) -> LatLon {
@@ -961,7 +1006,20 @@ impl Planner {
             route_cache: HashMap::new(),
         };
         let mut kept: Option<Kept> = None;
-        let out = self.plan_inner(&mut run, from, to, &p, profile, &cfg, discovery_deadline, &key, reuse, &original_points, &mut kept, &mut on_partial);
+        let out = self.plan_inner(
+            &mut run,
+            from,
+            to,
+            &p,
+            profile,
+            &cfg,
+            discovery_deadline,
+            &key,
+            reuse,
+            &original_points,
+            &mut kept,
+            &mut on_partial,
+        );
         let killed = run.killed.load(Ordering::Relaxed);
         // `finally` : fermeture de la session (en gardant les tracés bruts du plan normal).
         if !run.session.is_empty() {
@@ -1075,12 +1133,16 @@ impl Planner {
             if q.names.is_empty() && q.error.as_deref().is_some_and(|e| e.contains("island")) && run.remaining() > 6000.0 {
                 self.snap_destination(run, p, cfg, original_points, &mut snapping, &mut result)?;
             }
-            let seed_route: Option<Route> = result.reference().map(|c| c.normal.clone()).or_else(|| run.load().first().map(|c| c.normal.clone()));
+            let seed_route: Option<Route> =
+                result.reference().map(|c| c.normal.clone()).or_else(|| run.load().first().map(|c| c.normal.clone()));
             let mix_seeds = match &seed_route {
                 Some(r) if !p.no_tolls && !p.no_highways => mix_seeds::seeds(r, 5),
                 _ => Vec::new(),
             };
-            if run.traffic.is_some() && let Some(sr) = &seed_route && run.remaining() > 14000.0 {
+            if run.traffic.is_some()
+                && let Some(sr) = &seed_route
+                && run.remaining() > 14000.0
+            {
                 let bypass = run.traffic.as_deref().map(|t| t.avoid(sr)).and_then(|v| v.into_iter().next());
                 if let Some(bypass) = bypass {
                     let max = (10000.0f64).min(run.remaining() - 4000.0);
@@ -1126,7 +1188,9 @@ impl Planner {
         }
         result = run.select_now()?;
         if result.sel.cards.is_empty() {
-            return Err(format!("Aucun trajet complet compatible avec les options. {}", run.errors.last().cloned().unwrap_or_default()).into());
+            return Err(
+                format!("Aucun trajet complet compatible avec les options. {}", run.errors.last().cloned().unwrap_or_default()).into()
+            );
         }
         let mut routes = planned_routes(&result, &run.strategies);
         let reference = result.reference().map(|c| Reference {
@@ -1206,7 +1270,8 @@ impl Planner {
                 break;
             }
             attempts += 1;
-            run.points = format!("{},{}|{},{}", n(original[0][0]), n(original[0][1]), n(lon + east / scales[0]), n(lat + north / scales[1]));
+            run.points =
+                format!("{},{}|{},{}", n(original[0][0]), n(original[0][1]), n(lon + east / scales[0]), n(lat + north / scales[1]));
             let max = probe_ms(run);
             let mut t = snap(run, attempts, max)?;
             if t.error.as_deref().is_some_and(|e| e.contains("no track found")) && best_target_probe.is_none() {
@@ -1299,7 +1364,17 @@ impl Planner {
         }
         impl D {
             fn new(max_ms: f64) -> Self {
-                Self { op: "single", last: String::new(), nogo: String::new(), time_weight: 0.0, toll_disutility: 0.0, toll: None, max_ms, heuristic: None, cut: None }
+                Self {
+                    op: "single",
+                    last: String::new(),
+                    nogo: String::new(),
+                    time_weight: 0.0,
+                    toll_disutility: 0.0,
+                    toll: None,
+                    max_ms,
+                    heuristic: None,
+                    cut: None,
+                }
             }
         }
         let build = |run: &Run, tag: &str, mode: &'static str, d: D| -> Option<Req> {
@@ -1411,7 +1486,8 @@ impl Planner {
                 d.toll_disutility = toll_d;
                 discover(run, result, "balance", "compromise", d)?;
             }
-            let eco_has_toll = result.sel.cards.iter().find(|c| c.role == "economy").is_none_or(|c| c.active.roads.segments.iter().any(|s| s.toll));
+            let eco_has_toll =
+                result.sel.cards.iter().find(|c| c.role == "economy").is_none_or(|c| c.active.roads.segments.iter().any(|s| s.toll));
             let ref_has_toll = result.reference().is_some_and(|c| c.normal.roads.segments.iter().any(|s| s.toll));
             if !p.no_tolls && eco_has_toll && ref_has_toll && enough(run) {
                 let mut d = D::new(18000.0);
@@ -1529,7 +1605,9 @@ impl Planner {
         let eco_idx = result.sel.cards.iter().find(|c| c.role == "economy").map(|c| c.candidate).filter(|&i| i < pool.len());
         let eco: &Route = match eco_idx {
             Some(i) => &pool[i].active,
-            None => extreme::cheapest(&actives, p).ok_or_else(|| PlanError::from("Aucune base Éco complète pour Extremiling.".to_string()))?,
+            None => {
+                extreme::cheapest(&actives, p).ok_or_else(|| PlanError::from("Aucune base Éco complète pour Extremiling.".to_string()))?
+            }
         };
         let fast_route = result.reference().map(|c| &c.normal);
         let same = |a: &Route, b: &Route| distinct(a, b).map(|d| !d);

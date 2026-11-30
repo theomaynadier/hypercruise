@@ -130,7 +130,14 @@ impl NavSession {
         let side = (h - 90.0).to_radians();
         let k = self.deviate / 111_320.0;
         let p = [on_route[0] + k * side.cos(), on_route[1] + k * side.sin() / on_route[0].to_radians().cos()];
-        let fix = Fix { lat: p[0], lon: p[1], accuracy: 5.0, speed: self.avg_speed * self.speed_mult * 3.6, bearing: Some(h), time_ms: self.virtual_ms };
+        let fix = Fix {
+            lat: p[0],
+            lon: p[1],
+            accuracy: 5.0,
+            speed: self.avg_speed * self.speed_mult * 3.6,
+            bearing: Some(h),
+            time_ms: self.virtual_ms,
+        };
         self.pos = p;
         self.heading = h;
         match self.matcher.match_fix(&self.route, &fix, Some(h)) {
@@ -203,7 +210,11 @@ impl NavSession {
 
         // Bandeau de manœuvre : encre violette, passe en menthe quand la manœuvre est proche.
         let near = g.next.as_ref().is_some_and(|m| m.distance < 120.0);
-        let (bg, fg, sub) = if near { (Color32::from_rgb(0x34, 0xD3, 0x99), BANNER, Color32::from_rgb(0x14, 0x53, 0x3C)) } else { (BANNER, Color32::WHITE, BANNER_SUB) };
+        let (bg, fg, sub) = if near {
+            (Color32::from_rgb(0x34, 0xD3, 0x99), BANNER, Color32::from_rgb(0x14, 0x53, 0x3C))
+        } else {
+            (BANNER, Color32::WHITE, BANNER_SUB)
+        };
         let top = Rect::from_min_size(rect.min + Vec2::new(12.0, 12.0), Vec2::new(col_w, 124.0));
         painter.rect_filled(top.translate(Vec2::new(0.0, 5.0)), 24.0, Color32::from_black_alpha(40));
         painter.rect_filled(top, 24.0, bg);
@@ -213,7 +224,13 @@ impl NavSession {
         }
         if let Some(m) = &g.next {
             draw_maneuver(&painter, top.min + Vec2::new(52.0, 52.0), m.kind, fg, 1.25);
-            painter.text(top.min + Vec2::new(104.0, 14.0), Align2::LEFT_TOP, fmt_distance(m.distance), FontId::new(44.0, xbold_family()), fg);
+            painter.text(
+                top.min + Vec2::new(104.0, 14.0),
+                Align2::LEFT_TOP,
+                fmt_distance(m.distance),
+                FontId::new(44.0, xbold_family()),
+                fg,
+            );
             let mut text = m.instruction.clone();
             if text.ends_with('.') {
                 text.pop();
@@ -221,13 +238,25 @@ impl NavSession {
             painter.text(top.min + Vec2::new(104.0, 66.0), Align2::LEFT_TOP, text, FontId::new(19.0, bold_family()), fg);
         }
         painter.line_segment([top.min + Vec2::new(20.0, 94.0), top.max - Vec2::new(20.0, 30.0)], Stroke::new(1.0, fg.gamma_multiply(0.18)));
-        painter.text(top.min + Vec2::new(20.0, 108.0), Align2::LEFT_CENTER, "DÉMO · POSITION SIMULÉE", FontId::new(12.0, bold_family()), sub);
+        painter.text(
+            top.min + Vec2::new(20.0, 108.0),
+            Align2::LEFT_CENTER,
+            "DÉMO · POSITION SIMULÉE",
+            FontId::new(12.0, bold_family()),
+            sub,
+        );
         if let Some(t) = &g.then {
             let r = Rect::from_min_size(top.left_bottom() + Vec2::new(14.0, 8.0), Vec2::new(190.0, 40.0));
             painter.rect_filled(r, 14.0, BANNER);
             painter.text(r.left_center() + Vec2::new(14.0, 0.0), Align2::LEFT_CENTER, "Puis", FontId::new(15.0, bold_family()), BANNER_SUB);
             draw_maneuver(&painter, r.left_center() + Vec2::new(78.0, 0.0), t.kind, Color32::WHITE, 0.5);
-            painter.text(r.right_center() - Vec2::new(14.0, 0.0), Align2::RIGHT_CENTER, fmt_distance((t.distance - g.next.as_ref().map_or(0.0, |n| n.distance)).max(0.0)), FontId::new(15.0, bold_family()), Color32::WHITE);
+            painter.text(
+                r.right_center() - Vec2::new(14.0, 0.0),
+                Align2::RIGHT_CENTER,
+                fmt_distance((t.distance - g.next.as_ref().map_or(0.0, |n| n.distance)).max(0.0)),
+                FontId::new(15.0, bold_family()),
+                Color32::WHITE,
+            );
         }
         // Note (recalcul…).
         if self.rerouting.is_none() && self.note.as_ref().is_some_and(|(_, t)| t.elapsed().as_secs() >= 6) {
@@ -246,7 +275,13 @@ impl NavSession {
         painter.rect_filled(card.translate(Vec2::new(0.0, 5.0)), 26.0, Color32::from_black_alpha(36));
         painter.rect_filled(card, 26.0, SURFACE);
         let eta = chrono::Local::now() + chrono::Duration::seconds(g.remaining_s as i64);
-        painter.text(card.min + Vec2::new(20.0, 16.0), Align2::LEFT_TOP, eta.format("%H:%M").to_string(), FontId::new(34.0, xbold_family()), TEXT);
+        painter.text(
+            card.min + Vec2::new(20.0, 16.0),
+            Align2::LEFT_TOP,
+            eta.format("%H:%M").to_string(),
+            FontId::new(34.0, xbold_family()),
+            TEXT,
+        );
         painter.text(
             card.min + Vec2::new(20.0, 58.0),
             Align2::LEFT_TOP,
@@ -255,7 +290,13 @@ impl NavSession {
             TEXT2,
         );
         let litres = self.route.native_fuel.liters * g.remaining_m / g.total.max(1.0);
-        painter.text(Pos2::new(card.min.x + 150.0, card.min.y + 30.0), Align2::LEFT_CENTER, format!("≈ {litres:.1} L").replace('.', ","), FontId::new(15.0, bold_family()), ECO_INK);
+        painter.text(
+            Pos2::new(card.min.x + 150.0, card.min.y + 30.0),
+            Align2::LEFT_CENTER,
+            format!("≈ {litres:.1} L").replace('.', ","),
+            FontId::new(15.0, bold_family()),
+            ECO_INK,
+        );
         // Boutons de la carte.
         let mut open_controls = false;
         let btn_y = card.bottom() - 46.0;
@@ -314,25 +355,28 @@ impl NavSession {
         }
         // Commandes de simulation.
         if self.controls_open {
-            egui::Area::new(egui::Id::new("nav-controls")).fixed_pos(Pos2::new(card.left() + 14.0, card.top() - 12.0)).pivot(Align2::LEFT_BOTTOM).show(&ctx, |ui| {
-                theme::card().show(ui, |ui| {
-                    ui.label(bold("Simulation", 15.0));
-                    ui.horizontal(|ui| {
-                        if theme::chip(ui, if self.paused { "▶ Reprendre" } else { "Pause" }, self.paused).clicked() {
-                            self.paused = !self.paused;
-                        }
-                        for m in [1.0, 4.0, 10.0, 30.0] {
-                            if theme::chip(ui, &format!("×{m}"), self.speed_mult == m).clicked() {
-                                self.speed_mult = m;
+            egui::Area::new(egui::Id::new("nav-controls"))
+                .fixed_pos(Pos2::new(card.left() + 14.0, card.top() - 12.0))
+                .pivot(Align2::LEFT_BOTTOM)
+                .show(&ctx, |ui| {
+                    theme::card().show(ui, |ui| {
+                        ui.label(bold("Simulation", 15.0));
+                        ui.horizontal(|ui| {
+                            if theme::chip(ui, if self.paused { "▶ Reprendre" } else { "Pause" }, self.paused).clicked() {
+                                self.paused = !self.paused;
                             }
+                            for m in [1.0, 4.0, 10.0, 30.0] {
+                                if theme::chip(ui, &format!("×{m}"), self.speed_mult == m).clicked() {
+                                    self.speed_mult = m;
+                                }
+                            }
+                        });
+                        if theme::secondary_button(ui, "Sortir de la route").clicked() {
+                            self.deviate = 140.0;
+                            self.controls_open = false;
                         }
                     });
-                    if theme::secondary_button(ui, "Sortir de la route").clicked() {
-                        self.deviate = 140.0;
-                        self.controls_open = false;
-                    }
                 });
-            });
         }
         if g.arrived {
             let r = Rect::from_center_size(rect.center(), Vec2::new(360.0, 80.0));

@@ -34,27 +34,18 @@ fn cache_dir() -> PathBuf {
 }
 
 fn client() -> reqwest::blocking::Client {
-    reqwest::blocking::Client::builder()
-        .user_agent("Hypercruise (carte)")
-        .timeout(Duration::from_secs(20))
-        .build()
-        .expect("client http")
+    crate::net::client_builder().user_agent("Hypercruise (carte)").timeout(Duration::from_secs(20)).build().expect("client http")
 }
 
 fn template(c: &reqwest::blocking::Client, shared: &Shared) -> Option<String> {
     let mut t = shared.template.lock().ok()?;
     if t.is_none() {
         let memo = cache_dir().join("template.txt");
-        let fetched = c
-            .get("https://tiles.openfreemap.org/planet")
-            .send()
-            .ok()
-            .and_then(|r| r.text().ok())
-            .and_then(|s| {
-                let i = s.find("\"tiles\":[\"")? + 10;
-                let j = s[i..].find('"')? + i;
-                Some(s[i..j].to_string())
-            });
+        let fetched = c.get("https://tiles.openfreemap.org/planet").send().ok().and_then(|r| r.text().ok()).and_then(|s| {
+            let i = s.find("\"tiles\":[\"")? + 10;
+            let j = s[i..].find('"')? + i;
+            Some(s[i..j].to_string())
+        });
         match fetched {
             Some(u) => {
                 let _ = std::fs::create_dir_all(cache_dir());
@@ -82,7 +73,8 @@ fn load(c: &reqwest::blocking::Client, shared: &Shared, id: TileId) -> Option<st
     let bytes = match std::fs::read(&path) {
         Ok(b) => b,
         Err(_) => {
-            let url = template(c, shared)?.replace("{z}", &id.0.to_string()).replace("{x}", &id.1.to_string()).replace("{y}", &id.2.to_string());
+            let url =
+                template(c, shared)?.replace("{z}", &id.0.to_string()).replace("{x}", &id.1.to_string()).replace("{y}", &id.2.to_string());
             let r = c.get(url).send().ok()?;
             if !r.status().is_success() {
                 return None;

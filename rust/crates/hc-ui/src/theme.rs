@@ -2,7 +2,10 @@
 //! Charte graphique (jetons de `hc-params.js`, variante « Hypercruise 2027 ») : couleurs, polices
 //! Plus Jakarta Sans, formes, boutons et pastilles communs.
 
-use egui::{Align2, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Frame, Margin, Response, RichText, Sense, Shadow, Stroke, StrokeKind, Ui, Vec2};
+use egui::{
+    Align2, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Frame, Margin, Response, RichText, Sense, Shadow, Stroke,
+    StrokeKind, Ui, Vec2,
+};
 use std::sync::Arc;
 
 pub const SURFACE: Color32 = Color32::WHITE;
@@ -109,7 +112,11 @@ pub fn primary_button(ui: &mut Ui, label: &str, enabled: bool) -> Response {
     let pressed = resp.is_pointer_button_down_on() && enabled;
     let lift = if pressed { 1.0 } else { 4.0 };
     let top = egui::Rect::from_min_size(rect.min + Vec2::new(0.0, 4.0 - lift), Vec2::new(w, 52.0));
-    let (face, deep) = if enabled { (if resp.hovered() { Color32::from_rgb(0x7C, 0x3A, 0xE8) } else { ACCENT }, ACCENT_DEEP) } else { (Color32::from_rgb(0xB9, 0xB4, 0xCC), Color32::from_rgb(0x9C, 0x97, 0xB2)) };
+    let (face, deep) = if enabled {
+        (if resp.hovered() { Color32::from_rgb(0x7C, 0x3A, 0xE8) } else { ACCENT }, ACCENT_DEEP)
+    } else {
+        (Color32::from_rgb(0xB9, 0xB4, 0xCC), Color32::from_rgb(0x9C, 0x97, 0xB2))
+    };
     let p = ui.painter();
     p.rect_filled(top.translate(Vec2::new(0.0, lift)), CornerRadius::same(16), deep);
     p.rect_filled(top, CornerRadius::same(16), face);
@@ -138,7 +145,13 @@ pub fn chip(ui: &mut Ui, label: &str, on: bool) -> Response {
     let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(14.0, bold_family()), if on { ACCENT_DEEP } else { TEXT2 });
     let size = Vec2::new(galley.size().x + 28.0, 36.0);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
-    let fill = if on { ACCENT_SOFT } else if resp.hovered() { Color32::from_rgb(0xEC, 0xEA, 0xF3) } else { SURFACE2 };
+    let fill = if on {
+        ACCENT_SOFT
+    } else if resp.hovered() {
+        Color32::from_rgb(0xEC, 0xEA, 0xF3)
+    } else {
+        SURFACE2
+    };
     ui.painter().rect_filled(rect, CornerRadius::same(18), fill);
     if on {
         ui.painter().rect_stroke(rect, CornerRadius::same(18), Stroke::new(1.5, ACCENT), StrokeKind::Inside);

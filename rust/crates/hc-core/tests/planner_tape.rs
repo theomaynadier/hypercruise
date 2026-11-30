@@ -104,15 +104,27 @@ fn plan_replays_tapes() {
             profile.extreme = is_extreme;
             let mut tape = Tape { entries, next: 0, clock: 0.0 };
             let mut progress = |_: &str| {};
-            let res =
-                planner.plan(&mut tape, None, &begin["from"], &begin["to"], &profile, None, Arc::new(AtomicBool::new(false)), &mut progress, None);
+            let res = planner.plan(
+                &mut tape,
+                None,
+                &begin["from"],
+                &begin["to"],
+                &profile,
+                None,
+                Arc::new(AtomicBool::new(false)),
+                &mut progress,
+                None,
+            );
             match res {
                 // Le JS échoue aussi sur cette bande (Rapide non rejouable) : même suite de requêtes, même erreur.
                 Err(e) if tape.next + 1 >= tape.entries.len() => eprintln!("{label} : erreur identique au JS ({})", e.message),
                 Err(e) => failures.push(format!("{label} : {} ({} requêtes sur {})", e.message, tape.next, tape.entries.len())),
-                Ok(r) if tape.next < tape.entries.len() => {
-                    failures.push(format!("{label} : {} requêtes rejouées sur {} ({} routes)", tape.next, tape.entries.len(), r.routes.len()))
-                }
+                Ok(r) if tape.next < tape.entries.len() => failures.push(format!(
+                    "{label} : {} requêtes rejouées sur {} ({} routes)",
+                    tape.next,
+                    tape.entries.len(),
+                    r.routes.len()
+                )),
                 Ok(r) => eprintln!("{label} : ok, {} requêtes, {} cartes", tape.next, r.routes.len()),
             }
         }

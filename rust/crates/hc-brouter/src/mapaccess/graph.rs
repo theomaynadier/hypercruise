@@ -162,7 +162,13 @@ pub fn decode_geometry(geometry: &[u8], source: (i32, i32, i16), target: (i32, i
 }
 
 /// Comme `decode_geometry`, dans un tampon réutilisé (vidé d'abord).
-pub fn decode_geometry_into(out: &mut Vec<TransferNode>, geometry: &[u8], source: (i32, i32, i16), target: (i32, i32, i16), reverse_link: bool) {
+pub fn decode_geometry_into(
+    out: &mut Vec<TransferNode>,
+    geometry: &[u8],
+    source: (i32, i32, i16),
+    target: (i32, i32, i16),
+    reverse_link: bool,
+) {
     out.clear();
     let start = if reverse_link { target } else { source };
     let mut r = ByteDataReader::new(geometry);

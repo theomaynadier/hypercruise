@@ -82,7 +82,13 @@ struct Builder {
 
 impl Builder {
     fn poly(&mut self, key: u8, color: Color32, min_zoom: f32, verts: Vec<[f32; 2]>, idx: Vec<u32>) {
-        let b = self.polys.entry((key, color.to_array(), min_zoom.to_bits())).or_insert_with(|| PolyBatch { key, min_zoom, color, verts: vec![], idx: vec![] });
+        let b = self.polys.entry((key, color.to_array(), min_zoom.to_bits())).or_insert_with(|| PolyBatch {
+            key,
+            min_zoom,
+            color,
+            verts: vec![],
+            idx: vec![],
+        });
         let base = b.verts.len() as u32;
         b.verts.extend(verts);
         b.idx.extend(idx.into_iter().map(|i| i + base));
@@ -271,7 +277,8 @@ pub fn build(layers: &[Layer], _z: u8) -> TileData {
                     }
                 }
                 "place" if f.kind == Kind::Point => {
-                    let (Some(name), Some(p)) = (f.str("name:latin").or_else(|| f.str("name")), f.parts.first().and_then(|p| p.first())) else {
+                    let (Some(name), Some(p)) = (f.str("name:latin").or_else(|| f.str("name")), f.parts.first().and_then(|p| p.first()))
+                    else {
                         continue;
                     };
                     let (size, min_zoom, base) = match f.str("class").unwrap_or("") {
@@ -284,7 +291,13 @@ pub fn build(layers: &[Layer], _z: u8) -> TileData {
                         "hamlet" | "isolated_dwelling" => (10.5, 13.0, 120),
                         _ => continue,
                     };
-                    labels.push(Label { pos: [p[0] / ext, p[1] / ext], text: name.to_string(), size, min_zoom, rank: base + f.num("rank").unwrap_or(50.0) as u32 });
+                    labels.push(Label {
+                        pos: [p[0] / ext, p[1] / ext],
+                        text: name.to_string(),
+                        size,
+                        min_zoom,
+                        rank: base + f.num("rank").unwrap_or(50.0) as u32,
+                    });
                 }
                 _ => {}
             }

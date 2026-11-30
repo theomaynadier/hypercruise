@@ -1,0 +1,18 @@
+[package]
+name = "hypercruise-android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Hypercruise : point d'entrée Android (NativeActivity)"
+
+[lib]
+name = "hypercruise_android"
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+hc-ui = { path = "../../crates/hc-ui" }
+eframe = { version = "0.35.0", default-features = false, features = ["android-native-activity", "default_fonts", "wgpu"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.15"
+log = "0.4"

@@ -82,7 +82,8 @@ pub const PH_PRE_PATH: u8 = 4;
 pub const PH_HEAP: u8 = 5;
 pub const PH_CLEANUP: u8 = 6;
 pub const PH_DOMINANCE: u8 = 7;
-pub const PH_NAMES: [&str; 8] = ["autre (boucle A*)", "décodage", "tissage", "create_path", "create_pre_path", "tas (add/pop)", "ménage mémoire", "dominance"];
+pub const PH_NAMES: [&str; 8] =
+    ["autre (boucle A*)", "décodage", "tissage", "create_path", "create_pre_path", "tas (add/pop)", "ménage mémoire", "dominance"];
 
 pub static PHASE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 

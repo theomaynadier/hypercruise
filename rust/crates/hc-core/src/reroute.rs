@@ -250,10 +250,18 @@ impl Planner {
         _strat: Option<&Map<String, Value>>,
     ) -> Result<Rerouted, PlanError> {
         let nav_kind = nav.as_ref().and_then(|s| s["kind"].as_str()).unwrap_or("");
-        let nogo = if nav_kind == "traffic_mix" { String::new() } else { nav.as_ref().and_then(|s| s["nogo"].as_str()).unwrap_or("").to_string() };
-        let time_weight = nav.as_ref().and_then(|s| s["timeWeight"].as_f64()).unwrap_or(if driving_mode == "compromise" { 8.0 } else { 0.0 });
+        let nogo =
+            if nav_kind == "traffic_mix" { String::new() } else { nav.as_ref().and_then(|s| s["nogo"].as_str()).unwrap_or("").to_string() };
+        let time_weight =
+            nav.as_ref().and_then(|s| s["timeWeight"].as_f64()).unwrap_or(if driving_mode == "compromise" { 8.0 } else { 0.0 });
         let toll_disutility = nav.as_ref().and_then(|s| s["tollDisutility"].as_f64()).filter(|t| *t != 0.0).unwrap_or(0.0);
-        let mode = if habitual { "fast" } else if driving_mode == "compromise" { "compromise" } else { "thermal" };
+        let mode = if habitual {
+            "fast"
+        } else if driving_mode == "compromise" {
+            "compromise"
+        } else {
+            "thermal"
+        };
         let (label, route_mode) = if habitual {
             ("Le plus rapide", "reference")
         } else if driving_mode == "compromise" {
@@ -336,23 +344,23 @@ impl Planner {
             t.refresh(&[&out.route], 0, 6)?;
             t.apply(&mut out.route, p, None);
             let avoids = t.avoid(&out.route);
-            if let Some(first) = avoids.first() {
-                if let Ok(mut alt) = candidate(native, first, "nav-traffic", None) {
-                    t.apply(&mut alt.route, p, None);
-                    let (base_cost, alt_cost) = (cost_breakdown(&out.route, p), cost_breakdown(&alt.route, p));
-                    let closed = |r: &Route| r.traffic.as_ref().is_some_and(|t| t.closed_ahead);
-                    let better = if habitual {
-                        alt.route.seconds < out.route.seconds - 30.0
-                    } else if compromise {
-                        better_traffic(&alt.route, &out.route, nav.as_ref(), p)
-                    } else {
-                        base_cost.complete
-                            && alt_cost.complete
-                            && alt_cost.total_euros.unwrap_or(f64::NAN) < base_cost.total_euros.unwrap_or(f64::NAN) - 0.05
-                    };
-                    if !closed(&alt.route) && (closed(&out.route) || better) {
-                        out = alt;
-                    }
+            if let Some(first) = avoids.first()
+                && let Ok(mut alt) = candidate(native, first, "nav-traffic", None)
+            {
+                t.apply(&mut alt.route, p, None);
+                let (base_cost, alt_cost) = (cost_breakdown(&out.route, p), cost_breakdown(&alt.route, p));
+                let closed = |r: &Route| r.traffic.as_ref().is_some_and(|t| t.closed_ahead);
+                let better = if habitual {
+                    alt.route.seconds < out.route.seconds - 30.0
+                } else if compromise {
+                    better_traffic(&alt.route, &out.route, nav.as_ref(), p)
+                } else {
+                    base_cost.complete
+                        && alt_cost.complete
+                        && alt_cost.total_euros.unwrap_or(f64::NAN) < base_cost.total_euros.unwrap_or(f64::NAN) - 0.05
+                };
+                if !closed(&alt.route) && (closed(&out.route) || better) {
+                    out = alt;
                 }
             }
             if out.route.traffic.as_ref().is_some_and(|t| t.closed_ahead) {

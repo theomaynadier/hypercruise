@@ -43,11 +43,7 @@ impl Native for EngineNative {
         }
     }
     fn request_many(&mut self, kind: &str, payloads: Vec<Value>) -> Vec<Result<Value, String>> {
-        if kind == "localJob" {
-            self.engine.job_many(&payloads)
-        } else {
-            payloads.into_iter().map(|p| self.request(kind, p)).collect()
-        }
+        if kind == "localJob" { self.engine.job_many(&payloads) } else { payloads.into_iter().map(|p| self.request(kind, p)).collect() }
     }
     fn spawn_many(&mut self, kind: &str, payloads: Vec<Value>) -> Option<u64> {
         if kind != "localJob" {

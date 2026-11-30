@@ -286,9 +286,7 @@ fn selection_json(s: &hc_core::selector::Selection, cands: &[hc_core::selector::
         json!({"seconds": r.seconds, "mode": r.mode, "plan": {"cruise": r.plan.cruise, "habitual": r.plan.habitual},
                "nativeFuel": {"liters": r.native_fuel.liters}})
     };
-    let cost = |c: &hc_core::costs::CostBreakdown| {
-        json!({"complete": c.complete, "fuelEuros": c.fuel_euros, "tollEuros": c.toll_euros, "totalEuros": c.total_euros})
-    };
+    let cost = |c: &hc_core::costs::CostBreakdown| json!({"complete": c.complete, "fuelEuros": c.fuel_euros, "tollEuros": c.toll_euros, "totalEuros": c.total_euros});
     let cards: Vec<Value> = s
         .cards
         .iter()

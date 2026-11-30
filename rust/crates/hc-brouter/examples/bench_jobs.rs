@@ -96,7 +96,10 @@ fn main() {
                     "localJob" => {
                         let tag = payload["tag"].as_str().unwrap_or("?");
                         let mut scaled;
-                        let payload = if (h_scale != 1.0 || corridor > 0.0 || anytime.is_some() || max_ms.is_some()) && payload["op"] == "single" && payload["heuristic"].is_number() {
+                        let payload = if (h_scale != 1.0 || corridor > 0.0 || anytime.is_some() || max_ms.is_some())
+                            && payload["op"] == "single"
+                            && payload["heuristic"].is_number()
+                        {
                             scaled = payload.clone();
                             scaled["heuristic"] = serde_json::json!(payload["heuristic"].as_f64().unwrap() * h_scale);
                             if let Some(l) = &anytime {
@@ -129,7 +132,11 @@ fn main() {
                             let names: Vec<String> = got
                                 .as_ref()
                                 .ok()
-                                .and_then(|g| g["routes"].as_array().map(|r| r.iter().filter_map(|x| x["name"].as_str().map(str::to_string)).collect()))
+                                .and_then(|g| {
+                                    g["routes"]
+                                        .as_array()
+                                        .map(|r| r.iter().filter_map(|x| x["name"].as_str().map(str::to_string)).collect())
+                                })
                                 .unwrap_or_default();
                             engine.forget_routes(&names);
                         }

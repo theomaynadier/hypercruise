@@ -1,0 +1,176 @@
+# Publication de la réécriture Rust : push d'un tag rs-vX.Y.Z[-alpha.N|-beta.N] (créé par rust/scripts/version.sh).
+# Produit hypercruise-rs-linux-x86_64.tar.gz, hypercruise-rs.apk (signé) et SHA256SUMS, attachés à une release GitHub.
+name: Rust Release
+
+on:
+  push:
+    tags: ["rs-v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.93.1"
+  NDK_VERSION: "27.3.13750724"
+
+jobs:
+  verifier:
+    name: Cohérence tag / version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          V=$(sed -n 's/^version = "\(.*\)"$/\1/p' rust/Cargo.toml | head -1)
+          if [ "rs-v$V" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Le tag $GITHUB_REF_NAME ne correspond pas à la version $V de rust/Cargo.toml (utilise rust/scripts/version.sh)."
+            exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [[ $V == *-* ]]; then echo "prerelease=true"; else echo "prerelease=false"; fi >> "$GITHUB_OUTPUT"
+
+  linux:
+    name: Archive Linux x86_64
+    needs: verifier
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+          shared-key: desktop-release
+      - name: Dépendances système
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends pkg-config libxkbcommon-dev libwayland-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
+      - name: Compilation
+        run: cargo build --release -p hypercruise --locked
+      - name: Archive
+        run: |
+          D=hypercruise-rs-linux-x86_64
+          mkdir "$D"
+          cp target/release/hypercruise "$D/"
+          tar czf "../$D.tar.gz" "$D"
+          tar tzf "../$D.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: hypercruise-rs-linux-x86_64.tar.gz
+
+  android:
+    name: APK signé
+    needs: verifier
+    runs-on: ubuntu-24.04
+    # Les secrets de signature ne sont exposés qu'à cet environnement.
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: SDK et NDK Android
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          {
+            yes | "$SDKM" --licenses > /dev/null || true
+            "$SDKM" --install "platforms;android-34" "build-tools;34.0.0" "ndk;$NDK_VERSION" > /dev/null
+          } > "$RUNNER_TEMP/sdk.log" 2>&1 || {
+            echo "::error title=sdkmanager::$(tail -20 "$RUNNER_TEMP/sdk.log" | sed -e ':a;N;$!ba' -e 's/%/%25/g;s/\r//g;s/\n/%0A/g')"
+            exit 1
+          }
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: aarch64-linux-android
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+          shared-key: android-release
+      - name: Keystore temporaire
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          [ -n "$ANDROID_KEYSTORE_BASE64" ] || { echo "::error::Secret ANDROID_KEYSTORE_BASE64 absent (environnement release)."; exit 1; }
+          umask 077
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/hc.jks"
+      - name: Construction et signature
+        env:
+          HC_KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          set -o pipefail
+          HC_KS="$RUNNER_TEMP/hc.jks" rust/apps/android/build-apk.sh release 2>&1 | tee "$RUNNER_TEMP/apk.log" || {
+            echo "::error title=build-apk.sh::$(tail -25 "$RUNNER_TEMP/apk.log" | sed -e ':a;N;$!ba' -e 's/%/%25/g;s/\r//g;s/\n/%0A/g')"
+            exit 1
+          }
+      - name: Suppression du keystore
+        if: always()
+        run: shred -u "$RUNNER_TEMP/hc.jks" 2>/dev/null || rm -f "$RUNNER_TEMP/hc.jks"
+      - name: Vérification (signature, version)
+        run: |
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          APK=rust/target/apk/release/hypercruise-rs.apk
+          "$BT/apksigner" verify --print-certs "$APK" | grep -E "SHA-256|DN"
+          "$BT/aapt2" dump badging "$APK" | head -1
+          "$BT/aapt2" dump badging "$APK" | grep -q "versionName='${{ needs.verifier.outputs.version }}'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: rust/target/apk/release/hypercruise-rs.apk
+
+  publish:
+    name: Release GitHub
+    needs: [verifier, linux, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Sommes SHA-256
+        working-directory: dist
+        run: |
+          sha256sum hypercruise-rs.apk hypercruise-rs-linux-x86_64.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+      - name: Notes de version
+        run: |
+          PREV=$(git tag --list 'rs-v*' --sort=-creatordate | grep -vx "$GITHUB_REF_NAME" | head -1 || true)
+          {
+            echo "## Changements"
+            git log --no-merges --pretty='- %s' ${PREV:+$PREV..}"$GITHUB_REF_NAME"
+            echo
+            echo "## Installation"
+            echo "- **Linux** : \`tar xzf hypercruise-rs-linux-x86_64.tar.gz && ./hypercruise-rs-linux-x86_64/hypercruise\`"
+            echo "- **Android** : télécharger \`hypercruise-rs.apk\` (s'installe à côté de l'app WebView). Tuiles de routage : voir CLAUDE.md."
+            echo
+            echo "Vérification : \`sha256sum -c SHA256SUMS\`."
+          } > notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Hypercruise RS ${{ needs.verifier.outputs.version }}
+          body_path: notes.md
+          prerelease: ${{ needs.verifier.outputs.prerelease == 'true' }}
+          files: |
+            dist/hypercruise-rs-linux-x86_64.tar.gz
+            dist/hypercruise-rs.apk
+            dist/SHA256SUMS

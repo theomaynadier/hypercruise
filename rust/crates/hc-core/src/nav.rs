@@ -162,7 +162,13 @@ pub fn guidance(route: &Route, progress: f64) -> Guidance {
             s.base_seconds * clamp((s.to - progress) / len, 0.0, 1.0)
         })
         .sum();
-    let remaining_s = if base > 0.0 { ahead / base * route.seconds } else if total > 0.0 { route.seconds * remaining_m / total } else { 0.0 };
+    let remaining_s = if base > 0.0 {
+        ahead / base * route.seconds
+    } else if total > 0.0 {
+        route.seconds * remaining_m / total
+    } else {
+        0.0
+    };
     let cum = route.cumulative();
     let mut maneuvers: Vec<Maneuver> = route
         .steps
