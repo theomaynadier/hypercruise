@@ -8,7 +8,7 @@
 
 use hc_brouter::router::local::{EngineFiles, LocalEngine};
 use serde_json::Value;
-use std::alloc::{GlobalAlloc, Layout, System};
+use std::alloc::{GlobalAlloc, Layout};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
