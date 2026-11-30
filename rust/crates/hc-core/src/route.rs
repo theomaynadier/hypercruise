@@ -155,6 +155,8 @@ pub struct Route {
 pub struct TrafficEffect {
     pub extra_liters: Option<f64>,
     pub closed_ahead: bool,
+    /// Retard dû au trafic (s), pour classer les trajets les plus congestionnés.
+    pub delay_seconds: Option<f64>,
 }
 
 impl Route {

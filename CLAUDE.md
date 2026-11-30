@@ -29,16 +29,27 @@ Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul)
 - **hc-brouter : terminé et à parité.** Rejeu des bandes Java (`build/oracle-tape/*.jsonl`, hors git, via `XRAY_TAPE=…` dans
   `tools/xray/xray.cjs`) : `cargo run -p hc-brouter --release --example replay_tape -- build/oracle-tape/*.jsonl` →
   1527 réponses identiques, 31 différentes = uniquement des **délais dépassés sur les longs trajets** (Montpellier, Valdurenque).
-- **En cours : performance** du moteur Rust sur longues recherches (≈ 1,6× plus lent que le Java ; ex. Montpellier→Pau
-  hc-freeFast 16 s contre 10 s). Fait : décodeur à tampons plats réutilisés, géométrie des liens dans `Graph::geom`, FxHash,
-  tables de décodage `const`. Le décodeur seul est plus rapide que Java (`examples/decode_bench.rs`).
-  Prochaine étape : comparer le nombre de liens explorés. Java (`rust/oracle/java/JobStats.java`) sur hc-balance
-  Montpellier : `linksProcessed=69726` ; compter côté Rust (`RoutingEngine::links_processed`) et comparer. Si égal, profiler
-  `create_path` (clone des `Path`, `KinematicModel::clone`, allocations) et l'évaluation des expressions des nœuds.
-  Profilage : `valgrind --tool=callgrind` sur un extrait de bande (gdb ne peut pas s'attacher, ptrace bloqué).
+- **Performance du moteur (fait en grande partie)** : voir `docs/bench/engine-perf.md` (mesures, décisions, expériences écartées). Banc :
+  `cargo run -p hc-brouter --release --example bench_jobs -- build/oracle-tape/montpellier-pau.jsonl [--only tag]` (ns/lien, allocations, répartition par phase).
+  Fait : cache de cases décodées partagé (`FileCache.cells`), tampons réutilisés dans la boucle chaude, modèle partagé, `LocalEngine::job_many`
+  (fils), planificateur parallèle (`Planner.parallel`, `HC_THREADS` dans l'app : Toulouse→Pau 41 s → 13,6 s). Rejeu complet : **1539 identiques**
+  (avant : 1527), 19 différents = uniquement des délais dépassés. Le mode `parallel` ≤ 1 reste l'ordre exact du JS (tests `planner_tape`).
+  **Anytime** (moteur `lab_anytime` + planificateur `Planner.anytime`/`on_snapshot`, UI progressive) et ramasse-miettes de l'arène des chemins (`compact_paths`) : voir `docs/bench/engine-perf.md`.
+  Écarté (qualité) : poids d'heuristique plus fort, corridor autour d'un tracé grossier. Reste : graphe persistant, arène des éléments `elems`, `Path` compact.
 - **hc-core (phase 2) à parité JS** : géométrie, speed-limit, péages (toll-rules/toll-cost), coûts, construction des trajets
   (`build.rs` = HCLocalPlanner.route + nav-policy.apply), main-axes, mix-seeds, route-quality, extreme-optimizer (écrit, pas
-  encore testé). Reste : compromise-options, route-selector, local-planner (1595 lignes), trafic, navigation.
+  encore testé), **selector.rs = route-selector (select, distinct, localShare, selectJoint, branche extreme) + compromise-options (choices, apply)
+  à parité sur les 30 cas de `HCSelector.select`** (test en flux : l'oracle fait 740 Mo décompressé). **planner.rs = local-planner `plan`** (policy, windows, choose-parent, découverte,
+  îlots/snapping, Extremiling, réutilisation `lastNormal`) : `cargo test -p hc-core --release --test planner_tape` rejoue les 45 bandes `build/oracle-tape`
+  (+ leurs Extremiling) avec une horloge virtuelle et vérifie que la suite des requêtes moteur est celle du JS (hors `maxMs` à ±25 %, nombres au dernier bit près).
+  `TAPE=<fragment>` limite aux bandes choisies. Pas encore comparé : les routes finales du plan (carte par carte) face à l'oracle xray.
+  `reroute.rs` = reroute-policy + `reroute` (non testé : pas d'oracle). Reste : `search` de compromise-options (relance de Compromis), trafic (le trait `Traffic` est prêt, `None` = sans trafic), navigation (GPS, HUD, voix).
+- **MVP bureau fait** : `apps/desktop` (binaire `hypercruise`) + `hc-ui` (écran unique : départ/arrivée géocodés, options, cartes Éco/Compromis/Rapide + autres compromis, carte) + `hc-map` (MVT OpenFreeMap en egui, sans wgpu maison).
+  Essai sous xvfb : `unset WAYLAND_DISPLAY; XDG_SESSION_TYPE=x11 WINIT_UNIX_BACKEND=x11 HC_AUTOPLAN="Toulouse|Pau" xvfb-run … hypercruise` puis `import -window root` (Toulouse→Pau : 6 cartes en ≈ 90 s).
+- **Navigation (simulée) faite** : `hc-core::nav` (calage GPS `Matcher` = Motion.match, `guidance` : manœuvres, reste, limitation ; test `nav_follows_a_route`), `hc-ui::navigation` (bouton « Démarrer le guidage » : véhicule simulé sur le trajet à la vitesse moyenne ×1/4/10/30, carte cap en haut via `MapView::rotation/follow`, bandeau de manœuvre, barre vitesse/limite/reste, « Sortir de la route » → détection d'écart 4 s → `Planner::reroute` → nouveau trajet, arrivée). `HC_AUTONAV=1` lance le guidage après `HC_AUTOPLAN`. Vérifié sous xvfb (Pau→Nay).
+- **Interface refaite à l'image du projet de base** (variante hc-2027) : `hc-ui/src/theme.rs` (jetons de `hc-params.js`, Plus Jakarta Sans 500/700/800 instanciée depuis `app/assets/fonts` dans `hc-ui/assets`, boutons à relief, pastilles), `icons.rs` (icônes au trait), cartes flottantes sur la carte (planification → « Choisis ta route » → HUD de guidage encre/menthe, carte du bas, vitesse/limite). Carte aux couleurs « routes classées » (`hc-map/src/style.rs`).
+- **Perf** : les tuiles sont pré-tessellées par lots (routes = bandes centre+normale, largeur appliquée à l'image), le rendu est mis en cache tant que vue + tuiles ne changent pas (`MapView::cache`, `TileStore::generation`) ; `HC_PERF=1` affiche le coût de `ui()` (≈ 1,3 ms au repos/guidage, 6-10 ms en panoramique à l'échelle de l'Europe).
+  Pas fait : GPS réel (Android/gpsd), voix, caméra 3D inclinée, trafic, Android (NativeActivity), mise à jour auto, thème nuit, carte inclinée, annulation dure du moteur (le bouton Annuler agit entre deux requêtes). Écart connu : `localeCompare` → ordre UTF-16 pour les départages de noms. La branche Extremiling de `select` n'a pas de cas d'oracle.
 - Oracles métier : `node rust/oracle/js/record.cjs --only pau-nay,pau-biarritz,…` et `node rust/oracle/js/routes.cjs 400`
   → `build/oracle-js/*.jsonl.gz` ; tests `cargo test -p hc-core --release --test js_parity`.
 - Pièges : sin/cos de V8 ≠ glibc ≠ fdlibm au dernier bit (atan2 = fdlibm) → comparaisons à 1e-9 (`hc-core/src/compare.rs`) ;

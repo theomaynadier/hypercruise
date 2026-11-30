@@ -6,3 +6,8 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+egui = "0.35.0"
+lyon_tessellation = "1"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "rustls"] }
+flate2 = "1"
+dirs = "6"

@@ -181,6 +181,7 @@ pub fn route_from(v: &Value) -> Route {
         traffic: v["traffic"].is_object().then(|| crate::route::TrafficEffect {
             extra_liters: opt_num(&v["traffic"]["extraLiters"]),
             closed_ahead: b(&v["traffic"]["closedAhead"]),
+            delay_seconds: opt_num(&v["traffic"]["delaySeconds"]),
         }),
     }
 }

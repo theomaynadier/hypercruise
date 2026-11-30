@@ -22,6 +22,8 @@ pub const BUDGET_MS: i64 = 150_000;
 pub struct RouteResult {
     pub json: String,
     pub raw: Option<RawTrack>,
+    /// Calcul « anytime » : (niveaux prévus, niveau atteint, terminé).
+    pub anytime: Option<(usize, usize, bool)>,
 }
 
 /// Profils et cartes du moteur.
@@ -84,7 +86,8 @@ fn context(files: &EngineFiles, profile: &str, params: &HashMap<String, String>)
         }
     }
     let text = files.profiles.get(profile).ok_or_else(|| format!("profil inconnu : {profile}"))?;
-    let kv_list: Vec<(String, String)> = kv.iter().map(|(k, v)| (k.clone(), v.clone())).collect();
+    // `lab_anytime` est une liste (« 2,1.4 ») : lue par le moteur, pas injectée dans le profil.
+    let kv_list: Vec<(String, String)> = kv.iter().filter(|(k, _)| k.as_str() != "lab_anytime").map(|(k, v)| (k.clone(), v.clone())).collect();
     let (way, node) = load_profile(&files.lookups, text, &kv_list).map_err(|e| e.0)?;
     let mut rc = RoutingContext::new(profile, way, node, kv, files.memory)?;
     rc.start_direction = start_direction;
@@ -151,9 +154,14 @@ pub fn run(
     if let Some(w) = watch {
         w.started(&flag);
     }
-    let done = spawn_watchdog(flag, ms);
+    // Anytime : le délai « doux » du moteur rend le meilleur tracé ; le chien de garde ne frappe qu'après la remise en forme.
+    let hard = if params.contains_key("lab_anytime") { ms + 6000 } else { ms };
+    let done = spawn_watchdog(flag, hard);
     engine.do_run(ms);
     done.store(true, Ordering::Relaxed);
+    if std::env::var_os("HC_STATS").is_some() {
+        eprintln!("[stats] {profile} linksProcessed={}", engine.links_processed);
+    }
     *cache = engine.file_cache();
     if let Some(e) = &engine.error_message {
         return Err(e.clone());
@@ -163,7 +171,7 @@ pub fn run(
     };
     let json = format_json::format(&engine, track);
     let raw = engine.found_candidate_raw_track().map(|t| engine.raw_of(t));
-    Ok(RouteResult { json, raw })
+    Ok(RouteResult { json, raw, anytime: engine.anytime_info })
 }
 
 /// `LocalRouter.pool` : jusqu'à `alternatives + 1` tracés.
@@ -194,7 +202,7 @@ pub fn pool(
         let (t, r) = (&engine.lab_detailed_tracks[i], &engine.lab_raw_tracks[i]);
         results.push(match (t, r) {
             (Some(t), Some(r)) if !t.is_dirty && t.nodes.len() > 1 => {
-                Some(RouteResult { json: format_json::format(&engine, t), raw: Some(engine.raw_of(r)) })
+                Some(RouteResult { json: format_json::format(&engine, t), raw: Some(engine.raw_of(r)), anytime: None })
             }
             _ => None,
         });
@@ -289,9 +297,27 @@ struct Session {
 }
 
 impl Session {
+    /// Copie pour un fil de calcul parallèle : mêmes tracés bruts, drapeau d'annulation partagé.
+    fn fork(&self) -> Session {
+        Session {
+            id: self.id.clone(),
+            start: self.start,
+            extreme: self.extreme,
+            params: self.params.clone(),
+            raw: self.raw.clone(),
+            cancelled: self.cancelled.clone(),
+            active: Arc::new(Mutex::new(None)),
+        }
+    }
+
     fn remaining(&self, budget: bool) -> i64 {
         if budget { BUDGET_MS - self.start.elapsed().as_millis() as i64 } else { BUDGET_MS }
     }
+}
+
+/// Jobs lancés en arrière-plan par `spawn_jobs`.
+pub struct PendingJobs {
+    handle: std::thread::JoinHandle<(Vec<Result<Value, String>>, Vec<HashMap<String, RouteResult>>)>,
 }
 
 pub struct LocalEngine {
@@ -445,6 +471,89 @@ impl LocalEngine {
         Ok(json!({"elapsedMs": elapsed, "kept": kept}))
     }
 
+    /// Plafond mémoire (Mo) du cache de cases décodées (256 par défaut ; à réduire sur téléphone).
+    pub fn set_cell_cache_mb(&mut self, mb: usize) {
+        self.cache.set_cell_budget(mb << 20);
+    }
+
+    fn fork_for_jobs(&self, n: usize) -> Vec<LocalEngine> {
+        (0..n)
+            .map(|_| LocalEngine {
+                files: self.files.clone(),
+                cache: self.cache.clone(),
+                current: self.current.as_ref().map(Session::fork),
+                closed: self.closed.clone(),
+                retained: None,
+                counter: self.counter,
+                session_budget: self.session_budget,
+                next_session_id: None,
+            })
+            .collect()
+    }
+
+    /// Lance des jobs indépendants en arrière-plan (un fil chacun) et rend la main tout de suite ;
+    /// `finish_jobs` attend la fin et rapatrie les tracés bruts. Le moteur reste libre entre-temps.
+    pub fn spawn_jobs(&mut self, inputs: Vec<Value>) -> PendingJobs {
+        let mut forks = self.fork_for_jobs(inputs.len());
+        let handle = std::thread::spawn(move || {
+            let results: Vec<Result<Value, String>> = std::thread::scope(|sc| {
+                let handles: Vec<_> = forks.iter_mut().zip(&inputs).map(|(f, i)| sc.spawn(move || f.job(i))).collect();
+                handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err("calcul interrompu".into()))).collect()
+            });
+            let raws: Vec<HashMap<String, RouteResult>> = forks.into_iter().filter_map(|f| f.current.map(|c| c.raw)).collect();
+            (results, raws)
+        });
+        PendingJobs { handle }
+    }
+
+    pub fn finish_jobs(&mut self, p: PendingJobs) -> Vec<Result<Value, String>> {
+        let Ok((results, raws)) = p.handle.join() else { return Vec::new() };
+        if let Some(sess) = self.current.as_mut() {
+            for raw in raws {
+                for (k, v) in raw {
+                    sess.raw.entry(k).or_insert(v);
+                }
+            }
+        }
+        results
+    }
+
+    /// Plusieurs jobs indépendants de la même session, sur autant de fils (cache de cases décodées partagé).
+    /// Les réponses sont dans l'ordre des requêtes ; les tracés bruts nouveaux rejoignent la session.
+    /// L'annulation en cours de calcul n'atteint pas ces fils (seul le drapeau de session est partagé).
+    pub fn job_many(&mut self, inputs: &[Value]) -> Vec<Result<Value, String>> {
+        if inputs.len() < 2 {
+            return inputs.iter().map(|i| self.job(i)).collect();
+        }
+        let mut forks: Vec<LocalEngine> = inputs
+            .iter()
+            .map(|_| LocalEngine {
+                files: self.files.clone(),
+                cache: self.cache.clone(),
+                current: self.current.as_ref().map(Session::fork),
+                closed: self.closed.clone(),
+                retained: None,
+                counter: self.counter,
+                session_budget: self.session_budget,
+                next_session_id: None,
+            })
+            .collect();
+        let results: Vec<Result<Value, String>> = std::thread::scope(|sc| {
+            let handles: Vec<_> = forks.iter_mut().zip(inputs).map(|(f, i)| sc.spawn(move || f.job(i))).collect();
+            handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err("calcul interrompu".into()))).collect()
+        });
+        if let Some(sess) = self.current.as_mut() {
+            for f in &forks {
+                if let Some(fs) = &f.current {
+                    for (k, v) in &fs.raw {
+                        sess.raw.entry(k.clone()).or_insert_with(|| v.clone());
+                    }
+                }
+            }
+        }
+        results
+    }
+
     pub fn job(&mut self, input: &Value) -> Result<Value, String> {
         let sid = s(input, "session")?;
         if self.closed.contains(&sid) {
@@ -532,6 +641,18 @@ impl LocalEngine {
             params.insert("pass2coefficient".into(), "-1".into());
             params.insert("lab_spatial_bias".into(), java_num(get_f("spatialBias").unwrap_or(0.0)));
             params.insert("lab_access_radius".into(), java_num(get_f("accessRadius").unwrap_or(3000.0)));
+            // Corridor : recherche grossière rapide, puis recherche normale limitée à ± `corridorKm` autour d'elle.
+            if let Some(k) = get_f("corridorKm").filter(|k| *k > 0.0 && k.is_finite()) {
+                params.insert("lab_corridor_km".into(), java_num(k));
+                params.insert("lab_corridor_coarse".into(), java_num(get_f("corridorCoarse").unwrap_or(2.0)));
+            }
+        }
+        if scout && op == "single" && jbool(input, "anytime").unwrap_or(false) {
+            let levels = input.get("anytimeLevels").and_then(Value::as_str).unwrap_or("2,1.4");
+            params.insert("lab_anytime".into(), levels.to_string());
+            if jbool(input, "anytimeTight").unwrap_or(false) {
+                params.insert("lab_anytime_tight".into(), "1".into());
+            }
         }
         let start = Instant::now();
         let files = self.files.clone();
@@ -583,7 +704,7 @@ impl LocalEngine {
                 let replay =
                     run(&files, cache, "hypercruise-reference-temps", &points, &full, Some(&stitched), remaining as u64, Some(&watch))?;
                 let bypass_nodes = bypass.raw.as_ref().map_or(0, |b| b.nodes.len());
-                let result = RouteResult { json: replay.json, raw: Some(stitched.clone()) };
+                let result = RouteResult { json: replay.json, raw: Some(stitched.clone()), anytime: None };
                 sess.raw.insert(tag.clone(), result.clone());
                 routes.push(json!({
                         "name": tag,
@@ -613,7 +734,11 @@ impl LocalEngine {
                 };
                 let profile = if mode == "fast" { "hypercruise-reference-temps" } else { "hypercruise-306-thermal" };
                 let r = run(&files, cache, profile, &points, &params, guide.as_ref(), ms_u, Some(&watch))?;
-                routes.push(json!({"name": tag, "data": serde_json::from_str::<Value>(&r.json).unwrap()}));
+                routes.push(json!({
+                    "name": tag,
+                    "data": serde_json::from_str::<Value>(&r.json).unwrap(),
+                    "anytime": r.anytime.map(|(n, k, done)| json!({"levels": n, "reached": k, "complete": done})),
+                }));
                 if op != "fixed" {
                     sess.raw.insert(tag.clone(), r);
                 }

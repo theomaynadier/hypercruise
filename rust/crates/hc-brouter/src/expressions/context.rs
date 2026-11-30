@@ -209,6 +209,8 @@ pub struct ExpressionContext {
     current_offset: usize,
     /// Sorties courantes du contexte voisin (pour `way:xxx` dans le contexte des nœuds).
     foreign_vars: Vec<f32>,
+    /// Empreinte du profil analysé (texte + valeurs injectées lues par le profil) : clé du cache de cases décodées.
+    signature: u64,
 }
 
 impl ExpressionContext {
@@ -236,6 +238,7 @@ impl ExpressionContext {
             model_class: None,
             no_start_ways: Vec::new(),
             decode_forbidden: true,
+            signature: 0,
             cache: cached.then(ResultCache::default),
             current_vars: Arc::from(Vec::new()),
             current_offset: 0,
@@ -283,6 +286,18 @@ impl ExpressionContext {
         self.variable_data[..self.min_write_idx].copy_from_slice(&read_only[..self.min_write_idx]);
         if self.list.is_empty() {
             return Err(ParseError(format!("profile does not contain expressions for context {name} (old version?)")));
+        }
+        // Empreinte : seules les valeurs injectées que le profil mentionne peuvent changer le résultat.
+        {
+            use std::hash::{Hash, Hasher};
+            let mut h = rustc_hash::FxHasher::default();
+            name.hash(&mut h);
+            self.lookup_version.hash(&mut h);
+            profile.hash(&mut h);
+            let mut used: Vec<&(String, String)> = key_values.iter().filter(|(k, _)| profile.contains(k.as_str())).collect();
+            used.sort();
+            used.hash(&mut h);
+            self.signature = h.finish();
         }
         Ok(())
     }
@@ -755,6 +770,10 @@ impl ExpressionContext {
     /// `setInverseVars` : lit les sorties du sens inverse de la dernière évaluation.
     pub fn set_inverse_vars(&mut self) {
         self.current_offset = self.build_in_idx.len();
+    }
+
+    pub fn signature(&self) -> u64 {
+        self.signature
     }
 
     pub fn set_decode_forbidden(&mut self, v: bool) {

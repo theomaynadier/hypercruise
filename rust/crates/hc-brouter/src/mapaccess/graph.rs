@@ -156,10 +156,17 @@ pub struct TransferNode {
 
 /// `GeometryDecoder.decodeGeometry` : points intermédiaires dans le sens de parcours.
 pub fn decode_geometry(geometry: &[u8], source: (i32, i32, i16), target: (i32, i32, i16), reverse_link: bool) -> Vec<TransferNode> {
+    let mut out = Vec::new();
+    decode_geometry_into(&mut out, geometry, source, target, reverse_link);
+    out
+}
+
+/// Comme `decode_geometry`, dans un tampon réutilisé (vidé d'abord).
+pub fn decode_geometry_into(out: &mut Vec<TransferNode>, geometry: &[u8], source: (i32, i32, i16), target: (i32, i32, i16), reverse_link: bool) {
+    out.clear();
     let start = if reverse_link { target } else { source };
     let mut r = ByteDataReader::new(geometry);
     let (mut olon, mut olat, mut oselev) = (start.0, start.1, start.2 as i32);
-    let mut out = Vec::new();
     while r.has_more_data() {
         let ilon = olon + r.read_var_length_signed();
         let ilat = olat + r.read_var_length_signed();
@@ -172,7 +179,6 @@ pub fn decode_geometry(geometry: &[u8], source: (i32, i32, i16), target: (i32, i
     if reverse_link {
         out.reverse();
     }
-    out
 }
 
 /// Graphe + table des nœuds creux et compteurs mémoire (`OsmNodesMap`).

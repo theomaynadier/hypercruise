@@ -11,15 +11,76 @@ use crate::expressions::ExpressionContext;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::io;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 const RETRY_RANGE: f64 = 250.0;
 const MAX_DYNAMIC_CATCHES: i32 = 20;
 
-/// Fichiers RD5 ouverts, partagés d'un `NodesCache` au suivant (`fileCache`).
+/// Fichiers RD5 ouverts, partagés d'un `NodesCache` au suivant (`fileCache`), et cases décodées
+/// (immuables, partagées entre les passes de recherche et entre les jobs : une case n'est décodée qu'une fois).
 #[derive(Default, Clone)]
 pub struct FileCache {
     files: HashMap<String, Option<Arc<PhysicalFile>>>,
+    cells: Arc<Mutex<CellCache>>,
+}
+
+/// Clé d'une case décodée : empreinte du profil, indices de la case, transferts voulus, mode détaillé.
+type CellKey = (u64, i32, i32, bool, bool);
+
+/// Plafond mémoire par défaut des cases décodées (octets).
+pub const CELL_CACHE_BYTES: usize = 256 << 20;
+
+impl FileCache {
+    /// Plafond mémoire (octets) des cases décodées conservées d'un calcul à l'autre.
+    pub fn set_cell_budget(&self, bytes: usize) {
+        self.cells.lock().unwrap().budget = bytes;
+    }
+}
+
+pub struct CellCache {
+    map: HashMap<CellKey, (Option<Arc<DecodedCell>>, u64)>,
+    bytes: usize,
+    clock: u64,
+    pub budget: usize,
+}
+
+impl Default for CellCache {
+    fn default() -> Self {
+        Self { map: HashMap::default(), bytes: 0, clock: 0, budget: CELL_CACHE_BYTES }
+    }
+}
+
+fn cell_bytes(c: &DecodedCell) -> usize {
+    use std::mem::size_of;
+    c.nodes.len() * size_of::<super::rd5::DecodedNode>()
+        + c.links.len() * size_of::<super::rd5::DecodedLink>()
+        + c.restrictions.len() * size_of::<super::rd5::TurnRestriction>()
+        + c.geom.len()
+        + c.transfer.len() * 8
+        + 64
+}
+
+impl CellCache {
+    fn get(&mut self, k: &CellKey) -> Option<Option<Arc<DecodedCell>>> {
+        self.clock += 1;
+        let clock = self.clock;
+        self.map.get_mut(k).map(|e| {
+            e.1 = clock;
+            e.0.clone()
+        })
+    }
+
+    fn put(&mut self, k: CellKey, v: Option<Arc<DecodedCell>>) {
+        self.clock += 1;
+        self.bytes += v.as_ref().map_or(64, |c| cell_bytes(c));
+        self.map.insert(k, (v, self.clock));
+        while self.bytes > self.budget && self.map.len() > 1 {
+            let oldest = self.map.iter().min_by_key(|(_, e)| e.1).map(|(k, _)| *k).expect("cache non vide");
+            if let Some((c, _)) = self.map.remove(&oldest) {
+                self.bytes = self.bytes.saturating_sub(c.as_ref().map_or(64, |c| cell_bytes(c)));
+            }
+        }
+    }
 }
 
 pub struct NodesCache {
@@ -29,10 +90,11 @@ pub struct NodesCache {
     decoded: HashSet<(i32, i32)>,
     pub graph: Graph,
     lookup_version: i16,
+    /// Empreinte du profil des voies (clé du cache de cases décodées).
+    signature: u64,
     pub detailed: bool,
     pub waypoint_matcher: Option<WaypointMatcher>,
     raw: Vec<u8>,
-    cell: DecodedCell,
     pub first_file_access_failed: bool,
     pub first_file_access_name: Option<String>,
 }
@@ -51,10 +113,10 @@ impl NodesCache {
             decoded: HashSet::default(),
             graph,
             lookup_version,
+            signature: way_ctx.signature(),
             detailed,
             waypoint_matcher: None,
             raw: Vec::new(),
-            cell: DecodedCell::default(),
             first_file_access_failed: false,
             first_file_access_name: None,
         }
@@ -102,9 +164,28 @@ impl NodesCache {
         }
         self.decoded.insert(cell);
         let want_transfer = self.waypoint_matcher.is_some();
-        if osmf.decode_cell_into(cell.0, cell.1, Some(way_ctx), want_transfer, &mut self.raw, &mut self.cell)? {
+        let key = (self.signature, cell.0, cell.1, want_transfer, self.detailed);
+        let cached = self.file_cache.cells.lock().unwrap().get(&key);
+        let arc = match cached {
+            Some(c) => c,
+            None => {
+                let _ph = crate::stats::Phase::enter(crate::stats::PH_DECODE);
+                let t0 = std::time::Instant::now();
+                let mut fresh = DecodedCell::default();
+                let decoded = osmf.decode_cell_into(cell.0, cell.1, Some(way_ctx), want_transfer, &mut self.raw, &mut fresh)?;
+                crate::stats::DECODE_NS.fetch_add(t0.elapsed().as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
+                crate::stats::DECODE_CELLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let arc = decoded.then(|| Arc::new(fresh));
+                self.file_cache.cells.lock().unwrap().put(key, arc.clone());
+                arc
+            }
+        };
+        if let Some(arc) = arc {
             let matcher = self.waypoint_matcher.as_mut().map(|m| m as &mut dyn LinkMatcher);
-            self.graph.weave(&self.cell, matcher);
+            let _ph = crate::stats::Phase::enter(crate::stats::PH_WEAVE);
+            let t1 = std::time::Instant::now();
+            self.graph.weave(&arc, matcher);
+            crate::stats::WEAVE_NS.fetch_add(t1.elapsed().as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
         }
         Ok(true)
     }

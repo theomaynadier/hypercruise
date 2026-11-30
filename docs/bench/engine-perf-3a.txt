@@ -1,0 +1,115 @@
+== build/oracle-tape/montpellier-pau.jsonl
+  hc-fast                        1722 ms (java   1643)    100600 liens   17121 ns/lien   1675974 alloc  797.0 Mo
+      décodage 640 ms (589 cases) · tissage 265 ms · ménage mémoire 272 ms (19 appels) · 126666 chemins créés
+      target-island-check      ×4        32 ms      1996 liens
+      pass0                    ×4      1132 ms     95866 liens
+      re-tracking              ×1       314 ms      1369 liens
+      route-curve-replay       ×1       136 ms      1369 liens
+  hc-fast-v110                    542 ms (java    443)      5237 liens  103576 ns/lien    414434 alloc  381.7 Mo
+      décodage 204 ms (204 cases) · tissage 121 ms · ménage mémoire 112 ms (10 appels) · 6667 chemins créés
+      target-island-check      ×5        26 ms      2495 liens
+      fixed-reference-replay   ×5       304 ms      1373 liens
+      route-curve-replay       ×1       130 ms      1369 liens
+  hc-fast-v130                    640 ms (java    689)      5237 liens  122294 ns/lien    415030 alloc  381.8 Mo
+      décodage 223 ms (204 cases) · tissage 159 ms · ménage mémoire 142 ms (10 appels) · 6782 chemins créés
+      target-island-check      ×5        30 ms      2495 liens
+      fixed-reference-replay   ×5       362 ms      1373 liens
+      route-curve-replay       ×1       159 ms      1369 liens
+  hc-economy                     2446 ms (java   1398)    189269 liens   12923 ns/lien   2948216 alloc 1038.3 Mo
+      décodage 720 ms (1215 cases) · tissage 364 ms · ménage mémoire 321 ms (20 appels) · 230007 chemins créés
+      target-island-check      ×4        30 ms      1996 liens
+      pass0                    ×4      1882 ms    183283 liens
+      re-tracking              ×1       291 ms      1995 liens
+      route-curve-replay       ×1       117 ms      1995 liens
+  hc-economy-v110                 406 ms (java    407)      6489 liens   62504 ns/lien    517871 alloc  302.6 Mo
+      décodage 27 ms (39 cases) · tissage 151 ms · ménage mémoire 84 ms (8 appels) · 9013 chemins créés
+      target-island-check      ×5        18 ms      2495 liens
+      fixed-reference-replay   ×5       164 ms      1999 liens
+      route-curve-replay       ×1       144 ms      1995 liens
+  hc-economy-v130                 392 ms (java    332)      6489 liens   60402 ns/lien    518640 alloc  302.7 Mo
+      décodage 27 ms (39 cases) · tissage 151 ms · ménage mémoire 72 ms (8 appels) · 9128 chemins créés
+      target-island-check      ×5        19 ms      2495 liens
+      fixed-reference-replay   ×5       162 ms      1999 liens
+      route-curve-replay       ×1       130 ms      1995 liens
+  hc-balance                     1108 ms (java    692)     69726 liens   15891 ns/lien   1403162 alloc  560.4 Mo
+      décodage 387 ms (602 cases) · tissage 173 ms · ménage mémoire 82 ms (10 appels) · 87456 chemins créés
+      target-island-check      ×4        29 ms      1996 liens
+      pass0                    ×4       687 ms     63572 liens
+      re-tracking              ×1       194 ms      2079 liens
+      route-curve-replay       ×1        91 ms      2079 liens
+  hc-balance-v110                 335 ms (java    257)      6657 liens   50321 ns/lien    540082 alloc  255.5 Mo
+      décodage 10 ms (38 cases) · tissage 122 ms · ménage mémoire 47 ms (6 appels) · 9587 chemins créés
+      target-island-check      ×5        18 ms      2495 liens
+      fixed-reference-replay   ×5       118 ms      2083 liens
+      route-curve-replay       ×1       117 ms      2079 liens
+  hc-balance-v130                 371 ms (java    383)      6657 liens   55748 ns/lien    540850 alloc  255.6 Mo
+      décodage 10 ms (38 cases) · tissage 134 ms · ménage mémoire 53 ms (6 appels) · 9702 chemins créés
+      target-island-check      ×5        22 ms      2495 liens
+      fixed-reference-replay   ×5       122 ms      2083 liens
+      route-curve-replay       ×1       118 ms      2079 liens
+  hc-freeFast                   17349 ms (java   9985)   2214079 liens    7836 ns/lien  29164991 alloc 5287.8 Mo
+      décodage 3257 ms (7628 cases) · tissage 994 ms · ménage mémoire 679 ms (45 appels) · 2640307 chemins créés
+      target-island-check      ×4        25 ms      1996 liens
+      pass0                    ×4     16484 ms   2205945 liens
+      re-tracking              ×1       398 ms      3069 liens
+      route-curve-replay       ×1       135 ms      3069 liens
+  hc-freeFast-v110                742 ms (java    605)      8637 liens   85913 ns/lien    837342 alloc  417.1 Mo
+      décodage 210 ms (202 cases) · tissage 152 ms · ménage mémoire 74 ms (8 appels) · 13209 chemins créés
+      target-island-check      ×5        32 ms      2495 liens
+      fixed-reference-replay   ×5       397 ms      3073 liens
+      route-curve-replay       ×1       153 ms      3069 liens
+  hc-freeFast-v130                708 ms (java    384)      8637 liens   81931 ns/lien    838097 alloc  417.1 Mo
+      décodage 208 ms (202 cases) · tissage 131 ms · ménage mémoire 77 ms (8 appels) · 13324 chemins créés
+      target-island-check      ×5        34 ms      2495 liens
+      fixed-reference-replay   ×5       379 ms      3073 liens
+      route-curve-replay       ×1       124 ms      3069 liens
+  hc-sectionMix0                11239 ms (java   4757)   1251055 liens    8984 ns/lien  26824764 alloc 3228.1 Mo
+      décodage 2166 ms (3827 cases) · tissage 697 ms · ménage mémoire 803 ms (41 appels) · 1529212 chemins créés
+      target-island-check      ×4        34 ms      1996 liens
+      pass0                    ×4     10493 ms   1245607 liens
+      re-tracking              ×1       315 ms      1726 liens
+      route-curve-replay       ×1       157 ms      1726 liens
+  hc-sectionMix0-v110             711 ms (java    569)      5951 liens  119515 ns/lien    456107 alloc  384.4 Mo
+      décodage 244 ms (205 cases) · tissage 165 ms · ménage mémoire 130 ms (10 appels) · 7755 chemins créés
+      target-island-check      ×5        32 ms      2495 liens
+      fixed-reference-replay   ×5       395 ms      1730 liens
+      route-curve-replay       ×1       165 ms      1726 liens
+  hc-sectionMix0-v130             671 ms (java    357)      5951 liens  112830 ns/lien    456643 alloc  384.4 Mo
+      décodage 227 ms (205 cases) · tissage 153 ms · ménage mémoire 114 ms (10 appels) · 7870 chemins créés
+      target-island-check      ×5        31 ms      2495 liens
+      fixed-reference-replay   ×5       379 ms      1730 liens
+      route-curve-replay       ×1       144 ms      1726 liens
+  hc-lowerCostBalance            1179 ms (java    634)     41833 liens   28194 ns/lien   1348207 alloc  557.5 Mo
+      décodage 392 ms (464 cases) · tissage 214 ms · ménage mémoire 88 ms (10 appels) · 55047 chemins créés
+      target-island-check      ×4        30 ms      1996 liens
+      pass0                    ×4       529 ms     32559 liens
+      re-tracking              ×1       306 ms      3639 liens
+      route-curve-replay       ×1       147 ms      3639 liens
+  hc-lowerCostBalance-v110        561 ms (java    303)      9777 liens   57371 ns/lien    900272 alloc  322.0 Mo
+      décodage 105 ms (169 cases) · tissage 125 ms · ménage mémoire 50 ms (6 appels) · 14849 chemins créés
+      target-island-check      ×5        21 ms      2495 liens
+      fixed-reference-replay   ×5       261 ms      3643 liens
+      route-curve-replay       ×1       142 ms      3639 liens
+  hc-lowerCostBalance-v130        501 ms (java    317)      9777 liens   51276 ns/lien    901106 alloc  322.1 Mo
+      décodage 89 ms (169 cases) · tissage 117 ms · ménage mémoire 44 ms (6 appels) · 14964 chemins créés
+      target-island-check      ×5        19 ms      2495 liens
+      fixed-reference-replay   ×5       230 ms      3643 liens
+      route-curve-replay       ×1       128 ms      3639 liens
+  hc-local0                       850 ms (java    625)     36436 liens   23332 ns/lien   1491152 alloc  477.6 Mo
+      décodage 272 ms (237 cases) · tissage 106 ms · ménage mémoire 50 ms (6 appels) · 48610 chemins créés
+      target-island-check      ×6        38 ms      2994 liens
+      pass0                    ×1       198 ms     25754 liens
+      re-tracking              ×1        18 ms       152 liens
+      route-curve-replay       ×2       119 ms      3842 liens
+      fixed-reference-replay   ×5       306 ms      3694 liens
+  hc-local0-v110                  441 ms (java    341)      9879 liens   44672 ns/lien    895782 alloc  292.2 Mo
+      décodage 1 ms (1 cases) · tissage 100 ms · ménage mémoire 50 ms (6 appels) · 15017 chemins créés
+      target-island-check      ×5        23 ms      2495 liens
+      fixed-reference-replay   ×5       148 ms      3694 liens
+      route-curve-replay       ×1       123 ms      3690 liens
+  hc-local0-v130                  445 ms (java    705)      9879 liens   45023 ns/lien    896615 alloc  292.2 Mo
+      décodage 1 ms (1 cases) · tissage 110 ms · ménage mémoire 50 ms (6 appels) · 15132 chemins créés
+      target-island-check      ×5        22 ms      2495 liens
+      fixed-reference-replay   ×5       144 ms      3694 liens
+      route-curve-replay       ×1       134 ms      3690 liens
+TOTAL 43361 ms, 4008252 liens

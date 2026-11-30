@@ -1,0 +1,407 @@
+//! Guidage : position simulée le long du trajet, calage, manœuvres, recalcul hors trajet, bandeau.
+
+use crate::engine::Backend;
+use crate::icons;
+use crate::theme::{self, *};
+use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, Sense, Shape, Stroke, Vec2};
+use hc_core::build::bearing;
+use hc_core::nav::{Fix, Guidance, Matcher, guidance};
+use hc_core::planner::PlanError;
+use hc_core::profile::Profile;
+use hc_core::reroute::{RerouteContext, Rerouted};
+use hc_core::route::Route;
+use hc_map::{LatLon, MapView, Overlay};
+use serde_json::{Value, json};
+use std::sync::mpsc::{Receiver, channel};
+use std::sync::{Arc, Mutex};
+use std::time::Instant;
+
+const BLUE: Color32 = Color32::from_rgb(0x1f, 0x5f, 0xff);
+
+/// Ce que l'utilisateur voulait en lançant le guidage (pour recalculer dans le même esprit).
+#[derive(Clone, Copy, PartialEq)]
+pub enum Intent {
+    Fast,
+    Eco,
+    Compromise,
+}
+
+pub struct NavSession {
+    pub title: String,
+    pub color: Color32,
+    route: Route,
+    points: Vec<LatLon>,
+    to: Value,
+    intent: Intent,
+    matcher: Matcher,
+    /// Progression du véhicule simulé (m) et vitesse moyenne du trajet (m/s).
+    sim_progress: f64,
+    avg_speed: f64,
+    pub speed_mult: f64,
+    pub paused: bool,
+    /// Décalage latéral simulé (m) pour essayer le recalcul.
+    deviate: f64,
+    virtual_ms: f64,
+    last_frame: Option<Instant>,
+    pos: LatLon,
+    heading: f64,
+    matched: Option<f64>,
+    lost_since_ms: Option<f64>,
+    g: Guidance,
+    rerouting: Option<Receiver<Result<Rerouted, PlanError>>>,
+    note: Option<(String, Instant)>,
+    zoom: f64,
+    controls_open: bool,
+}
+
+impl NavSession {
+    pub fn new(route: Route, title: String, color: Color32, to: Value, intent: Intent) -> Self {
+        let points = route.coordinates().to_vec();
+        let avg = if route.seconds > 0.0 { route.cumulative().last().copied().unwrap_or(0.0) / route.seconds } else { 15.0 };
+        let pos = points.first().copied().unwrap_or([0.0, 0.0]);
+        let g = guidance(&route, 0.0);
+        let heading = if points.len() > 1 { bearing(points[0], points[1]) } else { 0.0 };
+        Self {
+            title,
+            color,
+            route,
+            points,
+            to,
+            intent,
+            matcher: Matcher::default(),
+            sim_progress: 0.0,
+            avg_speed: avg,
+            speed_mult: 4.0,
+            paused: false,
+            deviate: 0.0,
+            virtual_ms: 1.0e9,
+            last_frame: None,
+            pos,
+            heading,
+            matched: Some(0.0),
+            lost_since_ms: None,
+            g,
+            rerouting: None,
+            note: None,
+            zoom: 16.0,
+            controls_open: false,
+        }
+    }
+
+    fn set_route(&mut self, route: Route) {
+        self.points = route.coordinates().to_vec();
+        self.avg_speed = if route.seconds > 0.0 { route.cumulative().last().copied().unwrap_or(0.0) / route.seconds } else { 15.0 };
+        self.g = guidance(&route, 0.0);
+        self.route = route;
+        self.matcher.reset();
+        self.sim_progress = 0.0;
+        self.deviate = 0.0;
+        self.lost_since_ms = None;
+        self.matched = Some(0.0);
+    }
+
+    /// Avance la simulation d'un pas, calage, détection d'écart, recalcul. Renvoie `true` à l'arrivée.
+    fn step(&mut self, ctx: &egui::Context, backend: &Arc<Mutex<Backend>>, profile: &Profile) {
+        let now = Instant::now();
+        let dt = self.last_frame.map_or(0.0, |t| now.duration_since(t).as_secs_f64()).min(1.0);
+        self.last_frame = Some(now);
+        if let Some(rx) = &self.rerouting
+            && let Ok(r) = rx.try_recv()
+        {
+            self.rerouting = None;
+            match r {
+                Ok(out) => {
+                    self.note = Some(("Nouvel itinéraire calculé".into(), Instant::now()));
+                    self.set_route(out.route);
+                }
+                Err(e) => self.note = Some((format!("Recalcul impossible : {}", e.message), Instant::now())),
+            }
+        }
+        if self.paused || self.g.arrived {
+            return;
+        }
+        let total = self.g.total;
+        self.sim_progress = (self.sim_progress + self.avg_speed * self.speed_mult * dt).min(total);
+        self.virtual_ms += dt * self.speed_mult * 1000.0;
+        let on_route = self.route.geom.point_at(self.sim_progress);
+        let ahead = self.route.geom.point_at((self.sim_progress + 5.0).min(total));
+        let h = if hc_core::geo::distance(on_route, ahead) > 0.2 { bearing(on_route, ahead) } else { self.heading };
+        // Décalage latéral (sortie de route simulée) : perpendiculaire à gauche du cap.
+        let side = (h - 90.0).to_radians();
+        let k = self.deviate / 111_320.0;
+        let p = [on_route[0] + k * side.cos(), on_route[1] + k * side.sin() / on_route[0].to_radians().cos()];
+        let fix = Fix { lat: p[0], lon: p[1], accuracy: 5.0, speed: self.avg_speed * self.speed_mult * 3.6, bearing: Some(h), time_ms: self.virtual_ms };
+        self.pos = p;
+        self.heading = h;
+        match self.matcher.match_fix(&self.route, &fix, Some(h)) {
+            Some(m) => {
+                self.matched = Some(m.progress);
+                self.lost_since_ms = None;
+                self.g = guidance(&self.route, m.progress);
+            }
+            None => {
+                self.matched = None;
+                let since = *self.lost_since_ms.get_or_insert(self.virtual_ms);
+                if self.virtual_ms - since >= 4000.0 && self.rerouting.is_none() {
+                    self.start_reroute(ctx, backend, profile);
+                }
+            }
+        }
+        ctx.request_repaint();
+    }
+
+    fn start_reroute(&mut self, ctx: &egui::Context, backend: &Arc<Mutex<Backend>>, profile: &Profile) {
+        let (tx, rx) = channel();
+        self.rerouting = Some(rx);
+        self.note = Some(("Recalcul de l'itinéraire…".into(), Instant::now()));
+        let from = json!({ "lat": self.pos[0], "lon": self.pos[1], "label": "Position" });
+        let (to, route, progress, heading, intent) = (self.to.clone(), self.route.clone(), self.g.progress, self.heading, self.intent);
+        let (backend, mut profile, ctx) = (backend.clone(), profile.clone(), ctx.clone());
+        profile.extreme = false;
+        std::thread::spawn(move || {
+            let mut guard = backend.lock().unwrap();
+            let Backend { native, planner } = &mut *guard;
+            let context = RerouteContext { route: &route, progress, compromise_choice: None };
+            let mode = if intent == Intent::Compromise { "compromise" } else { "eco" };
+            let r = planner.reroute(native, None, &from, &to, &profile, intent == Intent::Fast, Some(heading), mode, None, Some(&context));
+            let _ = tx.send(r);
+            ctx.request_repaint();
+        });
+    }
+
+    /// Dessine la carte suiveuse, le bandeau de manœuvre et la carte du bas. Renvoie `true` pour quitter.
+    pub fn ui(&mut self, ui: &mut egui::Ui, map: &mut MapView, backend: &Arc<Mutex<Backend>>, profile: &Profile) -> bool {
+        let ctx = ui.ctx().clone();
+        self.step(&ctx, backend, profile);
+        let size = ui.available_size();
+        // Zoom selon la vitesse, lissé ; véhicule dans le tiers bas de l'écran.
+        let kmh = self.avg_speed * 3.6;
+        let want = (17.3 - kmh / 55.0).clamp(14.6, 17.4);
+        self.zoom += (want - self.zoom) * 0.05;
+        map.locked = true;
+        map.zoom = self.zoom;
+        map.follow(self.pos, self.heading, f64::from(size.y) * 0.2);
+        let done_idx = self.route.geom.cumulative.partition_point(|&c| c <= self.g.progress).min(self.points.len());
+        let (behind, ahead) = self.points.split_at(done_idx.saturating_sub(1).min(self.points.len()));
+        let overlays = [
+            Overlay { points: behind, color: Color32::from_rgb(0xA8, 0xA3, 0xC0), width: 8.0, selected: false },
+            Overlay { points: ahead, color: BLUE, width: 9.0, selected: true },
+        ];
+        let dest = self.points.last().copied();
+        let markers: Vec<(LatLon, Color32, &str)> = dest.map(|d| vec![(d, DANGER, "")]).unwrap_or_default();
+        let (_, rect) = map.show(ui, size, &overlays, &markers);
+        let painter = ui.painter_at(rect);
+        // Véhicule : flèche pointant vers le haut de l'écran (cap en haut).
+        let c = map.project(rect, self.pos);
+        painter.circle_filled(c + Vec2::new(0.0, 3.0), 20.0, Color32::from_black_alpha(35));
+        let tri = vec![c + Vec2::new(0.0, -18.0), c + Vec2::new(14.0, 14.0), c + Vec2::new(0.0, 6.0), c + Vec2::new(-14.0, 14.0)];
+        painter.add(Shape::convex_polygon(tri, BLUE, Stroke::new(3.0, Color32::WHITE)));
+        let g = self.g.clone();
+        let mut quit = false;
+        let narrow = rect.width() < 560.0;
+        let col_w = if narrow { rect.width() - 24.0 } else { 460.0 };
+
+        // Bandeau de manœuvre : encre violette, passe en menthe quand la manœuvre est proche.
+        let near = g.next.as_ref().is_some_and(|m| m.distance < 120.0);
+        let (bg, fg, sub) = if near { (Color32::from_rgb(0x34, 0xD3, 0x99), BANNER, Color32::from_rgb(0x14, 0x53, 0x3C)) } else { (BANNER, Color32::WHITE, BANNER_SUB) };
+        let top = Rect::from_min_size(rect.min + Vec2::new(12.0, 12.0), Vec2::new(col_w, 124.0));
+        painter.rect_filled(top.translate(Vec2::new(0.0, 5.0)), 24.0, Color32::from_black_alpha(40));
+        painter.rect_filled(top, 24.0, bg);
+        if !near {
+            let right = Rect::from_min_max(Pos2::new(top.center().x, top.top()), top.max);
+            painter.rect_filled(right, CornerRadius { nw: 0, sw: 0, ne: 24, se: 24 }, BANNER2.gamma_multiply(0.55));
+        }
+        if let Some(m) = &g.next {
+            draw_maneuver(&painter, top.min + Vec2::new(52.0, 52.0), m.kind, fg, 1.25);
+            painter.text(top.min + Vec2::new(104.0, 14.0), Align2::LEFT_TOP, fmt_distance(m.distance), FontId::new(44.0, xbold_family()), fg);
+            let mut text = m.instruction.clone();
+            if text.ends_with('.') {
+                text.pop();
+            }
+            painter.text(top.min + Vec2::new(104.0, 66.0), Align2::LEFT_TOP, text, FontId::new(19.0, bold_family()), fg);
+        }
+        painter.line_segment([top.min + Vec2::new(20.0, 94.0), top.max - Vec2::new(20.0, 30.0)], Stroke::new(1.0, fg.gamma_multiply(0.18)));
+        painter.text(top.min + Vec2::new(20.0, 108.0), Align2::LEFT_CENTER, "DÉMO · POSITION SIMULÉE", FontId::new(12.0, bold_family()), sub);
+        if let Some(t) = &g.then {
+            let r = Rect::from_min_size(top.left_bottom() + Vec2::new(14.0, 8.0), Vec2::new(190.0, 40.0));
+            painter.rect_filled(r, 14.0, BANNER);
+            painter.text(r.left_center() + Vec2::new(14.0, 0.0), Align2::LEFT_CENTER, "Puis", FontId::new(15.0, bold_family()), BANNER_SUB);
+            draw_maneuver(&painter, r.left_center() + Vec2::new(78.0, 0.0), t.kind, Color32::WHITE, 0.5);
+            painter.text(r.right_center() - Vec2::new(14.0, 0.0), Align2::RIGHT_CENTER, fmt_distance((t.distance - g.next.as_ref().map_or(0.0, |n| n.distance)).max(0.0)), FontId::new(15.0, bold_family()), Color32::WHITE);
+        }
+        // Note (recalcul…).
+        if self.rerouting.is_none() && self.note.as_ref().is_some_and(|(_, t)| t.elapsed().as_secs() >= 6) {
+            self.note = None;
+        }
+        if let Some((n, _)) = &self.note {
+            let gl = painter.layout_no_wrap(n.clone(), FontId::new(14.0, bold_family()), Color32::WHITE);
+            let r = Rect::from_center_size(Pos2::new(rect.center().x, top.bottom() + 66.0), Vec2::new(gl.size().x + 32.0, 34.0));
+            painter.rect_filled(r, 17.0, COMP_INK);
+            painter.galley(r.center() - gl.size() / 2.0, gl, Color32::WHITE);
+        }
+
+        // Carte du bas : arrivée, durée, distance, boutons.
+        let card_h = 132.0;
+        let card = Rect::from_min_size(Pos2::new(rect.left() + 12.0, rect.bottom() - card_h - 12.0), Vec2::new(col_w, card_h));
+        painter.rect_filled(card.translate(Vec2::new(0.0, 5.0)), 26.0, Color32::from_black_alpha(36));
+        painter.rect_filled(card, 26.0, SURFACE);
+        let eta = chrono::Local::now() + chrono::Duration::seconds(g.remaining_s as i64);
+        painter.text(card.min + Vec2::new(20.0, 16.0), Align2::LEFT_TOP, eta.format("%H:%M").to_string(), FontId::new(34.0, xbold_family()), TEXT);
+        painter.text(
+            card.min + Vec2::new(20.0, 58.0),
+            Align2::LEFT_TOP,
+            format!("{}  ·  {}", duration(g.remaining_s), format!("{:.1} km", g.remaining_m / 1000.0).replace('.', ",")),
+            FontId::new(15.0, bold_family()),
+            TEXT2,
+        );
+        let litres = self.route.native_fuel.liters * g.remaining_m / g.total.max(1.0);
+        painter.text(Pos2::new(card.min.x + 150.0, card.min.y + 30.0), Align2::LEFT_CENTER, format!("≈ {litres:.1} L").replace('.', ","), FontId::new(15.0, bold_family()), ECO_INK);
+        // Boutons de la carte.
+        let mut open_controls = false;
+        let btn_y = card.bottom() - 46.0;
+        let mut x = card.left() + 14.0;
+        for (label, icon) in [("Le trajet", 0), ("Options", 1)] {
+            let gl = painter.layout_no_wrap(label.to_string(), FontId::new(14.5, bold_family()), TEXT);
+            let r = Rect::from_min_size(Pos2::new(x, btn_y), Vec2::new(gl.size().x + 56.0, 38.0));
+            let id = ui.id().with(("navbtn", label));
+            let resp = ui.interact(r, id, Sense::click());
+            painter.rect_filled(r, 19.0, if resp.hovered() { ACCENT_SOFT } else { SURFACE2 });
+            if icon == 0 {
+                icons::list(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT);
+            } else {
+                icons::sliders(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT);
+            }
+            painter.galley(Pos2::new(r.left() + 38.0, r.center().y - gl.size().y / 2.0), gl, TEXT);
+            if resp.clicked() && icon == 1 {
+                open_controls = true;
+            }
+            x = r.right() + 8.0;
+        }
+        if open_controls {
+            self.controls_open = !self.controls_open;
+        }
+        // Mode (pastille verte) et fermeture.
+        let gl = painter.layout_no_wrap(self.title.clone(), FontId::new(14.5, bold_family()), Color32::WHITE);
+        let chip = Rect::from_min_size(Pos2::new(card.right() - gl.size().x - 52.0 - 14.0, btn_y), Vec2::new(gl.size().x + 52.0, 38.0));
+        painter.rect_filled(chip, 19.0, self.color);
+        icons::leaf(&painter, chip.left_center() + Vec2::new(20.0, 0.0), 7.0, Color32::WHITE);
+        painter.galley(Pos2::new(chip.left() + 36.0, chip.center().y - gl.size().y / 2.0), gl, Color32::WHITE);
+        let close = Rect::from_center_size(Pos2::new(card.right() - 38.0, card.top() + 38.0), Vec2::splat(46.0));
+        let cr = ui.interact(close, ui.id().with("nav-close"), Sense::click());
+        painter.circle_filled(close.center(), 23.0, if cr.hovered() { FAST_SOFT } else { SURFACE2 });
+        icons::close(&painter, close.center(), 7.0, DANGER);
+        if cr.clicked() {
+            quit = true;
+        }
+        // Vitesse et limitation, route courante.
+        let sp = Pos2::new(card.left() + 56.0, card.top() - 52.0);
+        painter.circle_filled(sp + Vec2::new(0.0, 3.0), 42.0, Color32::from_black_alpha(36));
+        painter.circle(sp, 42.0, SURFACE, Stroke::new(4.0, ECO));
+        let speed = if self.paused || g.arrived { 0.0 } else { kmh };
+        painter.text(sp - Vec2::new(0.0, 5.0), Align2::CENTER_CENTER, format!("{speed:.0}"), FontId::new(32.0, xbold_family()), TEXT);
+        painter.text(sp + Vec2::new(0.0, 22.0), Align2::CENTER_CENTER, "km/h", FontId::new(11.5, bold_family()), TEXT2);
+        if let Some(l) = g.limit {
+            let lc = sp + Vec2::new(40.0, -34.0);
+            painter.circle(lc, 21.0, SURFACE, Stroke::new(4.5, Color32::from_rgb(0xE5, 0x4B, 0x4B)));
+            painter.text(lc, Align2::CENTER_CENTER, l.to_string(), FontId::new(18.0, xbold_family()), TEXT);
+        }
+        let road = if g.road_ref.is_empty() { road_label(&g.road_class) } else { g.road_ref.clone() };
+        if !road.is_empty() {
+            let gl = painter.layout_no_wrap(road, FontId::new(16.0, bold_family()), Color32::WHITE);
+            let r = Rect::from_min_size(Pos2::new(sp.x + 54.0, sp.y - 20.0), Vec2::new(gl.size().x + 40.0, 40.0));
+            painter.rect_filled(r, 14.0, BANNER);
+            painter.galley(r.center() - gl.size() / 2.0, gl, Color32::WHITE);
+        }
+        // Commandes de simulation.
+        if self.controls_open {
+            egui::Area::new(egui::Id::new("nav-controls")).fixed_pos(Pos2::new(card.left() + 14.0, card.top() - 12.0)).pivot(Align2::LEFT_BOTTOM).show(&ctx, |ui| {
+                theme::card().show(ui, |ui| {
+                    ui.label(bold("Simulation", 15.0));
+                    ui.horizontal(|ui| {
+                        if theme::chip(ui, if self.paused { "▶ Reprendre" } else { "Pause" }, self.paused).clicked() {
+                            self.paused = !self.paused;
+                        }
+                        for m in [1.0, 4.0, 10.0, 30.0] {
+                            if theme::chip(ui, &format!("×{m}"), self.speed_mult == m).clicked() {
+                                self.speed_mult = m;
+                            }
+                        }
+                    });
+                    if theme::secondary_button(ui, "Sortir de la route").clicked() {
+                        self.deviate = 140.0;
+                        self.controls_open = false;
+                    }
+                });
+            });
+        }
+        if g.arrived {
+            let r = Rect::from_center_size(rect.center(), Vec2::new(360.0, 80.0));
+            painter.rect_filled(r, 24.0, ECO);
+            painter.text(r.center(), Align2::CENTER_CENTER, "Vous êtes arrivé", FontId::new(26.0, xbold_family()), Color32::WHITE);
+        }
+        quit
+    }
+}
+
+fn road_label(class: &str) -> String {
+    match class {
+        "motorway" => "Autoroute",
+        "trunk" => "Voie rapide",
+        "primary" => "Route nationale",
+        "secondary" | "tertiary" => "Route départementale",
+        "residential" | "living_street" => "Rue",
+        _ => "",
+    }
+    .to_string()
+}
+
+fn duration(seconds: f64) -> String {
+    let m = (seconds / 60.0).round() as i64;
+    if m >= 60 { format!("{} h {:02}", m / 60, m % 60) } else { format!("{m} min") }
+}
+
+fn fmt_distance(m: f64) -> String {
+    if m >= 1000.0 {
+        format!("{:.1} km", m / 1000.0).replace('.', ",")
+    } else {
+        let step = if m >= 200.0 { 50.0 } else { 10.0 };
+        format!("{:.0} m", (m / step).round() * step)
+    }
+}
+
+/// Pictogramme de manœuvre dessiné au pinceau (types BRouter convertis par `build::route`).
+fn draw_maneuver(p: &egui::Painter, c: Pos2, kind: i32, color: Color32, k: f32) {
+    let angle: f64 = match kind {
+        15 | 21 => -90.0,
+        14 => -45.0,
+        16 => -135.0,
+        10 | 20 => 90.0,
+        9 => 45.0,
+        11 => 135.0,
+        24 => -30.0,
+        23 => 30.0,
+        12 | 13 => 180.0,
+        _ => 0.0,
+    };
+    if kind == 4 {
+        p.circle_filled(c, 20.0 * k, color);
+        p.text(c, Align2::CENTER_CENTER, "⚑", FontId::proportional(22.0 * k), BANNER);
+        return;
+    }
+    if matches!(kind, 26 | 27) {
+        p.circle_stroke(c + Vec2::new(0.0, 6.0 * k), 12.0 * k, Stroke::new(4.0 * k, color));
+    }
+    // Flèche qui monte puis tourne de `angle` : tige verticale, pointe orientée.
+    let scale = k;
+    let rot = |v: Vec2, a: f64| {
+        let (s, k) = (a.to_radians().sin() as f32, a.to_radians().cos() as f32);
+        Vec2::new(v.x * k - v.y * s, v.x * s + v.y * k) * scale
+    };
+    let knee = c + Vec2::new(0.0, 4.0 * scale);
+    let start = c + Vec2::new(0.0, 24.0 * scale);
+    let tip = knee + rot(Vec2::new(0.0, -22.0), angle);
+    p.line_segment([start, knee], Stroke::new(7.0 * scale, color));
+    p.line_segment([knee, tip], Stroke::new(7.0 * scale, color));
+    let head = [tip + rot(Vec2::new(0.0, -11.0), angle), tip + rot(Vec2::new(-11.0, 2.0), angle), tip + rot(Vec2::new(11.0, 2.0), angle)];
+    p.add(Shape::convex_polygon(head.to_vec(), color, Stroke::NONE));
+}

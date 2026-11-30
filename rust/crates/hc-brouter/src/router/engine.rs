@@ -110,6 +110,51 @@ pub struct RawNode {
     pub cost: i32,
 }
 
+/// Corridor de recherche : cases (en micro-degrés) à moins de ~2 rayons d'un tracé grossier.
+pub struct Corridor {
+    cells: HashSet<(i32, i32)>,
+    csx: i32,
+    csy: i32,
+}
+
+impl Corridor {
+    /// `points` : (ilon, ilat) du tracé grossier ; `radius_m` : demi-largeur voulue.
+    fn new(points: &[(i32, i32)], radius_m: f64) -> Self {
+        let lat0 = points.first().map_or(0.0, |p| p.1 as f64 / 1e6 - 90.0);
+        let csy = (radius_m / 0.11132).max(1000.0) as i32;
+        let csx = (radius_m / (0.11132 * lat0.to_radians().cos().max(0.2))).max(1000.0) as i32;
+        let mut cells = HashSet::default();
+        let mut add = |lon: i32, lat: i32| {
+            let (cx, cy) = (lon.div_euclid(csx), lat.div_euclid(csy));
+            for dx in -1..=1 {
+                for dy in -1..=1 {
+                    cells.insert((cx + dx, cy + dy));
+                }
+            }
+        };
+        for w in points.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            let steps = ((((b.0 - a.0).abs() / csx).max((b.1 - a.1).abs() / csy)) + 1).min(10_000);
+            for i in 0..=steps {
+                let t = i as f64 / steps as f64;
+                add(a.0 + ((b.0 - a.0) as f64 * t) as i32, a.1 + ((b.1 - a.1) as f64 * t) as i32);
+            }
+        }
+        if points.len() == 1 {
+            add(points[0].0, points[0].1);
+        }
+        Self { cells, csx, csy }
+    }
+
+    #[inline]
+    fn contains(&self, ilon: i32, ilat: i32) -> bool {
+        self.cells.contains(&(ilon.div_euclid(self.csx), ilat.div_euclid(self.csy)))
+    }
+}
+
+/// Taille de l'arène des chemins au-delà de laquelle on cherche les chemins morts.
+const COMPACT_FIRST: usize = 400_000;
+
 pub struct RoutingEngine {
     pub rc: RoutingContext,
     segment_dir: PathBuf,
@@ -136,6 +181,14 @@ pub struct RoutingEngine {
     pub lab_detailed_tracks: Vec<Option<OsmTrack>>,
     pub lab_raw_tracks: Vec<Option<OsmTrack>>,
     lab_alternative_index: i32,
+    /// Zone autorisée de la recherche (corridor autour d'un premier tracé grossier).
+    corridor: Option<Corridor>,
+    /// Dernier calcul « anytime » : (niveaux prévus, niveau atteint, terminé jusqu'au dernier ?).
+    pub anytime_info: Option<(usize, usize, bool)>,
+    /// Tampon réutilisé pour la liste des liens d'un nœud.
+    link_buf: Vec<LinkId>,
+    /// Taille de l'arène des chemins qui déclenche le prochain ramasse-miettes.
+    compact_at: usize,
     pub alternative_idx: i32,
     pub links_processed: i64,
     pub error_message: Option<String>,
@@ -170,6 +223,10 @@ impl RoutingEngine {
             lab_detailed_tracks: Vec::new(),
             lab_raw_tracks: Vec::new(),
             lab_alternative_index: 0,
+            corridor: None,
+            anytime_info: None,
+            link_buf: Vec::new(),
+            compact_at: COMPACT_FIRST,
             alternative_idx: 0,
             links_processed: 0,
             error_message: None,
@@ -542,18 +599,65 @@ impl RoutingEngine {
                 factors[0] = h;
             }
         }
-        for (cfi, &f) in factors.iter().enumerate() {
+        // Corridor : recherche grossière (heuristique renforcée) puis recherche normale restreinte autour d'elle.
+        let corridor_km: f64 = self.rc.key_values.get("lab_corridor_km").and_then(|v| v.parse().ok()).unwrap_or(0.0);
+        let mut corridor_used = false;
+        if corridor_km > 0.0 && factors[0] > 0.0 && ref_track.is_none() {
+            let coarse: f64 = self.rc.key_values.get("lab_corridor_coarse").and_then(|v| v.parse().ok()).unwrap_or(2.0);
+            self.last_air_distance_cost_factor = 0.0;
+            self.air_distance_cost_factor = factors[0] * coarse;
+            if let Ok(Some(t)) = self.find_track("pass-coarse", start, Some(end), None, None, false) {
+                let pts: Vec<(i32, i32)> = t.nodes.iter().map(|&e| (self.elems.get(e).ilon, self.elems.get(e).ilat)).collect();
+                if pts.len() > 1 {
+                    self.corridor = Some(Corridor::new(&pts, corridor_km * 1000.0));
+                    corridor_used = true;
+                }
+            }
+        }
+        // Mode « anytime » : poids d'heuristique décroissants (ex. 2, 1,4, puis 1 × le poids normal). Chaque niveau donne un
+        // tracé complet, le suivant l'améliore en s'appuyant sur lui (coupe de coût) ; au délai, on garde le meilleur.
+        let levels: Vec<f64> = self
+            .rc
+            .key_values
+            .get("lab_anytime")
+            .map(|v| v.split(',').filter_map(|x| x.trim().parse::<f64>().ok()).filter(|m| *m > 1.0).collect())
+            .unwrap_or_default();
+        let anytime_on = !levels.is_empty() && ref_track.is_none() && factors[0] > 0.0 && factors[1] < 0.0 && corridor_km <= 0.0;
+        let pass_factors: Vec<f64> = if anytime_on {
+            let f0 = factors[0];
+            let mut v: Vec<f64> = levels.iter().map(|m| f0 * m).collect();
+            v.push(f0);
+            v
+        } else {
+            factors.to_vec()
+        };
+        let tight: bool = self.rc.key_values.get("lab_anytime_tight").is_some_and(|v| v == "1");
+        let mut reached = 0usize;
+        for (cfi, &f) in pass_factors.iter().enumerate() {
             if cfi > 0 {
-                self.last_air_distance_cost_factor = factors[cfi - 1];
+                self.last_air_distance_cost_factor = if anytime_on && tight { 0.0 } else { pass_factors[cfi - 1] };
             }
             self.air_distance_cost_factor = f;
             if f < 0.0 {
                 continue;
             }
-            let name = if cfi == 0 { "pass0" } else { "pass1" };
-            let t = match self.find_track(name, start, Some(end), track.as_ref(), ref_track, false) {
+            let name = if anytime_on { format!("any{cfi}") } else if cfi == 0 { "pass0".to_string() } else { "pass1".to_string() };
+            let name = name.as_str();
+            let mut attempt = self.find_track(name, start, Some(end), track.as_ref(), ref_track, false);
+            if corridor_used && matches!(attempt, Ok(None)) {
+                // Rien dans le corridor : on relance sans restriction.
+                self.corridor = None;
+                corridor_used = false;
+                attempt = self.find_track(name, start, Some(end), track.as_ref(), ref_track, false);
+            }
+            let t = match attempt {
                 Ok(t) => t,
                 Err(e) => {
+                    // Délai dépassé à partir du deuxième niveau : le tracé déjà trouvé est le résultat.
+                    let timed_out = matches!(&e, EngineError::Illegal(m) if m.contains("timeout") || m.contains("thread-priority-watchdog"));
+                    if anytime_on && track.is_some() && timed_out && !self.terminated.load(Ordering::Relaxed) {
+                        break;
+                    }
                     if !self.terminated.load(Ordering::Relaxed)
                         && let (Some(mp), Some(tr)) = (self.match_path, &track)
                     {
@@ -570,10 +674,18 @@ impl RoutingEngine {
                 (t, _, _) => t,
             };
             match t {
-                Some(t) => track = Some(t),
+                Some(t) => {
+                    // En anytime, un niveau ne remplace jamais un tracé moins cher.
+                    if !(anytime_on && track.as_ref().is_some_and(|b| b.cost <= t.cost)) {
+                        track = Some(t);
+                    }
+                    reached = cfi + 1;
+                }
                 None => return illegal(format!("no track found at pass={cfi}")),
             }
         }
+        self.anytime_info = anytime_on.then_some((pass_factors.len(), reached, reached == pass_factors.len()));
+        self.corridor = None;
         let Some(mut track) = track else { return illegal("no track found") };
         self.found_candidate_raw_track = Some(track.clone());
         if ref_track.is_none() {
@@ -782,12 +894,72 @@ impl RoutingEngine {
         };
         self.nc().graph.cleanup_mode = mode;
         self.paths.clear();
+        let (t0, l0) = (Instant::now(), self.links_processed);
         let r = self.find_track_inner(operation, start, end, cost_cutting, ref_track, fast_partial);
+        crate::stats::record_op(operation, t0, self.links_processed - l0);
         self.rc.restore_nogo_list();
         r
     }
 
+    /// Ramasse-miettes de l'arène des chemins : ne garde que les chemins encore atteignables (file ouverte,
+    /// bordure, chaînes de détenteurs des liens encore utilisés) et renumérote, sans changer l'ordre d'exploration.
+    /// Java laisse faire son GC ; ici l'arène ne se vidait jamais (≈ 500 Mo sur un long trajet).
+    fn compact_paths(&mut self, open_border: &mut [PathId]) {
+        let n = self.paths.len();
+        let mut live = vec![false; n];
+        let mut stack: Vec<PathId> = Vec::new();
+        self.open_set.for_each(|v| stack.push(v));
+        stack.extend(open_border.iter().copied());
+        {
+            let g = &self.nodes_cache.as_ref().unwrap().graph;
+            for lk in &g.links {
+                if !lk.is_unused() {
+                    stack.extend(lk.first_holder);
+                    stack.extend(lk.reverse_holder);
+                }
+            }
+        }
+        let mut count = 0usize;
+        while let Some(p) = stack.pop() {
+            if live[p as usize] {
+                continue;
+            }
+            live[p as usize] = true;
+            count += 1;
+            if let Some(nx) = self.paths[p as usize].next_for_link {
+                stack.push(nx);
+            }
+        }
+        // Pas la peine si peu de chemins sont morts.
+        self.compact_at = (count * 3).max(COMPACT_FIRST);
+        if count * 2 > n {
+            return;
+        }
+        let mut map = vec![PathId::MAX; n];
+        let mut fresh: Vec<Path> = Vec::with_capacity(count + count / 4);
+        for (i, p) in std::mem::take(&mut self.paths).into_iter().enumerate() {
+            if live[i] {
+                map[i] = fresh.len() as PathId;
+                fresh.push(p);
+            }
+        }
+        for p in &mut fresh {
+            p.next_for_link = p.next_for_link.map(|x| map[x as usize]);
+        }
+        let remap = |h: Option<PathId>| h.and_then(|x| (map[x as usize] != PathId::MAX).then(|| map[x as usize]));
+        for lk in &mut self.nodes_cache.as_mut().unwrap().graph.links {
+            lk.first_holder = remap(lk.first_holder);
+            lk.reverse_holder = remap(lk.reverse_holder);
+        }
+        self.open_set.map_values(|v| map[v as usize]);
+        for b in open_border.iter_mut() {
+            *b = map[*b as usize];
+        }
+        self.paths = fresh;
+    }
+
     fn add_to_open_set(&mut self, p: PathId) {
+        let _ph = crate::stats::Phase::enter(crate::stats::PH_HEAP);
         let path = &self.paths[p as usize];
         if path.cost >= 0 {
             let key = path.cost.wrapping_add((path.airdistance as f64 * self.air_distance_cost_factor) as i32);
@@ -814,6 +986,7 @@ impl RoutingEngine {
         }
         let mut first_match_cost = 1_000_000_000;
         self.match_path = None;
+        self.compact_at = COMPACT_FIRST;
         let mut nodes_visited = 0;
         let (s1, s2) = (start.node1.unwrap(), start.node2.unwrap());
         let start_node_id1 = s1.id();
@@ -877,7 +1050,14 @@ impl RoutingEngine {
                     return illegal(format!("{operation} timeout after {} seconds", timeout / 1000));
                 }
             }
-            let Some(path_id) = self.open_set.pop_lowest() else {
+            if self.paths.len() >= self.compact_at {
+                self.compact_paths(&mut open_border);
+            }
+            let popped = {
+                let _ph = crate::stats::Phase::enter(crate::stats::PH_HEAP);
+                self.open_set.pop_lowest()
+            };
+            let Some(path_id) = popped else {
                 if open_border.is_empty() {
                     break;
                 }
@@ -899,6 +1079,9 @@ impl RoutingEngine {
                     let osize = self.open_set.size() as i32;
                     let g = &mut self.nodes_cache.as_mut().unwrap().graph;
                     if !g.is_in_memory_bounds(osize, false) {
+                        let _ph = crate::stats::Phase::enter(crate::stats::PH_CLEANUP);
+                        let tc = Instant::now();
+                        crate::stats::CLEANUP_CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                         g.collect_outreachers();
                         while let Some(p3) = self.open_set.pop_lowest() {
                             let t3 = self.paths[p3 as usize].target_node;
@@ -912,6 +1095,7 @@ impl RoutingEngine {
                             let key = path.cost.wrapping_add((path.airdistance as f64 * self.air_distance_cost_factor) as i32);
                             self.open_set.add(key, p);
                         }
+                        crate::stats::CLEANUP_NS.fetch_add(tc.elapsed().as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
                         let osize = self.open_set.size() as i32;
                         if !self.nodes_cache.as_mut().unwrap().graph.is_in_memory_bounds(osize, true) {
                             if max_total_cost < 1_000_000_000 || need_non_panic || fast_partial {
@@ -1026,7 +1210,9 @@ impl RoutingEngine {
             }
             // Pré-chemins : les autres branches du carrefour.
             prepaths.clear();
-            let links: Vec<LinkId> = self.nodes_cache.as_ref().unwrap().graph.links_of(current_node).collect();
+            let mut links = std::mem::take(&mut self.link_buf);
+            links.clear();
+            links.extend(self.nodes_cache.as_ref().unwrap().graph.links_of(current_node));
             for &link in &links {
                 let next = self.nodes_cache.as_ref().unwrap().graph.link(link).target(Some(current_node)).unwrap();
                 if !self.nodes_cache.as_mut().unwrap().obtain_non_hollow_node(next, &mut self.rc.way)? {
@@ -1039,7 +1225,8 @@ impl RoutingEngine {
                 let pp = create_pre_path(&mut self.rc, g, &self.paths[path_id as usize], link);
                 prepaths.push(pp);
             }
-            let links: Vec<LinkId> = self.nodes_cache.as_ref().unwrap().graph.links_of(current_node).collect();
+            links.clear();
+            links.extend(self.nodes_cache.as_ref().unwrap().graph.links_of(current_node));
             for &link in &links {
                 let next = self.nodes_cache.as_ref().unwrap().graph.link(link).target(Some(current_node)).unwrap();
                 if !self.nodes_cache.as_mut().unwrap().obtain_non_hollow_node(next, &mut self.rc.way)? {
@@ -1050,6 +1237,11 @@ impl RoutingEngine {
                     continue;
                 }
                 let next_id = g.node(next).id_from_pos();
+                if let Some(c) = &self.corridor
+                    && !c.contains(g.node(next).ilon, g.node(next).ilat)
+                {
+                    continue;
+                }
                 if let Some(gids) = &guide_ids {
                     let gidx = self.paths[path_id as usize].treedepth + 1;
                     if gidx as usize >= gids.len() {
@@ -1125,6 +1317,7 @@ impl RoutingEngine {
                         max_total_cost as f64
                     };
                     if is_final || (bp.cost as i64 + bp.airdistance as i64) as f64 <= limit + add_diff as f64 {
+                        let _ph = crate::stats::Phase::enter(crate::stats::PH_DOMINANCE);
                         let mut dom = self.nodes_cache.as_ref().unwrap().graph.link(link).first_holder_for(Some(current_node));
                         while let Some(d) = dom {
                             let dp = &self.paths[d as usize];
@@ -1143,6 +1336,7 @@ impl RoutingEngine {
                     }
                 }
             }
+            self.link_buf = links;
         }
         let retries: i32 = self.rc.key_values.get("lab_snap_retries").map_or(Ok(5), |v| v.parse()).unwrap_or(5);
         if nodes_visited < MAXNODES_ISLAND_CHECK && self.island_node_pairs.freeze_count() < retries {

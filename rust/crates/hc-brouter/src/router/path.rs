@@ -6,7 +6,7 @@
 use super::context::RoutingContext;
 use super::message::{MessageData, ThermalAccounting};
 use super::model::{KinematicModel, advance_elevation_lag, braking_envelope, curve_speed};
-use crate::mapaccess::graph::{Graph, LinkId, NodeId, TransferNode, decode_geometry, is_turn_forbidden};
+use crate::mapaccess::graph::{Graph, LinkId, NodeId, TransferNode, decode_geometry, decode_geometry_into, is_turn_forbidden};
 use crate::util::angle::CheapAngleMeter;
 use crate::util::cheap_ruler;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
@@ -256,6 +256,7 @@ pub struct PrePath {
 const BEELINE_DESCRIPTION: [u8; 3] = [0, 1, 0];
 
 pub fn create_pre_path(rc: &mut RoutingContext, g: &Graph, origin: &Path, link: LinkId) -> PrePath {
+    let _ph = crate::stats::Phase::enter(crate::stats::PH_PRE_PATH);
     let lk = g.link(link);
     let source = origin.target_node;
     let target = lk.target(Some(source)).expect("cible");
@@ -298,31 +299,66 @@ pub fn create_start_path(g: &Graph, link: LinkId) -> Path {
     p
 }
 
-/// État de la géométrie du lien en cours (champs transitoires de `KinematicPath`).
-struct LinkState {
-    section_distance: Option<Vec<f64>>,
+/// État de la géométrie du lien en cours (champs transitoires de `KinematicPath`). Les tableaux sont
+/// des tampons réutilisés d'un lien à l'autre (aucune allocation par lien une fois chauffés).
+pub struct LinkState {
+    section_distance: Vec<f64>,
     valid_way_elevation: bool,
-    vertex_speed: Option<Vec<f64>>,
-    section_curve_indices: Option<Vec<i32>>,
+    vertex_speed: Vec<f64>,
+    has_vertex_speed: bool,
+    section_curve_indices: Vec<i32>,
+    has_curve_indices: bool,
     section_end_speed: f64,
     structure_way: bool,
     structure_counted: bool,
-    raw_height: Option<Vec<f64>>,
+    raw_height: Vec<f64>,
+    has_raw_height: bool,
+    lons: Vec<i32>,
+    lats: Vec<i32>,
+    position: Vec<f64>,
+    heights: Vec<f64>,
 }
 
 impl Default for LinkState {
     fn default() -> Self {
         Self {
-            section_distance: None,
+            section_distance: Vec::new(),
             valid_way_elevation: false,
-            vertex_speed: None,
-            section_curve_indices: None,
+            vertex_speed: Vec::new(),
+            has_vertex_speed: false,
+            section_curve_indices: Vec::new(),
+            has_curve_indices: false,
             section_end_speed: f64::INFINITY,
             structure_way: false,
             structure_counted: false,
-            raw_height: None,
+            raw_height: Vec::new(),
+            has_raw_height: false,
+            lons: Vec::new(),
+            lats: Vec::new(),
+            position: Vec::new(),
+            heights: Vec::new(),
         }
     }
+}
+
+impl LinkState {
+    /// Remet les indicateurs à zéro en gardant la capacité des tableaux.
+    fn reset(&mut self) {
+        self.valid_way_elevation = false;
+        self.has_vertex_speed = false;
+        self.has_curve_indices = false;
+        self.section_end_speed = f64::INFINITY;
+        self.structure_way = false;
+        self.structure_counted = false;
+        self.has_raw_height = false;
+    }
+}
+
+/// Tampons de calcul d'un chemin, portés par le contexte de routage.
+#[derive(Default)]
+pub struct PathScratch {
+    ls: LinkState,
+    transfer: Vec<TransferNode>,
 }
 
 /// Ce que le moteur fournit au calcul d'un chemin.
@@ -342,6 +378,8 @@ pub fn reset_segment_counter() {
 
 /// `createPath(origin, link, refTrack, detailMode)`.
 pub fn create_path(rc: &mut RoutingContext, g: &Graph, elems: &mut Elements, origin: &mut Path, link: LinkId, env: &PathEnv) -> Path {
+    crate::stats::CREATE_PATH.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let _ph = crate::stats::Phase::enter(crate::stats::PH_CREATE_PATH);
     if origin.my_element.is_none() {
         origin.my_element = Some(element_of(g, elems, origin));
     }
@@ -368,7 +406,9 @@ pub fn create_path(rc: &mut RoutingContext, g: &Graph, elems: &mut Elements, ori
     p.meters_since_signal = origin.meters_since_signal;
     p.floating_angle_left = origin.floating_angle_left;
     p.floating_angle_right = origin.floating_angle_right;
-    add_additional_penalty(&mut p, rc, g, elems, origin, link, env);
+    let mut sc = std::mem::take(&mut rc.scratch);
+    add_additional_penalty(&mut p, rc, g, elems, origin, link, env, &mut sc);
+    rc.scratch = sc;
     p
 }
 
@@ -379,6 +419,7 @@ fn interpolate_ele(e1: i16, e2: i16, fraction: f64) -> i16 {
     ((e1 as f64 * (1.0 - fraction) + e2 as f64 * fraction) as i32) as i16
 }
 
+#[allow(clippy::too_many_arguments)]
 fn add_additional_penalty(
     p: &mut Path,
     rc: &mut RoutingContext,
@@ -387,7 +428,9 @@ fn add_additional_penalty(
     origin: &Path,
     link: LinkId,
     env: &PathEnv,
+    sc: &mut PathScratch,
 ) {
+    let PathScratch { ls, transfer } = sc;
     let lk = g.link(link);
     let source = p.source_node.expect("source");
     let Some(description) = lk.description.clone() else {
@@ -460,14 +503,14 @@ fn add_additional_penalty(
     }
     p.set_bit(IS_ON_DESTINATION_BIT, new_destination);
 
-    let transfer: Vec<TransferNode> = match g.link_geometry(link) {
-        Some(geo) => decode_geometry(geo, (sn.ilon, sn.ilat, sn.selev), (tn.ilon, tn.ilat, tn.selev), is_reverse),
-        None => Vec::new(),
-    };
+    match g.link_geometry(link) {
+        Some(geo) => decode_geometry_into(transfer, geo, (sn.ilon, sn.ilat, sn.selev), (tn.ilon, tn.ilat, tn.selev), is_reverse),
+        None => transfer.clear(),
+    }
+    let transfer: &[TransferNode] = transfer;
     // Copie du modèle : seul le cache de `getBreakingSpeed` y est modifiable, sans effet sur les valeurs.
     let km = rc.model.clone();
-    let mut ls = LinkState::default();
-    prepare_way_geometry(p, rc, g, &km, &transfer, lon1, lat1, ele1, &mut ls, env);
+    prepare_way_geometry(p, rc, g, &km, transfer, lon1, lat1, ele1, ls, env);
     let mut ti = 0usize;
     let mut nsection = 0usize;
     loop {
@@ -558,12 +601,12 @@ fn add_additional_penalty(
             }
         }
         let elevation = if ele2 == i16::MIN { 100.0 } else { ele2 as f64 / 4.0 };
-        delta_h = section_height_change(p, rc, &ls, dist as f64, delta_h);
+        delta_h = section_height_change(p, rc, ls, dist as f64, delta_h);
         let mut section_cost = process_way_section(
             p,
             rc,
             &km,
-            &mut ls,
+            ls,
             dist as f64,
             delta_h,
             elevation,
@@ -638,7 +681,7 @@ fn add_additional_penalty(
         return;
     }
     p.cost = (p.cost as f64 + rc.nogo_cost) as i32;
-    let target_cost = process_target_node(p, rc, g, &km, &mut ls);
+    let target_cost = process_target_node(p, rc, g, &km, ls);
     if target_cost < 0.0 || target_cost + p.cost as f64 >= 2_000_000_000.0 {
         p.cost = -1;
         return;
@@ -659,7 +702,7 @@ fn prepare_way_geometry(
     ls: &mut LinkState,
     env: &PathEnv,
 ) {
-    *ls = LinkState::default();
+    ls.reset();
     if km.thermal_accounting && p.accounting.is_none() {
         p.accounting = Some(Box::default());
     }
@@ -671,11 +714,17 @@ fn prepare_way_geometry(
     }
     let tn = g.node(p.target_node);
     let count = geometry.len() + 2;
-    let mut lons = vec![0i32; count];
-    let mut lats = vec![0i32; count];
-    let mut position = vec![0.0f64; count];
-    let mut heights = vec![0.0f64; count];
-    let mut section_distance = vec![0.0f64; count - 1];
+    let LinkState { lons, lats, position, heights, section_distance, .. } = &mut *ls;
+    lons.clear();
+    lons.resize(count, 0);
+    lats.clear();
+    lats.resize(count, 0);
+    position.clear();
+    position.resize(count, 0.0);
+    heights.clear();
+    heights.resize(count, 0.0);
+    section_distance.clear();
+    section_distance.resize(count - 1, 0.0);
     lons[0] = lon;
     lats[0] = lat;
     let mut valid_elevation = elevation != i16::MIN;
@@ -694,26 +743,34 @@ fn prepare_way_geometry(
     }
     ls.valid_way_elevation = valid_elevation;
     if p.accounting.is_some() && ls.structure_way {
-        ls.raw_height = Some(heights.clone());
+        let h = std::mem::take(&mut ls.heights);
+        ls.raw_height.clear();
+        ls.raw_height.extend_from_slice(&h);
+        ls.heights = h;
+        ls.has_raw_height = true;
     }
-    ls.section_distance = Some(section_distance.clone());
     if !km.thermal_anticipation {
-        ls.vertex_speed = None;
+        ls.has_vertex_speed = false;
         return;
     }
-    let mut vertex_speed = vec![km.effective_speed_limit(&rc.way); count];
+    let limit = km.effective_speed_limit(&rc.way);
+    let LinkState { lons, lats, position, section_distance, vertex_speed, section_curve_indices, .. } = &mut *ls;
+    vertex_speed.clear();
+    vertex_speed.resize(count, limit);
+    let mut has_idx = false;
     if let Some(plan) = env.curve_plan {
-        let mut idx = vec![0i32; count];
+        section_curve_indices.clear();
+        section_curve_indices.resize(count, 0);
         let mut hint = p.curve_plan_index;
         for i in 0..count {
             let index = plan.index(lons[i], lats[i], hint);
-            idx[i] = index;
+            section_curve_indices[i] = index;
             if index >= 0 {
                 vertex_speed[i] = vertex_speed[i].min(plan.speed[index as usize]);
                 hint = index + 1;
             }
         }
-        ls.section_curve_indices = Some(idx);
+        has_idx = true;
     } else {
         let mut meter = CheapAngleMeter::default();
         for i in 1..count - 1 {
@@ -726,8 +783,9 @@ fn prepare_way_geometry(
         rc.node.evaluate(false, d);
         vertex_speed[count - 1] = vertex_speed[count - 1].min(thermal_node_speed(p, km, &rc.node, position[count - 1]));
     }
-    braking_envelope(&position, &mut vertex_speed, km.thermal_braking);
-    ls.vertex_speed = Some(vertex_speed);
+    braking_envelope(position, vertex_speed, km.thermal_braking);
+    ls.has_curve_indices = has_idx;
+    ls.has_vertex_speed = true;
 }
 
 fn section_height_change(p: &mut Path, rc: &RoutingContext, ls: &LinkState, distance: f64, raw: f64) -> f64 {
@@ -779,9 +837,9 @@ fn process_way_section(
         a.structure_ways += 1.0;
         ls.structure_counted = true;
     }
-    ls.section_end_speed = ls.vertex_speed.as_ref().map_or(f64::INFINITY, |v| v[nsection + 1]);
-    if let Some(v) = &ls.vertex_speed {
-        let s = v[nsection];
+    ls.section_end_speed = if ls.has_vertex_speed { ls.vertex_speed[nsection + 1] } else { f64::INFINITY };
+    if ls.has_vertex_speed {
+        let s = ls.vertex_speed[nsection];
         p.cut_ekin(km.totalweight, s);
     }
     let mut cost = 0.0;
@@ -867,23 +925,22 @@ fn process_way_section(
     let distance_cost = if km.thermal_fuel_model {
         evolve_thermal_distance(p, rc, km, ls, dist, delta_h, f_air)
     } else {
-        evolve_distance(p, rc, &mut km.clone(), dist, delta_h, f_air)
+        evolve_distance(p, rc, km, dist, delta_h, f_air)
     };
     if distance_cost < 0.0 {
         return -1.0;
     }
-    if let Some(idx) = &ls.section_curve_indices
-        && idx[nsection + 1] >= 0
-    {
-        p.curve_plan_index = idx[nsection + 1];
+    if ls.has_curve_indices && ls.section_curve_indices[nsection + 1] >= 0 {
+        p.curve_plan_index = ls.section_curve_indices[nsection + 1];
     }
     p.last_section_distance = dist;
     if km.thermal_fuel_model {
         p.modeled_ascent += delta_h.max(0.0);
     }
-    if let (Some(a), true, Some(raw_h)) = (&mut p.accounting, ls.structure_way, &ls.raw_height) {
+    if let (Some(a), true, true) = (&mut p.accounting, ls.structure_way, ls.has_raw_height) {
+        let raw_h = &ls.raw_height;
         a.structure_meters += dist;
-        let sd = ls.section_distance.as_ref().expect("distances")[nsection];
+        let sd = ls.section_distance[nsection];
         let mut raw = (raw_h[nsection + 1] - raw_h[nsection]) * (dist / sd).min(1.0);
         if rc.inverse_direction {
             raw = -raw;
@@ -923,7 +980,7 @@ fn process_way_section(
     cost
 }
 
-fn evolve_distance(p: &mut Path, rc: &RoutingContext, km: &mut KinematicModel, dist: f64, delta_h: f64, f_air: f64) -> f64 {
+fn evolve_distance(p: &mut Path, rc: &RoutingContext, km: &KinematicModel, dist: f64, delta_h: f64, f_air: f64) -> f64 {
     let elimit = km.effective_speed_limit(&rc.way);
     let fh = delta_h * km.totalweight * 9.81 / dist;
     let emax = 0.5 * km.totalweight * elimit * elimit;
@@ -1075,7 +1132,7 @@ fn evolve_thermal_distance(
 }
 
 fn process_target_node(p: &mut Path, rc: &mut RoutingContext, g: &Graph, km: &KinematicModel, ls: &mut LinkState) -> f64 {
-    *ls = LinkState::default();
+    ls.reset();
     let tn = g.node(p.target_node);
     let Some(d) = &tn.description else { return 0.0 };
     rc.node.set_foreign_vars(rc.way.current_outputs());

@@ -10,4 +10,5 @@ pub mod codec;
 pub mod expressions;
 pub mod mapaccess;
 pub mod router;
+pub mod stats;
 pub mod util;

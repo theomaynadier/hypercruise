@@ -72,7 +72,7 @@ fn run(name: &str, lon: f64, lat: f64) {
                 tn.id_from_pos(),
                 lk.is_reverse(Some(n)) as i64,
                 lk.description.as_deref().map_or(0, crc32::crc) as i64,
-                lk.geometry.as_ref().map_or(0, |g| g.len()) as i64,
+                lk.geometry.map_or(0, |(_, n)| n) as i64,
                 tn.is_hollow() as i64,
             ];
             let want: Vec<i64> = el.as_array().unwrap().iter().map(|v| v.as_i64().unwrap()).collect();

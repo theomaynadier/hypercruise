@@ -54,8 +54,8 @@ pub struct KinematicModel {
     pub thermal_local_preference: f64,
     pub thermal_accounting: bool,
     pub thermal_signal_merge_meters: f64,
-    last_effective_limit: f64,
-    last_breaking_speed: f64,
+    last_effective_limit: std::cell::Cell<f64>,
+    last_breaking_speed: std::cell::Cell<f64>,
 }
 
 impl KinematicModel {
@@ -192,9 +192,9 @@ impl KinematicModel {
         if maxspeed < espeed { maxspeed } else { espeed }
     }
 
-    pub fn breaking_speed(&mut self, vl: f64) -> f64 {
-        if vl == self.last_effective_limit {
-            return self.last_breaking_speed;
+    pub fn breaking_speed(&self, vl: f64) -> f64 {
+        if vl == self.last_effective_limit.get() {
+            return self.last_breaking_speed.get();
         }
         let mut v = vl * 0.8;
         let pw2 = self.pw + self.p_standby;
@@ -206,8 +206,8 @@ impl KinematicModel {
             let dx = 2.0 * e * self.f_air * v - pw2 / v2;
             v -= x / dx;
         }
-        self.last_effective_limit = vl;
-        self.last_breaking_speed = v;
+        self.last_effective_limit.set(vl);
+        self.last_breaking_speed.set(v);
         v
     }
 }

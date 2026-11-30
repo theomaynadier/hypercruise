@@ -46,6 +46,28 @@ impl<V: Copy> SortedHeap<V> {
         self.first_non_empty = None;
     }
 
+    /// Visite les valeurs présentes (ordre quelconque).
+    pub fn for_each(&self, mut f: impl FnMut(V)) {
+        for b in &self.bins {
+            for j in b.lp..b.binsize {
+                if let Some(v) = b.vla[j] {
+                    f(v);
+                }
+            }
+        }
+    }
+
+    /// Remplace chaque valeur présente (les clés et l'ordre de sortie ne changent pas).
+    pub fn map_values(&mut self, mut f: impl FnMut(V) -> V) {
+        for b in &mut self.bins {
+            for j in b.lp..b.binsize {
+                if let Some(v) = b.vla[j] {
+                    b.vla[j] = Some(f(v));
+                }
+            }
+        }
+    }
+
     pub fn size(&self) -> usize {
         self.size
     }

@@ -1,1 +1,8 @@
-//! Rendu de carte vectorielle (tuiles MVT OpenFreeMap) sur wgpu — phase 3.
+//! Carte vectorielle d'Hypercruise : tuiles MVT OpenFreeMap décodées, stylées et peintes avec egui.
+
+pub mod mvt;
+pub mod style;
+pub mod tiles;
+pub mod view;
+
+pub use view::{LatLon, MapView, Overlay};

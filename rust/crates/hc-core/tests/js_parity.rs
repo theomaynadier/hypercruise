@@ -267,3 +267,134 @@ fn route_quality() {
     hc_core::clock::set_fixed(None);
     eprintln!("route-quality : {n} cas identiques ({flagged} tracés refusés)");
 }
+
+/// Lit un oracle volumineux ligne par ligne (sans tout charger en mémoire).
+fn oracle_stream(name: &str) -> Option<impl Iterator<Item = Value>> {
+    use std::io::BufRead;
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../build/oracle-js");
+    let Ok(f) = std::fs::File::open(dir.join(format!("{name}.jsonl.gz"))) else {
+        eprintln!("{name} absent : test ignoré");
+        return None;
+    };
+    let lines = std::io::BufReader::new(flate2::read::GzDecoder::new(f)).lines();
+    Some(lines.map(|l| serde_json::from_str(&l.unwrap()).unwrap()))
+}
+
+fn selection_json(s: &hc_core::selector::Selection, cands: &[hc_core::selector::Candidate]) -> Value {
+    use serde_json::json;
+    let route = |r: &hc_core::route::Route| {
+        json!({"seconds": r.seconds, "mode": r.mode, "plan": {"cruise": r.plan.cruise, "habitual": r.plan.habitual},
+               "nativeFuel": {"liters": r.native_fuel.liters}})
+    };
+    let cost = |c: &hc_core::costs::CostBreakdown| {
+        json!({"complete": c.complete, "fuelEuros": c.fuel_euros, "tollEuros": c.toll_euros, "totalEuros": c.total_euros})
+    };
+    let cards: Vec<Value> = s
+        .cards
+        .iter()
+        .map(|c| {
+            json!({"name": cands.get(c.candidate).map(|x| x.name.as_str()), "role": c.role, "L": c.liters, "T": c.seconds,
+                   "displayLiters": c.liters, "displaySeconds": c.seconds, "estimateOnly": true, "reason": c.reason,
+                   "cost": cost(&c.cost), "active": route(&c.active),
+                   "timeTradeoff": null,
+                   "savings": {"total": c.savings.total, "driving": c.savings.driving, "routing": c.savings.routing}})
+        })
+        .collect();
+    let options: Vec<Value> = s
+        .compromise_options
+        .iter()
+        .map(|o| {
+            let ch = &o.choice;
+            let mut v = route(&o.route);
+            let m = v.as_object_mut().unwrap();
+            m.insert("label".into(), json!(o.route.label));
+            m.insert("selectionName".into(), json!(o.selection_name));
+            m.insert(
+                "compromiseChoice".into(),
+                json!({"id": ch.id, "label": ch.label, "recommended": ch.recommended, "targetTollRatio": ch.target_toll_ratio,
+                       "actualTollRatio": ch.actual_toll_ratio, "referenceTollEuros": ch.reference_toll_euros}),
+            );
+            m.insert("routingStrategy".into(), Value::Object(o.routing_strategy.clone()));
+            m.insert("routingMix".into(), json!({"motorwayKm": o.motorway_km, "freeFastKm": o.free_fast_km, "mainRoadKm": o.main_road_km}));
+            v
+        })
+        .collect();
+    json!({
+        "cards": cards,
+        "reference": s.reference.map(|i| json!({"name": cands[i].name})),
+        "complete": s.complete,
+        // Les retours anticipés du JS (aucun candidat) n'ont pas ces champs.
+        "hiddenDominatedVariants": s.reference.map(|_| s.hidden_dominated_variants),
+        "qualityRejected": s.reference.map(|_| s.quality_rejected.iter().map(|(n, r)| json!({"name": n, "reasons": r})).collect::<Vec<_>>()),
+        "reason": s.reason,
+        "comfortLimit": s.comfort_limit,
+        "jointRegret": s.joint_regret,
+        "partialTollCoverage": s.reference.map(|_| s.partial_toll_coverage),
+        "compromiseOptions": s.reference.map(|_| options),
+    })
+}
+
+#[test]
+fn selector_select() {
+    use hc_core::js_compat::{profile_from, route_from};
+    use hc_core::selector::{Candidate, select};
+    let Some(cases) = oracle_stream("HCSelector.select") else { return };
+    let mut n = 0;
+    for (k, c) in cases.enumerate() {
+        hc_core::clock::set_fixed(c["now"].as_f64());
+        let p = profile_from(&c["args"][1]);
+        let cands: Vec<Candidate> = c["args"][0]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|x| Candidate {
+                name: x["name"].as_str().unwrap().to_string(),
+                active: route_from(&x["active"]),
+                normal: route_from(&x["normal"]),
+                balanced: x["balanced"].is_object().then(|| route_from(&x["balanced"])),
+                d: num(&x["D"]),
+            })
+            .collect();
+        let got = select(&cands, &p).unwrap_or_else(|e| panic!("cas {k} : {e}"));
+        let g = selection_json(&got, &cands);
+        if let Some(d) = hc_core::compare::diff(&g, &c["result"], "select") {
+            panic!("cas {k} : {d}");
+        }
+        n += 1;
+    }
+    hc_core::clock::set_fixed(None);
+    eprintln!("select : {n} sélections identiques");
+}
+
+#[test]
+fn nav_follows_a_route() {
+    use hc_core::js_compat::route_from;
+    use hc_core::nav::{Fix, Matcher, guidance};
+    let cases = oracle("route.build");
+    let Some(c) = cases.iter().find(|c| c["result"]["km"].as_f64().is_some_and(|k| k > 5.0)) else { return };
+    let r = route_from(&c["result"]);
+    let total = *r.cumulative().last().unwrap();
+    let mut m = Matcher::default();
+    let (mut d, mut t, mut last_next) = (0.0, 1.0e6, f64::INFINITY);
+    let mut seen_arrival = false;
+    while d < total {
+        let p = r.geom.point_at(d);
+        let fix = Fix { lat: p[0], lon: p[1], accuracy: 5.0, speed: 50.0, bearing: None, time_ms: t };
+        let got = m.match_fix(&r, &fix, None).unwrap_or_else(|| panic!("calage perdu à {d} m"));
+        assert!((got.progress - d).abs() < 5.0, "progression {} pour {d}", got.progress);
+        let g = guidance(&r, got.progress);
+        if let Some(n) = &g.next {
+            // La distance à la prochaine manœuvre décroît jusqu'à ce qu'on la franchisse.
+            assert!(n.distance <= last_next + 15.0 || last_next < 20.0, "{} après {last_next}", n.distance);
+            last_next = n.distance;
+        }
+        seen_arrival |= g.arrived;
+        d += 20.0;
+        t += 1000.0;
+    }
+    // Un point à 300 m du tracé n'est pas sur le trajet.
+    let p = r.geom.point_at(total / 2.0);
+    let off = Fix { lat: p[0] + 0.003, lon: p[1], accuracy: 5.0, speed: 50.0, bearing: None, time_ms: t + 1000.0 };
+    assert!(m.match_fix(&r, &off, None).is_none(), "écart non détecté");
+    assert!(seen_arrival || total - d < 30.0);
+}
