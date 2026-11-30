@@ -52,6 +52,12 @@ pub struct NavSession {
     note: Option<(String, Instant)>,
     zoom: f64,
     controls_open: bool,
+    /// Gain estimé face au Rapide (€), s'il est connu.
+    pub saving: Option<f64>,
+    pub origin_label: String,
+    /// Le trajet terminé est déjà dans le bilan.
+    pub recorded: bool,
+    started_at: String,
 }
 
 impl NavSession {
@@ -85,6 +91,30 @@ impl NavSession {
             note: None,
             zoom: 16.0,
             controls_open: false,
+            saving: None,
+            origin_label: String::new(),
+            recorded: false,
+            started_at: chrono::Local::now().to_rfc3339(),
+        }
+    }
+
+    pub fn arrived(&self) -> bool {
+        self.g.arrived
+    }
+
+    /// Trajet terminé, pour le bilan.
+    pub fn trip(&self) -> crate::store::Trip {
+        let s = |k: &str| self.to.get(k).and_then(Value::as_str).unwrap_or("").to_string();
+        let f = |k: &str| self.to.get(k).and_then(Value::as_f64).unwrap_or(0.0);
+        let dest = s("label");
+        crate::store::Trip {
+            id: self.started_at.clone(),
+            at: chrono::Local::now().to_rfc3339(),
+            label: format!("{} → {}", if self.origin_label.is_empty() { "Départ" } else { &self.origin_label }, dest),
+            destination: crate::store::Saved { label: dest, lat: f("lat"), lon: f("lon"), at: String::new() },
+            km: self.route.km,
+            saving: self.saving.unwrap_or(0.0),
+            saving_available: self.saving.is_some(),
         }
     }
 
@@ -379,9 +409,21 @@ impl NavSession {
                 });
         }
         if g.arrived {
-            let r = Rect::from_center_size(rect.center(), Vec2::new(360.0, 80.0));
+            let r = Rect::from_center_size(rect.center(), Vec2::new(360.0, 100.0));
             painter.rect_filled(r, 24.0, ECO);
-            painter.text(r.center(), Align2::CENTER_CENTER, "Vous êtes arrivé", FontId::new(26.0, xbold_family()), Color32::WHITE);
+            painter.text(
+                r.center() - Vec2::new(0.0, 12.0),
+                Align2::CENTER_CENTER,
+                "Vous êtes arrivé",
+                FontId::new(26.0, xbold_family()),
+                Color32::WHITE,
+            );
+            let gain = match self.saving {
+                Some(g) if g > 0.005 => format!("Gain estimé : +{}", crate::app::euros(g)),
+                Some(_) => "Trajet de référence".to_string(),
+                None => "Gain à confirmer".to_string(),
+            };
+            painter.text(r.center() + Vec2::new(0.0, 18.0), Align2::CENTER_CENTER, gain, FontId::new(15.0, bold_family()), Color32::WHITE);
         }
         quit
     }

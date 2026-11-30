@@ -5,6 +5,7 @@ use crate::engine::{Backend, EngineNative, segments_dir};
 use crate::icons;
 use crate::navigation::{Intent, NavSession};
 use crate::places::{self, Place};
+use crate::store::Store;
 use crate::theme::{self, *};
 use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, StrokeKind, TextureHandle, Vec2};
 use hc_core::costs::{CostBreakdown, cost_breakdown};
@@ -17,6 +18,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
+
+mod screens;
 
 const PANEL_W: f32 = 420.0;
 
@@ -64,8 +67,13 @@ struct Item {
 
 #[derive(Clone, Copy, PartialEq)]
 enum Screen {
+    Home,
     Plan,
     Choice,
+    Menu,
+    Settings,
+    Bilan,
+    History,
 }
 
 fn hex(s: &str, default: Color32) -> Color32 {
@@ -101,7 +109,6 @@ pub struct App {
     map_pick: Option<LatLon>,
     fit_pending: bool,
     screen: Screen,
-    vehicle_open: bool,
     fast_seconds: f64,
     fast_total: Option<f64>,
     mascot: Option<TextureHandle>,
@@ -112,6 +119,10 @@ pub struct App {
     others_open: bool,
     /// Vrai tant que le plan affiche un résultat intermédiaire (la recherche continue).
     refining: bool,
+    store: Store,
+    /// Historique : trajets terminés (vrai) ou destinations (faux).
+    trips_view: bool,
+    about_open: bool,
 }
 
 impl App {
@@ -123,10 +134,12 @@ impl App {
             native: EngineNative::new(segments_dir()),
             planner: Planner { parallel: crate::engine::default_parallelism(), ..Planner::default() },
         };
+        let store = Store::load();
+        let auto = std::env::var("HC_AUTOPLAN").ok().and_then(|v| v.split_once('|').map(|(a, b)| (a.to_string(), b.to_string())));
         Self {
             map: MapView::new(ctx.clone()),
             backend: Arc::new(Mutex::new(backend)),
-            profile: Profile::default(),
+            profile: store.profile.clone(),
             from: Endpoint::default(),
             to: Endpoint::default(),
             job: None,
@@ -136,17 +149,26 @@ impl App {
             error: None,
             map_pick: None,
             fit_pending: false,
-            screen: Screen::Plan,
-            vehicle_open: false,
+            screen: match std::env::var("HC_SCREEN").as_deref() {
+                Ok("menu") => Screen::Menu,
+                Ok("settings") => Screen::Settings,
+                Ok("bilan") => Screen::Bilan,
+                Ok("trips") | Ok("history") => Screen::History,
+                _ if auto.is_some() => Screen::Plan,
+                _ => Screen::Home,
+            },
             fast_seconds: 0.0,
             fast_total: None,
             mascot,
             nav: None,
             auto_nav: std::env::var("HC_AUTONAV").is_ok(),
-            auto: std::env::var("HC_AUTOPLAN").ok().and_then(|v| v.split_once('|').map(|(a, b)| (a.to_string(), b.to_string()))),
+            auto,
             panel_w: PANEL_W,
             others_open: false,
             refining: false,
+            store,
+            trips_view: std::env::var("HC_SCREEN").is_ok_and(|v| v == "trips"),
+            about_open: false,
         }
     }
 
@@ -156,6 +178,7 @@ impl App {
             return;
         };
         self.error = None;
+        self.store.remember_destination(&b.label, b.lat, b.lon);
         let (tx, rx): (Sender<Msg>, Receiver<Msg>) = channel();
         let cancel = Arc::new(AtomicBool::new(false));
         self.job = Some(Job { rx, progress: "Démarrage…".into(), cancel: cancel.clone(), started: Instant::now() });
@@ -350,7 +373,15 @@ impl App {
             Role::Fast => "Rapide".to_string(),
             _ => "Compromis".to_string(),
         };
-        self.nav = Some(NavSession::new(it.route.clone(), title, it.color, dest, intent));
+        // Gain estimé face au Rapide (référence) : seulement si les deux coûts sont complets.
+        let saving = self.items.iter().find(|i| i.role == Role::Fast).and_then(|f| match (f.cost.total_euros, it.cost.total_euros) {
+            (Some(a), Some(b)) if f.cost.complete && it.cost.complete => Some(a - b),
+            _ => None,
+        });
+        let mut nav = NavSession::new(it.route.clone(), title, it.color, dest, intent);
+        nav.saving = saving;
+        nav.origin_label = self.from.text.clone();
+        self.nav = Some(nav);
     }
 
     /* ----------------------------- panneau ----------------------------- */
@@ -376,7 +407,7 @@ impl App {
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if !back && theme::round_button(ui, 40.0, |p, c| icons::sliders(p, c, 9.0, TEXT)).clicked() {
-                    self.vehicle_open = !self.vehicle_open;
+                    self.screen = Screen::Settings;
                 }
             });
         });
@@ -411,7 +442,15 @@ impl App {
     }
 
     fn plan_panel(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
-        self.header(ui, "Hypercruise", Some(format!("{} · {}", self.profile.name, euros(self.profile.price).replace(" €", " €/L"))), false);
+        if self.header(
+            ui,
+            "Où va-t-on ?",
+            Some(format!("{} · {}", self.profile.name, euros(self.profile.price).replace(" €", " €/L"))),
+            true,
+        ) {
+            self.screen = Screen::Home;
+            return;
+        }
         ui.add_space(10.0);
         // Bloc des deux lieux.
         let frame = egui::Frame::new().fill(SURFACE2).corner_radius(CornerRadius::same(16)).inner_margin(egui::Margin::symmetric(12, 8));
@@ -490,25 +529,6 @@ impl App {
                 }
             }
         });
-        if self.vehicle_open {
-            ui.add_space(6.0);
-            egui::Frame::new().fill(SURFACE2).corner_radius(CornerRadius::same(16)).inner_margin(egui::Margin::same(12)).show(ui, |ui| {
-                ui.label(bold("Mon véhicule", 15.0));
-                let p = &mut self.profile;
-                ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(ui.available_width()));
-                egui::Grid::new("veh").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-                    ui.label(body("Carburant (€/L)", 14.0));
-                    ui.add(egui::DragValue::new(&mut p.price).speed(0.01).range(0.5..=4.0));
-                    ui.end_row();
-                    ui.label(body("Masse (kg)", 14.0));
-                    ui.add(egui::DragValue::new(&mut p.mass).speed(10.0).range(300.0..=5000.0));
-                    ui.end_row();
-                    ui.label(body("Classe de péage", 14.0));
-                    ui.add(egui::DragValue::new(&mut p.toll_class).range(1.0..=5.0));
-                    ui.end_row();
-                });
-            });
-        }
         ui.add_space(8.0);
         if let Some(j) = &self.job {
             self.progress_block(ui, j.progress.clone(), j.started.elapsed().as_secs());
@@ -818,22 +838,32 @@ impl App {
         } else {
             (rect.left_bottom() + Vec2::new(10.0, -10.0), Align2::LEFT_BOTTOM, rect.width() - 20.0, rect.height() * 0.62)
         };
-        egui::Area::new(egui::Id::new("panel")).fixed_pos(pos).pivot(pivot).order(egui::Order::Middle).show(&ctx, |ui| {
-            theme::card().show(ui, |ui| {
-                ui.set_width(width - 32.0);
-                egui::ScrollArea::vertical()
-                    .id_salt(("panel", self.screen as u8, self.job.is_some()))
-                    .max_height(max_h - 40.0)
-                    .auto_shrink([false, true])
-                    .show(ui, |ui| {
-                        ui.set_width(width - 32.0);
-                        match self.screen {
-                            Screen::Plan => self.plan_panel(ui, &ctx),
-                            Screen::Choice => self.choice_panel(ui),
-                        }
-                    });
+        egui::Area::new(egui::Id::new("panel"))
+            .fixed_pos(pos)
+            .pivot(pivot)
+            .default_size(Vec2::new(width, max_h))
+            .order(egui::Order::Middle)
+            .show(&ctx, |ui| {
+                theme::card().show(ui, |ui| {
+                    ui.set_width(width - 32.0);
+                    egui::ScrollArea::vertical()
+                        .id_salt(("panel", self.screen as u8, self.job.is_some()))
+                        .max_height(max_h - 40.0)
+                        .auto_shrink([false, true])
+                        .show(ui, |ui| {
+                            ui.set_width(width - 32.0);
+                            match self.screen {
+                                Screen::Home => self.home_panel(ui),
+                                Screen::Plan => self.plan_panel(ui, &ctx),
+                                Screen::Choice => self.choice_panel(ui),
+                                Screen::Menu => self.menu_panel(ui),
+                                Screen::Settings => self.settings_panel(ui),
+                                Screen::Bilan => self.bilan_panel(ui),
+                                Screen::History => self.history_panel(ui),
+                            }
+                        });
+                });
             });
-        });
     }
 
     /// Dessine l'écran (à appeler à chaque image).
@@ -848,6 +878,13 @@ impl App {
                     quit = n.ui(ui, &mut self.map, &backend, &profile);
                 }
             });
+            if let Some(n) = &mut self.nav
+                && n.arrived()
+                && !n.recorded
+            {
+                n.recorded = true;
+                self.store.record_trip(n.trip());
+            }
             if quit {
                 self.nav = None;
                 self.map.locked = false;
@@ -857,6 +894,11 @@ impl App {
             return;
         }
         egui::CentralPanel::default().frame(egui::Frame::new()).show(ui, |ui| self.map_ui(ui));
+        // Le profil modifié (réglages, pastilles du planificateur) est conservé dès qu'on relâche la souris.
+        if self.profile != self.store.profile && !ui.input(|i| i.pointer.any_down()) {
+            self.store.profile = self.profile.clone();
+            self.store.save();
+        }
     }
 }
 

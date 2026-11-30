@@ -5,6 +5,7 @@ pub mod engine;
 mod icons;
 mod navigation;
 pub mod places;
+mod store;
 mod theme;
 
 pub use app::App;
