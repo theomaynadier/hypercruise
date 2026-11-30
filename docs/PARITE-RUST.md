@@ -7,7 +7,8 @@ Référence : `app/assets/index.html` + `chrome.js` / `app.js`. ✅ fait · 🟡
 - ✅ Options Sans péage / Sans autoroute / Gros axes / Extremiling
 - ✅ Cartes Éco · Compromis · Rapide + autres compromis, résultats progressifs
 - ⬜ « Ma position » comme départ (GPS réel)
-- ⬜ Détail d'une carte : tracé par route, péages (`tollDialog`), dénivelé (`elevationDialog`), étapes (`stepsDialog`), `routeDetailDialog`
+- ✅ Détail d'une carte : gain vs Rapide, coûts, péages (barrières + sections), profil d'altitude, étapes, export GPX
+- ⬜ Diagnostic du modèle physique (`diagnostic`), export de la trace et du plan
 - ⬜ Phrase du copilote (`routeSay`, `copilotTip`), note de référence, ligne « route » (`routeLine`)
 - ⬜ Plan restauré au lancement (`hc.last`)
 
