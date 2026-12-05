@@ -30,16 +30,37 @@ fn android_main(app: AndroidApp) {
     hc_ui::platform::set_location(Box::new(bridge::AndroidLocation::new(app.clone())));
     hc_ui::platform::set_audio(Box::new(bridge::AndroidAudio::new(app.clone())));
 
+    let insets_app = app.clone();
     let options = eframe::NativeOptions { android_app: Some(app), ..Default::default() };
-    if let Err(e) = eframe::run_native("Hypercruise", options, Box::new(|cc| Ok(Box::new(Shell(hc_ui::App::new(&cc.egui_ctx)))))) {
+    if let Err(e) = eframe::run_native(
+        "Hypercruise",
+        options,
+        Box::new(move |cc| Ok(Box::new(Shell { app: hc_ui::App::new(&cc.egui_ctx), android: insets_app }))),
+    ) {
         log::error!("eframe: {e}");
     }
 }
 
-struct Shell(hc_ui::App);
+struct Shell {
+    app: hc_ui::App,
+    android: AndroidApp,
+}
 
 impl eframe::App for Shell {
+    /// Injecte les marges système : `content_rect()` d'egui les exclut ensuite (la carte ne passe plus sous les barres).
+    fn raw_input_hook(&mut self, ctx: &eframe::egui::Context, raw: &mut eframe::egui::RawInput) {
+        if let Some([top, right, bottom, left]) = bridge::system_insets(&self.android) {
+            let k = ctx.pixels_per_point().max(0.5);
+            raw.safe_area_insets = Some(eframe::egui::SafeAreaInsets(eframe::egui::epaint::MarginF32 {
+                left: left / k,
+                right: right / k,
+                top: top / k,
+                bottom: bottom / k,
+            }));
+        }
+    }
+
     fn ui(&mut self, ui: &mut eframe::egui::Ui, _frame: &mut eframe::Frame) {
-        self.0.ui(ui);
+        self.app.ui(ui);
     }
 }

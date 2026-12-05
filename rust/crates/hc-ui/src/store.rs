@@ -45,6 +45,12 @@ pub struct Store {
     pub tunnel_theme: bool,
     pub tomtom_key: String,
     pub traffic_routing: bool,
+    /// Signaler les zones de contrôle possibles (radars fixes publiés).
+    pub danger_zones: bool,
+    /// Caméra inclinée (3D) pendant le guidage.
+    pub view_3d: bool,
+    /// Dernier plan lancé (départ, arrivée) : repris au lancement, effacé à l'arrivée.
+    pub last_plan: Option<(Saved, Saved)>,
     path: Option<PathBuf>,
 }
 
@@ -137,6 +143,9 @@ impl Store {
             tunnel_theme: flag(&v, "tunnel_theme", true),
             tomtom_key: v.get("tomtom_key").and_then(Value::as_str).unwrap_or("").to_string(),
             traffic_routing: flag(&v, "traffic_routing", true),
+            danger_zones: flag(&v, "danger_zones", true),
+            view_3d: flag(&v, "view_3d", true),
+            last_plan: v.get("last_plan").and_then(|p| Some((saved_from(p.get("from")?)?, saved_from(p.get("to")?)?))),
             path: Some(path),
         }
     }
@@ -157,6 +166,9 @@ impl Store {
             "tunnel_theme": self.tunnel_theme,
             "tomtom_key": self.tomtom_key,
             "traffic_routing": self.traffic_routing,
+            "danger_zones": self.danger_zones,
+            "view_3d": self.view_3d,
+            "last_plan": self.last_plan.as_ref().map(|(a, b)| json!({"from": saved_json(a), "to": saved_json(b)})),
         });
         if let Some(dir) = path.parent() {
             let _ = std::fs::create_dir_all(dir);
@@ -182,6 +194,7 @@ impl Store {
             return;
         }
         self.completed.push(trip);
+        self.last_plan = None;
         let n = self.completed.len();
         if n > 500 {
             self.completed.drain(0..n - 500);
@@ -191,15 +204,51 @@ impl Store {
 
     /// Trajets du mois courant.
     pub fn this_month(&self) -> Vec<&Trip> {
+        self.month_trips(0)
+    }
+
+    /// (année, mois) situé `back` mois avant aujourd'hui.
+    pub fn month_of(back: u32) -> (i32, u32) {
         let now = Local::now();
+        let idx = now.year() * 12 + now.month0() as i32 - back as i32;
+        (idx.div_euclid(12), idx.rem_euclid(12) as u32 + 1)
+    }
+
+    /// Trajets d'il y a `back` mois (0 = ce mois-ci).
+    pub fn month_trips(&self, back: u32) -> Vec<&Trip> {
+        let (year, month) = Self::month_of(back);
         self.completed
             .iter()
             .filter(|t| {
                 chrono::DateTime::parse_from_rfc3339(&t.at)
                     .map(|d| d.with_timezone(&Local))
-                    .is_ok_and(|d| d.year() == now.year() && d.month() == now.month())
+                    .is_ok_and(|d| d.year() == year && d.month() == month)
             })
             .collect()
+    }
+
+    /// Mois les plus anciens ayant des trajets : combien de mois en arrière il faut remonter au plus.
+    pub fn oldest_month_back(&self) -> u32 {
+        let now = Local::now();
+        let here = now.year() * 12 + now.month0() as i32;
+        self.completed
+            .iter()
+            .filter_map(|t| chrono::DateTime::parse_from_rfc3339(&t.at).ok())
+            .map(|d| {
+                let d = d.with_timezone(&Local);
+                (here - (d.year() * 12 + d.month0() as i32)).max(0) as u32
+            })
+            .max()
+            .unwrap_or(0)
+    }
+
+    pub fn month_saving_back(&self, back: u32) -> f64 {
+        self.month_trips(back).iter().map(|t| t.saving).sum()
+    }
+
+    /// Dernier trajet terminé vers un lieu à moins de 300 m de `p` (`lastTripTo`).
+    pub fn last_trip_to(&self, lat: f64, lon: f64) -> Option<&Trip> {
+        self.completed.iter().rev().find(|t| hc_core::geo::distance([t.destination.lat, t.destination.lon], [lat, lon]) < 300.0)
     }
 
     pub fn month_saving(&self) -> f64 {
@@ -211,9 +260,9 @@ impl Store {
     }
 
     /// Économies par semaine du mois (cinq barres : jours 1-7, 8-14, …).
-    pub fn weeks(&self) -> [f64; 5] {
+    pub fn weeks(&self, back: u32) -> [f64; 5] {
         let mut w = [0.0; 5];
-        for t in self.this_month() {
+        for t in self.month_trips(back) {
             if let Ok(d) = chrono::DateTime::parse_from_rfc3339(&t.at) {
                 w[(((d.with_timezone(&Local).day() - 1) / 7) as usize).min(4)] += t.saving;
             }
@@ -253,7 +302,7 @@ mod tests {
             saving_available: true,
         });
         assert!((s.month_saving() - 3.5).abs() < 1e-9);
-        assert!((s.weeks().iter().sum::<f64>() - 3.5).abs() < 1e-9);
+        assert!((s.weeks(0).iter().sum::<f64>() - 3.5).abs() < 1e-9);
         assert_eq!(s.total_km(), 120.0);
     }
 }

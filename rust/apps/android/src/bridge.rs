@@ -160,3 +160,34 @@ impl AudioSink for AndroidAudio {
         });
     }
 }
+
+/// Marges système (barre d'état, encoche, navigation, clavier) en pixels physiques `[haut, droite, bas, gauche]`,
+/// lues par `decorView.getRootWindowInsets()`.
+pub fn system_insets(app: &AndroidApp) -> Option<[f32; 4]> {
+    let vm = unsafe { jni::JavaVM::from_raw(app.vm_as_ptr() as *mut _) };
+    vm.attach_current_thread(|env| -> jni::errors::Result<Option<[f32; 4]>> {
+        let activity = ManuallyDrop::new(unsafe { JObject::from_raw(env, app.activity_as_ptr() as jni::sys::jobject) });
+        let window = env.call_method(&*activity, jni::jni_str!("getWindow"), jni::jni_sig!("()Landroid/view/Window;"), &[])?.l()?;
+        let decor = env.call_method(&window, jni::jni_str!("getDecorView"), jni::jni_sig!("()Landroid/view/View;"), &[])?.l()?;
+        let insets =
+            env.call_method(&decor, jni::jni_str!("getRootWindowInsets"), jni::jni_sig!("()Landroid/view/WindowInsets;"), &[])?.l()?;
+        if insets.is_null() {
+            return Ok(None);
+        }
+        let mut v = [0.0f32; 4];
+        for (i, name) in [
+            jni::jni_str!("getSystemWindowInsetTop"),
+            jni::jni_str!("getSystemWindowInsetRight"),
+            jni::jni_str!("getSystemWindowInsetBottom"),
+            jni::jni_str!("getSystemWindowInsetLeft"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            v[i] = env.call_method(&insets, name, jni::jni_sig!("()I"), &[])?.i()? as f32;
+        }
+        Ok(Some(v))
+    })
+    .ok()
+    .flatten()
+}

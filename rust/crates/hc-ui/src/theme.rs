@@ -8,22 +8,64 @@ use egui::{
 };
 use std::sync::Arc;
 
-pub const SURFACE: Color32 = Color32::WHITE;
-pub const SURFACE2: Color32 = Color32::from_rgb(0xF4, 0xF3, 0xF8);
-pub const TEXT: Color32 = Color32::from_rgb(0x14, 0x10, 0x29);
-pub const TEXT2: Color32 = Color32::from_rgb(0x5F, 0x5B, 0x74);
-pub const LINE: Color32 = Color32::from_rgb(0xE4, 0xE2, 0xEC);
+static DARK: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn is_dark() -> bool {
+    DARK.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// Bascule la palette (jour / nuit) ; les couleurs ci-dessous suivent aussitôt.
+pub fn set_dark(dark: bool) {
+    DARK.store(dark, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn pick(day: Color32, night: Color32) -> Color32 {
+    if is_dark() { night } else { day }
+}
+
+#[allow(non_snake_case)]
+pub fn SURFACE() -> Color32 {
+    pick(Color32::WHITE, Color32::from_rgb(0x1B, 0x17, 0x30))
+}
+#[allow(non_snake_case)]
+pub fn SURFACE2() -> Color32 {
+    pick(Color32::from_rgb(0xF4, 0xF3, 0xF8), Color32::from_rgb(0x12, 0x0F, 0x22))
+}
+#[allow(non_snake_case)]
+pub fn TEXT() -> Color32 {
+    pick(Color32::from_rgb(0x14, 0x10, 0x29), Color32::from_rgb(0xF2, 0xF0, 0xFA))
+}
+#[allow(non_snake_case)]
+pub fn TEXT2() -> Color32 {
+    pick(Color32::from_rgb(0x5F, 0x5B, 0x74), Color32::from_rgb(0xA9, 0xA4, 0xC2))
+}
+#[allow(non_snake_case)]
+pub fn LINE() -> Color32 {
+    pick(Color32::from_rgb(0xE4, 0xE2, 0xEC), Color32::from_rgb(0x2E, 0x2A, 0x47))
+}
+#[allow(non_snake_case)]
+pub fn ACCENT_SOFT() -> Color32 {
+    pick(Color32::from_rgb(0xEE, 0xE8, 0xFB), Color32::from_rgb(0x2D, 0x22, 0x52))
+}
+#[allow(non_snake_case)]
+pub fn ECO_SOFT() -> Color32 {
+    pick(Color32::from_rgb(0xE3, 0xF5, 0xE9), Color32::from_rgb(0x12, 0x30, 0x1F))
+}
+#[allow(non_snake_case)]
+pub fn COMP_SOFT() -> Color32 {
+    pick(Color32::from_rgb(0xFB, 0xF2, 0xD3), Color32::from_rgb(0x3A, 0x2F, 0x0E))
+}
+#[allow(non_snake_case)]
+pub fn FAST_SOFT() -> Color32 {
+    pick(Color32::from_rgb(0xFB, 0xE4, 0xE4), Color32::from_rgb(0x3A, 0x17, 0x17))
+}
 pub const ACCENT: Color32 = Color32::from_rgb(0x6D, 0x28, 0xD9);
 pub const ACCENT_DEEP: Color32 = Color32::from_rgb(0x5B, 0x21, 0xB6);
-pub const ACCENT_SOFT: Color32 = Color32::from_rgb(0xEE, 0xE8, 0xFB);
 pub const ECO: Color32 = Color32::from_rgb(0x16, 0xA3, 0x4A);
 pub const ECO_INK: Color32 = Color32::from_rgb(0x15, 0x80, 0x3D);
-pub const ECO_SOFT: Color32 = Color32::from_rgb(0xE3, 0xF5, 0xE9);
 pub const COMP: Color32 = Color32::from_rgb(0xEA, 0xB3, 0x08);
 pub const COMP_INK: Color32 = Color32::from_rgb(0xA1, 0x62, 0x07);
-pub const COMP_SOFT: Color32 = Color32::from_rgb(0xFB, 0xF2, 0xD3);
 pub const FAST: Color32 = Color32::from_rgb(0xDC, 0x26, 0x26);
-pub const FAST_SOFT: Color32 = Color32::from_rgb(0xFB, 0xE4, 0xE4);
 pub const TOLL: Color32 = Color32::from_rgb(0xA1, 0x62, 0x07);
 pub const DANGER: Color32 = Color32::from_rgb(0xE1, 0x1D, 0x48);
 pub const BANNER: Color32 = Color32::from_rgb(0x1A, 0x10, 0x40);
@@ -39,13 +81,13 @@ pub fn xbold_family() -> FontFamily {
 }
 
 pub fn bold(text: impl Into<String>, size: f32) -> RichText {
-    RichText::new(text.into()).font(FontId::new(size, bold_family())).color(TEXT)
+    RichText::new(text.into()).font(FontId::new(size, bold_family())).color(TEXT())
 }
 pub fn xbold(text: impl Into<String>, size: f32) -> RichText {
-    RichText::new(text.into()).font(FontId::new(size, xbold_family())).color(TEXT)
+    RichText::new(text.into()).font(FontId::new(size, xbold_family())).color(TEXT())
 }
 pub fn body(text: impl Into<String>, size: f32) -> RichText {
-    RichText::new(text.into()).size(size).color(TEXT2)
+    RichText::new(text.into()).size(size).color(TEXT2())
 }
 
 pub fn card_shadow() -> Shadow {
@@ -54,7 +96,7 @@ pub fn card_shadow() -> Shadow {
 
 /// Carte flottante blanche (rayon 20, ombre douce).
 pub fn card() -> Frame {
-    Frame::new().fill(SURFACE).corner_radius(CornerRadius::same(20)).shadow(card_shadow()).inner_margin(Margin::same(16))
+    Frame::new().fill(SURFACE()).corner_radius(CornerRadius::same(20)).shadow(card_shadow()).inner_margin(Margin::same(16))
 }
 
 pub fn apply(ctx: &egui::Context) {
@@ -76,21 +118,26 @@ pub fn apply(ctx: &egui::Context) {
     fonts.families.insert(bold_family(), with("jakarta-bold"));
     fonts.families.insert(xbold_family(), with("jakarta-xbold"));
     ctx.set_fonts(fonts);
-    let mut v = egui::Visuals::light();
-    v.panel_fill = SURFACE2;
-    v.window_fill = SURFACE;
-    v.override_text_color = Some(TEXT);
-    v.selection.bg_fill = ACCENT_SOFT;
+    apply_visuals(ctx);
+}
+
+/// Réglages egui qui dépendent du jour / de la nuit ; à rappeler après `set_dark`.
+pub fn apply_visuals(ctx: &egui::Context) {
+    let mut v = if is_dark() { egui::Visuals::dark() } else { egui::Visuals::light() };
+    v.panel_fill = SURFACE2();
+    v.window_fill = SURFACE();
+    v.override_text_color = Some(TEXT());
+    v.selection.bg_fill = ACCENT_SOFT();
     v.selection.stroke = Stroke::new(1.0, ACCENT);
     v.hyperlink_color = ACCENT;
-    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, LINE);
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, LINE());
     for w in [&mut v.widgets.inactive, &mut v.widgets.hovered, &mut v.widgets.active, &mut v.widgets.open] {
         w.corner_radius = CornerRadius::same(12);
     }
-    v.widgets.inactive.bg_fill = SURFACE2;
-    v.widgets.inactive.weak_bg_fill = SURFACE2;
-    v.widgets.hovered.bg_fill = ACCENT_SOFT;
-    v.widgets.hovered.weak_bg_fill = ACCENT_SOFT;
+    v.widgets.inactive.bg_fill = SURFACE2();
+    v.widgets.inactive.weak_bg_fill = SURFACE2();
+    v.widgets.hovered.bg_fill = ACCENT_SOFT();
+    v.widgets.hovered.weak_bg_fill = ACCENT_SOFT();
     v.widgets.hovered.bg_stroke = Stroke::new(1.0, ACCENT);
     v.window_corner_radius = CornerRadius::same(16);
     v.menu_corner_radius = CornerRadius::same(12);
@@ -131,32 +178,32 @@ pub fn primary_button(ui: &mut Ui, label: &str, enabled: bool) -> Response {
 
 /// Bouton secondaire : fond gris-violet, texte encre.
 pub fn secondary_button(ui: &mut Ui, label: &str) -> Response {
-    let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(15.0, bold_family()), TEXT);
+    let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(15.0, bold_family()), TEXT());
     let size = Vec2::new(galley.size().x + 32.0, 42.0);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
-    let fill = if resp.hovered() { ACCENT_SOFT } else { SURFACE2 };
+    let fill = if resp.hovered() { ACCENT_SOFT() } else { SURFACE2() };
     ui.painter().rect_filled(rect, CornerRadius::same(14), fill);
-    ui.painter().galley(rect.center() - galley.size() / 2.0, galley, TEXT);
+    ui.painter().galley(rect.center() - galley.size() / 2.0, galley, TEXT());
     resp
 }
 
 /// Pastille à bascule (option) : choisie = teinte violette et bordure accent.
 pub fn chip(ui: &mut Ui, label: &str, on: bool) -> Response {
-    let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(14.0, bold_family()), if on { ACCENT_DEEP } else { TEXT2 });
+    let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(14.0, bold_family()), if on { ACCENT_DEEP } else { TEXT2() });
     let size = Vec2::new(galley.size().x + 28.0, 36.0);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let fill = if on {
-        ACCENT_SOFT
+        ACCENT_SOFT()
     } else if resp.hovered() {
         Color32::from_rgb(0xEC, 0xEA, 0xF3)
     } else {
-        SURFACE2
+        SURFACE2()
     };
     ui.painter().rect_filled(rect, CornerRadius::same(18), fill);
     if on {
         ui.painter().rect_stroke(rect, CornerRadius::same(18), Stroke::new(1.5, ACCENT), StrokeKind::Inside);
     }
-    ui.painter().galley(rect.center() - galley.size() / 2.0, galley.clone(), if on { ACCENT_DEEP } else { TEXT2 });
+    ui.painter().galley(rect.center() - galley.size() / 2.0, galley.clone(), if on { ACCENT_DEEP } else { TEXT2() });
     resp
 }
 
@@ -173,7 +220,12 @@ pub fn round_button(ui: &mut Ui, size: f32, draw: impl FnOnce(&egui::Painter, eg
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(size), Sense::click());
     let p = ui.painter();
     p.circle_filled(rect.center() + Vec2::new(0.0, 2.0), size / 2.0, Color32::from_black_alpha(28));
-    p.circle(rect.center(), size / 2.0, if resp.hovered() { Color32::from_rgb(0xF7, 0xF5, 0xFC) } else { SURFACE }, Stroke::new(1.0, LINE));
+    p.circle(
+        rect.center(),
+        size / 2.0,
+        if resp.hovered() { Color32::from_rgb(0xF7, 0xF5, 0xFC) } else { SURFACE() },
+        Stroke::new(1.0, LINE()),
+    );
     draw(p, rect.center());
     resp
 }

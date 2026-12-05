@@ -118,16 +118,54 @@ fn spawn_watchdog(flag: Arc<AtomicBool>, ms: u64) -> Arc<AtomicBool> {
     done
 }
 
+/// Poignée d'arrêt dur, utilisable depuis un autre fil que celui du calcul (qui tient le verrou du moteur) :
+/// `abort` coupe toutes les recherches en cours et celles qui démarreraient ensuite, jusqu'au prochain `begin`.
+#[derive(Clone, Default)]
+pub struct AbortHandle {
+    inner: Arc<AbortInner>,
+}
+
+#[derive(Default)]
+struct AbortInner {
+    aborted: AtomicBool,
+    flags: Mutex<Vec<std::sync::Weak<AtomicBool>>>,
+}
+
+impl AbortHandle {
+    pub fn abort(&self) {
+        self.inner.aborted.store(true, Ordering::Relaxed);
+        for f in self.inner.flags.lock().unwrap().iter().filter_map(std::sync::Weak::upgrade) {
+            f.store(true, Ordering::Relaxed);
+        }
+    }
+
+    fn reset(&self) {
+        self.inner.aborted.store(false, Ordering::Relaxed);
+        self.inner.flags.lock().unwrap().clear();
+    }
+
+    fn register(&self, flag: &Arc<AtomicBool>) {
+        let mut flags = self.inner.flags.lock().unwrap();
+        flags.retain(|w| w.strong_count() > 0);
+        flags.push(Arc::downgrade(flag));
+        if self.inner.aborted.load(Ordering::Relaxed) {
+            flag.store(true, Ordering::Relaxed);
+        }
+    }
+}
+
 /// Reçoit chaque moteur créé, pour pouvoir l'arrêter depuis un autre fil (`LocalRouter.Watch`).
 #[derive(Clone)]
 pub struct Watch {
     pub cancel: Arc<Mutex<Option<Arc<AtomicBool>>>>,
     pub cancelled: Arc<AtomicBool>,
+    pub abort: AbortHandle,
 }
 
 impl Watch {
     fn started(&self, flag: &Arc<AtomicBool>) {
         *self.cancel.lock().unwrap() = Some(flag.clone());
+        self.abort.register(flag);
         if self.cancelled.load(Ordering::Relaxed) {
             flag.store(true, Ordering::Relaxed);
         }
@@ -334,6 +372,7 @@ pub struct LocalEngine {
     pub session_budget: bool,
     /// Identifiant imposé de la prochaine session (rejeu des bandes Java).
     pub next_session_id: Option<String>,
+    abort: AbortHandle,
 }
 
 fn s(v: &Value, k: &str) -> Result<String, String> {
@@ -373,7 +412,13 @@ impl LocalEngine {
             counter: 0,
             session_budget: true,
             next_session_id: None,
+            abort: AbortHandle::default(),
         }
+    }
+
+    /// Poignée pour interrompre le calcul en cours depuis un autre fil.
+    pub fn abort_handle(&self) -> AbortHandle {
+        self.abort.clone()
     }
 
     fn close_current(&mut self) {
@@ -426,6 +471,7 @@ impl LocalEngine {
         params.insert("lab_snap_retries".into(), "12".into());
         params.insert("lab_alt_heuristic".into(), "5".into());
         params.insert("lab_alt_core_fraction".into(), "0.6".into());
+        self.abort.reset();
         self.counter += 1;
         let id = self.next_session_id.take().unwrap_or_else(|| format!("rs-{}-{}", std::process::id(), self.counter));
         let mut next = Session {
@@ -490,6 +536,7 @@ impl LocalEngine {
                 counter: self.counter,
                 session_budget: self.session_budget,
                 next_session_id: None,
+                abort: self.abort.clone(),
             })
             .collect()
     }
@@ -539,6 +586,7 @@ impl LocalEngine {
                 counter: self.counter,
                 session_budget: self.session_budget,
                 next_session_id: None,
+                abort: self.abort.clone(),
             })
             .collect();
         let results: Vec<Result<Value, String>> = std::thread::scope(|sc| {
@@ -660,7 +708,7 @@ impl LocalEngine {
         let start = Instant::now();
         let files = self.files.clone();
         let cache = &mut self.cache;
-        let watch = Watch { cancel: sess.active.clone(), cancelled: sess.cancelled.clone() };
+        let watch = Watch { cancel: sess.active.clone(), cancelled: sess.cancelled.clone(), abort: self.abort.clone() };
         let mut routes: Vec<Value> = Vec::new();
         let ms_u = ms as u64;
         let r: Result<Option<String>, String> = (|| match op.as_str() {

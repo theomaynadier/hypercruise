@@ -47,6 +47,8 @@ struct ViewKey {
     rect: [u32; 4],
     generation: u64,
     ppp: u32,
+    dark: bool,
+    tilt: u32,
 }
 
 pub struct MapView {
@@ -56,6 +58,10 @@ pub struct MapView {
     pub zoom: f64,
     /// Rotation de l'affichage (radians, sens horaire) : `-cap` en guidage cap en haut.
     pub rotation: f64,
+    /// Thème nuit : couleurs de la carte assombries au dessin.
+    pub dark: bool,
+    /// Inclinaison de la caméra (radians, 0 = vue à plat) : perspective autour du centre de la vue.
+    pub tilt: f32,
     /// Vrai en guidage : la vue suit le véhicule, les gestes sont ignorés.
     pub locked: bool,
     cache: Option<(ViewKey, Vec<Shape>)>,
@@ -70,7 +76,7 @@ fn rot(c: Pos2, p: Pos2, sn: f32, cs: f32) -> Pos2 {
 impl MapView {
     pub fn new(ctx: egui::Context) -> Self {
         let c = mercator([46.6, 2.5]);
-        Self { store: TileStore::new(ctx), center: c, zoom: 5.0, rotation: 0.0, locked: false, cache: None }
+        Self { store: TileStore::new(ctx), center: c, zoom: 5.0, rotation: 0.0, dark: false, tilt: 0.0, locked: false, cache: None }
     }
 
     pub fn set_view(&mut self, center: LatLon, zoom: f64) {
@@ -115,13 +121,45 @@ impl MapView {
         let s = world_size(self.zoom);
         let flat = Pos2::new(rect.center().x + ((x - self.center.0) * s) as f32, rect.center().y + ((y - self.center.1) * s) as f32);
         let (sn, cs) = self.rot_cs();
-        rot(rect.center(), flat, sn, cs)
+        self.persp(rect, rot(rect.center(), flat, sn, cs))
+    }
+
+    /// Perspective : un point du plan (déjà tourné) → écran. Le haut de l'écran montre plus loin, en plus petit.
+    fn persp(&self, rect: Rect, p: Pos2) -> Pos2 {
+        if self.tilt <= 0.001 {
+            return p;
+        }
+        let c = rect.center();
+        let (dx, dy) = (p.x - c.x, p.y - c.y);
+        let den = (1.0 - dy * self.tilt.sin() / (rect.height() * 1.1)).max(0.15);
+        Pos2::new(c.x + dx / den, c.y + dy * self.tilt.cos() / den)
+    }
+
+    /// Inverse de `persp` : un point de l'écran → le plan.
+    fn unpersp(&self, rect: Rect, p: Pos2) -> Pos2 {
+        if self.tilt <= 0.001 {
+            return p;
+        }
+        let c = rect.center();
+        let (dx, dy) = (p.x - c.x, p.y - c.y);
+        let d = rect.height() * 1.1;
+        let flat_y = dy / (self.tilt.cos() + dy * self.tilt.sin() / d);
+        let den = (1.0 - flat_y * self.tilt.sin() / d).max(0.15);
+        Pos2::new(c.x + dx * den, c.y + flat_y)
+    }
+
+    /// Échelle locale de la perspective à la hauteur d'écran `p` (1 = à plat).
+    fn scale_at(&self, rect: Rect, p: Pos2) -> f32 {
+        if self.tilt <= 0.001 {
+            return 1.0;
+        }
+        (1.0 + (p.y - rect.center().y) * self.tilt.tan() / (rect.height() * 1.1)).clamp(0.15, 2.0)
     }
 
     pub fn screen_to_latlon(&self, rect: Rect, p: Pos2) -> LatLon {
         let s = world_size(self.zoom);
         let (sn, cs) = self.rot_cs();
-        let p = rot(rect.center(), p, -sn, cs);
+        let p = rot(rect.center(), self.unpersp(rect, p), -sn, cs);
         unmercator(self.center.0 + f64::from(p.x - rect.center().x) / s, self.center.1 + f64::from(p.y - rect.center().y) / s)
     }
 
@@ -197,10 +235,11 @@ impl MapView {
         let tp = (TILE * 2f64.powf(self.zoom - f64::from(tz))) as f32;
         let n = 1i64 << tz;
         let s = world_size(self.zoom);
-        let (hw, hh) = if self.rotation == 0.0 {
+        let (hw, hh) = if self.rotation == 0.0 && self.tilt <= 0.001 {
             (f64::from(rect.width()) / 2.0, f64::from(rect.height()) / 2.0)
         } else {
-            let r = f64::from(rect.width().hypot(rect.height())) / 2.0;
+            // Incliné, le haut de l'écran montre bien plus loin : on charge un disque plus large.
+            let r = f64::from(rect.width().hypot(rect.height())) / 2.0 * (1.0 + 1.3 * f64::from(self.tilt.sin()));
             (r, r)
         };
         let (x0, y0) = (self.center.0 - hw / s, self.center.1 - hh / s);
@@ -228,6 +267,9 @@ impl MapView {
         let wscale = (1.45f32).powf(zoom - 14.0).clamp(0.12, 6.0);
         let (sn, cs) = self.rot_cs();
         let c = rect.center();
+        let tint = |c: Color32| if self.dark { style::night(c) } else { c };
+        let label_color = if self.dark { style::NIGHT_LABEL } else { LABEL_COLOR };
+        let halo = if self.dark { Color32::from_black_alpha(210) } else { Color32::from_white_alpha(230) };
         let mut meshes: Vec<Mesh> = (0..KEY_COUNT).map(|_| Mesh::default()).collect();
         for (origin, t) in &tiles {
             for b in &t.polys {
@@ -237,9 +279,9 @@ impl MapView {
                 let m = &mut meshes[b.key as usize];
                 let base = m.vertices.len() as u32;
                 m.vertices.extend(b.verts.iter().map(|v| Vertex {
-                    pos: rot(c, Pos2::new(origin.x + v[0] * tp, origin.y + v[1] * tp), sn, cs),
+                    pos: self.persp(rect, rot(c, Pos2::new(origin.x + v[0] * tp, origin.y + v[1] * tp), sn, cs)),
                     uv: egui::epaint::WHITE_UV,
-                    color: b.color,
+                    color: tint(b.color),
                 }));
                 m.indices.extend(b.idx.iter().map(|i| i + base));
             }
@@ -254,9 +296,9 @@ impl MapView {
                     let pos = rot(c, Pos2::new(origin.x + p[0] * tp, origin.y + p[1] * tp), sn, cs);
                     let (nx, ny) = (nrm[0] * half, nrm[1] * half);
                     Vertex {
-                        pos: Pos2::new(pos.x + nx * cs - ny * sn, pos.y + nx * sn + ny * cs),
+                        pos: self.persp(rect, Pos2::new(pos.x + nx * cs - ny * sn, pos.y + nx * sn + ny * cs)),
                         uv: egui::epaint::WHITE_UV,
-                        color: b.color,
+                        color: tint(b.color),
                     }
                 }));
                 m.indices.extend(b.idx.iter().map(|i| i + base));
@@ -268,23 +310,28 @@ impl MapView {
         for (origin, t) in &tiles {
             for l in &t.labels {
                 if zoom >= l.min_zoom {
-                    labels.push((l.rank, rot(c, Pos2::new(origin.x + l.pos[0] * tp, origin.y + l.pos[1] * tp), sn, cs), l));
+                    labels.push((
+                        l.rank,
+                        self.persp(rect, rot(c, Pos2::new(origin.x + l.pos[0] * tp, origin.y + l.pos[1] * tp), sn, cs)),
+                        l,
+                    ));
                 }
             }
         }
         labels.sort_by_key(|l| l.0);
         let mut placed: Vec<Rect> = Vec::new();
         for (_, pos, l) in labels {
-            let galley = painter.layout_no_wrap(l.text.clone(), egui::FontId::proportional(l.size), LABEL_COLOR);
+            let size = (l.size * self.scale_at(rect, pos)).clamp(7.0, l.size * 1.3);
+            let galley = painter.layout_no_wrap(l.text.clone(), egui::FontId::proportional(size), label_color);
             let r = Rect::from_center_size(pos, galley.size()).expand(3.0);
             if !rect.intersects(r) || placed.iter().any(|p| p.intersects(r)) {
                 continue;
             }
             let at = r.min + Vec2::splat(3.0);
             for d in [Vec2::new(1.0, 0.0), Vec2::new(-1.0, 0.0), Vec2::new(0.0, 1.0), Vec2::new(0.0, -1.0)] {
-                shapes.push(Shape::galley_with_override_text_color(at + d, galley.clone(), Color32::from_white_alpha(230)));
+                shapes.push(Shape::galley_with_override_text_color(at + d, galley.clone(), halo));
             }
-            shapes.push(Shape::galley_with_override_text_color(at, galley, LABEL_COLOR));
+            shapes.push(Shape::galley_with_override_text_color(at, galley, label_color));
             placed.push(r);
         }
         shapes
@@ -292,7 +339,7 @@ impl MapView {
 
     fn paint(&mut self, ctx: &egui::Context, painter: &Painter, rect: Rect, overlays: &[Overlay], markers: &[(LatLon, Color32, &str)]) {
         let painter = painter.with_clip_rect(rect);
-        painter.rect_filled(rect, 0.0, BACKGROUND);
+        painter.rect_filled(rect, 0.0, if self.dark { style::night(BACKGROUND) } else { BACKGROUND });
         let key = ViewKey {
             center: (self.center.0.to_bits(), self.center.1.to_bits()),
             zoom: self.zoom.to_bits(),
@@ -300,6 +347,8 @@ impl MapView {
             rect: [rect.min.x.to_bits(), rect.min.y.to_bits(), rect.width().to_bits(), rect.height().to_bits()],
             generation: self.store.generation(),
             ppp: ctx.pixels_per_point().to_bits(),
+            dark: self.dark,
+            tilt: self.tilt.to_bits(),
         };
         if self.cache.as_ref().is_none_or(|(k, _)| *k != key) {
             let shapes = self.build_map(&painter, rect);
@@ -323,12 +372,26 @@ impl MapView {
                 continue;
             }
             let w = if o.selected { o.width } else { o.width * 0.72 };
-            painter.add(Shape::line(pts.clone(), Stroke::new(w + 4.0, Color32::from_white_alpha(if o.selected { 235 } else { 160 }))));
-            painter.add(Shape::line(pts, Stroke::new(w, if o.selected { o.color } else { o.color.gamma_multiply(0.8) })));
+            let halo = Color32::from_white_alpha(if o.selected { 235 } else { 160 });
+            let col = if o.selected { o.color } else { o.color.gamma_multiply(0.8) };
+            if self.tilt <= 0.001 {
+                painter.add(Shape::line(pts.clone(), Stroke::new(w + 4.0, halo)));
+                painter.add(Shape::line(pts, Stroke::new(w, col)));
+            } else {
+                // En perspective la largeur varie le long du tracé : par tronçons de 8 points, chacun à l'échelle locale.
+                for chunk in pts.windows(2).collect::<Vec<_>>().chunks(8) {
+                    let mut seg: Vec<Pos2> = chunk.iter().map(|w| w[0]).collect();
+                    seg.push(chunk[chunk.len() - 1][1]);
+                    let k = self.scale_at(rect, seg[seg.len() / 2]);
+                    painter.add(Shape::line(seg.clone(), Stroke::new((w + 4.0) * k, halo)));
+                    painter.add(Shape::line(seg, Stroke::new(w * k, col)));
+                }
+            }
         }
         for (ll, color, text) in markers {
             let p = self.project(rect, *ll);
-            painter.circle(p, 9.0, *color, Stroke::new(3.0, Color32::WHITE));
+            let k = self.scale_at(rect, p).clamp(0.55, 1.3);
+            painter.circle(p, 9.0 * k, *color, Stroke::new(3.0 * k, Color32::WHITE));
             if !text.is_empty() {
                 painter.text(
                     p + Vec2::new(13.0, -13.0),

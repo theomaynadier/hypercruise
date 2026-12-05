@@ -1,42 +1,49 @@
 # Parité fonctionnelle : application d'origine (WebView) → Rust
 
-Référence : `app/assets/index.html` + `chrome.js` / `app.js`. ✅ fait · 🟡 partiel · ⬜ à faire.
+Référence : `main` (`app/assets/*.js`, `app/src/fr/hypercruise/*.java`). ✅ fait · 🟡 partiel · ⬜ à faire.
+Mise à jour : 2026-12-05. « Vérifié » = test automatique ou essai sous xvfb / émulateur Android x86_64 ; aucun essai sur téléphone réel.
 
 ## Planification
 - ✅ Départ / arrivée avec suggestions (géocodage), inversion, point sur la carte (clic droit)
 - ✅ Options Sans péage / Sans autoroute / Gros axes / Extremiling
 - ✅ Cartes Éco · Compromis · Rapide + autres compromis, résultats progressifs
-- ⬜ « Ma position » comme départ (GPS réel)
-- ✅ Détail d'une carte : gain vs Rapide, coûts, péages (barrières + sections), profil d'altitude, étapes, export GPX
-- ⬜ Diagnostic du modèle physique (`diagnostic`), export de la trace et du plan
-- ⬜ Phrase du copilote (`routeSay`, `copilotTip`), note de référence, ligne « route » (`routeLine`)
-- ⬜ Plan restauré au lancement (`hc.last`)
+- ✅ Détail d'une carte : gain vs Rapide, coûts, péages, profil d'altitude, étapes, export GPX
+- ✅ « Ma position » comme départ (vérifié sur émulateur : permission + position simulée)
+- ✅ Phrase du copilote, ligne « route », rappel « la dernière fois, l'Éco t'a fait gagner… »
+- ✅ Export du plan + diagnostic du modèle physique (JSON, `Route` complet)
+- 🟡 Plan restauré au lancement : départ et arrivée seulement (pas les routes calculées : il faut relancer Comparer)
+- ⬜ Relance de Compromis (`search` de `compromise-options`, non porté)
+- ⬜ Annuler : ✅ arrêt dur du moteur (0,07 s mesuré) — reste à faire côté guidage (recalcul)
 
 ## Accueil, bilan, historique
-- ✅ Accueil : salutation, économie du mois, anneau d'objectif, recherche, Maison/Travail, récents avec gain
-- ✅ Bilan : mois, objectif modifiable, barres par semaine, badges, km
-- ✅ Historique : trajets terminés, destinations (réutilisables)
-- ✅ Trajet enregistré à l'arrivée (gain face au Rapide si les coûts sont complets)
-- ⬜ Dernier mois / mois précédents, carte d'arrivée détaillée (`arrivalCard`, `arrivalMonth`)
+- ✅ Accueil, bilan, historique, trajet enregistré à l'arrivée
+- ✅ Mois précédents dans le bilan ; carte d'arrivée (destination, km, rôle, gain, bilan du mois)
 
 ## Réglages
-- ✅ Véhicule (nom, conso, prix, masses, classe de péage), préférences, voix, cap en haut, Maison/Travail
-- ⬜ Apparence clair / sombre / auto, thème tunnel
-- ⬜ Trafic (clé TomTom, calcul tenant compte du trafic)
-- ⬜ Données : installer / importer des cartes RD5, état
-- ⬜ Export GPX / trace / plan, diagnostic, enregistreur de trace (`hc.trace`)
+- ✅ Véhicule, préférences, voix, cap en haut, Maison/Travail
+- ✅ Apparence Auto / Jour / Nuit (soleil à la position) + thème tunnel ; carte et interface
+- ✅ Trafic : interrupteur + clé TomTom ; sans clé rien n'est envoyé
+- ✅ Données cartes : téléchargement (adresse fixe brouter.de) et import ZIP, retour arrière, reçus SHA-256
+- 🟡 Vérification des cartes : en-tête + CRC de l'index ; le Java décode en plus tous les micro-caches
+- ✅ Zones radar : interrupteur ; caméra inclinée 3D : interrupteur
+- ✅ Enregistreur de trace GPS (GPX dans `<données>/traces`, point de reprise toutes les 30 positions)
 
 ## Guidage
-- ✅ Guidage simulé : manœuvres, reste, limitation, recalcul sur écart, arrivée
-- ⬜ GPS réel (Android `LocationListener`, desktop gpsd)
-- ⬜ Voix (TTS Android / desktop), aperçu de la voix
-- ⬜ Conseils de vitesse Éco (`speedAdvice`, `speedCoach`), coût en direct (`navLive`)
-- ⬜ Zones de danger / radars (`danger-*.js`)
-- ⬜ Trafic : bandeau, recalcul, déviation (`traffic-*.js`)
-- ⬜ Liste des routes pendant le guidage (`navRoutes`), étapes, péages en cours
-- ⬜ Caméra libre / recentrage / perspective 3D (`perspective`, `recenter`, `heading`)
-- ⬜ Mode nuit automatique
+- ✅ Guidage simulé, recalcul sur écart, arrivée, conseils de vitesse Éco, coût en direct, liste des routes, caméra libre
+- ✅ Voix, GPS réel bureau (gpsd, rejeu GPX) ; GPS Android vérifié sur émulateur (position simulée), son non vérifié
+- ✅ Extremiling `adaptive-70` (plafond Éco sur voie rapide, 70 ailleurs)
+- ✅ Zones radar : parité JS sur un trajet de 13 zones ; bandeau + repères sur la carte (vérifié sous xvfb)
+- 🟡 Trafic : moteur à parité JS (retard, litres, évitement, échantillonnage ; 1e-9) ; client TomTom écrit mais **jamais essayé avec une vraie clé** (vérifié : clé invalide → pas de plantage, plan identique). Pas de bandeau trafic pendant le guidage ; la déviation passe par le recalcul normal
+- ✅ Caméra 3D inclinée (45°, perspective sur la carte et les tracés) ; ⬜ flèches de manœuvre 3D
+- ✅ Mode nuit automatique (soleil + tunnels)
+- ⬜ Reprise après arrière-plan, service de premier plan Android (`NavigationService.java`)
 
 ## Application
-- ⬜ Mise à jour automatique depuis les releases GitHub
-- ⬜ Icône, marges système (insets), presse-papiers (Android)
+- 🟡 Mise à jour : recherche de version et lien de téléchargement ; **pas d'installation automatique**, et le dépôt est privé : sans jeton GitHub répond 404 (message affiché). `main` n'avait pas non plus de mise à jour automatique
+- ✅ Marges système Android (insets JNI, vérifié sur émulateur)
+- ⬜ Icône, presse-papiers, export de fichier (Android)
+- ⬜ Contrôle d'intégrité du build (`BuildIntegrity.java`, propre à l'APK Java)
+
+## Tests
+- ✅ `traffic_parity`, `danger_parity` (oracles JS : `rust/oracle/js/traffic.cjs`, `danger.cjs`), `hard_cancel_returns_quickly` (cartes requises), import ZIP réel (`HC_TEST_RD5`)
+- ⬜ Branche Extremiling de `select` et `reroute.rs` sans oracle ; routes finales du plan non comparées à xray

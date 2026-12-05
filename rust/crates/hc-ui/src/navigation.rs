@@ -29,6 +29,19 @@ pub enum Intent {
 }
 
 pub struct NavSession {
+    /// Zones de contrôle possibles du trajet (radars fixes publiés) et celle qui concerne la position.
+    zones: Vec<hc_core::danger::Zone>,
+    danger: Option<hc_core::danger::Notice>,
+    pub danger_on: bool,
+    /// Vue 3D inclinée (réglage) et inclinaison actuelle (rad), qui suit la cible en douceur.
+    pub view_3d: bool,
+    pitch: f32,
+    /// Bilan du mois affiché sur la carte d'arrivée (mis à jour par l'application).
+    pub month_line: String,
+    fix_accuracy: f64,
+    fix_off_route: f64,
+    /// Trace GPS enregistrée (guidage sur position réelle seulement).
+    recorder: Option<crate::recorder::Recorder>,
     pub title: String,
     pub color: Color32,
     route: Route,
@@ -91,6 +104,15 @@ impl NavSession {
         let g = guidance(&route, 0.0);
         let heading = if points.len() > 1 { bearing(points[0], points[1]) } else { 0.0 };
         Self {
+            zones: hc_core::danger::prepare(&route),
+            danger: None,
+            danger_on: true,
+            view_3d: true,
+            pitch: 0.0,
+            month_line: String::new(),
+            fix_accuracy: 5.0,
+            fix_off_route: 0.0,
+            recorder: gps.then(|| crate::recorder::Recorder::new(crate::store::data_dir().join("traces"))),
             title,
             color,
             route,
@@ -100,7 +122,7 @@ impl NavSession {
             matcher: Matcher::default(),
             sim_progress: 0.0,
             avg_speed: avg,
-            speed_mult: 4.0,
+            speed_mult: std::env::var("HC_NAVSPEED").ok().and_then(|v| v.parse().ok()).unwrap_or(4.0),
             paused: false,
             deviate: 0.0,
             virtual_ms: 1.0e9,
@@ -158,6 +180,7 @@ impl NavSession {
         self.points = route.coordinates().to_vec();
         self.avg_speed = if route.seconds > 0.0 { route.cumulative().last().copied().unwrap_or(0.0) / route.seconds } else { 15.0 };
         self.g = guidance(&route, 0.0);
+        self.zones = hc_core::danger::prepare(&route);
         self.route = route;
         self.matcher.reset();
         self.announced.clear();
@@ -275,6 +298,9 @@ impl NavSession {
         }
         if let Some(fix) = platform::location().and_then(|l| l.take_fix()) {
             self.last_fix = Some(Instant::now());
+            if let Some(r) = &mut self.recorder {
+                r.append(&fix);
+            }
             if std::mem::take(&mut self.gps_lost) {
                 self.say("gps_found");
             }
@@ -287,8 +313,10 @@ impl NavSession {
                 self.heading = b;
             }
             let heading = if moving { fix.bearing } else { None };
+            self.fix_accuracy = fix.accuracy;
             match self.matcher.match_fix(&self.route, &fix, heading) {
                 Some(m) => {
+                    self.fix_off_route = m.meters;
                     self.matched = Some(m.progress);
                     self.lost_since_ms = None;
                     self.g = guidance(&self.route, m.progress);
@@ -327,10 +355,21 @@ impl NavSession {
             let Backend { native, planner } = &mut *guard;
             let context = RerouteContext { route: &route, progress, compromise_choice: None };
             let mode = if intent == Intent::Compromise { "compromise" } else { "eco" };
-            let r = planner.reroute(native, None, &from, &to, &profile, intent == Intent::Fast, Some(heading), mode, None, Some(&context));
+            let mut traffic = crate::traffic::shared().lock().unwrap();
+            let traffic: Option<&mut dyn hc_core::planner::Traffic> =
+                if hc_core::planner::Traffic::enabled(&*traffic) { Some(&mut *traffic) } else { None };
+            let r =
+                planner.reroute(native, traffic, &from, &to, &profile, intent == Intent::Fast, Some(heading), mode, None, Some(&context));
             let _ = tx.send(r);
             ctx.request_repaint();
         });
+    }
+
+    /// Position du véhicule et vrai s'il est dans un tunnel (pour le thème nuit).
+    pub fn night_context(&self) -> (LatLon, bool) {
+        let p = self.g.progress;
+        let tunnel = self.route.speed_limits.iter().any(|s| p >= s.from && p < s.to && s.tunnel);
+        (self.pos, tunnel)
     }
 
     /// Dessine la carte suiveuse, le bandeau de manœuvre et la carte du bas. Renvoie `true` pour quitter.
@@ -339,6 +378,11 @@ impl NavSession {
         self.price = profile.price;
         self.voice_on = profile.voice;
         self.step(&ctx, backend, profile);
+        self.danger = if self.danger_on && !self.g.arrived && !self.gps_lost && (!self.gps || self.matched.is_some()) {
+            hc_core::danger::current(&self.zones, self.fix_accuracy, 0.0, self.g.progress, self.fix_off_route)
+        } else {
+            None
+        };
         let size = ui.available_size();
         // Zoom selon la vitesse, lissé ; véhicule dans le tiers bas de l'écran.
         let kmh = if self.gps || self.cur_kmh > 0.0 { self.cur_kmh } else { self.avg_speed * 3.6 };
@@ -347,9 +391,19 @@ impl NavSession {
             self.zoom += (want - self.zoom) * 0.05;
         }
         map.locked = false;
+        // Caméra inclinée en suivi ; à plat dès qu'on déplace la carte à la main.
+        let target = if self.view_3d && !self.free { PITCH } else { 0.0 };
+        self.pitch += (target - self.pitch) * 0.08;
+        if (target - self.pitch).abs() < 0.002 {
+            self.pitch = target;
+        } else {
+            ctx.request_repaint();
+        }
+        map.tilt = self.pitch;
         if !self.free {
             map.zoom = self.zoom;
-            map.follow(self.pos, self.heading, f64::from(size.y) * 0.2);
+            // Incliné, le véhicule se tient plus bas pour montrer la route devant.
+            map.follow(self.pos, self.heading, f64::from(size.y) * (0.2 + 0.28 * f64::from(self.pitch.sin())));
         }
         let done_idx = self.route.geom.cumulative.partition_point(|&c| c <= self.g.progress).min(self.points.len());
         let (behind, ahead) = self.points.split_at(done_idx.saturating_sub(1).min(self.points.len()));
@@ -358,7 +412,15 @@ impl NavSession {
             Overlay { points: ahead, color: BLUE, width: 9.0, selected: true },
         ];
         let dest = self.points.last().copied();
-        let markers: Vec<(LatLon, Color32, &str)> = dest.map(|d| vec![(d, DANGER, "")]).unwrap_or_default();
+        let mut markers: Vec<(LatLon, Color32, &str)> = dest.map(|d| vec![(d, DANGER, "")]).unwrap_or_default();
+        if self.danger_on {
+            markers.extend(
+                self.zones
+                    .iter()
+                    .filter(|z| z.to > self.g.progress)
+                    .map(|z| (self.route.geom.point_at(z.from.max(self.g.progress)), COMP, "")),
+            );
+        }
         let (resp, rect) = map.show(ui, size, &overlays, &markers);
         if !self.free && resp.dragged() {
             self.free = true;
@@ -437,22 +499,42 @@ impl NavSession {
         // Carte du bas : arrivée, durée, distance, boutons.
         let card_h = 132.0;
         let card = Rect::from_min_size(Pos2::new(rect.left() + 12.0, rect.bottom() - card_h - 12.0), Vec2::new(col_w, card_h));
+        if let Some(d) = self.danger {
+            let text = format!("Radar · {}", hc_core::danger::label(&d));
+            let sub = if d.approximate { "Localisation approximative" } else { "Contrôles possibles" };
+            let r = Rect::from_min_size(
+                Pos2::new(top.left() + 218.0, top.bottom() + 6.0),
+                Vec2::new((col_w - 218.0).clamp(210.0, 260.0), 46.0),
+            );
+            painter.rect_filled(r.translate(Vec2::new(0.0, 3.0)), 16.0, Color32::from_black_alpha(40));
+            painter.rect_filled(r, 16.0, if d.active { DANGER } else { COMP });
+            icons::radar(&painter, r.left_center() + Vec2::new(26.0, 0.0), 9.0, Color32::WHITE);
+            let fg = if d.active { Color32::WHITE } else { BANNER };
+            painter.text(r.left_top() + Vec2::new(50.0, 15.0), Align2::LEFT_CENTER, text, FontId::new(14.5, bold_family()), fg);
+            painter.text(
+                r.left_top() + Vec2::new(50.0, 33.0),
+                Align2::LEFT_CENTER,
+                sub,
+                FontId::new(12.0, egui::FontFamily::Proportional),
+                fg.gamma_multiply(0.85),
+            );
+        }
         painter.rect_filled(card.translate(Vec2::new(0.0, 5.0)), 26.0, Color32::from_black_alpha(36));
-        painter.rect_filled(card, 26.0, SURFACE);
+        painter.rect_filled(card, 26.0, SURFACE());
         let eta = chrono::Local::now() + chrono::Duration::seconds(g.remaining_s as i64);
         painter.text(
             card.min + Vec2::new(20.0, 16.0),
             Align2::LEFT_TOP,
             eta.format("%H:%M").to_string(),
             FontId::new(34.0, xbold_family()),
-            TEXT,
+            TEXT(),
         );
         painter.text(
             card.min + Vec2::new(20.0, 58.0),
             Align2::LEFT_TOP,
             format!("{}  ·  {}", duration(g.remaining_s), format!("{:.1} km", g.remaining_m / 1000.0).replace('.', ",")),
             FontId::new(15.0, bold_family()),
-            TEXT2,
+            TEXT2(),
         );
         let cost = live_cost(&self.route, self.price, g.progress);
         let money = |v: f64| format!("{v:.2} €").replace('.', ",");
@@ -474,24 +556,24 @@ impl NavSession {
             Align2::LEFT_CENTER,
             toll_txt,
             FontId::new(13.5, bold_family()),
-            TEXT2,
+            TEXT2(),
         );
         // Boutons de la carte.
         let mut open_controls = false;
         let btn_y = card.bottom() - 46.0;
         let mut x = card.left() + 14.0;
         for (label, icon) in [("Le trajet", 0), ("Options", 1)] {
-            let gl = painter.layout_no_wrap(label.to_string(), FontId::new(14.5, bold_family()), TEXT);
+            let gl = painter.layout_no_wrap(label.to_string(), FontId::new(14.5, bold_family()), TEXT());
             let r = Rect::from_min_size(Pos2::new(x, btn_y), Vec2::new(gl.size().x + 56.0, 38.0));
             let id = ui.id().with(("navbtn", label));
             let resp = ui.interact(r, id, Sense::click());
-            painter.rect_filled(r, 19.0, if resp.hovered() { ACCENT_SOFT } else { SURFACE2 });
+            painter.rect_filled(r, 19.0, if resp.hovered() { ACCENT_SOFT() } else { SURFACE2() });
             if icon == 0 {
-                icons::list(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT);
+                icons::list(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT());
             } else {
-                icons::sliders(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT);
+                icons::sliders(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT());
             }
-            painter.galley(Pos2::new(r.left() + 38.0, r.center().y - gl.size().y / 2.0), gl, TEXT);
+            painter.galley(Pos2::new(r.left() + 38.0, r.center().y - gl.size().y / 2.0), gl, TEXT());
             if resp.clicked() && icon == 1 && !self.gps {
                 open_controls = true;
             }
@@ -511,7 +593,7 @@ impl NavSession {
         painter.galley(Pos2::new(chip.left() + 36.0, chip.center().y - gl.size().y / 2.0), gl, Color32::WHITE);
         let close = Rect::from_center_size(Pos2::new(card.right() - 38.0, card.top() + 38.0), Vec2::splat(46.0));
         let cr = ui.interact(close, ui.id().with("nav-close"), Sense::click());
-        painter.circle_filled(close.center(), 23.0, if cr.hovered() { FAST_SOFT } else { SURFACE2 });
+        painter.circle_filled(close.center(), 23.0, if cr.hovered() { FAST_SOFT() } else { SURFACE2() });
         icons::close(&painter, close.center(), 7.0, DANGER);
         if cr.clicked() {
             quit = true;
@@ -527,7 +609,7 @@ impl NavSession {
             SpeedState::Red => Color32::from_rgb(0xE5, 0x4B, 0x4B),
             _ => ECO,
         };
-        painter.circle(sp, 42.0, SURFACE, Stroke::new(4.0, ring));
+        painter.circle(sp, 42.0, SURFACE(), Stroke::new(4.0, ring));
         if let Some(a) = sa.advice {
             let (label, v) = if sa.over_limit { ("Limite", sa.limit.unwrap_or(a)) } else { ("Éco", a) };
             let r = Rect::from_center_size(sp + Vec2::new(0.0, 50.0), Vec2::new(78.0, 24.0));
@@ -535,12 +617,12 @@ impl NavSession {
             painter.text(r.center(), Align2::CENTER_CENTER, format!("{label} {v:.0}"), FontId::new(13.0, bold_family()), Color32::WHITE);
         }
 
-        painter.text(sp - Vec2::new(0.0, 5.0), Align2::CENTER_CENTER, format!("{speed:.0}"), FontId::new(32.0, xbold_family()), TEXT);
-        painter.text(sp + Vec2::new(0.0, 22.0), Align2::CENTER_CENTER, "km/h", FontId::new(11.5, bold_family()), TEXT2);
+        painter.text(sp - Vec2::new(0.0, 5.0), Align2::CENTER_CENTER, format!("{speed:.0}"), FontId::new(32.0, xbold_family()), TEXT());
+        painter.text(sp + Vec2::new(0.0, 22.0), Align2::CENTER_CENTER, "km/h", FontId::new(11.5, bold_family()), TEXT2());
         if let Some(l) = g.limit {
             let lc = sp + Vec2::new(40.0, -34.0);
-            painter.circle(lc, 21.0, SURFACE, Stroke::new(4.5, Color32::from_rgb(0xE5, 0x4B, 0x4B)));
-            painter.text(lc, Align2::CENTER_CENTER, l.to_string(), FontId::new(18.0, xbold_family()), TEXT);
+            painter.circle(lc, 21.0, SURFACE(), Stroke::new(4.5, Color32::from_rgb(0xE5, 0x4B, 0x4B)));
+            painter.text(lc, Align2::CENTER_CENTER, l.to_string(), FontId::new(18.0, xbold_family()), TEXT());
         }
         let road = if g.road_ref.is_empty() { road_label(&g.road_class) } else { g.road_ref.clone() };
         if !road.is_empty() {
@@ -580,7 +662,7 @@ impl NavSession {
             let r = Rect::from_center_size(c, Vec2::splat(54.0));
             let resp = ui.interact(r, ui.id().with("recenter"), Sense::click());
             painter.circle_filled(c + Vec2::new(0.0, 3.0), 27.0, Color32::from_black_alpha(36));
-            painter.circle_filled(c, 27.0, if resp.hovered() { ACCENT_SOFT } else { SURFACE });
+            painter.circle_filled(c, 27.0, if resp.hovered() { ACCENT_SOFT() } else { SURFACE() });
             icons::locate(&painter, c, 10.0, BLUE);
             if resp.clicked() {
                 self.free = false;
@@ -595,10 +677,31 @@ impl NavSession {
             map.set_view(pt, map.zoom.max(15.0));
         }
         if g.arrived {
-            let r = Rect::from_center_size(rect.center(), Vec2::new(360.0, 100.0));
+            let r = Rect::from_center_size(rect.center(), Vec2::new(380.0, 150.0));
             painter.rect_filled(r, 24.0, ECO);
+            let dest = self.to.get("label").and_then(Value::as_str).unwrap_or("");
+            let sub = [dest.split(',').next().unwrap_or("").trim().to_string(), format!("{:.0} km", self.route.km), self.title.clone()]
+                .into_iter()
+                .filter(|s| !s.is_empty())
+                .collect::<Vec<_>>()
+                .join(" · ");
             painter.text(
-                r.center() - Vec2::new(0.0, 12.0),
+                r.center() + Vec2::new(0.0, -50.0),
+                Align2::CENTER_CENTER,
+                sub,
+                FontId::new(13.0, bold_family()),
+                Color32::WHITE.gamma_multiply(0.85),
+            );
+            let month = if self.gps { self.month_line.clone() } else { "Les démos ne comptent pas dans le bilan.".to_string() };
+            painter.text(
+                r.center() + Vec2::new(0.0, 52.0),
+                Align2::CENTER_CENTER,
+                month,
+                FontId::new(13.0, bold_family()),
+                Color32::WHITE.gamma_multiply(0.9),
+            );
+            painter.text(
+                r.center() - Vec2::new(0.0, 18.0),
                 Align2::CENTER_CENTER,
                 "Vous êtes arrivé",
                 FontId::new(26.0, xbold_family()),
@@ -609,7 +712,7 @@ impl NavSession {
                 Some(_) => "Trajet de référence".to_string(),
                 None => "Gain à confirmer".to_string(),
             };
-            painter.text(r.center() + Vec2::new(0.0, 18.0), Align2::CENTER_CENTER, gain, FontId::new(15.0, bold_family()), Color32::WHITE);
+            painter.text(r.center() + Vec2::new(0.0, 20.0), Align2::CENTER_CENTER, gain, FontId::new(17.0, xbold_family()), Color32::WHITE);
         }
         quit
     }
@@ -656,11 +759,11 @@ impl NavSession {
                         if self.panel == 1 {
                             for r in step_rows(&self.route).into_iter().filter(|r| r.at + 12.0 >= progress) {
                                 let done = false;
-                                let col = if done { TEXT2 } else { TEXT };
+                                let col = if done { TEXT2() } else { TEXT() };
                                 let (rr, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 44.0), Sense::click());
                                 let p = ui.painter_at(rr);
                                 if resp.hovered() {
-                                    p.rect_filled(rr, 12.0, ACCENT_SOFT);
+                                    p.rect_filled(rr, 12.0, ACCENT_SOFT());
                                 }
                                 draw_maneuver(&p, rr.left_center() + Vec2::new(24.0, 2.0), r.kind, col, 0.5);
                                 let mut t = r.instruction.clone();
@@ -676,7 +779,13 @@ impl NavSession {
                                 );
                                 let d =
                                     if done { "fait".to_string() } else { format!("dans {}", fmt_distance((r.at - progress).max(0.0))) };
-                                p.text(rr.left_center() + Vec2::new(54.0, 12.0), Align2::LEFT_CENTER, d, FontId::proportional(12.5), TEXT2);
+                                p.text(
+                                    rr.left_center() + Vec2::new(54.0, 12.0),
+                                    Align2::LEFT_CENTER,
+                                    d,
+                                    FontId::proportional(12.5),
+                                    TEXT2(),
+                                );
                                 if resp.clicked() {
                                     pick = Some(r.point);
                                 }
@@ -684,11 +793,11 @@ impl NavSession {
                         } else {
                             for r in road_rows(&self.route).into_iter().filter(|r| r.to >= progress) {
                                 let done = false;
-                                let col = if done { TEXT2 } else { TEXT };
+                                let col = if done { TEXT2() } else { TEXT() };
                                 let (rr, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 44.0), Sense::click());
                                 let p = ui.painter_at(rr);
                                 if resp.hovered() {
-                                    p.rect_filled(rr, 12.0, ACCENT_SOFT);
+                                    p.rect_filled(rr, 12.0, ACCENT_SOFT());
                                 }
                                 let name = if r.name.is_empty() { road_label(&r.class) } else { r.name.clone() };
                                 let name = if name.is_empty() { "Route sans numéro".to_string() } else { name };
@@ -706,7 +815,7 @@ impl NavSession {
                                     Align2::LEFT_CENTER,
                                     sub,
                                     FontId::proportional(12.5),
-                                    TEXT2,
+                                    TEXT2(),
                                 );
                                 let at =
                                     if done { "fait".to_string() } else { format!("dans {}", fmt_distance((r.from - progress).max(0.0))) };
@@ -715,7 +824,7 @@ impl NavSession {
                                     Align2::RIGHT_CENTER,
                                     at,
                                     FontId::proportional(12.5),
-                                    TEXT2,
+                                    TEXT2(),
                                 );
                                 if resp.clicked() {
                                     pick = self.route.geom.point_at(r.from).into();
@@ -740,6 +849,9 @@ fn road_label(class: &str) -> String {
     }
     .to_string()
 }
+
+/// Inclinaison de la caméra en guidage (45°).
+const PITCH: f32 = std::f32::consts::FRAC_PI_4;
 
 fn duration(seconds: f64) -> String {
     let m = (seconds / 60.0).round() as i64;
@@ -800,5 +912,9 @@ impl Drop for NavSession {
             l.stop();
         }
         platform::stop_audio();
+        // Fin du guidage (arrivée ou sortie) : la trace GPS est enregistrée en GPX.
+        if let Some(r) = &mut self.recorder {
+            r.finish();
+        }
     }
 }

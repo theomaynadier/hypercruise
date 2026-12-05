@@ -32,6 +32,13 @@ impl EngineNative {
     }
 }
 
+impl EngineNative {
+    /// Poignée d'arrêt dur du calcul, à garder hors du verrou du moteur.
+    pub fn abort_handle(&self) -> hc_brouter::router::local::AbortHandle {
+        self.engine.abort_handle()
+    }
+}
+
 impl Native for EngineNative {
     fn request(&mut self, kind: &str, payload: Value) -> Result<Value, String> {
         match kind {
@@ -99,4 +106,46 @@ pub fn default_parallelism() -> usize {
         return n.max(1);
     }
     std::thread::available_parallelism().map_or(1, |n| n.get().saturating_sub(1)).clamp(1, 4)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use hc_core::planner::Planner;
+    use hc_core::profile::Profile;
+    use serde_json::json;
+    use std::sync::Arc;
+    use std::sync::atomic::AtomicBool;
+
+    /// Arrêt dur : annuler en plein calcul (Toulouse → Pau, ≈ 14 s) rend la main en moins de 3 s.
+    /// Demande les cartes : `cargo test -p hc-ui --release --lib hard_cancel -- --ignored`.
+    #[test]
+    #[ignore]
+    fn hard_cancel_returns_quickly() {
+        let mut native = EngineNative::new(segments_dir());
+        let abort = native.abort_handle();
+        let cancel = Arc::new(AtomicBool::new(false));
+        let killed = cancel.clone();
+        let t0 = Instant::now();
+        let worker = std::thread::spawn(move || {
+            let mut planner = Planner { parallel: default_parallelism(), ..Planner::default() };
+            let from = json!({"lat": 43.6045, "lon": 1.4442, "label": "Toulouse"});
+            let to = json!({"lat": 43.2951, "lon": -0.3708, "label": "Pau"});
+            let r = planner.plan(&mut native, None, &from, &to, &Profile::default(), None, killed, &mut |_| {}, None);
+            (r.err().map(|e| e.cancelled), Instant::now())
+        });
+        std::thread::sleep(std::time::Duration::from_secs(3));
+        let asked = Instant::now();
+        cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+        abort.abort();
+        let (cancelled, ended) = worker.join().unwrap();
+        let lag = ended.duration_since(asked).as_secs_f64();
+        eprintln!(
+            "annulé après {:.1} s, rendu {lag:.2} s plus tard (total {:.1} s)",
+            asked.duration_since(t0).as_secs_f64(),
+            ended.duration_since(t0).as_secs_f64()
+        );
+        assert_eq!(cancelled, Some(true), "le plan doit se terminer par « annulé »");
+        assert!(lag < 3.0, "le moteur a mis {lag:.1} s à s'arrêter");
+    }
 }

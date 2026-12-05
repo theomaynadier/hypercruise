@@ -66,6 +66,24 @@ pub struct TileData {
 
 pub const BACKGROUND: Color32 = Color32::from_rgb(0xE8, 0xEB, 0xEF);
 pub const LABEL_COLOR: Color32 = Color32::from_rgb(0x4A, 0x4F, 0x57);
+pub const NIGHT_LABEL: Color32 = Color32::from_rgb(0xC0, 0xCD, 0xDD);
+
+/// Couleur de la carte en thème nuit : les teintes vives (routes classées) restent lisibles,
+/// les fonds pâles (terre, eau, parcs, bâti, routes mineures) sont assombris vers un bleu-nuit.
+pub fn night(c: Color32) -> Color32 {
+    if c.a() == 0 {
+        return c;
+    }
+    let (r, g, b) = (c.r() as f32, c.g() as f32, c.b() as f32);
+    let spread = r.max(g).max(b) - r.min(g).min(b);
+    let out = if spread > 80.0 && r.min(g).min(b) < 160.0 {
+        [r * 0.85, g * 0.85, b * 0.85]
+    } else {
+        [r * 0.2 + 8.0, g * 0.2 + 12.0, b * 0.2 + 20.0]
+    };
+    Color32::from_rgba_unmultiplied(out[0] as u8, out[1] as u8, out[2] as u8, c.a())
+}
+
 const WATER: Color32 = Color32::from_rgb(0xA9, 0xD6, 0xF2);
 const PARK: Color32 = Color32::from_rgb(0xC9, 0xF0, 0xD1);
 const BUILDING: Color32 = Color32::from_rgb(0xDD, 0xE1, 0xE6);

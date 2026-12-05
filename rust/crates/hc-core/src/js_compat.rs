@@ -182,6 +182,8 @@ pub fn route_from(v: &Value) -> Route {
             extra_liters: opt_num(&v["traffic"]["extraLiters"]),
             closed_ahead: b(&v["traffic"]["closedAhead"]),
             delay_seconds: opt_num(&v["traffic"]["delaySeconds"]),
+            base_seconds: opt_num(&v["traffic"]["baseSeconds"]),
+            ..Default::default()
         }),
     }
 }

@@ -157,6 +157,29 @@ pub struct TrafficEffect {
     pub closed_ahead: bool,
     /// Retard dû au trafic (s), pour classer les trajets les plus congestionnés.
     pub delay_seconds: Option<f64>,
+    /// Durée sans trafic (s) : conservée d'une estimation à la suivante.
+    pub base_seconds: Option<f64>,
+    pub remaining_seconds: f64,
+    pub observed_km: f64,
+    pub coverage: f64,
+    pub uncertain_km: f64,
+    pub sections: Vec<TrafficSection>,
+    pub updated_at: f64,
+    pub range_seconds: [f64; 2],
+    pub range_liters: [f64; 2],
+}
+
+/// Tronçon ralenti (ou fermé) d'un trajet : distances depuis le départ (m).
+#[derive(Clone, Debug, PartialEq, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TrafficSection {
+    pub from: f64,
+    pub to: f64,
+    pub delay_seconds: f64,
+    pub extra_liters: f64,
+    pub arrival_seconds: f64,
+    pub confidence: f64,
+    pub closed: bool,
 }
 
 impl Route {

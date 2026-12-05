@@ -96,3 +96,21 @@ pub fn search(p: &Painter, c: Pos2, r: f32, col: Color32) {
     p.circle_stroke(c - Vec2::splat(r * 0.15), r * 0.65, s(col));
     p.line_segment([c + Vec2::splat(r * 0.35), c + Vec2::splat(r * 0.95)], s(col));
 }
+
+/// Radar : boîtier arrondi, objectif et deux ondes (`danger-map.js`), dans un carré de côté `2 r`.
+pub fn radar(p: &Painter, c: Pos2, r: f32, col: Color32) {
+    let u = r / 12.0;
+    let at = |x: f32, y: f32| c + Vec2::new((x - 12.0) * u, (y - 12.0) * u);
+    let body = egui::Rect::from_min_max(at(3.0, 8.0), at(14.0, 16.0));
+    p.rect_stroke(body, egui::CornerRadius::same((2.5 * u).round().max(1.0) as u8), s(col), egui::StrokeKind::Middle);
+    p.circle_stroke(at(8.5, 12.0), 1.6 * u, Stroke::new(1.8, col));
+    for (rad, spread) in [(2.6f32, 0.9f32), (5.0, 0.95)] {
+        let pts: Vec<Pos2> = (0..=8)
+            .map(|i| {
+                let a = (i as f32 / 8.0 - 0.5) * 2.0 * spread;
+                at(14.5 + a.cos() * rad, 12.0 + a.sin() * rad)
+            })
+            .collect();
+        p.add(egui::Shape::line(pts, Stroke::new(1.8, col)));
+    }
+}

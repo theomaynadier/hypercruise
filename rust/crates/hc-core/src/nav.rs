@@ -222,10 +222,10 @@ pub fn speed_target(limit: f64, route: &Route, comfort_cap: f64, expressway: boo
     let normal = 130.0f64.min(limit).min(comfort_cap);
     let capped = eco.min(normal);
     if route.plan.extreme || route.mode == "extreme" {
-        // Le JS laisse le plafond Éco sur voie rapide quand `extremiling.drivingPolicy == 'adaptive-70'` ;
-        // cette politique n'est pas portée dans `Route` : on garde le plafond 70 partout (prudent).
-        let _ = expressway;
-        return Some(70.0f64.min(capped));
+        // `extremiling.drivingPolicy == 'adaptive-70'` (posée par l'optimiseur sur les routes `extreme`) :
+        // sur voie rapide on garde le plafond Éco, ailleurs 70 km/h au plus.
+        let adaptive_70 = route.mode == "extreme";
+        return Some(if adaptive_70 && expressway { capped } else { 70.0f64.min(capped) });
     }
     Some(if route.mode == "compromise" { normal.min(capped.max(((capped + normal) / 10.0).floor() * 5.0)) } else { capped })
 }
@@ -413,6 +413,10 @@ mod advice_tests {
             ),
             Some(70.0)
         );
+        // Extremiling optimisé (`mode == "extreme"`, adaptive-70) : plafond Éco sur voie rapide, 70 ailleurs.
+        let adaptive = Route { plan: crate::route::Plan { extreme: true, ..Default::default() }, ..route("extreme") };
+        assert_eq!(speed_target(130.0, &adaptive, f64::INFINITY, true), Some(110.0));
+        assert_eq!(speed_target(130.0, &adaptive, f64::INFINITY, false), Some(70.0));
     }
 
     #[test]
