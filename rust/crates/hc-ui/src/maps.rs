@@ -114,6 +114,23 @@ pub fn count(dir: &Path) -> usize {
     FILES.iter().filter(|n| present(dir, n)).count()
 }
 
+/// `count` mémorisé 2 s : l'écran Réglages le demande à chaque image, et chaque appel lit les 10 fichiers.
+pub fn count_cached(dir: &Path) -> usize {
+    use std::sync::Mutex;
+    use std::time::Instant;
+    static LAST: Mutex<Option<(std::path::PathBuf, usize, Instant)>> = Mutex::new(None);
+    let mut last = LAST.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    if let Some((d, n, at)) = &*last
+        && d == dir
+        && at.elapsed() < Duration::from_secs(2)
+    {
+        return *n;
+    }
+    let n = count(dir);
+    *last = Some((dir.to_path_buf(), n, Instant::now()));
+    n
+}
+
 /// Relève les `.backup` laissés par une installation interrompue.
 pub fn recover(dir: &Path) {
     for n in FILES {
@@ -228,12 +245,14 @@ pub fn install(dir: &Path, names: &[&'static str], progress: Progress, cancel: &
             let status = resp.status();
             let (mut out, mut count, expected) = if status.as_u16() == 206 {
                 // Reprise : « Content-Range: bytes début-fin/total ».
-                let total_len = resp
-                    .headers()
-                    .get("content-range")
-                    .and_then(|v| v.to_str().ok())
-                    .and_then(|v| v.rsplit('/').next())
-                    .and_then(|v| v.parse::<u64>().ok());
+                let range = resp.headers().get("content-range").and_then(|v| v.to_str().ok()).unwrap_or("");
+                let start = range.strip_prefix("bytes ").and_then(|v| v.split('-').next()).and_then(|v| v.parse::<u64>().ok());
+                if start != Some(have) {
+                    // Le serveur ne reprend pas là où le `.part` s'arrête : le recoller corromprait la carte.
+                    let _ = fs::remove_file(&tmp);
+                    return Err("Reprise impossible ; relance le téléchargement".into());
+                }
+                let total_len = range.rsplit('/').next().and_then(|v| v.parse::<u64>().ok());
                 let f = fs::OpenOptions::new().append(true).open(&tmp).map_err(|e| e.to_string())?;
                 (f, have, total_len)
             } else if status.is_success() {

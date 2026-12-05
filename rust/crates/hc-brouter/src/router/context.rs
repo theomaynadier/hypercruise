@@ -271,20 +271,26 @@ impl RoutingContext {
         let mut dy = (lat2 - lat1) as f64 * dlat2m;
         let mut d = (dy * dy + dx * dx).sqrt();
         self.shortestmatch = false;
-        if let Some(list) = self.nogopoints.clone()
+        // La liste est retirée le temps de la boucle (pas de copie par appel) puis remise en place.
+        let nogopoints = self.nogopoints.take();
+        if let Some(list) = &nogopoints
             && !list.is_empty()
             && d > 0.0
         {
-            for ng in list {
-                let nogo = self.named[ng].clone();
-                let x1 = (lon1 - nogo.ilon) as f64 * dlon2m;
-                let y1 = (lat1 - nogo.ilat) as f64 * dlat2m;
-                let x2 = (lon2 - nogo.ilon) as f64 * dlon2m;
-                let y2 = (lat2 - nogo.ilat) as f64 * dlat2m;
+            for &ng in list {
+                // Copie des seuls champs scalaires (pas du nom) : le rayon est modifié plus bas.
+                let (n_ilon, n_ilat, n_radius, n_is_nogo, n_weight) = {
+                    let n = &self.named[ng];
+                    (n.ilon, n.ilat, n.radius, n.is_nogo, n.nogo_weight)
+                };
+                let x1 = (lon1 - n_ilon) as f64 * dlon2m;
+                let y1 = (lat1 - n_ilat) as f64 * dlat2m;
+                let x2 = (lon2 - n_ilon) as f64 * dlon2m;
+                let y2 = (lat2 - n_ilat) as f64 * dlat2m;
                 let r12 = x1 * x1 + y1 * y1;
                 let r22 = x2 * x2 + y2 * y2;
                 let mut radius = (if r12 < r22 { y1 * dx - x1 * dy } else { y2 * dx - x2 * dy }).abs() / d;
-                if radius < nogo.radius {
+                if radius < n_radius {
                     let mut s1 = x1 * dx + y1 * dy;
                     let mut s2 = x2 * dx + y2 * dy;
                     if s1 < 0.0 {
@@ -293,15 +299,15 @@ impl RoutingContext {
                     }
                     if s2 > 0.0 {
                         radius = (if s1 < s2 { r12 } else { r22 }).sqrt();
-                        if radius > nogo.radius {
+                        if radius > n_radius {
                             continue;
                         }
                     }
-                    if nogo.is_nogo {
-                        self.nogo_cost = if nogo.nogo_weight.is_nan() {
+                    if n_is_nogo {
+                        self.nogo_cost = if n_weight.is_nan() {
                             -1.0
                         } else {
-                            nogo.distance_within_radius(lon1, lat1, lon2, lat2, d) * nogo.nogo_weight
+                            self.named[ng].distance_within_radius(lon1, lat1, lon2, lat2, d) * n_weight
                         };
                     } else {
                         self.shortestmatch = true;
@@ -310,8 +316,8 @@ impl RoutingContext {
                             self.wayfraction = -s2 / (d * d);
                             let xm = x2 - self.wayfraction * dx;
                             let ym = y2 - self.wayfraction * dy;
-                            self.ilonshortest = (xm / dlon2m + nogo.ilon as f64) as i32;
-                            self.ilatshortest = (ym / dlat2m + nogo.ilat as f64) as i32;
+                            self.ilonshortest = (xm / dlon2m + n_ilon as f64) as i32;
+                            self.ilatshortest = (ym / dlat2m + n_ilat as f64) as i32;
                         } else if s1 > s2 {
                             self.wayfraction = 0.0;
                             self.ilonshortest = lon2;
@@ -337,6 +343,7 @@ impl RoutingContext {
                 }
             }
         }
+        self.nogopoints = nogopoints;
         (d.round()).max(1.0) as i32
     }
 }

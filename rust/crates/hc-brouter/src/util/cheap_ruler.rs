@@ -33,7 +33,9 @@ fn cache() -> &'static [[f64; 2]] {
 /// Échelles [lon→m, lat→m] pour une latitude entière.
 #[inline]
 pub fn lon_lat_to_meter_scales(ilat: i32) -> [f64; 2] {
-    cache()[(ilat / SCALE_CACHE_INCREMENT) as usize]
+    // Bornée : une latitude hors du globe (donnée corrompue) donne l'échelle du bord, pas une panique.
+    let c = cache();
+    c[((ilat / SCALE_CACHE_INCREMENT).max(0) as usize).min(c.len() - 1)]
 }
 
 pub fn distance(ilon1: i32, ilat1: i32, ilon2: i32, ilat2: i32) -> f64 {

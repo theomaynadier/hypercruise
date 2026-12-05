@@ -307,11 +307,10 @@ pub fn live_cost(route: &Route, price: f64, progress: f64) -> LiveCost {
     let liters = route.native_fuel.liters * ahead;
     let fuel_euros = liters * price;
     let toll_euros = match &route.toll_quote {
-        Some(q) if q.complete => Some(
-            q.charges
-                .as_ref()
-                .map_or(q.euros.unwrap_or(0.0), |cs| cs.iter().filter(|c| c.to > progress).map(|c| c.cents).sum::<f64>() / 100.0),
-        ),
+        // Devis complet sans montant : inconnu, jamais 0.
+        Some(q) if q.complete => {
+            q.charges.as_ref().map_or(q.euros, |cs| Some(cs.iter().filter(|c| c.to > progress).map(|c| c.cents).sum::<f64>() / 100.0))
+        }
         Some(_) => None,
         None if !route.toll && !route.roads.toll => Some(0.0),
         None => None,

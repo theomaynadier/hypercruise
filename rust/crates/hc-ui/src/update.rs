@@ -35,6 +35,12 @@ pub struct Release {
     pub apk: Option<(String, u64)>,
 }
 
+/// Adresses acceptées : HTTPS sur github.com uniquement. Le JSON vient du réseau ; une adresse d'un autre hôte
+/// (ou `http:`, `file:`, `intent:`) ne doit jamais être téléchargée ni ouverte.
+fn trusted(url: &str) -> bool {
+    url.strip_prefix("https://github.com/").is_some_and(|rest| !rest.is_empty())
+}
+
 /// Version `X.Y.Z[-alpha.N|-beta.N]` → (X, Y, Z, rang de pré-version, N) ; une version finale passe après ses pré-versions.
 fn parse(v: &str) -> Option<(u64, u64, u64, u8, u64)> {
     let v = v.trim().trim_start_matches("rs-").trim_start_matches('v');
@@ -88,13 +94,14 @@ pub fn pick(releases: &serde_json::Value, current: &str) -> Option<Release> {
                 a.iter()
                     .find(|x| x["name"].as_str() == Some(ASSET_APK))
                     .and_then(|x| Some((x["browser_download_url"].as_str()?.to_string(), x["size"].as_u64().unwrap_or(0))))
+                    .filter(|(url, _)| trusted(url))
             });
             Some((
                 key,
                 Release {
                     version,
                     tag: tag.to_string(),
-                    page: r["html_url"].as_str()?.to_string(),
+                    page: r["html_url"].as_str().filter(|u| trusted(u))?.to_string(),
                     notes: r["body"].as_str().unwrap_or("").to_string(),
                     apk,
                 },
@@ -273,9 +280,9 @@ mod tests {
 
     fn rel(tag: &str, pre: bool, draft: bool) -> serde_json::Value {
         json!({
-            "tag_name": tag, "html_url": format!("page-{tag}"), "prerelease": pre, "draft": draft, "body": "notes",
+            "tag_name": tag, "html_url": format!("https://github.com/page-{tag}"), "prerelease": pre, "draft": draft, "body": "notes",
             "assets": [{"name": "SHA256SUMS", "browser_download_url": "s", "size": 1},
-                       {"name": ASSET_APK, "browser_download_url": format!("apk-{tag}"), "size": 4242}],
+                       {"name": ASSET_APK, "browser_download_url": format!("https://github.com/apk-{tag}"), "size": 4242}],
         })
     }
 
@@ -288,10 +295,20 @@ mod tests {
             rel("rs-v0.2.0", false, true)
         ]);
         let r = pick(&v, "0.1.0-alpha.4").unwrap();
-        assert_eq!((r.version.as_str(), r.page.as_str()), ("0.1.0-alpha.6", "page-rs-v0.1.0-alpha.6"));
-        assert_eq!(r.apk, Some(("apk-rs-v0.1.0-alpha.6".to_string(), 4242)));
+        assert_eq!((r.version.as_str(), r.page.as_str()), ("0.1.0-alpha.6", "https://github.com/page-rs-v0.1.0-alpha.6"));
+        assert_eq!(r.apk, Some(("https://github.com/apk-rs-v0.1.0-alpha.6".to_string(), 4242)));
         assert_eq!(pick(&v, "0.1.0-alpha.6"), None, "déjà à jour");
         assert_eq!(pick(&json!([]), "0.1.0"), None);
+    }
+
+    #[test]
+    fn rejects_foreign_or_insecure_urls() {
+        assert!(trusted("https://github.com/theomaynadier/hypercruise/releases/download/x/a.apk"));
+        for bad in
+            ["http://github.com/x", "https://evil.example/github.com/x", "https://github.com.evil.io/x", "file:///x", "https://github.com/"]
+        {
+            assert!(!trusted(bad), "{bad}");
+        }
     }
 
     #[test]

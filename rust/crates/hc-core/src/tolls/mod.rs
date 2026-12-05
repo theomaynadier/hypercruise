@@ -166,7 +166,7 @@ pub fn compute_quote(route: &Route, opts: &QuoteOptions) -> TollQuote {
         if let Some(mut b) = best {
             let r = if s.barrier { 800.0 } else { 400.0 };
             let mut near: Vec<_> = tev.iter().filter(|e| (e.distance - b.distance).abs() < r).collect();
-            near.sort_by(|x, y| (x.distance - b.distance).abs().partial_cmp(&(y.distance - b.distance).abs()).unwrap());
+            near.sort_by(|x, y| (x.distance - b.distance).abs().total_cmp(&(y.distance - b.distance).abs()));
             if let Some(n) = near.first() {
                 b.distance = n.distance;
                 b.meters = projection(n.point, [s.lat, s.lon], [s.lat, s.lon]).meters;
@@ -210,7 +210,7 @@ pub fn compute_quote(route: &Route, opts: &QuoteOptions) -> TollQuote {
             }
         }
         let mut near: Vec<PlazaEvent> = grouped.into_iter().map(|(_, v)| v).collect();
-        near.sort_by(|a, b| a.meters.partial_cmp(&b.meters).unwrap());
+        near.sort_by(|a, b| a.meters.total_cmp(&b.meters));
         if let Some(n0) = near.first()
             && near.get(1).is_none_or(|n1| n1.meters > n0.meters + 150.0)
         {
@@ -232,7 +232,7 @@ pub fn compute_quote(route: &Route, opts: &QuoteOptions) -> TollQuote {
                 }
             }
             let mut choices: Vec<PlazaEvent> = logical.into_iter().map(|(_, v)| v).collect();
-            choices.sort_by(|a, b| a.meters.partial_cmp(&b.meters).unwrap());
+            choices.sort_by(|a, b| a.meters.total_cmp(&b.meters));
             if choices.len() > 1 && choices[1].meters - choices[0].meters < 8.0 {
                 return TollQuote { events: Some(choices), ..unknown("Gare de péage ambiguë entre chaussée et bretelle", vc, d) };
             }
@@ -245,7 +245,7 @@ pub fn compute_quote(route: &Route, opts: &QuoteOptions) -> TollQuote {
         hits = resolved;
         hits.extend(projected);
     }
-    hits.sort_by(|a, b| a.distance.partial_cmp(&b.distance).unwrap());
+    hits.sort_by(|a, b| a.distance.total_cmp(&b.distance));
     let mut events: Vec<PlazaEvent> = Vec::new();
     for h in hits {
         if let Some(prev) = events.last_mut()
@@ -287,7 +287,7 @@ pub fn compute_quote(route: &Route, opts: &QuoteOptions) -> TollQuote {
                 }
                 near.push((dd, q.meters, dy > 0.0));
             }
-            near.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+            near.sort_by(|a, b| a.0.total_cmp(&b.0));
             let mut groups: Vec<Vec<(f64, f64, bool)>> = Vec::new();
             for n in near {
                 if groups.last().is_none_or(|g| n.0 - g.last().unwrap().0 > 250.0) {
@@ -327,7 +327,7 @@ pub fn compute_quote(route: &Route, opts: &QuoteOptions) -> TollQuote {
             });
         }
     }
-    events.sort_by(|a, b| a.distance.partial_cmp(&b.distance).unwrap().then_with(|| a.sequence.unwrap_or(0).cmp(&b.sequence.unwrap_or(0))));
+    events.sort_by(|a, b| a.distance.total_cmp(&b.distance).then_with(|| a.sequence.unwrap_or(0).cmp(&b.sequence.unwrap_or(0))));
     let billing: Billing =
         rules::evaluate(&events, route, &EvalOptions { departure_time: opts.departure_time, as_of: opts.as_of.clone() }, d);
     let Billing { error, charges, covered } = billing;

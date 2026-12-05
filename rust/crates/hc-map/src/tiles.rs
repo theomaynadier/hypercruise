@@ -23,6 +23,8 @@ struct Shared {
     template: Mutex<Option<String>>,
     /// Incrémenté à chaque tuile prête : invalide le cache de rendu.
     generation: AtomicU64,
+    /// Dernier échec de recherche du modèle d'adresse (secondes epoch), 0 = aucun.
+    template_failed_at: AtomicU64,
 }
 
 pub struct TileStore {
@@ -37,25 +39,41 @@ fn client() -> reqwest::blocking::Client {
     crate::net::client_builder().user_agent("Hypercruise (carte)").timeout(Duration::from_secs(20)).build().expect("client http")
 }
 
+/// Secondes depuis l'epoch ; sert à ne pas réinterroger un serveur en panne à chaque tuile.
+fn now_secs() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
+}
+
+/// Délai avant de retenter la recherche du modèle d'adresse après un échec réseau sans copie locale.
+const TEMPLATE_RETRY_SECS: u64 = 30;
+
 fn template(c: &reqwest::blocking::Client, shared: &Shared) -> Option<String> {
-    let mut t = shared.template.lock().ok()?;
-    if t.is_none() {
-        let memo = cache_dir().join("template.txt");
-        let fetched = c.get("https://tiles.openfreemap.org/planet").send().ok().and_then(|r| r.text().ok()).and_then(|s| {
-            let i = s.find("\"tiles\":[\"")? + 10;
-            let j = s[i..].find('"')? + i;
-            Some(s[i..j].to_string())
-        });
-        match fetched {
-            Some(u) => {
-                let _ = std::fs::create_dir_all(cache_dir());
-                let _ = std::fs::write(&memo, &u);
-                *t = Some(u);
-            }
-            None => *t = std::fs::read_to_string(&memo).ok(),
-        }
+    if let Some(t) = shared.template.lock().ok()?.clone() {
+        return Some(t);
     }
-    t.clone()
+    if now_secs() < shared.template_failed_at.load(Ordering::Relaxed) + TEMPLATE_RETRY_SECS {
+        return None;
+    }
+    // Réseau hors verrou : sinon les 4 fils de chargement attendraient chacun jusqu'à 20 s, l'un après l'autre.
+    let memo = cache_dir().join("template.txt");
+    let fetched = c.get("https://tiles.openfreemap.org/planet").send().ok().and_then(|r| r.text().ok()).and_then(|s| {
+        let i = s.find("\"tiles\":[\"")? + 10;
+        let j = s[i..].find('"')? + i;
+        Some(s[i..j].to_string())
+    });
+    let url = match fetched {
+        Some(u) => {
+            let _ = std::fs::create_dir_all(cache_dir());
+            let _ = std::fs::write(&memo, &u);
+            Some(u)
+        }
+        None => std::fs::read_to_string(&memo).ok(),
+    };
+    match &url {
+        Some(u) => *shared.template.lock().ok()? = Some(u.clone()),
+        None => shared.template_failed_at.store(now_secs(), Ordering::Relaxed),
+    }
+    url
 }
 
 fn gunzip(b: Vec<u8>) -> Vec<u8> {
@@ -83,7 +101,11 @@ fn load(c: &reqwest::blocking::Client, shared: &Shared, id: TileId) -> Option<st
             if let Some(d) = path.parent() {
                 let _ = std::fs::create_dir_all(d);
             }
-            let _ = std::fs::write(&path, &b);
+            // Écriture atomique : une tuile tronquée resterait en cache pour toujours.
+            let tmp = path.with_extension("pbf.tmp");
+            if std::fs::write(&tmp, &b).is_ok() {
+                let _ = std::fs::rename(&tmp, &path);
+            }
             b
         }
     };
@@ -98,6 +120,7 @@ impl TileStore {
             wake: Condvar::new(),
             template: Mutex::new(None),
             generation: AtomicU64::new(0),
+            template_failed_at: AtomicU64::new(0),
         });
         for _ in 0..4 {
             let (s, ctx) = (shared.clone(), ctx.clone());

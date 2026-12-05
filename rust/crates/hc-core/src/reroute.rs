@@ -204,7 +204,8 @@ impl Planner {
         );
         let session = native.request("localBegin", json!({ "from": from, "to": to, "profile": profile_json(&p) }))?["session"]
             .as_str()
-            .unwrap_or("")
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| String::from("Session de calcul indisponible"))?
             .to_string();
         let result = self.reroute_session(
             native,
@@ -341,7 +342,8 @@ impl Planner {
             None => candidate(native, &nogo, "nav-route", None)?,
         };
         if let Some(t) = traffic {
-            t.refresh(&[&out.route], 0, 6)?;
+            // Le trafic est facultatif : une panne ne doit pas faire échouer le recalcul.
+            let _ = t.refresh(&[&out.route], 0, 6);
             t.apply(&mut out.route, p, None);
             let avoids = t.avoid(&out.route);
             if let Some(first) = avoids.first()

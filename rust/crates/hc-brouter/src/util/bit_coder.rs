@@ -123,7 +123,8 @@ macro_rules! decoding {
     () => {
         #[inline]
         fn byte_at(&self, i: i32) -> i32 {
-            self.ab[i as usize] as i32
+            // Hors tableau (données tronquées) : zéros, jamais de panique ; l'appelant contrôle la fin.
+            self.ab.get(i as usize).map_or(0, |&b| b as i32)
         }
 
         pub fn decode_var_bits2(&mut self) -> i32 {
@@ -251,6 +252,11 @@ macro_rules! decoding {
 }
 
 impl<'a> BitReader<'a> {
+    /// Nombre de bits disponibles ; sert à borner les tailles lues dans des données douteuses.
+    pub fn bit_len(&self) -> i64 {
+        self.ab.len() as i64 * 8
+    }
+
     pub fn new(ab: &'a [u8]) -> Self {
         Self { ab, idx_max: ab.len() as i32 - 1, idx: -1, bits: 0, b: 0 }
     }

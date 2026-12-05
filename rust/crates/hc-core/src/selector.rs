@@ -388,11 +388,38 @@ pub struct TimeTradeoff {
     pub baseline_name: String,
 }
 
+/// Rôle d'une carte proposée à l'utilisateur.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Role {
+    Fast,
+    Economy,
+    Compromise,
+    Variant,
+}
+
+impl Role {
+    /// Nom du rôle dans le protocole (JS, oracles).
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Role::Fast => "fast",
+            Role::Economy => "economy",
+            Role::Compromise => "compromise",
+            Role::Variant => "variant",
+        }
+    }
+}
+
+impl std::fmt::Display for Role {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Card {
     /// Index du candidat dans la liste donnée à `select`.
     pub candidate: usize,
-    pub role: &'static str,
+    pub role: Role,
     pub active: Route,
     pub liters: f64,
     pub seconds: f64,
@@ -641,15 +668,15 @@ pub fn select(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
     let anchor_c = &candidates[anchor];
     let mut cards: Vec<Card> = Vec::new();
     for &(row_i, role) in &joint.cards {
-        let (list, role_name): (&[Row], &'static str) = match role {
-            "eco" => (&rows_eco, "economy"),
-            "compromise" => (&rows_normal, "compromise"),
-            _ => (&rows_normal, "fast"),
+        let (list, role_name): (&[Row], Role) = match role {
+            "eco" => (&rows_eco, Role::Economy),
+            "compromise" => (&rows_normal, Role::Compromise),
+            _ => (&rows_normal, Role::Fast),
         };
         let c = &candidates[list[row_i].family];
         let active: Route = match role_name {
-            "economy" => c.active.clone(),
-            "compromise" => c.balanced.clone().unwrap_or_else(|| {
+            Role::Economy => c.active.clone(),
+            Role::Compromise => c.balanced.clone().unwrap_or_else(|| {
                 let mut r = c.normal.clone();
                 r.mode = "compromise".into();
                 r.plan.habitual = false;
@@ -659,7 +686,7 @@ pub fn select(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
             _ => c.normal.clone(),
         };
         let (l, t) = (fuel(&active), active.seconds);
-        let economy = role_name == "economy";
+        let economy = role_name == Role::Economy;
         cards.push(Card {
             candidate: list[row_i].family,
             role: role_name,
@@ -726,7 +753,7 @@ pub fn select(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
         };
         cards.push(Card {
             candidate: ci,
-            role: "variant",
+            role: Role::Variant,
             active,
             liters: l,
             seconds: t,
@@ -758,7 +785,7 @@ fn apply(mut selection: Selection, candidates: &[Candidate], pool: &[usize], p: 
     if p.extreme {
         return Ok(selection);
     }
-    let eco = selection.cards.iter().find(|c| c.role == "economy").map(|c| c.active.clone());
+    let eco = selection.cards.iter().find(|c| c.role == Role::Economy).map(|c| c.active.clone());
     let fast = selection.reference.map(|i| &candidates[i].normal);
     let items: Vec<Item> = pool
         .iter()
@@ -773,8 +800,8 @@ fn apply(mut selection: Selection, candidates: &[Candidate], pool: &[usize], p: 
         None => {
             selection.reason = Some("no-verified-central-compromise");
             for c in &mut selection.cards {
-                if c.role == "compromise" {
-                    c.role = "variant";
+                if c.role == Role::Compromise {
+                    c.role = Role::Variant;
                     c.reason = vec!["near-anchor-not-balanced"];
                 }
             }
@@ -786,7 +813,7 @@ fn apply(mut selection: Selection, candidates: &[Candidate], pool: &[usize], p: 
             let fast = fast.map_or(f64::NAN, fuel);
             let card = Card {
                 candidate: ci.unwrap_or(usize::MAX),
-                role: "compromise",
+                role: Role::Compromise,
                 active: rec.route.clone(),
                 liters: l,
                 seconds: t,
@@ -797,10 +824,10 @@ fn apply(mut selection: Selection, candidates: &[Candidate], pool: &[usize], p: 
                 strategy: Some(rec.routing_strategy.clone()),
                 choice: Some(rec.choice.clone()),
             };
-            if let Some(i) = selection.cards.iter().position(|c| c.role == "compromise") {
+            if let Some(i) = selection.cards.iter().position(|c| c.role == Role::Compromise) {
                 selection.cards[i] = card;
             } else {
-                if let Some(v) = selection.cards.iter().position(|c| c.role == "variant") {
+                if let Some(v) = selection.cards.iter().position(|c| c.role == Role::Variant) {
                     selection.cards.remove(v);
                 }
                 let at = selection.cards.len().saturating_sub(1);
@@ -864,7 +891,7 @@ fn select_extreme(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
         let c = &candidates[e.0];
         cards.push(Card {
             candidate: e.0,
-            role: "economy",
+            role: Role::Economy,
             active: c.active.clone(),
             liters: e.1,
             seconds: e.2,
@@ -878,7 +905,7 @@ fn select_extreme(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
     }
     cards.push(Card {
         candidate: reference,
-        role: "fast",
+        role: Role::Fast,
         active: ref_c.normal.clone(),
         liters: fast_l,
         seconds: ref_c.normal.seconds,
@@ -892,7 +919,7 @@ fn select_extreme(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
     // Seul Rapide ou une carte distincte de Rapide reste (create.select, branche extreme).
     let mut kept = Vec::new();
     for c in cards {
-        if c.role == "fast" || distinct(&c.active, &candidates[reference].normal)? {
+        if c.role == Role::Fast || distinct(&c.active, &candidates[reference].normal)? {
             kept.push(c);
         }
     }

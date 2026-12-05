@@ -4,7 +4,7 @@ use crate::engine::Backend;
 use crate::icons;
 use crate::platform::{self, GpsState};
 use crate::theme::{self, *};
-use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, Sense, Shape, Stroke, Vec2};
+use egui::{Align2, Color32, CornerRadius, FontId, Painter, Pos2, Rect, Sense, Shape, Stroke, Vec2};
 use hc_core::build::bearing;
 use hc_core::nav::{Fix, Guidance, Matcher, SpeedState, demo_speed, guidance, live_cost, road_rows, speed_advice, step_rows};
 use hc_core::planner::PlanError;
@@ -156,6 +156,11 @@ impl NavSession {
         }
     }
 
+    /// Vraie navigation GPS (les démos simulées ne comptent pas dans le bilan).
+    pub fn is_real(&self) -> bool {
+        self.gps
+    }
+
     pub fn arrived(&self) -> bool {
         self.g.arrived
     }
@@ -195,9 +200,12 @@ impl NavSession {
         let now = Instant::now();
         let dt = self.last_frame.map_or(0.0, |t| now.duration_since(t).as_secs_f64()).min(1.0);
         self.last_frame = Some(now);
-        if let Some(rx) = &self.rerouting
-            && let Ok(r) = rx.try_recv()
-        {
+        let reply = self.rerouting.as_ref().map(|rx| rx.try_recv());
+        if let Some(Err(std::sync::mpsc::TryRecvError::Disconnected)) = reply {
+            // Le fil de recalcul est mort : sans cela, plus aucun recalcul ne serait jamais lancé.
+            self.rerouting = None;
+            self.note = Some(("Recalcul interrompu".into(), Instant::now()));
+        } else if let Some(Ok(r)) = reply {
             self.rerouting = None;
             match r {
                 Ok(out) => {
@@ -355,9 +363,9 @@ impl NavSession {
             let Backend { native, planner } = &mut *guard;
             let context = RerouteContext { route: &route, progress, compromise_choice: None };
             let mode = if intent == Intent::Compromise { "compromise" } else { "eco" };
-            let mut traffic = crate::traffic::shared().lock().unwrap();
+            let mut shared = crate::traffic::SharedTraffic;
             let traffic: Option<&mut dyn hc_core::planner::Traffic> =
-                if hc_core::planner::Traffic::enabled(&*traffic) { Some(&mut *traffic) } else { None };
+                if hc_core::planner::Traffic::enabled(&shared) { Some(&mut shared) } else { None };
             let r =
                 planner.reroute(native, traffic, &from, &to, &profile, intent == Intent::Fast, Some(heading), mode, None, Some(&context));
             let _ = tx.send(r);
@@ -384,8 +392,43 @@ impl NavSession {
             None
         };
         let size = ui.available_size();
+        self.camera(&ctx, map, size);
+        let rect = self.draw_map(ui, map, size);
+        let painter = ui.painter_at(rect);
+        let g = self.g.clone();
+        let narrow = rect.width() < 560.0;
+        let col_w = if narrow { rect.width() - 24.0 } else { 460.0 };
+        let top = Rect::from_min_size(rect.min + Vec2::new(12.0, 12.0), Vec2::new(col_w, 124.0));
+        let card_h = 132.0;
+        let card = Rect::from_min_size(Pos2::new(rect.left() + 12.0, rect.bottom() - card_h - 12.0), Vec2::new(col_w, card_h));
+        let l = Layout { rect, col_w, top, card };
+
+        self.draw_banner(&painter, &l, &g);
+        self.draw_danger_chip(&painter, &l);
+        let quit = self.draw_bottom_card(ui, &painter, &l, &g);
+        self.draw_speed_gauge(&painter, &l, &g);
+        self.draw_sim_controls(&ctx, &l);
+        self.draw_recenter(ui, &painter, &l);
+        if self.panel != 0
+            && let Some(pt) = self.trip_panel(&ctx, l.rect, l.col_w, l.card.top())
+        {
+            self.free = true;
+            map.rotation = 0.0;
+            map.set_view(pt, map.zoom.max(15.0));
+        }
+        self.draw_arrival(&painter, &l);
+        quit
+    }
+
+    /// Vitesse de croisière affichée (réelle en GPS ou en démo qui roule, sinon la moyenne du trajet).
+    fn cruise_kmh(&self) -> f64 {
+        if self.gps || self.cur_kmh > 0.0 { self.cur_kmh } else { self.avg_speed * 3.6 }
+    }
+
+    /// Caméra : zoom selon la vitesse, inclinaison en suivi, véhicule dans le tiers bas de l'écran.
+    fn camera(&mut self, ctx: &egui::Context, map: &mut MapView, size: Vec2) {
         // Zoom selon la vitesse, lissé ; véhicule dans le tiers bas de l'écran.
-        let kmh = if self.gps || self.cur_kmh > 0.0 { self.cur_kmh } else { self.avg_speed * 3.6 };
+        let kmh = self.cruise_kmh();
         if self.auto_zoom && !self.free {
             let want = (17.3 - kmh / 55.0).clamp(14.6, 17.4);
             self.zoom += (want - self.zoom) * 0.05;
@@ -405,6 +448,10 @@ impl NavSession {
             // Incliné, le véhicule se tient plus bas pour montrer la route devant.
             map.follow(self.pos, self.heading, f64::from(size.y) * (0.2 + 0.28 * f64::from(self.pitch.sin())));
         }
+    }
+
+    /// Carte, tracé parcouru/à venir, destination, zones radar et véhicule ; renvoie le rectangle de la carte.
+    fn draw_map(&mut self, ui: &mut egui::Ui, map: &mut MapView, size: Vec2) -> Rect {
         let done_idx = self.route.geom.cumulative.partition_point(|&c| c <= self.g.progress).min(self.points.len());
         let (behind, ahead) = self.points.split_at(done_idx.saturating_sub(1).min(self.points.len()));
         let overlays = [
@@ -436,11 +483,12 @@ impl NavSession {
         painter.circle_filled(c + Vec2::new(0.0, 3.0), 20.0, Color32::from_black_alpha(35));
         let tri = vec![c + Vec2::new(0.0, -18.0), c + Vec2::new(14.0, 14.0), c + Vec2::new(0.0, 6.0), c + Vec2::new(-14.0, 14.0)];
         painter.add(Shape::convex_polygon(tri, BLUE, Stroke::new(3.0, Color32::WHITE)));
-        let g = self.g.clone();
-        let mut quit = false;
-        let narrow = rect.width() < 560.0;
-        let col_w = if narrow { rect.width() - 24.0 } else { 460.0 };
+        rect
+    }
 
+    /// Bandeau de manœuvre : encre violette, passe en menthe quand la manœuvre est proche ; « puis… » et note.
+    fn draw_banner(&mut self, painter: &Painter, l: &Layout, g: &Guidance) {
+        let (rect, top) = (l.rect, l.top);
         // Bandeau de manœuvre : encre violette, passe en menthe quand la manœuvre est proche.
         let near = g.next.as_ref().is_some_and(|m| m.distance < 120.0);
         let (bg, fg, sub) = if near {
@@ -448,7 +496,6 @@ impl NavSession {
         } else {
             (BANNER, Color32::WHITE, BANNER_SUB)
         };
-        let top = Rect::from_min_size(rect.min + Vec2::new(12.0, 12.0), Vec2::new(col_w, 124.0));
         painter.rect_filled(top.translate(Vec2::new(0.0, 5.0)), 24.0, Color32::from_black_alpha(40));
         painter.rect_filled(top, 24.0, bg);
         if !near {
@@ -456,7 +503,7 @@ impl NavSession {
             painter.rect_filled(right, CornerRadius { nw: 0, sw: 0, ne: 24, se: 24 }, BANNER2.gamma_multiply(0.55));
         }
         if let Some(m) = &g.next {
-            draw_maneuver(&painter, top.min + Vec2::new(52.0, 52.0), m.kind, fg, 1.25);
+            draw_maneuver(painter, top.min + Vec2::new(52.0, 52.0), m.kind, fg, 1.25);
             painter.text(
                 top.min + Vec2::new(104.0, 14.0),
                 Align2::LEFT_TOP,
@@ -476,7 +523,7 @@ impl NavSession {
             let r = Rect::from_min_size(top.left_bottom() + Vec2::new(14.0, 8.0), Vec2::new(190.0, 40.0));
             painter.rect_filled(r, 14.0, BANNER);
             painter.text(r.left_center() + Vec2::new(14.0, 0.0), Align2::LEFT_CENTER, "Puis", FontId::new(15.0, bold_family()), BANNER_SUB);
-            draw_maneuver(&painter, r.left_center() + Vec2::new(78.0, 0.0), t.kind, Color32::WHITE, 0.5);
+            draw_maneuver(painter, r.left_center() + Vec2::new(78.0, 0.0), t.kind, Color32::WHITE, 0.5);
             painter.text(
                 r.right_center() - Vec2::new(14.0, 0.0),
                 Align2::RIGHT_CENTER,
@@ -495,10 +542,11 @@ impl NavSession {
             painter.rect_filled(r, 17.0, COMP_INK);
             painter.galley(r.center() - gl.size() / 2.0, gl, Color32::WHITE);
         }
+    }
 
-        // Carte du bas : arrivée, durée, distance, boutons.
-        let card_h = 132.0;
-        let card = Rect::from_min_size(Pos2::new(rect.left() + 12.0, rect.bottom() - card_h - 12.0), Vec2::new(col_w, card_h));
+    /// Puce « Radar » sous le bandeau, quand une zone de contrôle approche.
+    fn draw_danger_chip(&self, painter: &Painter, l: &Layout) {
+        let (top, col_w) = (l.top, l.col_w);
         if let Some(d) = self.danger {
             let text = format!("Radar · {}", hc_core::danger::label(&d));
             let sub = if d.approximate { "Localisation approximative" } else { "Contrôles possibles" };
@@ -508,7 +556,7 @@ impl NavSession {
             );
             painter.rect_filled(r.translate(Vec2::new(0.0, 3.0)), 16.0, Color32::from_black_alpha(40));
             painter.rect_filled(r, 16.0, if d.active { DANGER } else { COMP });
-            icons::radar(&painter, r.left_center() + Vec2::new(26.0, 0.0), 9.0, Color32::WHITE);
+            icons::radar(painter, r.left_center() + Vec2::new(26.0, 0.0), 9.0, Color32::WHITE);
             let fg = if d.active { Color32::WHITE } else { BANNER };
             painter.text(r.left_top() + Vec2::new(50.0, 15.0), Align2::LEFT_CENTER, text, FontId::new(14.5, bold_family()), fg);
             painter.text(
@@ -519,6 +567,12 @@ impl NavSession {
                 fg.gamma_multiply(0.85),
             );
         }
+    }
+
+    /// Carte du bas : arrivée, durée, distance, coût en direct, boutons, fermeture. `true` = quitter.
+    fn draw_bottom_card(&mut self, ui: &mut egui::Ui, painter: &Painter, l: &Layout, g: &Guidance) -> bool {
+        let card = l.card;
+        let mut quit = false;
         painter.rect_filled(card.translate(Vec2::new(0.0, 5.0)), 26.0, Color32::from_black_alpha(36));
         painter.rect_filled(card, 26.0, SURFACE());
         let eta = chrono::Local::now() + chrono::Duration::seconds(g.remaining_s as i64);
@@ -569,9 +623,9 @@ impl NavSession {
             let resp = ui.interact(r, id, Sense::click());
             painter.rect_filled(r, 19.0, if resp.hovered() { ACCENT_SOFT() } else { SURFACE2() });
             if icon == 0 {
-                icons::list(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT());
+                icons::list(painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT());
             } else {
-                icons::sliders(&painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT());
+                icons::sliders(painter, r.left_center() + Vec2::new(20.0, 0.0), 7.0, TEXT());
             }
             painter.galley(Pos2::new(r.left() + 38.0, r.center().y - gl.size().y / 2.0), gl, TEXT());
             if resp.clicked() && icon == 1 && !self.gps {
@@ -589,15 +643,22 @@ impl NavSession {
         let gl = painter.layout_no_wrap(self.title.clone(), FontId::new(14.5, bold_family()), Color32::WHITE);
         let chip = Rect::from_min_size(Pos2::new(card.right() - gl.size().x - 52.0 - 14.0, btn_y), Vec2::new(gl.size().x + 52.0, 38.0));
         painter.rect_filled(chip, 19.0, self.color);
-        icons::leaf(&painter, chip.left_center() + Vec2::new(20.0, 0.0), 7.0, Color32::WHITE);
+        icons::leaf(painter, chip.left_center() + Vec2::new(20.0, 0.0), 7.0, Color32::WHITE);
         painter.galley(Pos2::new(chip.left() + 36.0, chip.center().y - gl.size().y / 2.0), gl, Color32::WHITE);
         let close = Rect::from_center_size(Pos2::new(card.right() - 38.0, card.top() + 38.0), Vec2::splat(46.0));
         let cr = ui.interact(close, ui.id().with("nav-close"), Sense::click());
         painter.circle_filled(close.center(), 23.0, if cr.hovered() { FAST_SOFT() } else { SURFACE2() });
-        icons::close(&painter, close.center(), 7.0, DANGER);
+        icons::close(painter, close.center(), 7.0, DANGER);
         if cr.clicked() {
             quit = true;
         }
+        quit
+    }
+
+    /// Anneau de vitesse, conseil Éco, limitation et route courante.
+    fn draw_speed_gauge(&self, painter: &Painter, l: &Layout, g: &Guidance) {
+        let card = l.card;
+        let kmh = self.cruise_kmh();
         // Vitesse et limitation, route courante.
         let sp = Pos2::new(card.left() + 56.0, card.top() - 52.0);
         painter.circle_filled(sp + Vec2::new(0.0, 3.0), 42.0, Color32::from_black_alpha(36));
@@ -631,12 +692,17 @@ impl NavSession {
             painter.rect_filled(r, 14.0, BANNER);
             painter.galley(r.center() - gl.size() / 2.0, gl, Color32::WHITE);
         }
+    }
+
+    /// Commandes de la simulation (pause, vitesse, sortie de route).
+    fn draw_sim_controls(&mut self, ctx: &egui::Context, l: &Layout) {
+        let card = l.card;
         // Commandes de simulation.
         if self.controls_open && !self.gps {
             egui::Area::new(egui::Id::new("nav-controls"))
                 .fixed_pos(Pos2::new(card.left() + 14.0, card.top() - 12.0))
                 .pivot(Align2::LEFT_BOTTOM)
-                .show(&ctx, |ui| {
+                .show(ctx, |ui| {
                     theme::card().show(ui, |ui| {
                         ui.label(bold("Simulation", 15.0));
                         ui.horizontal(|ui| {
@@ -656,6 +722,11 @@ impl NavSession {
                     });
                 });
         }
+    }
+
+    /// Bouton de recentrage : caméra libre ou zoom manuel.
+    fn draw_recenter(&mut self, ui: &mut egui::Ui, painter: &Painter, l: &Layout) {
+        let (rect, card) = (l.rect, l.card);
         // Recentrage : caméra libre ou zoom manuel.
         if self.free || !self.auto_zoom {
             let c = Pos2::new(rect.right() - 44.0, card.top() - 40.0);
@@ -663,20 +734,18 @@ impl NavSession {
             let resp = ui.interact(r, ui.id().with("recenter"), Sense::click());
             painter.circle_filled(c + Vec2::new(0.0, 3.0), 27.0, Color32::from_black_alpha(36));
             painter.circle_filled(c, 27.0, if resp.hovered() { ACCENT_SOFT() } else { SURFACE() });
-            icons::locate(&painter, c, 10.0, BLUE);
+            icons::locate(painter, c, 10.0, BLUE);
             if resp.clicked() {
                 self.free = false;
                 self.auto_zoom = true;
             }
         }
-        if self.panel != 0
-            && let Some(pt) = self.trip_panel(&ctx, rect, col_w, card.top())
-        {
-            self.free = true;
-            map.rotation = 0.0;
-            map.set_view(pt, map.zoom.max(15.0));
-        }
-        if g.arrived {
+    }
+
+    /// Écran d'arrivée : gain, bilan du mois.
+    fn draw_arrival(&self, painter: &Painter, l: &Layout) {
+        let rect = l.rect;
+        if self.g.arrived {
             let r = Rect::from_center_size(rect.center(), Vec2::new(380.0, 150.0));
             painter.rect_filled(r, 24.0, ECO);
             let dest = self.to.get("label").and_then(Value::as_str).unwrap_or("");
@@ -714,8 +783,15 @@ impl NavSession {
             };
             painter.text(r.center() + Vec2::new(0.0, 20.0), Align2::CENTER_CENTER, gain, FontId::new(17.0, xbold_family()), Color32::WHITE);
         }
-        quit
     }
+}
+
+/// Rectangles de l'écran de guidage, calculés une fois par image.
+struct Layout {
+    rect: Rect,
+    col_w: f32,
+    top: Rect,
+    card: Rect,
 }
 
 impl NavSession {

@@ -18,6 +18,11 @@ pub struct ParisTime {
 }
 
 /// Dernier dimanche d'un mois (jours depuis l'époque).
+/// Jours de pointe du pont de l'île de Ré hors été (tarif été). Dates codées en dur, copiées du JS : elles ne valent
+/// que pour 2026 ; à compter de 2027 ces jours retombent silencieusement au tarif normal tant qu'on ne les met pas à jour.
+const PONT_RE_SPECIAL_DATES: [&str; 9] =
+    ["2026-05-13", "2026-05-14", "2026-05-15", "2026-05-16", "2026-05-17", "2026-05-22", "2026-05-23", "2026-05-24", "2026-05-25"];
+
 fn last_sunday(y: i64, m: u32) -> i64 {
     let next = if m == 12 { days_from_civil(y + 1, 1, 1) } else { days_from_civil(y, m + 1, 1) };
     let last = next - 1;
@@ -275,17 +280,7 @@ pub fn evaluate(events: &[PlazaEvent], route: &Route, options: &EvalOptions, d: 
             }
             Some("PONT_RE") => {
                 let md = &t.date[5..];
-                let special = [
-                    "2026-05-13",
-                    "2026-05-14",
-                    "2026-05-15",
-                    "2026-05-16",
-                    "2026-05-17",
-                    "2026-05-22",
-                    "2026-05-23",
-                    "2026-05-24",
-                    "2026-05-25",
-                ];
+                let special = PONT_RE_SPECIAL_DATES;
                 if ("06-15"..="09-15").contains(&md) || special.contains(&t.date.as_str()) {
                     1600.0
                 } else if md >= "11-15" || md <= "03-01" {

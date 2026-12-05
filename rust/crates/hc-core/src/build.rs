@@ -287,6 +287,9 @@ pub fn route(data: &Value, label: &str, p: &Profile, mode: &str, seconds: Option
     steps.sort_by_key(|s| s.begin);
     let total_time = vnum(&prop["total-time"]);
     let secs = seconds.filter(|s| *s != 0.0 && !s.is_nan()).unwrap_or(total_time);
+    if !secs.is_finite() || secs <= 0.0 {
+        return err("Durée du trajet inconnue");
+    }
     let mut plan = rules(p);
     plan.extreme = mode == "extreme";
     plan.habitual = mode == "reference";

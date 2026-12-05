@@ -73,7 +73,10 @@ impl CellCache {
     fn put(&mut self, k: CellKey, v: Option<Arc<DecodedCell>>) {
         self.clock += 1;
         self.bytes += v.as_ref().map_or(64, |c| cell_bytes(c));
-        self.map.insert(k, (v, self.clock));
+        // Réécriture d'une clé existante : retirer l'ancienne taille, sinon le budget dérive vers le haut.
+        if let Some((old, _)) = self.map.insert(k, (v, self.clock)) {
+            self.bytes = self.bytes.saturating_sub(old.as_ref().map_or(64, |c| cell_bytes(c)));
+        }
         while self.bytes > self.budget && self.map.len() > 1 {
             let oldest = self.map.iter().min_by_key(|(_, e)| e.1).map(|(k, _)| *k).expect("cache non vide");
             if let Some((c, _)) = self.map.remove(&oldest) {
@@ -148,6 +151,10 @@ impl NodesCache {
     /// `getSegmentFor` : décode et tisse la case qui contient la position si besoin.
     /// Renvoie faux si aucune donnée n'existe pour ce degré.
     pub fn load_segment_for(&mut self, ilon: i32, ilat: i32, way_ctx: &mut ExpressionContext) -> io::Result<bool> {
+        // Hors du globe (précharge près des pôles ou de l'antiméridien) : pas de fichier, pas d'index négatif.
+        if ilon < 0 || ilat < 0 {
+            return Ok(false);
+        }
         let key = (ilon / 1_000_000, ilat / 1_000_000);
         if !self.osm_files.contains_key(&key) {
             let f = self.file_for_segment(key.0, key.1)?;

@@ -291,7 +291,7 @@ fn selection_json(s: &hc_core::selector::Selection, cands: &[hc_core::selector::
         .cards
         .iter()
         .map(|c| {
-            json!({"name": cands.get(c.candidate).map(|x| x.name.as_str()), "role": c.role, "L": c.liters, "T": c.seconds,
+            json!({"name": cands.get(c.candidate).map(|x| x.name.as_str()), "role": c.role.as_str(), "L": c.liters, "T": c.seconds,
                    "displayLiters": c.liters, "displaySeconds": c.seconds, "estimateOnly": true, "reason": c.reason,
                    "cost": cost(&c.cost), "active": route(&c.active),
                    "timeTradeoff": null,

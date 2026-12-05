@@ -478,7 +478,7 @@ impl App {
         ));
         section(ui, "Cartes de routage");
         let dir = segments_dir();
-        let n = crate::maps::count(&dir);
+        let n = crate::maps::count_cached(&dir);
         let total = crate::maps::FILES.len();
         ui.label(body(
             if n == 0 {

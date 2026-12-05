@@ -9,20 +9,26 @@
 //! Extremiling) : les branches `p.extreme` mortes du JS ne sont pas portées.
 
 use crate::build;
-use crate::costs::{self, CostBreakdown, consumption, cost_breakdown};
+use crate::costs::{self, consumption, cost_breakdown};
 use crate::extreme;
 use crate::geo::LatLon;
 use crate::js::number_to_string as n;
 use crate::mix_seeds;
 use crate::profile::Profile;
 use crate::route::Route;
-use crate::selector::{self, Candidate, CompromiseChoice, CompromiseOption, Savings, Selection, TimeTradeoff, distinct, local_share};
+use crate::selector::{self, Candidate, CompromiseChoice, CompromiseOption, Role, Savings, Selection, TimeTradeoff, distinct, local_share};
 use serde_json::{Map, Value, json};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 pub const ID: &str = "hc";
+
+/// Nom court d'une route moteur (`hc-<nom>` → `<nom>`). Un nom sans le préfixe attendu
+/// (ex. route sans nom) est renvoyé tel quel au lieu de faire paniquer une tranche.
+fn short_name(full: &str) -> &str {
+    full.strip_prefix(ID).and_then(|r| r.strip_prefix('-')).unwrap_or(full)
+}
 
 /* ---------------------------------------------------------------------------------------------
  * Budgets et fenêtres
@@ -657,7 +663,7 @@ impl Run<'_> {
                 s.insert("timeWeight".into(), json!(if r.mode == "fast" { 0.0 } else { time_weight }));
                 s.insert("tollDisutility".into(), json!(r.toll_disutility));
                 s.insert("kind".into(), json!(kind));
-                self.strategies.insert(full[ID.len() + 1..].to_string(), s);
+                self.strategies.insert(short_name(full).to_string(), s);
             }
         }
         let ms_done = resp["ms"].as_f64().unwrap_or(0.0);
@@ -754,7 +760,7 @@ impl Run<'_> {
             // Les rejeux 110 et 130 km/h de tous les nouveaux tracés sont indépendants : un seul lot.
             let mut fresh: Vec<(String, String)> = Vec::new();
             for full in candidates {
-                let name = full[ID.len() + 1..].to_string();
+                let name = short_name(full).to_string();
                 let geometry = self.data.get(full).map(geom_key).unwrap_or_default();
                 if let Some(dup) = self.seen_geometry.get(&geometry) {
                     let dup = dup.clone();
@@ -798,7 +804,7 @@ impl Run<'_> {
             return Ok(ev);
         }
         for full in candidates {
-            let name = full[ID.len() + 1..].to_string();
+            let name = short_name(full).to_string();
             let geometry = self.data.get(full).map(geom_key).unwrap_or_default();
             if let Some(dup) = self.seen_geometry.get(&geometry) {
                 let dup = dup.clone();
@@ -845,15 +851,15 @@ fn planned_routes(ev: &Evaluated, strategies: &HashMap<String, Map<String, Value
             let name = ev.pool.get(c.candidate).map(|x| x.name.clone()).unwrap_or_default();
             let mut route = c.active.clone();
             route.label = match c.role {
-                "fast" => "Le plus rapide",
-                "economy" => "Éco",
-                "variant" => "Variante",
-                _ => "Compromis",
+                Role::Fast => "Le plus rapide",
+                Role::Economy => "Éco",
+                Role::Variant => "Variante",
+                Role::Compromise => "Compromis",
             }
             .into();
             PlannedRoute {
-                is_baseline: c.role == "fast",
-                selection_role: c.role.into(),
+                is_baseline: c.role == Role::Fast,
+                selection_role: c.role.as_str().into(),
                 selection_reasons: c.reason.iter().map(|s| s.to_string()).collect(),
                 savings: Some(c.savings.clone()),
                 time_tradeoff: c.time_tradeoff.clone(),
@@ -930,7 +936,7 @@ fn choose_parent(pool: &[Candidate], sel: &Selection, p: &Profile) -> Res<usize>
     if let Some(first) = inter.first() {
         return Ok(first.0);
     }
-    Ok(sel.cards.iter().find(|c| c.role == "compromise").map(|c| c.candidate).filter(|&i| i < pool.len()).unwrap_or(ref_i))
+    Ok(sel.cards.iter().find(|c| c.role == Role::Compromise).map(|c| c.candidate).filter(|&i| i < pool.len()).unwrap_or(ref_i))
 }
 
 type Res<T> = Result<T, String>;
@@ -946,6 +952,313 @@ fn parse_points(p: &str) -> Vec<[f64; 2]> {
 
 fn xy(from: &Value) -> LatLon {
     [from["lat"].as_f64().unwrap_or(f64::NAN), from["lon"].as_f64().unwrap_or(f64::NAN)]
+}
+
+/// Paramètres d'une recherche de découverte, tels que `Discovery::build` les transforme en requête moteur.
+struct D {
+    op: &'static str,
+    last: String,
+    nogo: String,
+    time_weight: f64,
+    toll_disutility: f64,
+    toll: Option<bool>,
+    max_ms: f64,
+    heuristic: Option<f64>,
+    cut: Option<(f64, f64)>,
+}
+
+impl D {
+    fn new(max_ms: f64) -> Self {
+        Self {
+            op: "single",
+            last: String::new(),
+            nogo: String::new(),
+            time_weight: 0.0,
+            toll_disutility: 0.0,
+            toll: None,
+            max_ms,
+            heuristic: None,
+            cut: None,
+        }
+    }
+}
+
+/// Contexte de la découverte de variantes : budget de temps et référence servant à dimensionner les recherches.
+struct Discovery<'a> {
+    p: &'a Profile,
+    cfg: &'a Policy,
+    deadline: f64,
+    reference_km: f64,
+    reference_ms: f64,
+    mix_seeds: &'a [mix_seeds::MixSeed],
+    /// Désutilité du péage des mélanges (0 si les péages sont exclus).
+    toll_d: f64,
+}
+
+impl Discovery<'_> {
+    /// Temps restant avant l'échéance de découverte ou la fin du budget.
+    fn left(&self, run: &Run) -> f64 {
+        run.remaining().min(self.deadline - run.native.now_ms())
+    }
+
+    /// Reste-t-il assez de temps pour une recherche supplémentaire ?
+    fn enough(&self, run: &Run) -> bool {
+        self.left(run) > self.cfg.extra_estimate(self.reference_ms, self.reference_km)
+    }
+
+    /// Requête moteur d'une recherche ; `None` s'il ne reste pas assez de temps.
+    fn build(&self, run: &Run, tag: &str, mode: &'static str, d: D) -> Option<Req> {
+        let reserve = self.cfg.pair_reserve(self.reference_km) + 400.0;
+        if self.left(run) < reserve + 200.0 {
+            return None;
+        }
+        let toll = d.toll.unwrap_or(self.p.no_tolls);
+        let max = d.max_ms.min(self.left(run) - reserve);
+        let heuristic = d.heuristic.unwrap_or(match mode {
+            "fast" => self.cfg.fast_h,
+            "thermal" => self.cfg.eco_h,
+            _ => self.cfg.balance_h,
+        });
+        let mut r = Req::new(d.op, tag, mode, 130.0, self.p.no_highways, toll, max).last(&d.last).nogo(&d.nogo);
+        r.toll_disutility = d.toll_disutility;
+        r.time_weight = Some(d.time_weight);
+        r = r
+            .extra("scout", json!(true))
+            .extra("heuristic", json!(heuristic))
+            .extra("spatialBias", json!(if mode == "fast" { 0.0 } else { self.cfg.spatial_bias }))
+            .extra("accessRadius", json!(self.cfg.access_radius));
+        if let Some((a, b)) = d.cut {
+            r = r.extra("cutFromMeters", json!(a)).extra("cutToMeters", json!(b));
+        }
+        if run.anytime && self.cfg.km >= 150.0 && d.op == "single" {
+            // Variantes : un tracé à ~1 % de l'optimal en ≤ 10 s vaut mieux qu'un tracé exact en 18 s (le délai rend le meilleur).
+            r.max_ms = r.max_ms.min(10000.0);
+            r = r.extra("anytime", json!(true)).extra("anytimeLevels", json!("2,1.5"));
+        }
+        Some(r)
+    }
+
+    /// Lance une recherche et évalue ses candidats.
+    fn discover(&self, run: &mut Run, result: &mut Evaluated, tag: &str, mode: &'static str, d: D) -> R<()> {
+        let Some(r) = self.build(run, tag, mode, d) else { return Ok(()) };
+        let q = run.request(r)?;
+        *result = run.evaluate(&q.names)?;
+        Ok(())
+    }
+
+    /// Première vague en parallèle : les recherches indépendantes partent ensemble (dans l'ordre du mode séquentiel).
+    fn first_wave_parallel(&self, run: &mut Run, result: &mut Evaluated) -> R<()> {
+        // Première vague : les recherches indépendantes partent ensemble (dans l'ordre du mode séquentiel).
+        let ref_has_toll = result.reference().is_some_and(|c| c.normal.roads.segments.iter().any(|s| s.toll));
+        let mut jobs: Vec<Req> = Vec::new();
+        let mut slow: Vec<Req> = Vec::new();
+        let mut d = D::new(8500.0);
+        d.heuristic = Some(self.cfg.eco_h);
+        d.time_weight = self.cfg.eco_time;
+        jobs.extend(self.build(run, "economy", "thermal", d));
+        if self.enough(run) {
+            let mut d = D::new(18000.0);
+            d.time_weight = self.cfg.balance_time;
+            d.toll_disutility = self.toll_d;
+            jobs.extend(self.build(run, "balance", "compromise", d));
+            if !self.p.no_tolls && ref_has_toll {
+                let mut d = D::new(18000.0);
+                d.toll = Some(true);
+                slow.extend(self.build(run, "freeFast", "fast", d));
+            }
+            if !self.mix_seeds.is_empty() {
+                let mut d = D::new(18000.0);
+                d.nogo = self.mix_seeds[0].nogo.clone();
+                d.heuristic = Some(1.0);
+                slow.extend(self.build(run, "sectionMix0", "fast", d));
+            }
+            let mut d = D::new(18000.0);
+            d.time_weight = 4.0;
+            d.toll_disutility = self.toll_d;
+            jobs.extend(self.build(run, "lowerCostBalance", "compromise", d));
+            // Recherches normalement faites « au besoin » (sans Compromis trouvé) : avec des cœurs libres,
+            // on les lance tout de suite plutôt que d'attendre pour savoir si elles servent.
+            if run.parallel >= 3 {
+                for (i, seed) in self.mix_seeds.iter().enumerate().take(3).skip(1) {
+                    let mut d = D::new(12000.0);
+                    d.nogo = seed.nogo.clone();
+                    d.heuristic = Some(1.0);
+                    slow.extend(self.build(run, &format!("sectionMix{i}"), "fast", d));
+                }
+                if !self.p.no_tolls {
+                    let mut d = D::new(12000.0);
+                    d.time_weight = 8.0;
+                    d.toll_disutility = 0.08;
+                    jobs.extend(self.build(run, "priceFrontier", "compromise", d));
+                }
+            }
+        }
+        // Les recherches longues partent en arrière-plan : les courtes sont évaluées et affichées sans les attendre.
+        let pending = if slow.is_empty() { None } else { Some(run.spawn_requests(slow)?) };
+        let mut names: Vec<String> = Vec::new();
+        for q in run.request_many(jobs)? {
+            names.extend(q.names);
+        }
+        *result = run.evaluate(&names)?;
+        if let Some(sp) = pending {
+            let mut names: Vec<String> = Vec::new();
+            for q in run.collect_requests(sp)? {
+                names.extend(q.names);
+            }
+            *result = run.evaluate(&names)?;
+        }
+        Ok(())
+    }
+
+    /// Première vague séquentielle : Éco, Compromis, Rapide gratuit, mélanges, puis moindre coût.
+    fn first_wave_sequential(&self, run: &mut Run, result: &mut Evaluated) -> R<()> {
+        let mut d = D::new(8500.0);
+        d.heuristic = Some(self.cfg.eco_h);
+        d.time_weight = self.cfg.eco_time;
+        self.discover(run, result, "economy", "thermal", d)?;
+        if self.enough(run) {
+            let mut d = D::new(18000.0);
+            d.time_weight = self.cfg.balance_time;
+            d.toll_disutility = self.toll_d;
+            self.discover(run, result, "balance", "compromise", d)?;
+        }
+        let eco_has_toll =
+            result.sel.cards.iter().find(|c| c.role == Role::Economy).is_none_or(|c| c.active.roads.segments.iter().any(|s| s.toll));
+        let ref_has_toll = result.reference().is_some_and(|c| c.normal.roads.segments.iter().any(|s| s.toll));
+        if !self.p.no_tolls && eco_has_toll && ref_has_toll && self.enough(run) {
+            let mut d = D::new(18000.0);
+            d.toll = Some(true);
+            self.discover(run, result, "freeFast", "fast", d)?;
+        }
+        if !self.mix_seeds.is_empty() && self.enough(run) {
+            let mut d = D::new(18000.0);
+            d.nogo = self.mix_seeds[0].nogo.clone();
+            d.heuristic = Some(1.0);
+            self.discover(run, result, "sectionMix0", "fast", d)?;
+        }
+        if self.enough(run) {
+            let mut d = D::new(18000.0);
+            d.time_weight = 4.0;
+            d.toll_disutility = self.toll_d;
+            self.discover(run, result, "lowerCostBalance", "compromise", d)?;
+        }
+        Ok(())
+    }
+
+    /// Mélanges supplémentaires, seulement si aucun Compromis n'a été trouvé.
+    fn extra_mixes(&self, run: &mut Run, result: &mut Evaluated) -> R<()> {
+        let has_compromise = |r: &Evaluated| r.sel.cards.iter().any(|c| c.role == Role::Compromise);
+        // Déjà lancées dans la première vague ?
+        let extra_done = run.parallel >= 3;
+        for (i, seed) in self.mix_seeds.iter().enumerate().take(3).skip(1) {
+            if extra_done || !self.enough(run) {
+                break;
+            }
+            if !has_compromise(result) {
+                let mut d = D::new(12000.0);
+                d.nogo = seed.nogo.clone();
+                d.heuristic = Some(1.0);
+                self.discover(run, result, &format!("sectionMix{i}"), "fast", d)?;
+            }
+        }
+        if !extra_done && !self.p.no_tolls && !has_compromise(result) && self.enough(run) {
+            let mut d = D::new(12000.0);
+            d.time_weight = 8.0;
+            d.toll_disutility = 0.08;
+            self.discover(run, result, "priceFrontier", "compromise", d)?;
+        }
+        Ok(())
+    }
+
+    /// Contournements locaux : fenêtres de la route parente, une à la fois ou par lots en parallèle.
+    fn local_windows(&self, run: &mut Run, result: &mut Evaluated) -> R<()> {
+        let mut attempted: Vec<LatLon> = Vec::new();
+        let mut i = 0;
+        while result.reference().is_some() {
+            let pool = run.load();
+            let parent = choose_parent(&pool, &result.sel, self.p)?;
+            let all = windows(&pool[parent].normal, self.p.no_tolls, self.p.no_highways, &attempted);
+            // En parallèle : jusqu'à 3 fenêtres éloignées de 5 km, du même parent, lancées ensemble.
+            let want = if run.parallel > 1 { run.parallel.min(3) } else { 1 };
+            let mut chosen: Vec<Window> = Vec::new();
+            for w in all {
+                if chosen.len() >= want {
+                    break;
+                }
+                if chosen.iter().all(|c| crate::geo::distance(c.point, w.point) >= 5000.0) {
+                    chosen.push(w);
+                }
+            }
+            if chosen.is_empty() || self.left(run) < self.cfg.pair_reserve(self.reference_km) + 1300.0 {
+                break;
+            }
+            let mut jobs: Vec<Req> = Vec::new();
+            for w in &chosen {
+                attempted.push(w.point);
+                let mut d = D::new(12000.0);
+                d.op = "splice";
+                d.last = format!("{ID}-{}", pool[parent].name);
+                d.nogo = w.nogo.clone();
+                d.cut = Some((w.cut_from_meters, w.cut_to_meters));
+                jobs.extend(self.build(run, &format!("local{i}"), "compromise", d));
+                i += 1;
+            }
+            if jobs.len() == 1 {
+                let q = run.request(jobs.pop().expect("job"))?;
+                *result = run.evaluate(&q.names)?;
+            } else if !jobs.is_empty() {
+                let mut names: Vec<String> = Vec::new();
+                for q in run.request_many(jobs)? {
+                    names.extend(q.names);
+                }
+                *result = run.evaluate(&names)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// En ville, pas de fenêtre autoroutière : vraies routes alternatives, puis une section évitée.
+    fn alternatives(&self, run: &mut Run, result: &mut Evaluated) -> R<()> {
+        if result.sel.cards.len() < 3 && self.enough(run) {
+            let mut d = D::new(16000.0);
+            d.op = "pool";
+            d.last = "2".into();
+            self.discover(run, result, "diversePool", "fast", d)?;
+        }
+        for (i, fraction) in [0.35, 0.6, 0.8].into_iter().enumerate() {
+            if result.sel.cards.len() >= 3 || !self.enough(run) {
+                break;
+            }
+            let Some(rc) = result.reference() else { break };
+            let route = rc.normal.clone();
+            let total = route.cumulative().last().copied().unwrap_or(f64::NAN);
+            let dist = total * fraction;
+            if dist < 250.0 || total - dist < 250.0 {
+                continue;
+            }
+            let point = route.geom.point_at(dist);
+            let radius = if self.reference_km < 15.0 { 35.0 } else { 100.0 };
+            let mut d = D::new(10000.0);
+            d.nogo = format!("{},{},{}", n(point[1]), n(point[0]), n(radius));
+            d.heuristic = Some(1.0);
+            self.discover(run, result, &format!("alternative{i}"), "fast", d)?;
+        }
+        Ok(())
+    }
+}
+
+/// Données immuables d'un calcul, partagées par toutes les phases de `plan_inner`.
+struct PlanInput<'a> {
+    from: &'a Value,
+    to: &'a Value,
+    /// Profil de travail (sans `extreme`) et profil demandé.
+    p: &'a Profile,
+    profile: &'a Profile,
+    cfg: &'a Policy,
+    discovery_deadline: f64,
+    key: &'a str,
+    original_points: &'a str,
+    extreme_requested: bool,
 }
 
 impl Planner {
@@ -1006,20 +1319,18 @@ impl Planner {
             route_cache: HashMap::new(),
         };
         let mut kept: Option<Kept> = None;
-        let out = self.plan_inner(
-            &mut run,
+        let input = PlanInput {
             from,
             to,
-            &p,
+            p: &p,
             profile,
-            &cfg,
+            cfg: &cfg,
             discovery_deadline,
-            &key,
-            reuse,
-            &original_points,
-            &mut kept,
-            &mut on_partial,
-        );
+            key: &key,
+            original_points: &original_points,
+            extreme_requested,
+        };
+        let out = self.plan_inner(&mut run, &input, reuse, &mut kept, &mut on_partial);
         let killed = run.killed.load(Ordering::Relaxed);
         // `finally` : fermeture de la session (en gardant les tracés bruts du plan normal).
         if !run.session.is_empty() {
@@ -1040,153 +1351,217 @@ impl Planner {
         }
     }
 
-    #[allow(clippy::too_many_arguments, unused_assignments)]
+    /// Déroulé d'un calcul : session → (reprise | recherche) → sélection → résultat.
     fn plan_inner(
         &mut self,
         run: &mut Run,
-        from: &Value,
-        to: &Value,
-        p: &Profile,
-        profile: &Profile,
-        cfg: &Policy,
-        discovery_deadline: f64,
-        key: &str,
+        input: &PlanInput,
         reuse: Option<Kept>,
-        original_points: &str,
         kept_out: &mut Option<Kept>,
         on_partial: &mut Option<&mut dyn FnMut(&Partial)>,
     ) -> R<PlanResult> {
-        let extreme_requested = profile.extreme;
-        let mut begin = json!({ "from": from, "to": to, "profile": profile_json(p) });
-        if let Some(r) = &reuse {
+        let opened = Self::open_session(run, input, reuse.as_ref())?;
+        let reused = reuse.filter(|r| opened["reused"].as_u64() == Some(r.names.len() as u64));
+        let mut snapping: Option<Value> = None;
+        match reused {
+            Some(r) => Self::resume(run, r, &mut snapping)?,
+            None => {
+                self.search(run, input, &mut snapping, on_partial)?;
+            }
+        }
+        let result = run.select_now()?;
+        self.finalize(run, input, result, snapping, kept_out)
+    }
+
+    /// `localBegin` : ouvre (ou reprend) la session du moteur.
+    fn open_session(run: &mut Run, input: &PlanInput, reuse: Option<&Kept>) -> R<Value> {
+        let mut begin = json!({ "from": input.from, "to": input.to, "profile": profile_json(input.p) });
+        if let Some(r) = reuse {
             begin["reuse"] = json!(r.session);
         }
         let opened = run.native.request("localBegin", begin)?;
-        run.session = opened["session"].as_str().unwrap_or("").to_string();
+        run.session =
+            opened["session"].as_str().filter(|s| !s.is_empty()).ok_or_else(|| String::from("Session de calcul indisponible"))?.to_string();
         run.check_killed()?;
-        let mut snapping: Option<Value> = None;
-        let reused = reuse.filter(|r| opened["reused"].as_u64() == Some(r.names.len() as u64));
-        let mut result: Evaluated;
-        if let Some(r) = reused {
-            (run.progress)("Reprise des itinéraires déjà trouvés…");
-            for (k, v) in &r.data {
-                run.data.insert(k.clone(), v.clone());
-            }
-            for (k, v) in &r.strategies {
-                run.strategies.insert(k.clone(), v.clone());
-            }
-            run.names.extend(r.names.iter().cloned());
-            run.points = r.points.clone();
-            snapping = r.snapping.clone();
-            result = run.select_now()?;
-        } else {
-            let long_anytime = run.anytime && cfg.km >= 150.0;
-            let fast_req = |max: f64| {
-                let r = Req::new("single", "fast", "fast", 130.0, p.no_highways, p.no_tolls, max);
-                let r = r.extra("scout", json!(true)).extra("heuristic", json!(cfg.fast_h));
-                if long_anytime { r.extra("anytime", json!(true)).extra("anytimeLevels", json!("2,1.5")) } else { r }
-            };
-            // Anytime : un Rapide approché (heuristique ×2, ~1-2 s) s'affiche pendant que la vraie recherche tourne.
-            let quick_on = run.anytime && !extreme_requested && cfg.km >= 100.0;
-            let spawned = if quick_on { Some(run.spawn_requests(vec![fast_req(cfg.fast_cap)])?) } else { None };
-            if quick_on {
-                let max = (8000.0f64).min(cfg.fast_cap);
-                let quick = Req::new("single", "fastQuick", "fast", 130.0, p.no_highways, p.no_tolls, max)
-                    .extra("scout", json!(true))
-                    .extra("heuristic", json!(cfg.fast_h * 2.0));
-                if let Ok(q) = run.request(quick)
-                    && !q.names.is_empty()
-                {
-                    let ev = run.evaluate(&q.names)?;
-                    if let (Some(cb), Some(rc)) = (on_partial.as_deref_mut(), ev.reference()) {
-                        cb(&Partial { route: rc.normal.clone(), selection_name: rc.name.clone(), plan_key: costs::rules(profile).key });
-                    }
-                    run.forget_candidate("fastQuick");
-                }
-            }
-            let mut q = match spawned {
-                Some(sp) => run.collect_requests(sp)?.pop().unwrap_or_default(),
-                None => run.request(fast_req(cfg.fast_cap))?,
-            };
-            // Une seule relance d'une référence qui a échoué, jamais un plafond de durée de trajet.
-            if q.names.is_empty() && is_timeout(q.error.as_deref().unwrap_or("")) && run.remaining() > 25000.0 {
-                let max = cfg.fast_retry.min(run.remaining() - 10000.0);
-                q = run.request(fast_req(max))?;
-            }
-            result = run.evaluate(&q.names)?;
-            if let (Some(cb), Some(rc)) = (on_partial.as_deref_mut(), result.reference())
-                && !extreme_requested
+        Ok(opened)
+    }
+
+    /// Repart des itinéraires conservés du calcul précédent (même trajet, même profil).
+    fn resume(run: &mut Run, r: Kept, snapping: &mut Option<Value>) -> R<()> {
+        (run.progress)("Reprise des itinéraires déjà trouvés…");
+        for (k, v) in &r.data {
+            run.data.insert(k.clone(), v.clone());
+        }
+        for (k, v) in &r.strategies {
+            run.strategies.insert(k.clone(), v.clone());
+        }
+        run.names.extend(r.names.iter().cloned());
+        run.points = r.points.clone();
+        *snapping = r.snapping.clone();
+        run.select_now()?;
+        Ok(())
+    }
+
+    /// Recherche complète : référence, trafic, découverte des variantes, trafic des variantes.
+    fn search(
+        &mut self,
+        run: &mut Run,
+        input: &PlanInput,
+        snapping: &mut Option<Value>,
+        on_partial: &mut Option<&mut dyn FnMut(&Partial)>,
+    ) -> R<Evaluated> {
+        let (p, cfg) = (input.p, input.cfg);
+        let (q, mut result) = Self::find_reference(run, input, on_partial)?;
+        Self::refresh_corridor_traffic(run, &mut result)?;
+        if q.names.is_empty() && q.error.as_deref().is_some_and(|e| e.contains("island")) && run.remaining() > 6000.0 {
+            self.snap_destination(run, p, cfg, input.original_points, snapping, &mut result)?;
+        }
+        let seed_route: Option<Route> =
+            result.reference().map(|c| c.normal.clone()).or_else(|| run.load().first().map(|c| c.normal.clone()));
+        let mix_seeds = match &seed_route {
+            Some(r) if !p.no_tolls && !p.no_highways => mix_seeds::seeds(r, 5),
+            _ => Vec::new(),
+        };
+        if let Some(sr) = &seed_route {
+            Self::traffic_bypass(run, input, sr, &mut result)?;
+        }
+        if result.reference().is_some() {
+            self.discover_all(run, p, cfg, input.discovery_deadline, &mut result, &mix_seeds)?;
+        }
+        Self::refresh_variant_traffic(run, input, &mut result)?;
+        Ok(result)
+    }
+
+    /// Le Rapide de référence (avec, en « anytime », un Rapide approché affiché pendant la vraie recherche).
+    fn find_reference(run: &mut Run, input: &PlanInput, on_partial: &mut Option<&mut dyn FnMut(&Partial)>) -> R<(Resp, Evaluated)> {
+        let (p, cfg) = (input.p, input.cfg);
+        let long_anytime = run.anytime && cfg.km >= 150.0;
+        let fast_req = |max: f64| {
+            let r = Req::new("single", "fast", "fast", 130.0, p.no_highways, p.no_tolls, max);
+            let r = r.extra("scout", json!(true)).extra("heuristic", json!(cfg.fast_h));
+            if long_anytime { r.extra("anytime", json!(true)).extra("anytimeLevels", json!("2,1.5")) } else { r }
+        };
+        let partial =
+            |c: &Candidate| Partial { route: c.normal.clone(), selection_name: c.name.clone(), plan_key: costs::rules(input.profile).key };
+        let quick_on = run.anytime && !input.extreme_requested && cfg.km >= 100.0;
+        let spawned = if quick_on { Some(run.spawn_requests(vec![fast_req(cfg.fast_cap)])?) } else { None };
+        if quick_on {
+            let max = (8000.0f64).min(cfg.fast_cap);
+            let quick = Req::new("single", "fastQuick", "fast", 130.0, p.no_highways, p.no_tolls, max)
+                .extra("scout", json!(true))
+                .extra("heuristic", json!(cfg.fast_h * 2.0));
+            if let Ok(q) = run.request(quick)
+                && !q.names.is_empty()
             {
-                cb(&Partial { route: rc.normal.clone(), selection_name: rc.name.clone(), plan_key: costs::rules(profile).key });
-            }
-            if run.traffic.is_some() {
-                let pool = run.load();
-                if !pool.is_empty() {
-                    (run.progress)("Mesures de trafic sur les corridors…");
-                    let routes: Vec<&Route> = pool.iter().map(|c| &c.normal).collect();
-                    if let Some(t) = run.traffic.as_deref_mut() {
-                        t.refresh(&routes, 0, 6)?;
-                    }
-                    result = run.select_now()?;
+                let ev = run.evaluate(&q.names)?;
+                if let (Some(cb), Some(rc)) = (on_partial.as_deref_mut(), ev.reference()) {
+                    cb(&partial(rc));
                 }
-            }
-            if q.names.is_empty() && q.error.as_deref().is_some_and(|e| e.contains("island")) && run.remaining() > 6000.0 {
-                self.snap_destination(run, p, cfg, original_points, &mut snapping, &mut result)?;
-            }
-            let seed_route: Option<Route> =
-                result.reference().map(|c| c.normal.clone()).or_else(|| run.load().first().map(|c| c.normal.clone()));
-            let mix_seeds = match &seed_route {
-                Some(r) if !p.no_tolls && !p.no_highways => mix_seeds::seeds(r, 5),
-                _ => Vec::new(),
-            };
-            if run.traffic.is_some()
-                && let Some(sr) = &seed_route
-                && run.remaining() > 14000.0
-            {
-                let bypass = run.traffic.as_deref().map(|t| t.avoid(sr)).and_then(|v| v.into_iter().next());
-                if let Some(bypass) = bypass {
-                    let max = (10000.0f64).min(run.remaining() - 4000.0);
-                    let q = run.request(Req::new("single", "trafficFirst", "fast", 130.0, p.no_highways, p.no_tolls, max).nogo(&bypass))?;
-                    result = run.evaluate(&q.names)?;
-                }
-            }
-            if result.reference().is_some() {
-                self.discover_all(run, p, cfg, discovery_deadline, &mut result, &mix_seeds)?;
-            }
-            if run.traffic.is_some() {
-                let pool = run.load();
-                if !pool.is_empty() {
-                    (run.progress)("Actualisation du trafic des variantes…");
-                    let routes: Vec<&Route> = pool.iter().take(4).map(|c| &c.normal).collect();
-                    if let Some(t) = run.traffic.as_deref_mut() {
-                        t.refresh(&routes, 0, 6)?;
-                    }
-                    result = run.select_now()?;
-                    let pool = run.load();
-                    let mut by_delay: Vec<&Candidate> = pool.iter().collect();
-                    by_delay.sort_by(|a, b| {
-                        let d = |c: &Candidate| c.normal.traffic.as_ref().and_then(|t| t.delay_seconds).unwrap_or(0.0);
-                        crate::js::chain(&[d(b) - d(a)])
-                    });
-                    let avoids = match (by_delay.first(), run.traffic.as_deref()) {
-                        (Some(c), Some(t)) => t.avoid(&c.normal),
-                        _ => Vec::new(),
-                    };
-                    for (i, avoid) in avoids.iter().take(2).enumerate() {
-                        if run.remaining() <= 9000.0 {
-                            break;
-                        }
-                        let max = (13000.0f64).min(run.remaining() - 4000.0);
-                        let mode = if i > 0 { "compromise" } else { "fast" };
-                        let mut r = Req::new("single", format!("trafficMix{i}"), mode, 130.0, p.no_highways, p.no_tolls, max).nogo(avoid);
-                        r.time_weight = Some(if i > 0 { 4.0 } else { 0.0 });
-                        let q = run.request(r)?;
-                        result = run.evaluate(&q.names)?;
-                    }
-                }
+                run.forget_candidate("fastQuick");
             }
         }
-        result = run.select_now()?;
+        let mut q = match spawned {
+            Some(sp) => run.collect_requests(sp)?.pop().unwrap_or_default(),
+            None => run.request(fast_req(cfg.fast_cap))?,
+        };
+        // Une seule relance d'une référence qui a échoué, jamais un plafond de durée de trajet.
+        if q.names.is_empty() && is_timeout(q.error.as_deref().unwrap_or("")) && run.remaining() > 25000.0 {
+            let max = cfg.fast_retry.min(run.remaining() - 10000.0);
+            q = run.request(fast_req(max))?;
+        }
+        let result = run.evaluate(&q.names)?;
+        if let (Some(cb), Some(rc)) = (on_partial.as_deref_mut(), result.reference())
+            && !input.extreme_requested
+        {
+            cb(&partial(rc));
+        }
+        Ok((q, result))
+    }
+
+    /// Mesures de trafic sur les corridors des premiers trajets, puis nouvelle sélection.
+    fn refresh_corridor_traffic(run: &mut Run, result: &mut Evaluated) -> R<()> {
+        if run.traffic.is_none() {
+            return Ok(());
+        }
+        let pool = run.load();
+        if pool.is_empty() {
+            return Ok(());
+        }
+        (run.progress)("Mesures de trafic sur les corridors…");
+        let routes: Vec<&Route> = pool.iter().map(|c| &c.normal).collect();
+        if let Some(t) = run.traffic.as_deref_mut() {
+            // Le trafic est facultatif : une panne (statut « indisponible ») ne doit pas faire échouer le calcul.
+            let _ = t.refresh(&routes, 0, 6);
+        }
+        *result = run.select_now()?;
+        Ok(())
+    }
+
+    /// Si le trafic signale un tronçon à éviter sur la référence, cherche un Rapide qui le contourne.
+    fn traffic_bypass(run: &mut Run, input: &PlanInput, seed: &Route, result: &mut Evaluated) -> R<()> {
+        if run.traffic.is_none() || run.remaining() <= 14000.0 {
+            return Ok(());
+        }
+        let bypass = run.traffic.as_deref().map(|t| t.avoid(seed)).and_then(|v| v.into_iter().next());
+        if let Some(bypass) = bypass {
+            let p = input.p;
+            let max = (10000.0f64).min(run.remaining() - 4000.0);
+            let q = run.request(Req::new("single", "trafficFirst", "fast", 130.0, p.no_highways, p.no_tolls, max).nogo(&bypass))?;
+            *result = run.evaluate(&q.names)?;
+        }
+        Ok(())
+    }
+
+    /// Trafic des variantes trouvées, puis jusqu'à deux détours des pires retards.
+    fn refresh_variant_traffic(run: &mut Run, input: &PlanInput, result: &mut Evaluated) -> R<()> {
+        if run.traffic.is_none() {
+            return Ok(());
+        }
+        let pool = run.load();
+        if pool.is_empty() {
+            return Ok(());
+        }
+        let p = input.p;
+        (run.progress)("Actualisation du trafic des variantes…");
+        let routes: Vec<&Route> = pool.iter().take(4).map(|c| &c.normal).collect();
+        if let Some(t) = run.traffic.as_deref_mut() {
+            let _ = t.refresh(&routes, 0, 6);
+        }
+        *result = run.select_now()?;
+        let pool = run.load();
+        let mut by_delay: Vec<&Candidate> = pool.iter().collect();
+        by_delay.sort_by(|a, b| {
+            let d = |c: &Candidate| c.normal.traffic.as_ref().and_then(|t| t.delay_seconds).unwrap_or(0.0);
+            crate::js::chain(&[d(b) - d(a)])
+        });
+        let avoids = match (by_delay.first(), run.traffic.as_deref()) {
+            (Some(c), Some(t)) => t.avoid(&c.normal),
+            _ => Vec::new(),
+        };
+        for (i, avoid) in avoids.iter().take(2).enumerate() {
+            if run.remaining() <= 9000.0 {
+                break;
+            }
+            let max = (13000.0f64).min(run.remaining() - 4000.0);
+            let mode = if i > 0 { "compromise" } else { "fast" };
+            let mut r = Req::new("single", format!("trafficMix{i}"), mode, 130.0, p.no_highways, p.no_tolls, max).nogo(avoid);
+            r.time_weight = Some(if i > 0 { 4.0 } else { 0.0 });
+            let q = run.request(r)?;
+            *result = run.evaluate(&q.names)?;
+        }
+        Ok(())
+    }
+
+    /// Cartes finales, Extremiling éventuel, état à conserver pour un prochain calcul, résultat.
+    fn finalize(
+        &mut self,
+        run: &mut Run,
+        input: &PlanInput,
+        result: Evaluated,
+        snapping: Option<Value>,
+        kept_out: &mut Option<Kept>,
+    ) -> R<PlanResult> {
+        let (p, extreme_requested) = (input.p, input.extreme_requested);
         if result.sel.cards.is_empty() {
             return Err(
                 format!("Aucun trajet complet compatible avec les options. {}", run.errors.last().cloned().unwrap_or_default()).into()
@@ -1195,33 +1570,16 @@ impl Planner {
         let mut routes = planned_routes(&result, &run.strategies);
         let reference = result.reference().map(|c| Reference {
             route: c.normal.clone(),
-            plan_key: costs::rules(profile).key,
+            plan_key: costs::rules(input.profile).key,
             version: costs::VERSION,
             label: if p.no_highways { "Le plus rapide sans autoroute".into() } else { "Le plus rapide · options respectées".into() },
         });
         if extreme_requested {
-            routes = vec![self.extremiling(run, p, cfg, &result)?];
+            routes = vec![self.extremiling(run, p, input.cfg, &result)?];
         }
         run.check_killed()?;
-        if !extreme_requested && start_heading_none(run) {
-            let pool = run.load();
-            let keep_names: Vec<String> = pool.iter().map(|c| c.name.clone()).collect();
-            let stems: Vec<String> = keep_names.iter().map(|x| format!("{ID}-{x}")).collect();
-            *kept_out = Some(Kept {
-                key: key.to_string(),
-                at: run.native.wall_ms(),
-                session: run.session.clone(),
-                names: keep_names.clone(),
-                points: run.points.clone(),
-                snapping: snapping.clone(),
-                strategies: run.strategies.iter().filter(|(n, _)| keep_names.contains(n)).map(|(k, v)| (k.clone(), v.clone())).collect(),
-                data: run
-                    .data
-                    .iter()
-                    .filter(|(k, _)| stems.iter().any(|s| *k == s || k.starts_with(&format!("{s}-v"))))
-                    .map(|(k, v)| (k.clone(), v.clone()))
-                    .collect(),
-            });
+        if !extreme_requested && run.start_heading.is_none() {
+            *kept_out = Some(Self::keep_for_reuse(run, input.key, &snapping));
         }
         let routes = comparison_routes(routes, p);
         let candidates = run.load().len();
@@ -1236,6 +1594,28 @@ impl Planner {
             elapsed_ms: run.native.now_ms() - run.start,
             candidates,
         })
+    }
+
+    /// Ce qu'un prochain calcul du même trajet peut reprendre : tracés bruts, stratégies, points.
+    fn keep_for_reuse(run: &mut Run, key: &str, snapping: &Option<Value>) -> Kept {
+        let pool = run.load();
+        let keep_names: Vec<String> = pool.iter().map(|c| c.name.clone()).collect();
+        let stems: Vec<String> = keep_names.iter().map(|x| format!("{ID}-{x}")).collect();
+        Kept {
+            key: key.to_string(),
+            at: run.native.wall_ms(),
+            session: run.session.clone(),
+            names: keep_names.clone(),
+            points: run.points.clone(),
+            snapping: snapping.clone(),
+            strategies: run.strategies.iter().filter(|(n, _)| keep_names.contains(n)).map(|(k, v)| (k.clone(), v.clone())).collect(),
+            data: run
+                .data
+                .iter()
+                .filter(|(k, _)| stems.iter().any(|s| *k == s || k.starts_with(&format!("{s}-v"))))
+                .map(|(k, v)| (k.clone(), v.clone()))
+                .collect(),
+        }
     }
 
     /// Destination en zone piétonne : cherche un accès voiture en anneaux de plus en plus larges (≤ 500 m).
@@ -1350,251 +1730,16 @@ impl Planner {
             let r = result.reference().expect("référence");
             (r.normal.km, run.jobs.first().map(|j| j.ms).filter(|m| *m != 0.0).unwrap_or(1000.0))
         };
-        let left = |run: &Run| run.remaining().min(deadline - run.native.now_ms());
-        struct D {
-            op: &'static str,
-            last: String,
-            nogo: String,
-            time_weight: f64,
-            toll_disutility: f64,
-            toll: Option<bool>,
-            max_ms: f64,
-            heuristic: Option<f64>,
-            cut: Option<(f64, f64)>,
-        }
-        impl D {
-            fn new(max_ms: f64) -> Self {
-                Self {
-                    op: "single",
-                    last: String::new(),
-                    nogo: String::new(),
-                    time_weight: 0.0,
-                    toll_disutility: 0.0,
-                    toll: None,
-                    max_ms,
-                    heuristic: None,
-                    cut: None,
-                }
-            }
-        }
-        let build = |run: &Run, tag: &str, mode: &'static str, d: D| -> Option<Req> {
-            let reserve = cfg.pair_reserve(reference_km) + 400.0;
-            if left(run) < reserve + 200.0 {
-                return None;
-            }
-            let toll = d.toll.unwrap_or(p.no_tolls);
-            let max = d.max_ms.min(left(run) - reserve);
-            let heuristic = d.heuristic.unwrap_or(match mode {
-                "fast" => cfg.fast_h,
-                "thermal" => cfg.eco_h,
-                _ => cfg.balance_h,
-            });
-            let mut r = Req::new(d.op, tag, mode, 130.0, p.no_highways, toll, max).last(&d.last).nogo(&d.nogo);
-            r.toll_disutility = d.toll_disutility;
-            r.time_weight = Some(d.time_weight);
-            r = r
-                .extra("scout", json!(true))
-                .extra("heuristic", json!(heuristic))
-                .extra("spatialBias", json!(if mode == "fast" { 0.0 } else { cfg.spatial_bias }))
-                .extra("accessRadius", json!(cfg.access_radius));
-            if let Some((a, b)) = d.cut {
-                r = r.extra("cutFromMeters", json!(a)).extra("cutToMeters", json!(b));
-            }
-            if run.anytime && cfg.km >= 150.0 && d.op == "single" {
-                // Variantes : un tracé à ~1 % de l'optimal en ≤ 10 s vaut mieux qu'un tracé exact en 18 s (le délai rend le meilleur).
-                r.max_ms = r.max_ms.min(10000.0);
-                r = r.extra("anytime", json!(true)).extra("anytimeLevels", json!("2,1.5"));
-            }
-            Some(r)
-        };
-        let discover = |run: &mut Run, result: &mut Evaluated, tag: &str, mode: &'static str, d: D| -> R<()> {
-            let Some(r) = build(run, tag, mode, d) else { return Ok(()) };
-            let q = run.request(r)?;
-            *result = run.evaluate(&q.names)?;
-            Ok(())
-        };
-        let enough = |run: &Run| left(run) > cfg.extra_estimate(reference_ms, reference_km);
         let toll_d = if p.no_tolls { 0.0 } else { 0.03 };
+        let d = Discovery { p, cfg, deadline, reference_km, reference_ms, mix_seeds, toll_d };
         if run.parallel > 1 {
-            // Première vague : les recherches indépendantes partent ensemble (dans l'ordre du mode séquentiel).
-            let ref_has_toll = result.reference().is_some_and(|c| c.normal.roads.segments.iter().any(|s| s.toll));
-            let mut jobs: Vec<Req> = Vec::new();
-            let mut slow: Vec<Req> = Vec::new();
-            let mut d = D::new(8500.0);
-            d.heuristic = Some(cfg.eco_h);
-            d.time_weight = cfg.eco_time;
-            jobs.extend(build(run, "economy", "thermal", d));
-            if enough(run) {
-                let mut d = D::new(18000.0);
-                d.time_weight = cfg.balance_time;
-                d.toll_disutility = toll_d;
-                jobs.extend(build(run, "balance", "compromise", d));
-                if !p.no_tolls && ref_has_toll {
-                    let mut d = D::new(18000.0);
-                    d.toll = Some(true);
-                    slow.extend(build(run, "freeFast", "fast", d));
-                }
-                if !mix_seeds.is_empty() {
-                    let mut d = D::new(18000.0);
-                    d.nogo = mix_seeds[0].nogo.clone();
-                    d.heuristic = Some(1.0);
-                    slow.extend(build(run, "sectionMix0", "fast", d));
-                }
-                let mut d = D::new(18000.0);
-                d.time_weight = 4.0;
-                d.toll_disutility = toll_d;
-                jobs.extend(build(run, "lowerCostBalance", "compromise", d));
-                // Recherches normalement faites « au besoin » (sans Compromis trouvé) : avec des cœurs libres,
-                // on les lance tout de suite plutôt que d'attendre pour savoir si elles servent.
-                if run.parallel >= 3 {
-                    for (i, seed) in mix_seeds.iter().enumerate().take(3).skip(1) {
-                        let mut d = D::new(12000.0);
-                        d.nogo = seed.nogo.clone();
-                        d.heuristic = Some(1.0);
-                        slow.extend(build(run, &format!("sectionMix{i}"), "fast", d));
-                    }
-                    if !p.no_tolls {
-                        let mut d = D::new(12000.0);
-                        d.time_weight = 8.0;
-                        d.toll_disutility = 0.08;
-                        jobs.extend(build(run, "priceFrontier", "compromise", d));
-                    }
-                }
-            }
-            // Les recherches longues partent en arrière-plan : les courtes sont évaluées et affichées sans les attendre.
-            let pending = if slow.is_empty() { None } else { Some(run.spawn_requests(slow)?) };
-            let mut names: Vec<String> = Vec::new();
-            for q in run.request_many(jobs)? {
-                names.extend(q.names);
-            }
-            *result = run.evaluate(&names)?;
-            if let Some(sp) = pending {
-                let mut names: Vec<String> = Vec::new();
-                for q in run.collect_requests(sp)? {
-                    names.extend(q.names);
-                }
-                *result = run.evaluate(&names)?;
-            }
+            d.first_wave_parallel(run, result)?;
         } else {
-            let mut d = D::new(8500.0);
-            d.heuristic = Some(cfg.eco_h);
-            d.time_weight = cfg.eco_time;
-            discover(run, result, "economy", "thermal", d)?;
-            if enough(run) {
-                let mut d = D::new(18000.0);
-                d.time_weight = cfg.balance_time;
-                d.toll_disutility = toll_d;
-                discover(run, result, "balance", "compromise", d)?;
-            }
-            let eco_has_toll =
-                result.sel.cards.iter().find(|c| c.role == "economy").is_none_or(|c| c.active.roads.segments.iter().any(|s| s.toll));
-            let ref_has_toll = result.reference().is_some_and(|c| c.normal.roads.segments.iter().any(|s| s.toll));
-            if !p.no_tolls && eco_has_toll && ref_has_toll && enough(run) {
-                let mut d = D::new(18000.0);
-                d.toll = Some(true);
-                discover(run, result, "freeFast", "fast", d)?;
-            }
-            if !mix_seeds.is_empty() && enough(run) {
-                let mut d = D::new(18000.0);
-                d.nogo = mix_seeds[0].nogo.clone();
-                d.heuristic = Some(1.0);
-                discover(run, result, "sectionMix0", "fast", d)?;
-            }
-            if enough(run) {
-                let mut d = D::new(18000.0);
-                d.time_weight = 4.0;
-                d.toll_disutility = toll_d;
-                discover(run, result, "lowerCostBalance", "compromise", d)?;
-            }
+            d.first_wave_sequential(run, result)?;
         }
-        let has_compromise = |r: &Evaluated| r.sel.cards.iter().any(|c| c.role == "compromise");
-        // Déjà lancées dans la première vague ?
-        let extra_done = run.parallel >= 3;
-        for (i, seed) in mix_seeds.iter().enumerate().take(3).skip(1) {
-            if extra_done || !enough(run) {
-                break;
-            }
-            if !has_compromise(result) {
-                let mut d = D::new(12000.0);
-                d.nogo = seed.nogo.clone();
-                d.heuristic = Some(1.0);
-                discover(run, result, &format!("sectionMix{i}"), "fast", d)?;
-            }
-        }
-        if !extra_done && !p.no_tolls && !has_compromise(result) && enough(run) {
-            let mut d = D::new(12000.0);
-            d.time_weight = 8.0;
-            d.toll_disutility = 0.08;
-            discover(run, result, "priceFrontier", "compromise", d)?;
-        }
-        let mut attempted: Vec<LatLon> = Vec::new();
-        let mut i = 0;
-        while result.reference().is_some() {
-            let pool = run.load();
-            let parent = choose_parent(&pool, &result.sel, p)?;
-            let all = windows(&pool[parent].normal, p.no_tolls, p.no_highways, &attempted);
-            // En parallèle : jusqu'à 3 fenêtres éloignées de 5 km, du même parent, lancées ensemble.
-            let want = if run.parallel > 1 { run.parallel.min(3) } else { 1 };
-            let mut chosen: Vec<Window> = Vec::new();
-            for w in all {
-                if chosen.len() >= want {
-                    break;
-                }
-                if chosen.iter().all(|c| crate::geo::distance(c.point, w.point) >= 5000.0) {
-                    chosen.push(w);
-                }
-            }
-            if chosen.is_empty() || left(run) < cfg.pair_reserve(reference_km) + 1300.0 {
-                break;
-            }
-            let mut jobs: Vec<Req> = Vec::new();
-            for w in &chosen {
-                attempted.push(w.point);
-                let mut d = D::new(12000.0);
-                d.op = "splice";
-                d.last = format!("{ID}-{}", pool[parent].name);
-                d.nogo = w.nogo.clone();
-                d.cut = Some((w.cut_from_meters, w.cut_to_meters));
-                jobs.extend(build(run, &format!("local{i}"), "compromise", d));
-                i += 1;
-            }
-            if jobs.len() == 1 {
-                let q = run.request(jobs.pop().expect("job"))?;
-                *result = run.evaluate(&q.names)?;
-            } else if !jobs.is_empty() {
-                let mut names: Vec<String> = Vec::new();
-                for q in run.request_many(jobs)? {
-                    names.extend(q.names);
-                }
-                *result = run.evaluate(&names)?;
-            }
-        }
-        // En ville, pas de fenêtre autoroutière : vraies routes alternatives, puis une section évitée.
-        if result.sel.cards.len() < 3 && enough(run) {
-            let mut d = D::new(16000.0);
-            d.op = "pool";
-            d.last = "2".into();
-            discover(run, result, "diversePool", "fast", d)?;
-        }
-        for (i, fraction) in [0.35, 0.6, 0.8].into_iter().enumerate() {
-            if result.sel.cards.len() >= 3 || !enough(run) {
-                break;
-            }
-            let Some(rc) = result.reference() else { break };
-            let route = rc.normal.clone();
-            let total = route.cumulative().last().copied().unwrap_or(f64::NAN);
-            let dist = total * fraction;
-            if dist < 250.0 || total - dist < 250.0 {
-                continue;
-            }
-            let point = route.geom.point_at(dist);
-            let radius = if reference_km < 15.0 { 35.0 } else { 100.0 };
-            let mut d = D::new(10000.0);
-            d.nogo = format!("{},{},{}", n(point[1]), n(point[0]), n(radius));
-            d.heuristic = Some(1.0);
-            discover(run, result, &format!("alternative{i}"), "fast", d)?;
-        }
-        Ok(())
+        d.extra_mixes(run, result)?;
+        d.local_windows(run, result)?;
+        d.alternatives(run, result)
     }
 
     /// Extremiling : rejoue les graines en allure adaptée (70 km/h), explore, puis garde le meilleur
@@ -1602,7 +1747,7 @@ impl Planner {
     fn extremiling(&mut self, run: &mut Run, p: &Profile, cfg: &Policy, result: &Evaluated) -> R<PlannedRoute> {
         let pool = run.load();
         let actives: Vec<&Route> = pool.iter().map(|c| &c.active).collect();
-        let eco_idx = result.sel.cards.iter().find(|c| c.role == "economy").map(|c| c.candidate).filter(|&i| i < pool.len());
+        let eco_idx = result.sel.cards.iter().find(|c| c.role == Role::Economy).map(|c| c.candidate).filter(|&i| i < pool.len());
         let eco: &Route = match eco_idx {
             Some(i) => &pool[i].active,
             None => {
@@ -1673,7 +1818,7 @@ impl Planner {
             let max = (16000.0f64).min(run.remaining() - 4500.0);
             let names = explore(run, "extremeSearch".into(), p.no_tolls, 0.0, max)?;
             for full in names {
-                let name = full[ID.len() + 1..].to_string();
+                let name = short_name(&full).to_string();
                 replay!(full, name);
             }
         }
@@ -1681,7 +1826,7 @@ impl Planner {
             let max = (16000.0f64).min(run.remaining() - 4500.0);
             let names = explore(run, "extremeFree".into(), true, 0.0, max)?;
             for full in names {
-                let name = full[ID.len() + 1..].to_string();
+                let name = short_name(&full).to_string();
                 replay!(full, name);
             }
         }
@@ -1693,7 +1838,7 @@ impl Planner {
                 let max = (12000.0f64).min(run.remaining() - 4500.0);
                 let names = explore(run, format!("extremeHybrid{i}"), false, td, max)?;
                 for full in names {
-                    let name = full[ID.len() + 1..].to_string();
+                    let name = short_name(&full).to_string();
                     replay!(full, name);
                 }
             }
@@ -1735,10 +1880,3 @@ impl Planner {
         })
     }
 }
-
-fn start_heading_none(run: &Run) -> bool {
-    run.start_heading.is_none()
-}
-
-#[allow(dead_code)]
-fn _unused(_: &CostBreakdown) {}

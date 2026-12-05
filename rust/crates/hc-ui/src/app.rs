@@ -276,7 +276,7 @@ impl App {
         let cancel = Arc::new(AtomicBool::new(false));
         self.job = Some(Job { rx, progress: "Démarrage…".into(), cancel: cancel.clone(), started: Instant::now() });
         let (backend, profile, ctx) = (self.backend.clone(), self.profile.clone(), ctx.clone());
-        crate::traffic::shared().lock().unwrap().configure(&self.store.tomtom_key, self.store.traffic_routing);
+        crate::traffic::lock().configure(&self.store.tomtom_key, self.store.traffic_routing);
         std::thread::spawn(move || {
             let from = json!({ "lat": a.lat, "lon": a.lon, "label": a.label });
             let to = json!({ "lat": b.lat, "lon": b.lon, "label": b.label });
@@ -293,16 +293,30 @@ impl App {
                 let _ = stx.send(Msg::Snapshot(Box::new(r)));
                 sctx.request_repaint();
             }));
-            let mut traffic = crate::traffic::shared().lock().unwrap();
+            let mut shared = crate::traffic::SharedTraffic;
             let traffic: Option<&mut dyn hc_core::planner::Traffic> =
-                if hc_core::planner::Traffic::enabled(&*traffic) { Some(&mut *traffic) } else { None };
+                if hc_core::planner::Traffic::enabled(&shared) { Some(&mut shared) } else { None };
             let res = planner.plan(native, traffic, &from, &to, &profile, None, cancel, &mut progress, None);
+            // Réglages propres à ce calcul : le recalcul de guidage partage ce planificateur et ne les veut pas.
+            planner.anytime = false;
+            planner.on_snapshot = None;
             let _ = tx.send(Msg::Done(Box::new(res)));
             ctx.request_repaint();
         });
     }
 
+    /// Traite tout ce qui arrive en arrière-plan (GPS, cartes, calcul, recherches) ; appelé à chaque image.
     fn poll(&mut self, ctx: &egui::Context) {
+        self.poll_location(ctx);
+        self.poll_autoplan(ctx);
+        self.poll_maps(ctx);
+        self.poll_job(ctx);
+        self.poll_search(ctx);
+        self.poll_reverse();
+    }
+
+    /// « Ma position » : attend le premier point GPS, avec délai.
+    fn poll_location(&mut self, ctx: &egui::Context) {
         if let (Some(since), Some(loc)) = (self.locating, platform::location()) {
             if let Some(fix) = loc.take_fix() {
                 let label = "Ma position".to_string();
@@ -325,6 +339,10 @@ impl App {
                 ctx.request_repaint_after(Duration::from_millis(250));
             }
         }
+    }
+
+    /// Dossier de test `HC_AUTOPLAN` : remplit départ/arrivée puis lance le calcul.
+    fn poll_autoplan(&mut self, ctx: &egui::Context) {
         if let Some((a, b)) = self.auto.clone() {
             for (e, text) in [(&mut self.from, a), (&mut self.to, b)] {
                 if e.place.is_none() && e.text.is_empty() {
@@ -341,6 +359,10 @@ impl App {
                 self.start(ctx);
             }
         }
+    }
+
+    /// Fin du téléchargement des cartes ; relance le calcul si c'était ce qui manquait.
+    fn poll_maps(&mut self, ctx: &egui::Context) {
         if let Some(job) = &self.maps_job {
             let finished = job.result.lock().unwrap().take();
             if let Some(r) = finished {
@@ -355,15 +377,29 @@ impl App {
                 ctx.request_repaint_after(Duration::from_millis(250));
             }
         }
+    }
+
+    /// Messages du fil de calcul : progression, résultats intermédiaires, résultat final.
+    fn poll_job(&mut self, ctx: &egui::Context) {
         if let Some(job) = &mut self.job {
             let mut done = None;
             let mut snap = None;
-            while let Ok(m) = job.rx.try_recv() {
-                match m {
-                    Msg::Progress(s) => job.progress = s,
-                    Msg::Snapshot(r) => snap = Some(r),
-                    Msg::Done(r) => done = Some(r),
+            let mut lost = false;
+            loop {
+                match job.rx.try_recv() {
+                    Ok(Msg::Progress(s)) => job.progress = s,
+                    Ok(Msg::Snapshot(r)) => snap = Some(r),
+                    Ok(Msg::Done(r)) => done = Some(r),
+                    Err(std::sync::mpsc::TryRecvError::Empty) => break,
+                    Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                        lost = true;
+                        break;
+                    }
                 }
+            }
+            // Le fil de calcul est mort sans répondre : sans cela le chargement tournerait indéfiniment.
+            if done.is_none() && lost {
+                done = Some(Box::new(Err("Le calcul s'est arrêté de façon inattendue".to_string().into())));
             }
             if let Some(r) = snap
                 && done.is_none()
@@ -397,6 +433,10 @@ impl App {
                 ctx.request_repaint_after(Duration::from_millis(100));
             }
         }
+    }
+
+    /// Recherche d'adresses des deux champs : réponses reçues et nouvelles requêtes (anti-rebond).
+    fn poll_search(&mut self, ctx: &egui::Context) {
         let near = self.search_bias();
         for e in [&mut self.from, &mut self.to] {
             if let Some(rx) = &e.rx
@@ -436,6 +476,10 @@ impl App {
                 ctx.request_repaint_after(Duration::from_millis(100));
             }
         }
+    }
+
+    /// Géocodage inverse : remplace le libellé d'un point posé sur la carte.
+    fn poll_reverse(&mut self) {
         if let Some((which, ll, rx)) = &self.reverse_rx
             && let Ok(label) = rx.try_recv()
         {
@@ -916,18 +960,7 @@ impl App {
         let size = ui.available_size();
         let wide = size.x >= 760.0;
         self.panel_w = if wide { PANEL_W + 32.0 } else { 0.0 };
-        if std::mem::take(&mut self.fit_pending)
-            && self.screen == Screen::Choice
-            && let Some(it) = self.items.get(self.selected)
-        {
-            let pad = if wide { Vec2::new(self.panel_w + 60.0, 60.0) } else { Vec2::new(40.0, size.y * 0.55) };
-            self.map.fit(&it.points, size, pad);
-            if wide {
-                self.map.shift_px(Vec2::new(-self.panel_w / 2.0, 0.0));
-            } else {
-                self.map.shift_px(Vec2::new(0.0, size.y * 0.22));
-            }
-        }
+        self.fit_to_selection(size, wide);
         let show_routes = matches!(self.screen, Screen::Choice | Screen::Detail);
         let overlays: Vec<Overlay> = if show_routes {
             let mut v: Vec<Overlay> = self
@@ -974,11 +1007,40 @@ impl App {
             }
         });
         let ctx = ui.ctx().clone();
-        // Boutons de carte (zoom), à droite.
+        self.map_buttons(&ctx, rect, show_routes);
+        if self.screen != Screen::Plan {
+            self.plan_entered = false;
+            self.active = None;
+        }
+        if self.pin_for.is_some() {
+            self.pin_ui(&ctx, rect, wide);
+            return;
+        }
+        self.floating_panel(&ctx, rect, wide);
+    }
+
+    /// Recadre la carte sur le trajet sélectionné, en laissant la place du panneau flottant.
+    fn fit_to_selection(&mut self, size: Vec2, wide: bool) {
+        if std::mem::take(&mut self.fit_pending)
+            && self.screen == Screen::Choice
+            && let Some(it) = self.items.get(self.selected)
+        {
+            let pad = if wide { Vec2::new(self.panel_w + 60.0, 60.0) } else { Vec2::new(40.0, size.y * 0.55) };
+            self.map.fit(&it.points, size, pad);
+            if wide {
+                self.map.shift_px(Vec2::new(-self.panel_w / 2.0, 0.0));
+            } else {
+                self.map.shift_px(Vec2::new(0.0, size.y * 0.22));
+            }
+        }
+    }
+
+    /// Boutons de carte (zoom, recadrage), à droite.
+    fn map_buttons(&mut self, ctx: &egui::Context, rect: Rect, show_routes: bool) {
         egui::Area::new(egui::Id::new("map-buttons"))
             .fixed_pos(Pos2::new(rect.right() - 16.0, rect.bottom() - 28.0))
             .pivot(Align2::RIGHT_BOTTOM)
-            .show(&ctx, |ui| {
+            .show(ctx, |ui| {
                 ui.spacing_mut().item_spacing.y = 10.0;
                 if theme::round_button(ui, 46.0, |p, c| icons::plus(p, c, 8.0, TEXT())).clicked() {
                     self.map.zoom_by(1.0);
@@ -990,15 +1052,10 @@ impl App {
                     self.fit_pending = true;
                 }
             });
-        if self.screen != Screen::Plan {
-            self.plan_entered = false;
-            self.active = None;
-        }
-        if self.pin_for.is_some() {
-            self.pin_ui(&ctx, rect, wide);
-            return;
-        }
-        // Panneau flottant.
+    }
+
+    /// Panneau flottant de l'écran courant (à gauche en large, en bas sinon).
+    fn floating_panel(&mut self, ctx: &egui::Context, rect: Rect, wide: bool) {
         let (pos, pivot, width, max_h) = if wide {
             (rect.left_top() + Vec2::new(16.0, 16.0), Align2::LEFT_TOP, PANEL_W, rect.height() - 32.0)
         } else {
@@ -1027,13 +1084,13 @@ impl App {
             .max_height(max_h)
             .order(egui::Order::Middle)
             .frame(theme::card())
-            .show(&ctx, |ui| {
+            .show(ctx, |ui| {
                 ui.set_width(width - 32.0);
                 egui::ScrollArea::vertical().id_salt(panel_id).max_height(max_h - 40.0).auto_shrink([false, true]).show(ui, |ui| {
                     ui.set_width(width - 32.0);
                     match self.screen {
                         Screen::Home => self.home_panel(ui),
-                        Screen::Plan => self.plan_panel(ui, &ctx),
+                        Screen::Plan => self.plan_panel(ui, ctx),
                         Screen::Choice => self.choice_panel(ui),
                         Screen::Menu => self.menu_panel(ui),
                         Screen::Settings => self.settings_panel(ui),
@@ -1125,6 +1182,7 @@ impl App {
             if let Some(n) = &mut self.nav
                 && n.arrived()
                 && !n.recorded
+                && n.is_real()
             {
                 n.recorded = true;
                 self.store.record_trip(n.trip());
@@ -1157,7 +1215,7 @@ use theme::{bold_family, xbold_family};
 /// Portions de la route touchées par les mesures de trafic encore valides, prêtes à tracer.
 fn jam_lines(r: &Route) -> Vec<(Vec<LatLon>, bool)> {
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_millis() as f64);
-    let obs = crate::traffic::shared().lock().unwrap().snapshot(now);
+    let obs = crate::traffic::lock().snapshot(now);
     if obs.is_empty() {
         return Vec::new();
     }

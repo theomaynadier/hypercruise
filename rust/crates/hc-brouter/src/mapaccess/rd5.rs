@@ -15,6 +15,9 @@ use std::os::unix::fs::FileExt;
 use std::path::Path;
 use std::sync::{Arc, OnceLock};
 
+/// Un micro-cache réel fait quelques dizaines de Ko ; au-delà, l'index du fichier est corrompu.
+const MAX_CELL_BYTES: i32 = 64 << 20;
+
 fn err(msg: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, msg.into())
 }
@@ -193,14 +196,18 @@ impl OsmFile {
         if size <= 0 {
             return Ok(false);
         }
+        if size > MAX_CELL_BYTES {
+            return Err(err("corrupt cell: size"));
+        }
         raw.clear();
         raw.resize(size as usize, 0);
         self.pf.file.read_exact_at(raw, (self.file_offset + start as i64) as u64)?;
+        // Somme de contrôle d'abord : un fichier abîmé ne doit jamais atteindre le décodeur.
+        check_crc(raw)?;
         let mut bc = BitReader::new(raw);
-        decode_cell_into(&mut bc, lon_idx, lat_idx, self.divisor, way_validator, want_transfer, cell);
-        let read_bytes = ((bc.reading_bit_position() + 7) >> 3) as usize;
-        if read_bytes != raw.len() - 4 {
-            check_crc(raw)?;
+        decode_cell_into(&mut bc, lon_idx, lat_idx, self.divisor, way_validator, want_transfer, cell).map_err(err)?;
+        if bc.reading_bit_position() as i64 > bc.bit_len() {
+            return Err(err("truncated cell"));
         }
         Ok(true)
     }
@@ -213,6 +220,9 @@ impl OsmFile {
 }
 
 fn check_crc(ab: &[u8]) -> io::Result<()> {
+    if ab.len() < 4 {
+        return Err(err("truncated cell"));
+    }
     let n = ab.len() - 4;
     let crc_data = crc32::crc(&ab[..n]);
     let crc_footer = ByteDataReader::at(ab, n).read_int();
@@ -358,7 +368,7 @@ pub fn decode_cell(
     way_validator: Option<&mut dyn TagValueValidator>,
 ) -> DecodedCell {
     let mut out = DecodedCell::default();
-    decode_cell_into(bc, lon_idx, lat_idx, divisor, way_validator, true, &mut out);
+    decode_cell_into(bc, lon_idx, lat_idx, divisor, way_validator, true, &mut out).expect("cellule corrompue");
     out
 }
 
@@ -372,7 +382,7 @@ pub fn decode_cell_into(
     way_validator: Option<&mut dyn TagValueValidator>,
     want_transfer: bool,
     out: &mut DecodedCell,
-) {
+) -> Result<(), &'static str> {
     out.clear();
     let cellsize = 1_000_000 / divisor;
     let id64_base = ((lon_idx.wrapping_mul(cellsize) as i64) << 32) | (lat_idx.wrapping_mul(cellsize) as i64 & 0xffff_ffff);
@@ -384,7 +394,11 @@ pub fn decode_cell_into(
     let ext_lat_diff = NoisyDiffCoder::new(bc);
     let trans_ele_diff = NoisyDiffCoder::new(bc);
 
-    let size = bc.decode_noisy_number(5) as usize;
+    let size = bc.decode_noisy_number(5);
+    if size < 0 || i64::from(size) > bc.bit_len() {
+        return Err("corrupt cell: node count");
+    }
+    let size = size as usize;
     out.faid.clear();
     out.faid.resize(size, 0);
     bc.decode_sorted_array(&mut out.faid, 0, size as i32, 29, 0);
@@ -441,8 +455,15 @@ pub fn decode_cell_into(
 
         let links_start = out.links.len() as u32;
         let links = bc.decode_noisy_number(1);
+        if links < 0 || i64::from(links) > bc.bit_len() {
+            return Err("corrupt cell: link count");
+        }
         for _ in 0..links {
-            let node_idx = (n as i32 + node_idx_diff.decode_signed_value(bc)) as usize;
+            let node_idx = (n as i32).wrapping_add(node_idx_diff.decode_signed_value(bc));
+            if node_idx < 0 || node_idx as usize >= size {
+                return Err("corrupt cell: node index");
+            }
+            let node_idx = node_idx as usize;
             let mut is_reverse = false;
             let (mut dlon_rem, mut dlat_rem);
             if node_idx != n {
@@ -463,6 +484,9 @@ pub fn decode_cell_into(
             let transfer_start = out.transfer.len() as u32;
             if !is_reverse {
                 let transcount = bc.decode_var_bits();
+                if transcount < 0 || i64::from(transcount) > bc.bit_len() {
+                    return Err("corrupt cell: transfer count");
+                }
                 let mut count = transcount + 1;
                 for _ in 0..transcount {
                     let dlon = bc.decode_predicted_value(dlon_rem / count);
@@ -493,6 +517,7 @@ pub fn decode_cell_into(
         }
         out.nodes[n].links = links_start..out.links.len() as u32;
     }
+    Ok(())
 }
 
 #[cfg(test)]

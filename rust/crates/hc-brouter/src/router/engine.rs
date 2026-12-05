@@ -25,6 +25,8 @@ const MAXNODES_ISLAND_CHECK: i32 = 500;
 pub enum EngineError {
     /// `IllegalArgumentException` (et autres erreurs) : message renvoyé tel quel.
     Illegal(String),
+    /// Délai dépassé ou arrêt par le chien de garde ; le message est celui du Java.
+    Timeout(String),
     /// `RoutingIslandException`.
     Island,
 }
@@ -66,6 +68,10 @@ pub fn parse_waypoints(lonlats: &str) -> R<Vec<Waypoint>> {
             .trim()
             .parse()
             .map_err(|_| EngineError::Illegal("bad lat".into()))?;
+        // `NaN` et `inf` se lisent comme des flottants valides : il faut les écarter explicitement.
+        if !(-180.0..=180.0).contains(&lon) || !(-90.0..=90.0).contains(&lat) {
+            return illegal(format!("coordinates out of range: {lon},{lat}"));
+        }
         let mut wp = Waypoint {
             ilon: ((lon + 180.0) * 1_000_000.0 + 0.5) as i32,
             ilat: ((lat + 90.0) * 1_000_000.0 + 0.5) as i32,
@@ -307,7 +313,7 @@ impl RoutingEngine {
         })();
         if let Err(e) = result {
             self.error_message = Some(match e {
-                EngineError::Illegal(m) => m,
+                EngineError::Illegal(m) | EngineError::Timeout(m) => m,
                 EngineError::Island => "btools.router.RoutingIslandException".into(),
             });
         }
@@ -660,8 +666,7 @@ impl RoutingEngine {
                 Ok(t) => t,
                 Err(e) => {
                     // Délai dépassé à partir du deuxième niveau : le tracé déjà trouvé est le résultat.
-                    let timed_out =
-                        matches!(&e, EngineError::Illegal(m) if m.contains("timeout") || m.contains("thread-priority-watchdog"));
+                    let timed_out = matches!(&e, EngineError::Timeout(_));
                     if anytime_on && track.is_some() && timed_out && !self.terminated.load(Ordering::Relaxed) {
                         break;
                     }
@@ -1049,12 +1054,15 @@ impl RoutingEngine {
         let mut prepaths = Vec::new();
         loop {
             if self.terminated.load(Ordering::Relaxed) {
-                return illegal(format!("operation killed by thread-priority-watchdog after {} seconds", self.elapsed_ms() / 1000));
+                return Err(EngineError::Timeout(format!(
+                    "operation killed by thread-priority-watchdog after {} seconds",
+                    self.elapsed_ms() / 1000
+                )));
             }
             if self.max_running_time > 0 {
                 let timeout = if self.match_path.is_none() && fast_partial { self.max_running_time / 3 } else { self.max_running_time };
                 if self.elapsed_ms() > timeout {
-                    return illegal(format!("{operation} timeout after {} seconds", timeout / 1000));
+                    return Err(EngineError::Timeout(format!("{operation} timeout after {} seconds", timeout / 1000)));
                 }
             }
             if self.paths.len() >= self.compact_at {

@@ -114,7 +114,15 @@ impl Store {
     /// Charge `store.json` ; un fichier absent ou illisible donne les valeurs par défaut.
     pub fn load() -> Self {
         let path = data_dir().join("store.json");
-        let v: Value = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
+        let v: Value = match std::fs::read_to_string(&path) {
+            Ok(t) => serde_json::from_str(&t).unwrap_or_else(|e| {
+                // Fichier abîmé : le garder de côté, sinon la prochaine sauvegarde écraserait l'historique.
+                eprintln!("store.json illisible ({e}) : copie dans store.json.corrupt");
+                let _ = std::fs::copy(&path, path.with_extension("json.corrupt"));
+                Value::Null
+            }),
+            Err(_) => Value::Null,
+        };
         let list = |k: &str| v.get(k).and_then(Value::as_array).cloned().unwrap_or_default();
         let completed = list("completed")
             .iter()
@@ -178,8 +186,15 @@ impl Store {
             let _ = std::fs::create_dir_all(dir);
         }
         let tmp = path.with_extension("json.tmp");
-        if std::fs::write(&tmp, serde_json::to_vec_pretty(&v).unwrap_or_default()).is_ok() {
-            let _ = std::fs::rename(&tmp, path);
+        // Écriture complète sur disque avant le renommage : un arrêt brutal ne laisse pas un fichier vide.
+        let written = std::fs::File::create(&tmp).and_then(|mut f| {
+            use std::io::Write;
+            f.write_all(&serde_json::to_vec_pretty(&v).unwrap_or_default())?;
+            f.sync_all()
+        });
+        match written.and_then(|()| std::fs::rename(&tmp, path)) {
+            Ok(()) => {}
+            Err(e) => eprintln!("sauvegarde de {} impossible : {e}", path.display()),
         }
     }
 

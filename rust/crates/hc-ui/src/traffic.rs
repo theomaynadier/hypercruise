@@ -21,9 +21,77 @@ const KEEP: usize = 96;
 
 static SHARED: std::sync::LazyLock<Mutex<TomTom>> = std::sync::LazyLock::new(|| Mutex::new(TomTom::default()));
 
-/// Trafic partagé par la planification et le recalcul en guidage (cache et limites de débit communs).
-pub fn shared() -> &'static Mutex<TomTom> {
-    &SHARED
+/// Verrou du trafic partagé par la planification et le recalcul en guidage (cache et limites de débit communs) ; un fil mort en plein calcul ne doit pas figer l'interface.
+pub fn lock() -> std::sync::MutexGuard<'static, TomTom> {
+    SHARED.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// Accès au trafic partagé pour le planificateur : le verrou n'est tenu que pour préparer et fusionner,
+/// jamais pendant les requêtes réseau (sinon l'interface, qui lit les observations, attendrait la fin du calcul).
+pub struct SharedTraffic;
+
+impl Traffic for SharedTraffic {
+    fn refresh(&mut self, routes: &[&Route], progress: usize, max: usize) -> Result<(), String> {
+        let Some(job) = lock().begin_refresh(routes, progress, max) else { return Ok(()) };
+        let found = job.fetch()?;
+        lock().finish_refresh(job, found);
+        Ok(())
+    }
+
+    fn apply(&mut self, route: &mut Route, p: &Profile, at: Option<f64>) {
+        lock().apply(route, p, at);
+    }
+
+    fn avoid(&self, route: &Route) -> Vec<String> {
+        traffic::avoid(route)
+    }
+
+    fn status(&self) -> Value {
+        Traffic::status(&*lock())
+    }
+
+    fn enabled(&self) -> bool {
+        Traffic::enabled(&*lock())
+    }
+}
+
+/// Une actualisation préparée sous verrou : points déjà en cache et points à interroger.
+pub struct RefreshJob {
+    now: f64,
+    points: usize,
+    fresh: Vec<Observation>,
+    todo: Vec<(String, LatLon)>,
+    key: String,
+    limits: Arc<Mutex<Limits>>,
+    failure: Arc<Mutex<String>>,
+}
+
+impl RefreshJob {
+    /// Requêtes réseau (à lancer sans verrou).
+    fn fetch(&self) -> Result<Vec<(String, Option<Observation>)>, String> {
+        if self.todo.is_empty() {
+            return Ok(Vec::new());
+        }
+        let client = hc_map::net::client_builder()
+            .user_agent("Hypercruise (trafic)")
+            .connect_timeout(Duration::from_secs(8))
+            .timeout(Duration::from_secs(8))
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .map_err(|e| e.to_string())?;
+        let (key, limits, failure) = (&self.key, &self.limits, &self.failure);
+        Ok(std::thread::scope(|s| {
+            let handles: Vec<_> = self
+                .todo
+                .chunks(self.todo.len().div_ceil(3).max(1))
+                .map(|chunk| {
+                    let client = &client;
+                    s.spawn(move || chunk.iter().map(|(id, p)| (id.clone(), fetch(client, key, *p, limits, failure))).collect::<Vec<_>>())
+                })
+                .collect();
+            handles.into_iter().flat_map(|h| h.join().unwrap_or_default()).collect()
+        }))
+    }
 }
 
 fn now_ms() -> f64 {
@@ -152,17 +220,17 @@ pub fn parse_flow(d: &Value, observed_at: f64) -> Option<Observation> {
     })
 }
 
-impl Traffic for TomTom {
-    /// Interroge les points d'échantillonnage des trajets (`progress` = départ en m, `max` = nombre de points).
-    fn refresh(&mut self, routes: &[&Route], progress: usize, max: usize) -> Result<(), String> {
+impl TomTom {
+    /// Première étape d'une actualisation : `None` si rien à faire (désactivé ou aucun point).
+    fn begin_refresh(&mut self, routes: &[&Route], progress: usize, max: usize) -> Option<RefreshJob> {
         if !self.enabled {
             self.observations.clear();
             self.status = "disabled";
-            return Ok(());
+            return None;
         }
         let points = traffic::sample(routes, progress as f64, max.min(MAX_POINTS));
         if points.is_empty() {
-            return Ok(());
+            return None;
         }
         let now = now_ms();
         let mut fresh: Vec<Observation> = Vec::new();
@@ -174,25 +242,20 @@ impl Traffic for TomTom {
                 _ => todo.push((id, *p)),
             }
         }
-        let client = hc_map::net::client_builder()
-            .user_agent("Hypercruise (trafic)")
-            .connect_timeout(Duration::from_secs(8))
-            .timeout(Duration::from_secs(8))
-            .redirect(reqwest::redirect::Policy::none())
-            .build()
-            .map_err(|e| e.to_string())?;
-        let key = self.key.clone();
-        let (limits, failure) = (self.limits.clone(), self.failure.clone());
-        let found: Vec<(String, Option<Observation>)> = std::thread::scope(|s| {
-            let handles: Vec<_> = todo
-                .chunks(todo.len().div_ceil(3).max(1))
-                .map(|chunk| {
-                    let (client, key, limits, failure) = (&client, &key, &limits, &failure);
-                    s.spawn(move || chunk.iter().map(|(id, p)| (id.clone(), fetch(client, key, *p, limits, failure))).collect::<Vec<_>>())
-                })
-                .collect();
-            handles.into_iter().flat_map(|h| h.join().unwrap_or_default()).collect()
-        });
+        Some(RefreshJob {
+            now,
+            points: points.len(),
+            fresh,
+            todo,
+            key: self.key.clone(),
+            limits: self.limits.clone(),
+            failure: self.failure.clone(),
+        })
+    }
+
+    /// Dernière étape : fusionne les mesures obtenues avec celles encore valides.
+    fn finish_refresh(&mut self, job: RefreshJob, found: Vec<(String, Option<Observation>)>) {
+        let RefreshJob { now, points, mut fresh, .. } = job;
         for (id, o) in found {
             if let Some(o) = o {
                 self.cache.insert(id, (now, o.clone()));
@@ -211,11 +274,20 @@ impl Traffic for TomTom {
         all.sort_by(|a, b| a.observed_at.total_cmp(&b.observed_at));
         let skip = all.len().saturating_sub(KEEP);
         self.observations = all.split_off(skip);
-        self.status = match (self.observations.len(), points.len()) {
+        self.status = match (self.observations.len(), points) {
             (0, _) => "unavailable",
             (n, m) if n >= m => "live",
             _ => "partial",
         };
+    }
+}
+
+impl Traffic for TomTom {
+    /// Interroge les points d'échantillonnage des trajets (`progress` = départ en m, `max` = nombre de points).
+    fn refresh(&mut self, routes: &[&Route], progress: usize, max: usize) -> Result<(), String> {
+        let Some(job) = self.begin_refresh(routes, progress, max) else { return Ok(()) };
+        let found = job.fetch()?;
+        self.finish_refresh(job, found);
         Ok(())
     }
 
