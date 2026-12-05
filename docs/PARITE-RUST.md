@@ -39,7 +39,7 @@ Mise à jour : 2026-12-05. « Vérifié » = test automatique ou essai sous xvfb
 - ⬜ Reprise après arrière-plan, service de premier plan Android (`NavigationService.java`)
 
 ## Application
-- 🟡 Mise à jour : recherche de version et lien de téléchargement ; **pas d'installation automatique**, et le dépôt est privé : sans jeton GitHub répond 404 (message affiché). `main` n'avait pas non plus de mise à jour automatique
+- ✅ Mise à jour (GitHub Releases, dépôt public) : vérification au lancement puis toutes les 6 h (désactivable), bandeau avec notes, installation de l'APK sur Android par `DownloadManager` + installeur système. Vérifié sur émulateur jusqu'à l'invite « sources inconnues » (téléchargement de la vraie release OK) ; l'installation finale n'est pas vérifiée (APK debug signé autrement). Bureau : lien vers la page de la release. Pas de contrôle SHA-256 (la signature Android protège)
 - ✅ Marges système Android (insets JNI, vérifié sur émulateur)
 - ⬜ Icône, presse-papiers, export de fichier (Android)
 - ⬜ Contrôle d'intégrité du build (`BuildIntegrity.java`, propre à l'APK Java)

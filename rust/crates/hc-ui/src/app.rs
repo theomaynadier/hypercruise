@@ -4,7 +4,7 @@
 use crate::engine::{Backend, EngineNative, segments_dir};
 use crate::icons;
 use crate::navigation::{Intent, NavSession};
-use crate::places::{self, Place};
+use crate::places::{self, Kind, Place, Suggestion};
 use crate::platform;
 use crate::store::{self, Appearance, Store};
 use crate::theme::{self, *};
@@ -20,6 +20,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+mod pick;
 mod screens;
 
 const PANEL_W: f32 = 420.0;
@@ -41,10 +42,31 @@ struct Job {
 struct Endpoint {
     text: String,
     place: Option<Place>,
-    suggestions: Vec<Place>,
+    suggestions: Vec<Suggestion>,
     last_query: String,
     edited: Option<Instant>,
-    rx: Option<Receiver<Result<Vec<Place>, String>>>,
+    /// Requête en cours : une nouvelle frappe remplace le récepteur, l'ancienne réponse est donc ignorée.
+    rx: Option<Receiver<Result<Vec<Suggestion>, String>>>,
+    /// Erreur de la dernière recherche (réseau), pour proposer « Réessayer ».
+    err: Option<String>,
+    /// Une recherche a abouti pour `last_query` (distingue « aucun résultat » de « pas encore cherché »).
+    searched: bool,
+}
+
+impl Endpoint {
+    fn with_place(place: Place) -> Self {
+        Self { text: place.label.clone(), last_query: place.label.clone(), place: Some(place), ..Self::default() }
+    }
+    fn pick(&mut self, s: Suggestion) {
+        *self = Self::with_place(s.place);
+    }
+}
+
+/// Point de départ ou d'arrivée.
+#[derive(Clone, Copy, PartialEq)]
+enum Which {
+    From,
+    To,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -132,13 +154,31 @@ pub struct App {
     /// Arrêt dur du moteur (le bouton Annuler coupe aussi les recherches en cours).
     abort: hc_brouter::router::local::AbortHandle,
     /// Recherche de mise à jour en cours (résultat reçu par le canal) et dernier résultat.
-    update_rx: Option<Receiver<crate::update::Outcome>>,
-    update_outcome: Option<crate::update::Outcome>,
+    updater: crate::update::Updater,
     /// Bilan : nombre de mois en arrière affichés (0 = ce mois-ci).
     bilan_back: u32,
     /// « Ma position » demandée : on attend le premier point GPS.
     locating: Option<Instant>,
+    /// Champ qui recevra la position GPS.
+    locating_for: Which,
     locate_msg: Option<String>,
+    /// Champ en cours de saisie (suggestions affichées sous lui).
+    active: Option<Which>,
+    /// Champ qui doit prendre le focus à la prochaine image.
+    focus_req: Option<Which>,
+    /// Faux tant que l'écran de planification n'a pas été ouvert (premier focus, position par défaut).
+    plan_entered: bool,
+    /// Mode « placer le repère » : champ à remplir avec le centre de la carte.
+    pin_for: Option<Which>,
+    /// Cartes RD5 à télécharger avant de pouvoir calculer le trajet demandé.
+    map_need: Vec<&'static str>,
+    /// Lancer le calcul dès que le téléchargement est terminé.
+    map_then_plan: bool,
+    /// Adresse à enregistrer comme « home » ou « work » (choisie dans l'écran de planification).
+    assign: Option<&'static str>,
+    keyboard_up: bool,
+    /// Géocodage inverse en cours : champ concerné, point et réponse.
+    reverse_rx: Option<(Which, [f64; 2], Receiver<Option<String>>)>,
     maps_msg: Option<Result<String, String>>,
 }
 
@@ -154,12 +194,7 @@ impl App {
         let restored = (std::env::var_os("HC_SCREEN").is_none() && std::env::var_os("HC_AUTOPLAN").is_none())
             .then(|| store.last_plan.clone())
             .flatten();
-        let endpoint = |s: &store::Saved| Endpoint {
-            text: s.label.clone(),
-            last_query: s.label.clone(),
-            place: Some(Place { label: s.label.clone(), lat: s.lat, lon: s.lon }),
-            ..Endpoint::default()
-        };
+        let endpoint = |s: &store::Saved| Endpoint::with_place(Place { label: s.label.clone(), lat: s.lat, lon: s.lon });
         let auto = std::env::var("HC_AUTOPLAN").ok().and_then(|v| v.split_once('|').map(|(a, b)| (a.to_string(), b.to_string())));
         Self {
             map: MapView::new(ctx.clone()),
@@ -197,11 +232,20 @@ impl App {
             export_msg: None,
             maps_job: None,
             abort,
-            update_rx: None,
-            update_outcome: None,
+            updater: crate::update::Updater::default(),
             bilan_back: 0,
             locating: None,
+            locating_for: Which::From,
             locate_msg: None,
+            active: None,
+            focus_req: None,
+            plan_entered: false,
+            pin_for: None,
+            map_need: Vec::new(),
+            map_then_plan: false,
+            assign: None,
+            keyboard_up: false,
+            reverse_rx: None,
             maps_msg: None,
         }
     }
@@ -212,6 +256,18 @@ impl App {
             return;
         };
         self.error = None;
+        let dir = segments_dir();
+        let tiles = crate::maps::needed((a.lat, a.lon), (b.lat, b.lon));
+        if tiles.is_empty() {
+            self.error = Some("Ce trajet sort de la zone couverte (France et pays voisins).".into());
+            return;
+        }
+        let need = crate::maps::missing(&dir, &tiles);
+        if !need.is_empty() {
+            self.map_need = need;
+            return;
+        }
+        self.map_need.clear();
         self.store.remember_destination(&b.label, b.lat, b.lon);
         let saved = |p: &Place| store::Saved { label: p.label.clone(), lat: p.lat, lon: p.lon, at: String::new() };
         self.store.last_plan = Some((saved(&a), saved(&b)));
@@ -250,8 +306,11 @@ impl App {
         if let (Some(since), Some(loc)) = (self.locating, platform::location()) {
             if let Some(fix) = loc.take_fix() {
                 let label = "Ma position".to_string();
-                self.from =
-                    Endpoint { text: label.clone(), place: Some(Place { label, lat: fix.lat, lon: fix.lon }), ..Endpoint::default() };
+                let e = Endpoint::with_place(Place { label, lat: fix.lat, lon: fix.lon });
+                match self.locating_for {
+                    Which::From => self.from = e,
+                    Which::To => self.to = e,
+                }
                 self.locating = None;
                 self.locate_msg = None;
                 loc.stop();
@@ -274,15 +333,26 @@ impl App {
                 } else if e.place.is_none()
                     && let Some(s) = e.suggestions.first().cloned()
                 {
-                    e.text = s.label.clone();
-                    e.last_query = s.label.clone();
-                    e.place = Some(s);
-                    e.suggestions.clear();
+                    e.pick(s);
                 }
             }
             if self.from.place.is_some() && self.to.place.is_some() {
                 self.auto = None;
                 self.start(ctx);
+            }
+        }
+        if let Some(job) = &self.maps_job {
+            let finished = job.result.lock().unwrap().take();
+            if let Some(r) = finished {
+                let ok = r.is_ok();
+                self.maps_msg = Some(r.map(|()| format!("{} terminé", job.label)));
+                self.maps_job = None;
+                if ok && std::mem::take(&mut self.map_then_plan) {
+                    self.map_need.clear();
+                    self.start(ctx);
+                }
+            } else {
+                ctx.request_repaint_after(Duration::from_millis(250));
             }
         }
         if let Some(job) = &mut self.job {
@@ -327,29 +397,66 @@ impl App {
                 ctx.request_repaint_after(Duration::from_millis(100));
             }
         }
+        let near = self.search_bias();
         for e in [&mut self.from, &mut self.to] {
             if let Some(rx) = &e.rx
                 && let Ok(r) = rx.try_recv()
             {
                 e.rx = None;
-                e.suggestions = r.unwrap_or_default();
+                e.searched = true;
+                match r {
+                    Ok(v) => {
+                        e.suggestions = v;
+                        e.err = None;
+                    }
+                    Err(m) => {
+                        e.suggestions.clear();
+                        e.err = Some(m);
+                    }
+                }
             }
             if let Some(t) = e.edited {
-                if t.elapsed() > Duration::from_millis(450) && e.text.trim().len() >= 3 && e.text != e.last_query && e.rx.is_none() {
+                if t.elapsed() > Duration::from_millis(350) && e.text.trim().chars().count() >= 3 && e.text != e.last_query {
                     e.edited = None;
                     e.last_query = e.text.clone();
+                    e.err = None;
+                    e.searched = false;
                     let (tx, rx) = channel();
-                    e.rx = Some(rx);
+                    e.rx = Some(rx); // remplace une éventuelle requête périmée
                     let (q, c) = (e.text.clone(), ctx.clone());
                     std::thread::spawn(move || {
-                        let _ = tx.send(places::search(&q));
+                        let _ = tx.send(places::search(&q, near));
                         c.request_repaint();
                     });
                 } else {
-                    ctx.request_repaint_after(Duration::from_millis(200));
+                    ctx.request_repaint_after(Duration::from_millis(100));
                 }
             }
+            if e.rx.is_some() {
+                ctx.request_repaint_after(Duration::from_millis(100));
+            }
         }
+        if let Some((which, ll, rx)) = &self.reverse_rx
+            && let Ok(label) = rx.try_recv()
+        {
+            let (which, ll) = (*which, *ll);
+            self.reverse_rx = None;
+            let e = if which == Which::From { &mut self.from } else { &mut self.to };
+            if let (Some(label), Some(p)) = (label, e.place.as_mut())
+                && (p.lat - ll[0]).abs() < 1e-9
+                && (p.lon - ll[1]).abs() < 1e-9
+            {
+                p.label = label.clone();
+                e.text = label.clone();
+                e.last_query = label;
+            }
+        }
+    }
+
+    /// Centre de recherche des adresses : position GPS du départ, sinon centre de la carte.
+    fn search_bias(&self) -> Option<(f64, f64)> {
+        let c = self.map.center_latlon();
+        Some((c[0], c[1]))
     }
 
     fn show(&mut self, res: PlanResult, partial: bool) {
@@ -476,7 +583,7 @@ impl App {
         let mut went_back = false;
         ui.horizontal(|ui| {
             if back {
-                if theme::round_button(ui, 40.0, |p, c| icons::back(p, c, 8.0, TEXT())).clicked() {
+                if theme::round_button(ui, 44.0, |p, c| icons::back(p, c, 8.0, TEXT())).clicked() {
                     went_back = true;
                 }
             } else if let Some(m) = &self.mascot {
@@ -492,185 +599,12 @@ impl App {
                 }
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if !back && theme::round_button(ui, 40.0, |p, c| icons::sliders(p, c, 9.0, TEXT())).clicked() {
+                if !back && theme::round_button(ui, 44.0, |p, c| icons::sliders(p, c, 9.0, TEXT())).clicked() {
                     self.screen = Screen::Settings;
                 }
             });
         });
         went_back
-    }
-
-    fn endpoint_row(ui: &mut egui::Ui, hint: &str, e: &mut Endpoint, filled: bool) {
-        ui.horizontal(|ui| {
-            let (dot, _) = ui.allocate_exact_size(Vec2::new(22.0, 30.0), Sense::hover());
-            if filled {
-                ui.painter().circle_filled(dot.center(), 6.5, ACCENT);
-            } else {
-                ui.painter().circle_stroke(dot.center(), 6.0, Stroke::new(3.0, ACCENT));
-            }
-            let w = ui.available_width() - 44.0;
-            let r = ui.add(
-                egui::TextEdit::singleline(&mut e.text)
-                    .hint_text(RichText::new(hint).color(Color32::from_rgb(0x9A, 0x96, 0xB0)))
-                    .font(FontId::new(16.0, bold_family()))
-                    .frame(egui::Frame::NONE)
-                    .desired_width(w),
-            );
-            if r.changed() {
-                e.place = None;
-                e.edited = Some(Instant::now());
-            }
-            if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                e.last_query.clear();
-                e.edited = Some(Instant::now() - Duration::from_secs(1));
-            }
-        });
-    }
-
-    fn plan_panel(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
-        if self.header(
-            ui,
-            "Où va-t-on ?",
-            Some(format!("{} · {}", self.profile.name, euros(self.profile.price).replace(" €", " €/L"))),
-            true,
-        ) {
-            self.screen = Screen::Home;
-            return;
-        }
-        ui.add_space(10.0);
-        // Bloc des deux lieux.
-        let frame = egui::Frame::new().fill(SURFACE2()).corner_radius(CornerRadius::same(16)).inner_margin(egui::Margin::symmetric(12, 8));
-        let swap_pos = frame
-            .show(ui, |ui| {
-                ui.spacing_mut().item_spacing.y = 2.0;
-                Self::endpoint_row(ui, "Départ", &mut self.from, false);
-                let r = ui.min_rect();
-                ui.painter().line_segment(
-                    [Pos2::new(r.left() + 11.0, r.bottom() - 2.0), Pos2::new(r.left() + 11.0, r.bottom() + 12.0)],
-                    Stroke::new(2.0, Color32::from_rgb(0xC9, 0xBC, 0xEA)),
-                );
-                ui.add(egui::Separator::default().spacing(4.0));
-                Self::endpoint_row(ui, "Arrivée", &mut self.to, true);
-                r.right_center()
-            })
-            .inner;
-        let _ = swap_pos;
-        let fr = ui.min_rect();
-        let swap_rect = Rect::from_center_size(Pos2::new(fr.right() - 34.0, fr.bottom() - 62.0), Vec2::splat(34.0));
-        let sw = ui.interact(swap_rect, ui.id().with("swap"), Sense::click());
-        ui.painter().circle(swap_rect.center(), 17.0, if sw.hovered() { ACCENT_SOFT() } else { SURFACE() }, Stroke::new(1.0, LINE()));
-        icons::swap(ui.painter(), swap_rect.center(), 7.0, TEXT());
-        if sw.clicked() {
-            std::mem::swap(&mut self.from, &mut self.to);
-        }
-        // Suggestions.
-        for which in 0..2 {
-            let e = if which == 0 { &mut self.from } else { &mut self.to };
-            if e.place.is_none() && !e.suggestions.is_empty() {
-                let mut pick = None;
-                ui.add_space(4.0);
-                for (i, s) in e.suggestions.iter().enumerate() {
-                    let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 40.0), Sense::click());
-                    if resp.hovered() {
-                        ui.painter().rect_filled(rect, CornerRadius::same(10), SURFACE2());
-                    }
-                    ui.painter().circle_filled(rect.left_center() + Vec2::new(16.0, 0.0), 11.0, ACCENT_SOFT());
-                    ui.painter().circle_filled(rect.left_center() + Vec2::new(16.0, 0.0), 3.5, ACCENT);
-                    let mut label = s.label.clone();
-                    if label.chars().count() > 46 {
-                        label = label.chars().take(45).collect::<String>() + "…";
-                    }
-                    ui.painter().text(
-                        rect.left_center() + Vec2::new(36.0, 0.0),
-                        Align2::LEFT_CENTER,
-                        label,
-                        FontId::new(14.5, bold_family()),
-                        TEXT(),
-                    );
-                    if resp.clicked() {
-                        pick = Some(i);
-                    }
-                }
-                if let Some(i) = pick {
-                    let s = e.suggestions[i].clone();
-                    e.text = s.label.clone();
-                    e.last_query = s.label.clone();
-                    e.place = Some(s);
-                    e.suggestions.clear();
-                }
-            }
-        }
-        if self.from.place.is_none()
-            && let Some(loc) = platform::location()
-        {
-            ui.add_space(6.0);
-            if self.locating.is_some() {
-                ui.horizontal(|ui| {
-                    ui.spinner();
-                    ui.label(body("Recherche de ta position…", 13.0));
-                });
-            } else if theme::chip(ui, "Ma position", false).clicked() {
-                self.locate_msg = None;
-                self.locating = Some(Instant::now());
-                loc.start();
-            }
-            if let Some(m) = &self.locate_msg {
-                ui.label(RichText::new(m).color(DANGER).size(12.5));
-            }
-        }
-        if let Some(d) = &self.to.place
-            && let Some(t) = self.store.last_trip_to(d.lat, d.lon)
-            && t.saving_available
-            && t.saving > 0.005
-        {
-            ui.add_space(6.0);
-            egui::Frame::new().fill(ECO_SOFT()).corner_radius(CornerRadius::same(12)).inner_margin(egui::Margin::symmetric(10, 6)).show(
-                ui,
-                |ui| {
-                    ui.label(
-                        RichText::new(format!("La dernière fois, l'Éco t'a fait gagner {}. Je compare les trois routes.", euros(t.saving)))
-                            .size(13.0)
-                            .color(ECO_INK)
-                            .family(bold_family()),
-                    );
-                },
-            );
-        }
-        ui.add_space(8.0);
-        ui.horizontal_wrapped(|ui| {
-            ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
-            let p = &mut self.profile;
-            for (label, flag) in [
-                ("Sans péage", &mut p.no_tolls),
-                ("Sans autoroute", &mut p.no_highways),
-                ("Gros axes", &mut p.force_main_axes),
-                ("Extremiling", &mut p.extreme),
-            ] {
-                if theme::chip(ui, label, *flag).clicked() {
-                    *flag = !*flag;
-                }
-            }
-        });
-        ui.add_space(8.0);
-        if let Some(j) = &self.job {
-            self.progress_block(ui, j.progress.clone(), j.started.elapsed().as_secs());
-            ui.add_space(6.0);
-            if theme::secondary_button(ui, "Annuler").clicked() {
-                j.cancel.store(true, Ordering::Relaxed);
-                self.abort.abort();
-            }
-        } else {
-            let ready = self.from.place.is_some() && self.to.place.is_some();
-            if theme::primary_button(ui, "Comparer", ready).clicked() {
-                self.start(ctx);
-            }
-            if let Some(e) = &self.error {
-                ui.add_space(4.0);
-                ui.label(RichText::new(e).color(DANGER).size(13.5));
-            }
-            ui.add_space(2.0);
-            ui.label(body("Éco, Compromis et Rapide : durée, carburant et péages comparés.", 12.5));
-        }
     }
 
     fn progress_block(&self, ui: &mut egui::Ui, step: String, secs: u64) {
@@ -680,7 +614,11 @@ impl App {
             ui.label(bold("Je compare les routes…", 16.0));
             ui.label(body(format!("{step}  ·  {secs} s"), 13.0));
             let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 6.0), Sense::hover());
-            ui.painter().rect_filled(rect, CornerRadius::same(3), Color32::from_rgb(0xD9, 0xCE, 0xF3));
+            ui.painter().rect_filled(
+                rect,
+                CornerRadius::same(3),
+                pick(Color32::from_rgb(0xD9, 0xCE, 0xF3), Color32::from_rgb(0x3B, 0x30, 0x70)),
+            );
             let t = (ui.input(|i| i.time) * 0.9).fract() as f32;
             let w = rect.width() * 0.3;
             let x = rect.left() + (rect.width() + w) * t - w;
@@ -877,7 +815,11 @@ impl App {
                         });
                     });
                     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 4.0), Sense::hover());
-                    ui.painter().rect_filled(rect, CornerRadius::same(2), Color32::from_rgb(0xD9, 0xCE, 0xF3));
+                    ui.painter().rect_filled(
+                        rect,
+                        CornerRadius::same(2),
+                        pick(Color32::from_rgb(0xD9, 0xCE, 0xF3), Color32::from_rgb(0x3B, 0x30, 0x70)),
+                    );
                     let t = (ui.input(|i| i.time) * 0.9).fract() as f32;
                     let w = rect.width() * 0.3;
                     let x = rect.left() + (rect.width() + w) * t - w;
@@ -964,7 +906,7 @@ impl App {
         ui.add_space(2.0);
         ui.label(body("Estimations calculées localement : pas une garantie de consommation.", 12.0));
         for e in self.errors.iter().take(2) {
-            ui.label(body(e, 11.5));
+            ui.label(body(e, 12.5));
         }
     }
 
@@ -1013,7 +955,7 @@ impl App {
             markers.push(([p.lat, p.lon], DANGER, ""));
         }
         let (response, rect) = self.map.show(ui, size, &overlays, &markers);
-        if response.secondary_clicked()
+        if (response.secondary_clicked() || response.long_touched())
             && let Some(p) = response.interact_pointer_pos()
         {
             self.map_pick = Some(self.map.screen_to_latlon(rect, p));
@@ -1021,19 +963,13 @@ impl App {
         let pick = self.map_pick;
         response.context_menu(|ui| {
             let Some(ll) = pick else { return };
-            let label = format!("Point sur la carte ({:.4}, {:.4})", ll[0], ll[1]);
+            let ctx = ui.ctx().clone();
             if ui.button("Départ ici").clicked() {
-                self.from = Endpoint {
-                    text: label.clone(),
-                    place: Some(Place { label: label.clone(), lat: ll[0], lon: ll[1] }),
-                    ..Endpoint::default()
-                };
-                self.screen = Screen::Plan;
+                self.set_point(&ctx, Which::From, ll);
                 ui.close();
             }
             if ui.button("Arrivée ici").clicked() {
-                self.to = Endpoint { text: label.clone(), place: Some(Place { label, lat: ll[0], lon: ll[1] }), ..Endpoint::default() };
-                self.screen = Screen::Plan;
+                self.set_point(&ctx, Which::To, ll);
                 ui.close();
             }
         });
@@ -1054,37 +990,57 @@ impl App {
                     self.fit_pending = true;
                 }
             });
+        if self.screen != Screen::Plan {
+            self.plan_entered = false;
+            self.active = None;
+        }
+        if self.pin_for.is_some() {
+            self.pin_ui(&ctx, rect, wide);
+            return;
+        }
         // Panneau flottant.
         let (pos, pivot, width, max_h) = if wide {
             (rect.left_top() + Vec2::new(16.0, 16.0), Align2::LEFT_TOP, PANEL_W, rect.height() - 32.0)
         } else {
-            (rect.left_bottom() + Vec2::new(10.0, -10.0), Align2::LEFT_BOTTOM, rect.width() - 20.0, rect.height() * 0.62)
+            {
+                let searching = self.screen == Screen::Plan && self.active.is_some();
+                (
+                    rect.left_bottom() + Vec2::new(10.0, -10.0),
+                    Align2::LEFT_BOTTOM,
+                    rect.width() - 20.0,
+                    rect.height() * if searching { 0.96 } else { 0.62 },
+                )
+            }
         };
-        egui::Area::new(egui::Id::new(("panel", self.screen as u8, self.job.is_some())))
+        let panel_id = ("panel", self.screen as u8, self.job.is_some());
+        // Une fenêtre sans barre de titre : contrairement à une Area, elle suit la hauteur de son contenu.
+        egui::Window::new("panel")
+            .id(egui::Id::new(panel_id))
+            .title_bar(false)
+            .auto_sized()
+            .collapsible(false)
+            .movable(false)
             .fixed_pos(pos)
             .pivot(pivot)
-            .default_size(Vec2::new(width, max_h))
+            .default_width(width)
+            .max_width(width)
+            .max_height(max_h)
             .order(egui::Order::Middle)
+            .frame(theme::card())
             .show(&ctx, |ui| {
-                theme::card().show(ui, |ui| {
+                ui.set_width(width - 32.0);
+                egui::ScrollArea::vertical().id_salt(panel_id).max_height(max_h - 40.0).auto_shrink([false, true]).show(ui, |ui| {
                     ui.set_width(width - 32.0);
-                    egui::ScrollArea::vertical()
-                        .id_salt(("panel", self.screen as u8, self.job.is_some()))
-                        .max_height(max_h - 40.0)
-                        .auto_shrink([false, true])
-                        .show(ui, |ui| {
-                            ui.set_width(width - 32.0);
-                            match self.screen {
-                                Screen::Home => self.home_panel(ui),
-                                Screen::Plan => self.plan_panel(ui, &ctx),
-                                Screen::Choice => self.choice_panel(ui),
-                                Screen::Menu => self.menu_panel(ui),
-                                Screen::Settings => self.settings_panel(ui),
-                                Screen::Bilan => self.bilan_panel(ui),
-                                Screen::History => self.history_panel(ui),
-                                Screen::Detail => self.detail_panel(ui),
-                            }
-                        });
+                    match self.screen {
+                        Screen::Home => self.home_panel(ui),
+                        Screen::Plan => self.plan_panel(ui, &ctx),
+                        Screen::Choice => self.choice_panel(ui),
+                        Screen::Menu => self.menu_panel(ui),
+                        Screen::Settings => self.settings_panel(ui),
+                        Screen::Bilan => self.bilan_panel(ui),
+                        Screen::History => self.history_panel(ui),
+                        Screen::Detail => self.detail_panel(ui),
+                    }
                 });
             });
     }
@@ -1112,10 +1068,49 @@ impl App {
     }
 
     /// Dessine l'écran (à appeler à chaque image).
+    /// Retour (bouton système Android, Échap) : remonte d'un cran. Faux à la racine, où le système quitte l'appli.
+    fn back(&mut self) -> bool {
+        if self.nav.is_some() {
+            return true; // pendant le guidage, on quitte par « Sortir de la route »
+        }
+        if self.pin_for.take().is_some() {
+            return true;
+        }
+        if self.screen == Screen::Plan {
+            self.assign = None;
+        }
+        if self.active.take().is_some() {
+            return true;
+        }
+        let to = match self.screen {
+            Screen::Home => return false,
+            Screen::Plan | Screen::Menu | Screen::Settings | Screen::Bilan => Screen::Home,
+            Screen::Choice => Screen::Plan,
+            Screen::History => Screen::Menu,
+            Screen::Detail => Screen::Choice,
+        };
+        self.screen = to;
+        true
+    }
+
     pub fn ui(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
+        let (go_back, escape) = ctx.input(|i| (i.key_pressed(egui::Key::BrowserBack), i.key_pressed(egui::Key::Escape)));
+        if go_back || escape {
+            let handled = self.back();
+            if go_back && !handled {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+        }
+        let wants = ctx.egui_wants_keyboard_input();
+        if wants != self.keyboard_up {
+            self.keyboard_up = wants;
+            platform::keyboard(wants);
+        }
         self.poll(&ctx);
         self.update_appearance(&ctx);
+        self.updater.poll();
+        self.updater.auto(&ctx, self.store.auto_update);
         if self.nav.is_some() {
             let mut quit = false;
             let (backend, profile) = (self.backend.clone(), self.profile.clone());

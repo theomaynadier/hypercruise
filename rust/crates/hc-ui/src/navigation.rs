@@ -618,7 +618,7 @@ impl NavSession {
         }
 
         painter.text(sp - Vec2::new(0.0, 5.0), Align2::CENTER_CENTER, format!("{speed:.0}"), FontId::new(32.0, xbold_family()), TEXT());
-        painter.text(sp + Vec2::new(0.0, 22.0), Align2::CENTER_CENTER, "km/h", FontId::new(11.5, bold_family()), TEXT2());
+        painter.text(sp + Vec2::new(0.0, 22.0), Align2::CENTER_CENTER, "km/h", FontId::new(12.5, bold_family()), TEXT2());
         if let Some(l) = g.limit {
             let lc = sp + Vec2::new(40.0, -34.0);
             painter.circle(lc, 21.0, SURFACE(), Stroke::new(4.5, Color32::from_rgb(0xE5, 0x4B, 0x4B)));

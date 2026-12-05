@@ -2,6 +2,7 @@
 #![cfg(target_os = "android")]
 
 mod bridge;
+mod maj;
 
 use android_activity::AndroidApp;
 
@@ -27,9 +28,31 @@ fn android_main(app: AndroidApp) {
         }
     }
 
+    // Version installée simulée pour essayer la mise à jour : `setprop debug.hc.update_from 0.1.0-alpha.1`.
+    if let Ok(o) = std::process::Command::new("getprop").arg("debug.hc.update_from").output() {
+        let v = String::from_utf8_lossy(&o.stdout).trim().to_string();
+        if !v.is_empty() {
+            // SAFETY: appelé au tout début, avant tout autre fil.
+            unsafe { std::env::set_var("HC_UPDATE_FROM", v) };
+        }
+    }
+    // Mise à jour intégrée : téléchargement par `DownloadManager`, puis installeur système.
+    let installer_app = app.clone();
+    hc_ui::platform::set_installer(move |url, callback| {
+        let a = installer_app.clone();
+        std::thread::spawn(move || maj::installer(&a, &url, &*callback));
+    });
     hc_ui::platform::set_location(Box::new(bridge::AndroidLocation::new(app.clone())));
     hc_ui::platform::set_audio(Box::new(bridge::AndroidAudio::new(app.clone())));
 
+    let kb_app = app.clone();
+    hc_ui::platform::set_keyboard(move |show| {
+        if show {
+            kb_app.show_soft_input(true);
+        } else {
+            kb_app.hide_soft_input(true);
+        }
+    });
     let insets_app = app.clone();
     let options = eframe::NativeOptions { android_app: Some(app), ..Default::default() };
     if let Err(e) = eframe::run_native(

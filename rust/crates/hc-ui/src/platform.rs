@@ -46,6 +46,42 @@ pub trait AudioSink: Send + Sync {
     fn stop(&self);
 }
 
+/// Avancement d'une installation déléguée à l'hôte (Android : `DownloadManager` puis installeur système).
+#[derive(Clone, Debug, PartialEq)]
+pub enum InstallEvent {
+    Progress(u64, Option<u64>),
+    /// L'installeur système est ouvert : la suite se passe hors de l'appli.
+    Launched,
+    Failed(String),
+}
+
+pub type InstallCallback = Box<dyn Fn(InstallEvent) + Send>;
+type Installer = Box<dyn Fn(String, InstallCallback) + Send + Sync>;
+static INSTALLER: OnceLock<Installer> = OnceLock::new();
+
+/// L'hôte installe lui-même le paquet à l'adresse donnée et rend compte par le rappel.
+pub fn set_installer(f: impl Fn(String, InstallCallback) + Send + Sync + 'static) {
+    let _ = INSTALLER.set(Box::new(f));
+}
+
+type Keyboard = Box<dyn Fn(bool) + Send + Sync>;
+static KEYBOARD: OnceLock<Keyboard> = OnceLock::new();
+
+/// L'hôte affiche ou masque le clavier virtuel (Android) quand un champ de texte prend ou perd le focus.
+pub fn set_keyboard(f: impl Fn(bool) + Send + Sync + 'static) {
+    let _ = KEYBOARD.set(Box::new(f));
+}
+
+pub fn keyboard(show: bool) {
+    if let Some(f) = KEYBOARD.get() {
+        f(show);
+    }
+}
+
+pub fn installer() -> Option<&'static Installer> {
+    INSTALLER.get()
+}
+
 static LOCATION: OnceLock<Box<dyn LocationSource>> = OnceLock::new();
 static AUDIO: OnceLock<Box<dyn AudioSink>> = OnceLock::new();
 static VOICE_ERROR: Mutex<bool> = Mutex::new(false);

@@ -170,8 +170,43 @@ fn prepare(dir: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Télécharge les cartes manquantes (adresse fixe, transfert borné, vérification avant remplacement).
-pub fn install(dir: &Path, progress: Progress, cancel: &AtomicBool) -> Result<(), String> {
+/// Tuiles dont le calcul d'un trajet a besoin : celles du rectangle englobant départ et arrivée, élargi de 0,3°.
+/// (Hors des 10 tuiles couvertes, il n'y en a pas : le trajet sort de la zone gérée.)
+pub fn needed(from: (f64, f64), to: (f64, f64)) -> Vec<&'static str> {
+    let (lat0, lat1) = (from.0.min(to.0) - 0.3, from.0.max(to.0) + 0.3);
+    let (lon0, lon1) = (from.1.min(to.1) - 0.3, from.1.max(to.1) + 0.3);
+    let mut out = Vec::new();
+    let mut lat = (lat0 / 5.0).floor() * 5.0;
+    while lat <= lat1 {
+        let mut lon = (lon0 / 5.0).floor() * 5.0;
+        while lon <= lon1 {
+            let name = tile(lon + 0.1, lat + 0.1);
+            if let Some(f) = FILES.iter().find(|f| **f == name)
+                && !out.contains(f)
+            {
+                out.push(*f);
+            }
+            lon += 5.0;
+        }
+        lat += 5.0;
+    }
+    out
+}
+
+/// Parmi `names`, celles qui ne sont pas installées.
+pub fn missing(dir: &Path, names: &[&'static str]) -> Vec<&'static str> {
+    names.iter().copied().filter(|n| !present(dir, n)).collect()
+}
+
+/// Octets restants à télécharger (estimation moyenne par tuile, moins ce qu'un transfert interrompu a déjà posé).
+pub fn estimate_bytes(dir: &Path, names: &[&'static str]) -> u64 {
+    let each = ESTIMATED_BYTES / FILES.len() as u64;
+    names.iter().map(|n| each.saturating_sub(fs::metadata(dir.join(format!("{n}.part"))).map_or(0, |m| m.len()))).sum()
+}
+
+/// Télécharge les cartes `names` qui manquent (adresse fixe, transfert borné et repris là où il s'est arrêté,
+/// vérification avant remplacement).
+pub fn install(dir: &Path, names: &[&'static str], progress: Progress, cancel: &AtomicBool) -> Result<(), String> {
     prepare(dir)?;
     let client = hc_map::net::client_builder()
         .user_agent("Hypercruise (cartes)")
@@ -179,58 +214,74 @@ pub fn install(dir: &Path, progress: Progress, cancel: &AtomicBool) -> Result<()
         .timeout(Duration::from_secs(45 * 60))
         .build()
         .map_err(|e| e.to_string())?;
-    let mut done = count(dir);
-    for name in FILES {
-        if present(dir, name) {
-            continue;
-        }
+    let todo = missing(dir, names);
+    let total = todo.len();
+    for (i, name) in todo.into_iter().enumerate() {
         let tmp = dir.join(format!("{name}.part"));
         let res = (|| -> Result<(), String> {
-            let mut resp = client
-                .get(format!("{BASE}{name}"))
-                .header("Accept-Encoding", "identity")
-                .send()
-                .map_err(|_| "Serveur de cartes injoignable ; réessaie plus tard".to_string())?;
-            if !resp.status().is_success() {
-                return Err("Serveur de cartes indisponible ; réessaie plus tard".into());
+            let have = fs::metadata(&tmp).map_or(0, |m| m.len());
+            let mut req = client.get(format!("{BASE}{name}")).header("Accept-Encoding", "identity");
+            if have > 0 {
+                req = req.header("Range", format!("bytes={have}-"));
             }
-            let expected = resp.content_length();
+            let mut resp = req.send().map_err(|_| "Serveur de cartes injoignable ; réessaie plus tard".to_string())?;
+            let status = resp.status();
+            let (mut out, mut count, expected) = if status.as_u16() == 206 {
+                // Reprise : « Content-Range: bytes début-fin/total ».
+                let total_len = resp
+                    .headers()
+                    .get("content-range")
+                    .and_then(|v| v.to_str().ok())
+                    .and_then(|v| v.rsplit('/').next())
+                    .and_then(|v| v.parse::<u64>().ok());
+                let f = fs::OpenOptions::new().append(true).open(&tmp).map_err(|e| e.to_string())?;
+                (f, have, total_len)
+            } else if status.is_success() {
+                (File::create(&tmp).map_err(|e| e.to_string())?, 0, resp.content_length())
+            } else {
+                if status.as_u16() == 416 {
+                    let _ = fs::remove_file(&tmp); // reste incohérent : on repart de zéro au prochain essai
+                }
+                return Err("Serveur de cartes indisponible ; réessaie plus tard".into());
+            };
             if expected.is_some_and(|e| !(200..=MAX_FILE).contains(&e)) {
                 return Err("Réponse de cartes invalide".into());
             }
-            let mut out = File::create(&tmp).map_err(|e| e.to_string())?;
-            let (mut count, mut last) = (0u64, 0u64);
+            let mut last = count;
             let mut buf = vec![0u8; 65536];
             loop {
                 if cancel.load(Ordering::Relaxed) {
                     return Err("Téléchargement interrompu".into());
                 }
-                let k = resp.read(&mut buf).map_err(|_| "Téléchargement interrompu".to_string())?;
+                let k = resp
+                    .read(&mut buf)
+                    .map_err(|_| "Connexion perdue : relance, le téléchargement reprendra où il s'est arrêté".to_string())?;
                 if k == 0 {
                     break;
                 }
                 count += k as u64;
                 if count > MAX_FILE {
+                    let _ = fs::remove_file(&tmp);
                     return Err("Carte trop volumineuse".into());
                 }
                 out.write_all(&buf[..k]).map_err(|e| format!("Écriture impossible (disque plein ?) : {e}"))?;
                 if count - last > 1_048_576 {
-                    progress(format!("France : {done}/{} cartes · {name} · {} Mo", FILES.len(), count / 1_000_000));
+                    let of = expected.map_or(String::new(), |e| format!(" / {} Mo", e / 1_000_000));
+                    progress(format!("Carte {}/{total} · {} Mo{of}", i + 1, count / 1_000_000));
                     last = count;
                 }
             }
             out.sync_all().map_err(|e| e.to_string())?;
             drop(out);
             if expected.is_some_and(|e| e != count) {
-                return Err("Téléchargement incomplet".into());
+                return Err("Connexion perdue : relance, le téléchargement reprendra où il s'est arrêté".into());
             }
-            progress(format!("Vérification de {name}…"));
-            validate(&tmp)?;
-            promote(dir, &BTreeMap::from([(name.to_string(), tmp.clone())]))
+            progress(format!("Vérification de la carte {}/{total}…", i + 1));
+            let ok = validate(&tmp).and_then(|()| promote(dir, &BTreeMap::from([(name.to_string(), tmp.clone())])));
+            let _ = fs::remove_file(&tmp);
+            ok
         })();
-        let _ = fs::remove_file(&tmp);
         res?;
-        done += 1;
     }
     Ok(())
 }
@@ -315,7 +366,7 @@ pub struct Job {
 
 impl Job {
     /// `zip` = `Some(chemin)` pour importer, `None` pour télécharger.
-    pub fn spawn(dir: PathBuf, zip: Option<PathBuf>, ctx: egui::Context) -> Self {
+    pub fn spawn(dir: PathBuf, zip: Option<PathBuf>, names: Vec<&'static str>, ctx: egui::Context) -> Self {
         let job = Self {
             label: if zip.is_some() { "Import des cartes" } else { "Téléchargement des cartes" },
             progress: Default::default(),
@@ -330,7 +381,7 @@ impl Job {
             };
             let r = match &zip {
                 Some(z) => import_zip(&dir, z, &mut report, &cancel),
-                None => install(&dir, &mut report, &cancel),
+                None => install(&dir, &names, &mut report, &cancel),
             };
             *result.lock().unwrap() = Some(r);
             ctx.request_repaint();
@@ -342,6 +393,15 @@ impl Job {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn needed_tiles() {
+        // Pau → Toulouse : les deux tuiles de la bande 40-45° N, de part et d'autre de 0°.
+        let mut n = needed((43.30, -0.37), (43.60, 1.44));
+        n.sort();
+        assert_eq!(n, vec!["E0_N40.rd5", "W5_N40.rd5"]);
+        assert!(needed((0.0, 0.0), (1.0, 1.0)).is_empty());
+    }
 
     #[test]
     fn tile_names() {

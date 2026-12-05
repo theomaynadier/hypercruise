@@ -49,6 +49,8 @@ pub struct Store {
     pub danger_zones: bool,
     /// Caméra inclinée (3D) pendant le guidage.
     pub view_3d: bool,
+    /// Chercher une nouvelle version au lancement puis toutes les 6 h.
+    pub auto_update: bool,
     /// Dernier plan lancé (départ, arrivée) : repris au lancement, effacé à l'arrivée.
     pub last_plan: Option<(Saved, Saved)>,
     path: Option<PathBuf>,
@@ -145,6 +147,7 @@ impl Store {
             traffic_routing: flag(&v, "traffic_routing", true),
             danger_zones: flag(&v, "danger_zones", true),
             view_3d: flag(&v, "view_3d", true),
+            auto_update: flag(&v, "auto_update", true),
             last_plan: v.get("last_plan").and_then(|p| Some((saved_from(p.get("from")?)?, saved_from(p.get("to")?)?))),
             path: Some(path),
         }
@@ -168,6 +171,7 @@ impl Store {
             "traffic_routing": self.traffic_routing,
             "danger_zones": self.danger_zones,
             "view_3d": self.view_3d,
+            "auto_update": self.auto_update,
             "last_plan": self.last_plan.as_ref().map(|(a, b)| json!({"from": saved_json(a), "to": saved_json(b)})),
         });
         if let Some(dir) = path.parent() {

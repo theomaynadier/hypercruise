@@ -77,9 +77,64 @@ impl App {
             return;
         }
         self.items.clear();
-        self.to = Endpoint { text: s.label.clone(), place: Some(Self::saved_to_place(s)), ..Endpoint::default() };
+        self.to = Endpoint::with_place(Self::saved_to_place(s));
         self.map.set_view([s.lat, s.lon], 13.0);
         self.screen = Screen::Plan;
+    }
+
+    /// Nouvelle version disponible : notes, bouton d'installation, avancement.
+    pub(super) fn update_card(&mut self, ui: &mut egui::Ui) {
+        use crate::update::Install;
+        let Some(rel) = self.updater.available.clone() else { return };
+        ui.add_space(6.0);
+        egui::Frame::new().fill(ECO_SOFT()).corner_radius(CornerRadius::same(14)).inner_margin(egui::Margin::symmetric(12, 10)).show(
+            ui,
+            |ui| {
+                ui.set_width(ui.available_width());
+                ui.label(RichText::new(format!("Version {} disponible", rel.version)).size(15.0).color(ECO_INK).family(bold_family()));
+                // Notes : les « Changements » seulement (pas les instructions d'installation), sans balisage Markdown.
+                let notes: String = rel
+                    .notes
+                    .lines()
+                    .take_while(|l| !l.starts_with("## Installation"))
+                    .filter(|l| l.trim_start().starts_with("- "))
+                    .take(4)
+                    .map(|l| l.replace("**", "").replace('`', ""))
+                    .collect::<Vec<_>>()
+                    .join("\n");
+                if !notes.is_empty() {
+                    ui.label(body(notes, 12.5));
+                }
+                match self.updater.install.clone() {
+                    Install::Running(done, total) => {
+                        let frac = total.map_or(0.0, |t| done as f32 / t.max(1) as f32);
+                        ui.add(egui::ProgressBar::new(frac).show_percentage());
+                        ui.label(body("Téléchargement…", 12.5));
+                    }
+                    Install::Launched => {
+                        ui.label(body("Installeur Android ouvert : valide l'installation.", 12.5));
+                    }
+                    st => {
+                        if let Install::Failed(e) = &st {
+                            ui.label(RichText::new(e).color(DANGER).size(12.5));
+                        }
+                        ui.horizontal(|ui| {
+                            if theme::chip(ui, if crate::platform::installer().is_some() { "Installer" } else { "Télécharger" }, true)
+                                .clicked()
+                            {
+                                self.updater.install(ui.ctx());
+                            }
+                            if theme::chip(ui, "Page de la release", false).clicked() {
+                                self.updater.open_page(ui.ctx());
+                            }
+                            if self.updater.banner().is_some() && theme::chip(ui, "Plus tard", false).clicked() {
+                                self.updater.hidden = true;
+                            }
+                        });
+                    }
+                }
+            },
+        );
     }
 
     pub(super) fn home_panel(&mut self, ui: &mut egui::Ui) {
@@ -96,11 +151,14 @@ impl App {
                 ui.label(body(vehicle_short(&self.profile.name), 13.0));
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if theme::round_button(ui, 40.0, |p, c| icons::list(p, c, 8.0, TEXT())).clicked() {
+                if theme::round_button(ui, 44.0, |p, c| icons::list(p, c, 8.0, TEXT())).clicked() {
                     self.screen = Screen::Menu;
                 }
             });
         });
+        if self.updater.available.is_some() && !self.updater.hidden {
+            self.update_card(ui);
+        }
         ui.add_space(10.0);
         // Économie du mois et objectif.
         let month = self.store.month_saving();
@@ -113,7 +171,7 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.vertical(|ui| {
                         ui.spacing_mut().item_spacing.y = 2.0;
-                        ui.label(RichText::new("ÉCONOMISÉ CE MOIS-CI").size(11.5).color(BANNER_SUB).family(bold_family()));
+                        ui.label(RichText::new("ÉCONOMISÉ CE MOIS-CI").size(12.5).color(BANNER_SUB).family(bold_family()));
                         ui.label(RichText::new(euros(month)).size(30.0).color(Color32::WHITE).family(xbold_family()));
                         let t = if trips == 0 {
                             "Compare tes routes pour commencer".to_string()
@@ -151,7 +209,7 @@ impl App {
         // Maison / Travail.
         ui.horizontal(|ui| {
             for (key, label, saved) in [("home", "Maison", self.store.home.clone()), ("work", "Travail", self.store.work.clone())] {
-                let sub = saved.as_ref().map_or("Ajouter".to_string(), |s| short(&s.label));
+                let sub = saved.as_ref().map_or("Définir l'adresse".to_string(), |s| short(&s.label));
                 let w = if key == "home" { (ui.available_width() - 8.0) / 2.0 } else { ui.available_width() };
                 let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, 56.0), Sense::click());
                 let col = if key == "home" { ECO_SOFT() } else { COMP_SOFT() };
@@ -173,10 +231,16 @@ impl App {
                 if resp.clicked() {
                     match saved {
                         Some(s) => self.use_destination(&s),
-                        None => self.screen = Screen::Settings,
+                        None => {
+                            // Pas encore d'adresse : on la demande tout de suite, sans passer par les Réglages.
+                            self.assign = Some(key);
+                            self.to = Endpoint::default();
+                            self.plan_entered = false;
+                            self.screen = Screen::Plan;
+                        }
                     }
                 }
-                resp.on_hover_text("Clic : y aller · Réglages › Mes lieux pour modifier");
+                resp.on_hover_text("Toucher : y aller · Réglages › Mes lieux pour modifier");
                 if key == "home" {
                     ui.add_space(8.0);
                 }
@@ -360,40 +424,24 @@ impl App {
             self.store.save();
         }
         section(ui, "Mises à jour");
-        if let Some(rx) = &self.update_rx
-            && let Ok(o) = rx.try_recv()
-        {
-            self.update_outcome = Some(o);
-            self.update_rx = None;
+        ui.label(body(format!("Version installée : {}", crate::update::current_version()), 13.0));
+        if theme::chip(ui, "Vérifier automatiquement", self.store.auto_update).clicked() {
+            self.store.auto_update = !self.store.auto_update;
+            self.store.save();
         }
-        ui.label(body(format!("Version installée : {}", crate::update::CURRENT), 13.0));
-        if self.update_rx.is_some() {
+        if self.updater.checking {
             ui.horizontal(|ui| {
                 ui.spinner();
                 ui.label(body("Recherche en cours…", 13.0));
             });
         } else if theme::secondary_button(ui, "Rechercher une mise à jour").clicked() {
-            let (tx, rx) = channel();
-            self.update_rx = Some(rx);
-            let ctx = ui.ctx().clone();
-            std::thread::spawn(move || {
-                let _ = tx.send(crate::update::check());
-                ctx.request_repaint();
-            });
+            self.updater.hidden = false;
+            self.updater.check(ui.ctx(), true);
         }
-        match &self.update_outcome {
-            Some(crate::update::Outcome::UpToDate) => {
-                ui.label(RichText::new("Tu as la dernière version.").color(ECO_INK).size(13.0));
-            }
-            Some(crate::update::Outcome::Available { version, url }) => {
-                ui.label(RichText::new(format!("Version {version} disponible.")).color(ECO_INK).size(13.0).family(bold_family()));
-                ui.hyperlink_to("Ouvrir la page de téléchargement", url);
-            }
-            Some(crate::update::Outcome::Unreachable(m)) => {
-                ui.label(RichText::new(m).color(DANGER).size(12.5));
-            }
-            None => {}
+        if let Some(m) = &self.updater.message {
+            ui.label(RichText::new(m).color(if m.starts_with("Tu as") { ECO_INK } else { DANGER }).size(13.0));
         }
+        self.update_card(ui);
         section(ui, "Zones radar");
         if theme::chip(ui, "Signaler les zones radar", self.store.danger_zones).clicked() {
             self.store.danger_zones = !self.store.danger_zones;
@@ -440,7 +488,7 @@ impl App {
             },
             13.5,
         ));
-        ui.label(body(dir.display().to_string(), 11.5));
+        ui.label(body(dir.display().to_string(), 12.5));
         if let Some(job) = &self.maps_job {
             let done = job.result.lock().unwrap().take();
             if let Some(r) = done {
@@ -467,14 +515,14 @@ impl App {
                 .clicked()
             {
                 self.maps_msg = None;
-                self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), None, ui.ctx().clone()));
+                self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), None, crate::maps::FILES.to_vec(), ui.ctx().clone()));
             }
             #[cfg(not(target_os = "android"))]
             if theme::secondary_button(ui, "Importer un ZIP de cartes…").clicked()
                 && let Some(p) = rfd::FileDialog::new().add_filter("Cartes RD5 (ZIP)", &["zip"]).pick_file()
             {
                 self.maps_msg = None;
-                self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), Some(p), ui.ctx().clone()));
+                self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), Some(p), Vec::new(), ui.ctx().clone()));
             }
             #[cfg(target_os = "android")]
             ui.label(body("Import : copie les .rd5 dans le dossier ci-dessus (adb push).", 12.0));
@@ -519,7 +567,7 @@ impl App {
         ui.add_space(4.0);
         egui::Frame::new().fill(HERO).corner_radius(CornerRadius::same(20)).inner_margin(egui::Margin::same(14)).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new(heading).size(11.5).color(BANNER_SUB).family(bold_family()));
+            ui.label(RichText::new(heading).size(12.5).color(BANNER_SUB).family(bold_family()));
             ui.label(RichText::new(euros(month)).size(32.0).color(Color32::WHITE).family(xbold_family()));
             let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 10.0), Sense::hover());
             ui.painter().rect_filled(rect, CornerRadius::same(5), Color32::from_white_alpha(40));
@@ -565,7 +613,7 @@ impl App {
                 Pos2::new(x + bw * 0.3, rect.top() + 60.0),
                 Align2::CENTER_CENTER,
                 format!("S{}", i + 1),
-                FontId::new(11.5, FontFamily::Proportional),
+                FontId::new(12.5, FontFamily::Proportional),
                 TEXT2(),
             );
         }
@@ -586,7 +634,7 @@ impl App {
                     rect.center() + Vec2::new(0.0, 11.0),
                     Align2::CENTER_CENTER,
                     sub,
-                    FontId::new(11.5, FontFamily::Proportional),
+                    FontId::new(12.5, FontFamily::Proportional),
                     col,
                 );
             }
@@ -663,7 +711,7 @@ fn stat_tile(ui: &mut egui::Ui, w: f32, value: &str, label: &str) {
         rect.center() + Vec2::new(0.0, 14.0),
         Align2::CENTER_CENTER,
         label,
-        FontId::new(11.5, FontFamily::Proportional),
+        FontId::new(12.5, FontFamily::Proportional),
         TEXT2(),
     );
 }

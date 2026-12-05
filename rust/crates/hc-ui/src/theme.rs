@@ -19,7 +19,7 @@ pub fn set_dark(dark: bool) {
     DARK.store(dark, std::sync::atomic::Ordering::Relaxed);
 }
 
-fn pick(day: Color32, night: Color32) -> Color32 {
+pub fn pick(day: Color32, night: Color32) -> Color32 {
     if is_dark() { night } else { day }
 }
 
@@ -147,7 +147,7 @@ pub fn apply_visuals(ctx: &egui::Context) {
     ctx.global_style_mut(|s| {
         s.spacing.item_spacing = Vec2::new(8.0, 8.0);
         s.spacing.button_padding = Vec2::new(14.0, 9.0);
-        s.spacing.interact_size.y = 36.0;
+        s.spacing.interact_size.y = 44.0;
         s.visuals.interact_cursor = Some(egui::CursorIcon::PointingHand);
     });
 }
@@ -179,7 +179,7 @@ pub fn primary_button(ui: &mut Ui, label: &str, enabled: bool) -> Response {
 /// Bouton secondaire : fond gris-violet, texte encre.
 pub fn secondary_button(ui: &mut Ui, label: &str) -> Response {
     let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(15.0, bold_family()), TEXT());
-    let size = Vec2::new(galley.size().x + 32.0, 42.0);
+    let size = Vec2::new(galley.size().x + 32.0, 44.0);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let fill = if resp.hovered() { ACCENT_SOFT() } else { SURFACE2() };
     ui.painter().rect_filled(rect, CornerRadius::same(14), fill);
@@ -190,12 +190,12 @@ pub fn secondary_button(ui: &mut Ui, label: &str) -> Response {
 /// Pastille à bascule (option) : choisie = teinte violette et bordure accent.
 pub fn chip(ui: &mut Ui, label: &str, on: bool) -> Response {
     let galley = ui.painter().layout_no_wrap(label.to_string(), FontId::new(14.0, bold_family()), if on { ACCENT_DEEP } else { TEXT2() });
-    let size = Vec2::new(galley.size().x + 28.0, 36.0);
+    let size = Vec2::new(galley.size().x + 28.0, 44.0);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let fill = if on {
         ACCENT_SOFT()
     } else if resp.hovered() {
-        Color32::from_rgb(0xEC, 0xEA, 0xF3)
+        pick(Color32::from_rgb(0xEC, 0xEA, 0xF3), Color32::from_rgb(0x27, 0x22, 0x40))
     } else {
         SURFACE2()
     };
@@ -223,7 +223,7 @@ pub fn round_button(ui: &mut Ui, size: f32, draw: impl FnOnce(&egui::Painter, eg
     p.circle(
         rect.center(),
         size / 2.0,
-        if resp.hovered() { Color32::from_rgb(0xF7, 0xF5, 0xFC) } else { SURFACE() },
+        if resp.hovered() { pick(Color32::from_rgb(0xF7, 0xF5, 0xFC), Color32::from_rgb(0x27, 0x22, 0x40)) } else { SURFACE() },
         Stroke::new(1.0, LINE()),
     );
     draw(p, rect.center());
