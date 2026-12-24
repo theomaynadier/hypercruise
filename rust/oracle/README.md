@@ -34,7 +34,7 @@ temps machine : ils ne servent pas de référence.
   jusqu'à son CRC ; nombre de cases, de nœuds et somme des identifiants identiques au décodeur Java
   (`MicroCache2`).
 - `crates/hc-brouter/tests/expressions_parity.rs` : langage `.brf`. Sur le degré de Pau (W5_N40,
-  lon −1..0, lat 43..44), les 97 576 jeux de tags vus par le validateur ont le même type d'accès que
+  lon −1..0, lat 43..44), les 97 360 jeux de tags vus par le validateur ont le même type d'accès que
   le Java ; pour les 3 373 jeux distincts, les 26 sorties des voies (sens direct et inverse) sont
   identiques **bit à bit**, ainsi que 480 évaluations de nœuds et les descriptions de tags. Trois
   oracles : profil thermique, profil temps, profil thermique avec réglages injectés
