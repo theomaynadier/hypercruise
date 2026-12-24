@@ -389,9 +389,11 @@ impl App {
                     self.map.set_view([fix.lat, fix.lon], 15.0);
                 }
                 let e = Endpoint::with_place(Place { label, lat: fix.lat, lon: fix.lon });
-                match self.locating_for {
-                    Which::From => self.from = e,
-                    Which::To => self.to = e,
+                let which = self.locating_for;
+                *self.endpoint(which) = e;
+                if self.screen == Screen::Plan && self.active.is_some() && self.endpoint(which.other()).place.is_none() {
+                    // Le clavier s'était refermé pendant la recherche : on rend la main au champ qui reste à remplir.
+                    self.focus_req = Some(which.other());
                 }
                 self.locating = None;
                 self.locate_msg = None;
@@ -822,6 +824,8 @@ impl App {
             self.plan_entered = false;
             self.active = None;
         }
+        // La carte passe sous les barres du système ; panneaux et boutons restent dans la zone libre.
+        let rect = rect.intersect(ctx.content_rect());
         if self.pin_for.is_some() {
             self.pin_ui(&ctx, rect, wide);
             return;

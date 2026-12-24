@@ -312,3 +312,13 @@ pub fn round_button(ui: &mut Ui, size: f32, draw: impl FnOnce(&egui::Painter, eg
     draw(p, rect.center());
     resp
 }
+
+/// Peintre du même calque, mais jusqu'aux bords de l'écran : egui coupe sinon tout sous les barres du système.
+pub fn edge_painter(ui: &Ui) -> egui::Painter {
+    egui::Painter::new(ui.ctx().clone(), ui.layer_id(), ui.ctx().viewport_rect())
+}
+
+/// `rect` prolongé jusqu'au bas de l'écran (fond des panneaux collés en bas).
+pub fn to_bottom(ui: &Ui, rect: egui::Rect) -> egui::Rect {
+    egui::Rect::from_min_max(rect.min, egui::Pos2::new(rect.right(), ui.ctx().viewport_rect().bottom().max(rect.bottom())))
+}

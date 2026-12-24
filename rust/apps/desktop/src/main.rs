@@ -10,6 +10,15 @@ mod gps;
 struct Shell(hc_ui::App, bool, u32, f64, std::time::Instant);
 
 impl eframe::App for Shell {
+    /// `HC_INSETS=24,48` : fausses barres système (haut, bas) pour essayer la mise en page d'un téléphone.
+    fn raw_input_hook(&mut self, _: &eframe::egui::Context, raw: &mut eframe::egui::RawInput) {
+        let v: Vec<f32> = std::env::var("HC_INSETS").unwrap_or_default().split(',').filter_map(|x| x.parse().ok()).collect();
+        if let [top, bottom] = v[..] {
+            raw.safe_area_insets =
+                Some(eframe::egui::SafeAreaInsets(eframe::egui::epaint::MarginF32 { left: 0.0, right: 0.0, top, bottom }));
+        }
+    }
+
     fn ui(&mut self, ui: &mut eframe::egui::Ui, _frame: &mut eframe::Frame) {
         let t = std::time::Instant::now();
         self.0.ui(ui);

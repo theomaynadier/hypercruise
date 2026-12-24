@@ -87,3 +87,26 @@ L'app dépassait 1,2 Go, assez pour qu'Android la tue. La moitié était de la f
 | Seuils fixes, 2 arènes, 128 Mo de cases | 656 Mo | 16,3 s |
 
 Android utilise un autre allocateur (mimalloc) : seul le cache de cases plus petit y joue, et le gain n'y est pas mesuré.
+
+## Recalcul en route
+
+`cargo run --release -p hc-ui --example trajets -- pau-biarritz --recalcul` : recalcul après 10 % du trajet, sur la route suivie
+(2 cœurs à basse priorité, 24/12/2026). « ? » : départ au milieu d'une autoroute payante, entrée inconnue, donc péage à confirmer.
+
+| Trajet | Mode | Péage de la route suivie | Avant : péage (temps) | Après : péage (temps) |
+|---|---|---|---|---|
+| Pau → Biarritz | Éco | 0 € | **10,10 €** (5,2 s) | 0 € (1,4 s) |
+| Pau → Biarritz | Compromis | 6,50 € | 6,50 € (1,6 s) | 6,50 € (1,3 s) |
+| Bayonne → Bordeaux | Éco | 0 € | **8,80 €** (6,8 s) | 0 € (0,6 s) |
+| Bayonne → Bordeaux | Compromis | 4,30 € | **8,70 €** (1,6 s) | 4,30 € (0,5 s) |
+| Pau → Valdurenque | Éco | 0 € | 1,70 € (14,2 s) | 0 € (2,3 s) |
+| Pau → Valdurenque | Compromis | 6,50 € | 9,40 € (2,8 s) | 7,60 € (1,8 s) |
+| Pau → Toulouse | Éco | 0 € | **échec** | 0 € (1,2 s) |
+| Pau → Toulouse | Compromis | 8,50 € | **échec** | ? (0,7 s) |
+| Tarbes → Toulouse | Éco | 0 € | **échec** | 0 € (1,0 s) |
+
+Passage du Rapide à l'Éco demandé en roulant : 0 € de péage sur Pau → Biarritz (2,9 s), Bayonne → Bordeaux (5,9 s), Pau → Toulouse (7,3 s).
+
+Appareil très lent : avec deux calculs sur le même cœur, Pau → Toulouse rendait un Éco à 8,50 € de péage, la recherche de la route
+gratuite étant coupée trop tôt. Elle a maintenant jusqu'à 45 s (hors mode de parité JS) : Éco à 15,74 € sans péage dans les mêmes
+conditions (60 s, 1re carte à 4,6 s), et 11,5 s avec 3 cœurs.

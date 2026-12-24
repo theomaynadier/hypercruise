@@ -8,7 +8,7 @@ impl Which {
     fn id(self) -> egui::Id {
         egui::Id::new(("endpoint", self == Which::To))
     }
-    fn other(self) -> Which {
+    pub(super) fn other(self) -> Which {
         if self == Which::From { Which::To } else { Which::From }
     }
     fn name(self) -> &'static str {
@@ -101,7 +101,7 @@ fn small_note(ui: &mut egui::Ui, text: &str) {
 }
 
 impl App {
-    fn endpoint(&mut self, which: Which) -> &mut Endpoint {
+    pub(super) fn endpoint(&mut self, which: Which) -> &mut Endpoint {
         if which == Which::From { &mut self.from } else { &mut self.to }
     }
 

@@ -1105,6 +1105,11 @@ impl Discovery<'_> {
             r.max_ms = r.max_ms.min(10000.0);
             r = r.extra("anytime", json!(true)).extra("anytimeLevels", json!("2,1.5"));
         }
+        if run.anytime && tag == "freeFast" {
+            // La route sans péage est presque toujours l'Éco : sur un téléphone lent, l'abandonner au bout de 10 s
+            // ferait proposer un Éco payant. Les premières cartes sont déjà affichées, elle peut prendre son temps.
+            r.max_ms = 45000.0f64.min(self.left(run) - reserve);
+        }
         Some(r)
     }
 

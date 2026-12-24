@@ -43,12 +43,16 @@ Référence : `node tools/screens/tour.cjs` (58 écrans jour/nuit de la 0.8.90).
 
 ## 4. Ce qui manquait à la parité
 
-- [ ] « Chercher d'autres compromis » — *bouton non porté : la recherche continue seule en arrière-plan*
-- [ ] Annuler un recalcul pendant le guidage — *écrit et compilé, pas essayé à la main*
-- [ ] Android : service de premier plan, icône, reprise après arrière-plan — *icône faite ; service écrit, Java et manifeste compilés, partie Rust jamais compilée ; la voix se tait en arrière-plan*
+- [x] « Chercher d'autres compromis » — *bouton essayé au clic : Pau → Toulouse passe de 2 à 5 autres compromis*
+- [x] Annuler un recalcul pendant le guidage — *essayé au clic : « Recalcul annulé. Je garde ton trajet. »*
+- [x] Le recalcul garde le mode choisi — *banc `--recalcul` : l'Éco reste à 0 € de péage sur les 5 trajets essayés, voir `bench/modes-rust.md`*
+- [x] Android : service de premier plan, icône, reprise après arrière-plan — *émulateur, GPS simulé : service actif et processeur maintenu écran éteint, annonce vocale jouée après l'extinction (journal), guidage retrouvé au retour. Le son n'a pas été écouté*
+- [x] Android : panneaux et boutons hors des barres du système — *vu sur émulateur, corrigé, recontrôlé sur PC avec `HC_INSETS=24,49` ; pas revu sur Android depuis*
 
 ## 5. Vérification
 
 - [x] `cargo fmt --check`, `clippy -D warnings`, `cargo test` — *tout passe ; oracles Java et JS régénérés sur les cartes actuelles*
-- [ ] Captures jour et nuit de chaque écran, comparées à l'original — *écrans principaux comparés à l'œil, pas les 58*
-- [ ] APK — *pas de NDK ici : à construire par la CI, puis à essayer sur téléphone*
+- [x] Captures jour et nuit de chaque écran, comparées à l'original — *comparées à l'œil, écran par écran, pas chacun des 58 états ; seul écart voulu : « Le moteur local » est un texte à déplier dans le menu, pas une page*
+- [x] APK de test construit par la CI, installé et utilisé sur émulateur (recherche, comparaison, guidage GPS)
+- [ ] Essai sur un vrai téléphone, en roulant — *impossible depuis cette machine. Sans Vulkan, l'app plante au démarrage (vu sur émulateur)*
+- [ ] APK signé — *la clé `~/hypercruise-rs.jks` est à créer par Théo*

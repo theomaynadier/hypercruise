@@ -326,8 +326,8 @@ impl NavSession {
         }
         let (mut act, mut show) = (None, None);
         egui::Area::new(egui::Id::new("nav-veil")).order(egui::Order::Middle).fixed_pos(l.rect.min).show(ctx, |ui| {
-            let (r, resp) = ui.allocate_exact_size(l.rect.size(), Sense::click());
-            ui.painter().rect_filled(r, 0.0, Color32::from_black_alpha(110));
+            let (_, resp) = ui.allocate_exact_size(l.rect.size(), Sense::click());
+            theme::edge_painter(ui).rect_filled(ctx.viewport_rect(), 0.0, Color32::from_black_alpha(110));
             if resp.clicked() {
                 self.panel = Panel::None;
             }
@@ -338,7 +338,7 @@ impl NavSession {
         let area = Rect::from_min_size(Pos2::new(l.rect.left(), l.rect.bottom() - h), Vec2::new(w, h));
         egui::Area::new(egui::Id::new("nav-sheet")).order(egui::Order::Foreground).fixed_pos(area.min).constrain(false).show(ctx, |ui| {
             let (r, _) = ui.allocate_exact_size(area.size(), Sense::click_and_drag());
-            ui.painter().rect_filled(r, CornerRadius { nw: 28, ne: 28, sw: 0, se: 0 }, SURFACE());
+            theme::edge_painter(ui).rect_filled(theme::to_bottom(ui, r), CornerRadius { nw: 28, ne: 28, sw: 0, se: 0 }, SURFACE());
             let bar = Rect::from_center_size(Pos2::new(r.center().x, r.top() + 12.0), Vec2::new(42.0, 5.0));
             ui.painter().rect_filled(bar, 3.0, LINE());
             let mut ui = ui.new_child(

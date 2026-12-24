@@ -517,6 +517,8 @@ impl NavSession {
         let painter = ui.painter_at(rect);
         self.draw_turn(&painter, rect, map, &g);
         self.draw_puck(&painter, map.project(rect, self.pos));
+        // Bandeaux et boutons hors des barres du système ; la carte, elle, occupe tout l'écran.
+        let rect = rect.intersect(ctx.content_rect());
         let w = if rect.width() < 560.0 { rect.width() - 20.0 } else { 430.0 };
         let l = Layout {
             rect,
@@ -568,7 +570,8 @@ impl NavSession {
             // Incliné, le véhicule se tient plus bas pour montrer la route devant.
             // Jamais sous la carte du bas ni la pastille de vitesse.
             let low = f64::from(size.y) * (0.2 + 0.28 * f64::from(self.pitch.sin()));
-            map.follow(self.pos, self.heading, low.min(f64::from(size.y) / 2.0 - 190.0).max(0.0));
+            let bar = f64::from(ctx.viewport_rect().bottom() - ctx.content_rect().bottom());
+            map.follow(self.pos, self.heading, low.min(f64::from(size.y) / 2.0 - 190.0 - bar).max(0.0));
         }
     }
 
