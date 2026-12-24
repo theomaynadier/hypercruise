@@ -402,6 +402,7 @@ impl NavSession {
                         2 => act = Some(Act::ToggleRadars),
                         _ => {
                             if busy {
+                                self.cancelling = true;
                                 act = Some(Act::CancelReroute);
                             } else {
                                 self.start_reroute(ui.ctx(), backend, profile);

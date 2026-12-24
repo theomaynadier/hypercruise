@@ -27,6 +27,7 @@ mod home;
 mod pick;
 mod screens;
 mod shell;
+mod widgets;
 pub(crate) use home::menu_row;
 
 const PANEL_W: f32 = 420.0;
@@ -169,6 +170,11 @@ pub struct App {
     /// Historique : trajets terminés (vrai) ou destinations (faux).
     trips_view: bool,
     about_open: bool,
+    /// Parties dépliées des pages : voiture, objectif, feuille de route, lieu en cours de modification.
+    car_open: bool,
+    goal_open: bool,
+    steps_open: bool,
+    place_open: Option<&'static str>,
     export_msg: Option<String>,
     maps_job: Option<crate::maps::Job>,
     /// Arrêt dur du moteur (le bouton Annuler coupe aussi les recherches en cours).
@@ -261,6 +267,10 @@ impl App {
             store,
             trips_view: std::env::var("HC_SCREEN").is_ok_and(|v| v == "trips"),
             about_open: false,
+            car_open: false,
+            goal_open: false,
+            steps_open: false,
+            place_open: None,
             export_msg: None,
             maps_job: None,
             abort,
@@ -629,6 +639,9 @@ impl App {
                 jams: jam_lines(&o.route),
             });
         }
+        // Les autres compromis du moins de péage au plus de péage (inconnu en dernier) ; les cartes gardent leur ordre.
+        let toll = |i: &Item| i.cost.toll_euros.filter(|_| i.cost.complete).unwrap_or(f64::INFINITY);
+        items.sort_by(|a, b| a.option.cmp(&b.option).then(if a.option { toll(a).total_cmp(&toll(b)) } else { std::cmp::Ordering::Equal }));
         let first = self.items.is_empty() || self.screen != Screen::Choice;
         let prev = if first { None } else { self.items.get(self.selected).map(|i| (i.role, i.option, i.points.clone())) };
         self.errors = res.errors;
@@ -705,7 +718,10 @@ impl App {
             }
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
-                ui.label(xbold(title, 22.0));
+                if subtitle.is_none() {
+                    ui.add_space(5.0);
+                }
+                ui.label(xbold(title, if subtitle.is_none() { 26.0 } else { 22.0 }));
                 if let Some(s) = subtitle {
                     ui.label(body(s, 13.0));
                 }

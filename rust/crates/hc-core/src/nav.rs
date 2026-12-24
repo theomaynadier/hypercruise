@@ -327,7 +327,6 @@ pub struct StepRow {
     pub kind: i32,
     pub instruction: String,
     pub at: f64,
-    pub length: f64,
     pub point: LatLon,
 }
 
@@ -337,13 +336,7 @@ pub fn step_rows(route: &Route) -> Vec<StepRow> {
         .steps
         .iter()
         .filter(|s| s.begin < cum.len() && s.begin < c.len())
-        .map(|s| StepRow {
-            kind: s.kind,
-            instruction: s.instruction.clone(),
-            at: cum[s.begin],
-            length: s.length.unwrap_or_else(|| cum.get(s.end).copied().unwrap_or(cum[s.begin]) - cum[s.begin]),
-            point: c[s.begin],
-        })
+        .map(|s| StepRow { kind: s.kind, instruction: s.instruction.clone(), at: cum[s.begin], point: c[s.begin] })
         .collect()
 }
 

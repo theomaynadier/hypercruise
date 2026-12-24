@@ -376,10 +376,6 @@ impl Store {
         self.this_month().iter().map(|t| t.saving).sum()
     }
 
-    pub fn total_km(&self) -> f64 {
-        self.completed.iter().map(|t| t.km).sum()
-    }
-
     /// Économies par semaine du mois (cinq barres : jours 1-7, 8-14, …).
     pub fn weeks(&self, back: u32) -> [f64; 5] {
         let mut w = [0.0; 5];
@@ -427,7 +423,7 @@ mod tests {
         });
         assert!((s.month_saving() - 3.5).abs() < 1e-9);
         assert!((s.weeks(0).iter().sum::<f64>() - 3.5).abs() < 1e-9);
-        assert_eq!(s.total_km(), 120.0);
+        assert_eq!(s.month_trips(0).iter().map(|t| t.km).sum::<f64>(), 120.0);
     }
     #[test]
     fn a_trip_rewards_once() {

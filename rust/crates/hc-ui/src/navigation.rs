@@ -71,6 +71,8 @@ pub struct NavSession {
     lost_since_ms: Option<f64>,
     g: Guidance,
     rerouting: Option<Receiver<Result<Rerouted, PlanError>>>,
+    /// « Annuler » demandé pendant le recalcul en cours.
+    cancelling: bool,
     note: Option<(String, Instant)>,
     zoom: f64,
     /// Vitesse courante de la démo (km/h) : suit le conseil du tronçon.
@@ -154,6 +156,7 @@ impl NavSession {
             lost_since_ms: None,
             g,
             rerouting: None,
+            cancelling: false,
             note: None,
             zoom: 16.0,
             cur_kmh: 0.0,
@@ -285,8 +288,14 @@ impl NavSession {
                 }
                 Err(e) => {
                     self.pending_mode = None;
-                    let text = if e.cancelled { "Recalcul annulé".into() } else { format!("Recalcul impossible : {}", e.message) };
-                    self.note = Some((text, Instant::now()));
+                    // Le message du moteur est technique, parfois en anglais : il va au journal, pas à l'écran.
+                    let text = if e.cancelled || self.cancelling {
+                        "Recalcul annulé. Je garde ton trajet."
+                    } else {
+                        eprintln!("recalcul impossible : {}", e.message);
+                        "Recalcul impossible. Je garde ton trajet."
+                    };
+                    self.note = Some((text.into(), Instant::now()));
                 }
             }
         }
@@ -436,6 +445,7 @@ impl NavSession {
     fn start_reroute(&mut self, ctx: &egui::Context, backend: &Arc<Mutex<Backend>>, profile: &Profile) {
         let (tx, rx) = channel();
         self.rerouting = Some(rx);
+        self.cancelling = false;
         self.note = Some(("Recalcul de l'itinéraire…".into(), Instant::now()));
         let from = json!({ "lat": self.pos[0], "lon": self.pos[1], "label": "Position" });
         let (to, route, progress, heading, intent) =

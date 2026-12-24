@@ -92,12 +92,17 @@ pub(super) fn place_row(ui: &mut egui::Ui, index: usize, title: &str, sub: &str,
 
 /// Rangée de menu : pictogramme, titre, sous-titre, chevron.
 pub(crate) fn menu_row(ui: &mut egui::Ui, glyph: char, title: &str, sub: &str) -> egui::Response {
+    menu_row_tinted(ui, glyph, TEXT2(), title, sub)
+}
+
+/// La même, avec un pictogramme de couleur.
+pub(super) fn menu_row_tinted(ui: &mut egui::Ui, glyph: char, tint: Color32, title: &str, sub: &str) -> egui::Response {
     let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 56.0), Sense::click());
     let p = ui.painter();
     if resp.hovered() {
         p.rect_filled(rect, CornerRadius::same(14), SURFACE2());
     }
-    theme::icon(p, Pos2::new(rect.left() + 23.0, rect.center().y), glyph, 23.0, TEXT2());
+    theme::icon(p, Pos2::new(rect.left() + 23.0, rect.center().y), glyph, 23.0, tint);
     let x = rect.left() + 50.0;
     let y = if sub.is_empty() { 0.0 } else { 9.0 };
     p.text(Pos2::new(x, rect.center().y - y), Align2::LEFT_CENTER, title, FontId::new(15.5, bold_family()), TEXT());
