@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <application
         android:label="Hypercruise RS"
         android:icon="@mipmap/ic_launcher"
@@ -32,6 +33,7 @@
         <service
             android:name=".GuidanceService"
             android:exported="false"
+            android:stopWithTask="true"
             android:foregroundServiceType="location" />
     </application>
 </manifest>

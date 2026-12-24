@@ -17,12 +17,15 @@ use hc_core::voice::{self, Announced};
 use hc_map::{LatLon, MapView, Overlay};
 use serde_json::{Value, json};
 use std::sync::mpsc::{Receiver, channel};
-use std::sync::{Arc, Mutex};
-use std::time::Instant;
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 mod hud;
 use hud::Layout;
 pub use hud::{Act, Panel};
+
+/// Sans image depuis ce délai, l'écran est considéré comme endormi (en guidage il se dessine au moins 4 fois par seconde).
+const UI_ASLEEP: Duration = Duration::from_millis(1500);
 
 const BLUE: Color32 = Color32::from_rgb(0x1f, 0x5f, 0xff);
 
@@ -104,6 +107,10 @@ pub struct NavSession {
     gps_lost: bool,
     started_voice: bool,
     arrived_voice: bool,
+    /// Dernière image dessinée : au-delà d'un instant, `watch` fait avancer le guidage à la place de l'écran.
+    last_ui: Instant,
+    /// Heure et durée réelles à l'arrivée (l'écran peut n'être rouvert que bien plus tard).
+    finished: Option<(String, f64)>,
 }
 
 impl NavSession {
@@ -176,11 +183,29 @@ impl NavSession {
             gps_lost: false,
             started_voice: false,
             arrived_voice: false,
+            last_ui: Instant::now(),
+            finished: None,
             saving: None,
             origin_label: String::new(),
             recorded: false,
             started_at: chrono::Local::now().to_rfc3339(),
         }
+    }
+
+    /// Garde le guidage vivant quand l'écran ne se dessine plus (autre application devant, écran éteint) : calage,
+    /// annonces et recalcul continuent. Le fil s'arrête avec la session.
+    pub fn watch(nav: &Arc<Mutex<Self>>, ctx: &egui::Context, backend: &Arc<Mutex<Backend>>, profile: &Profile) {
+        let (weak, ctx, backend, profile) = (Arc::downgrade(nav), ctx.clone(), backend.clone(), profile.clone());
+        std::thread::spawn(move || {
+            loop {
+                std::thread::sleep(Duration::from_millis(500));
+                let Some(nav) = weak.upgrade() else { break };
+                let mut n = nav.lock().unwrap_or_else(PoisonError::into_inner);
+                if n.gps && n.last_ui.elapsed() > UI_ASLEEP {
+                    n.step(&ctx, &backend, &profile);
+                }
+            }
+        });
     }
 
     /// Vraie navigation GPS (les démos simulées ne comptent pas dans le bilan).
@@ -199,7 +224,7 @@ impl NavSession {
         let dest = s("label");
         crate::store::Trip {
             id: self.started_at.clone(),
-            at: chrono::Local::now().to_rfc3339(),
+            at: self.finished.as_ref().map_or_else(|| chrono::Local::now().to_rfc3339(), |f| f.0.clone()),
             label: format!("{} → {}", if self.origin_label.is_empty() { "Départ" } else { &self.origin_label }, dest),
             destination: crate::store::Saved { label: dest, lat: f("lat"), lon: f("lon"), at: String::new() },
             km: self.route.km,
@@ -212,7 +237,7 @@ impl NavSession {
                 Intent::Eco => Mode::Eco,
             },
             planned_s: self.planned_s,
-            actual_s: self.clock.elapsed().as_secs_f64(),
+            actual_s: self.finished.as_ref().map_or_else(|| self.clock.elapsed().as_secs_f64(), |f| f.1),
         }
     }
 
@@ -321,6 +346,15 @@ impl NavSession {
         if self.g.arrived {
             if !std::mem::replace(&mut self.arrived_voice, true) {
                 self.say("arrive");
+                self.finished = Some((chrono::Local::now().to_rfc3339(), self.clock.elapsed().as_secs_f64()));
+                if self.gps {
+                    // Écrit tout de suite : si le système ferme l'application avant qu'on y revienne, le trajet compte.
+                    crate::store::keep_arrival(&self.trip());
+                    if let Some(l) = platform::location() {
+                        l.stop();
+                        l.guidance(false);
+                    }
+                }
             }
             return;
         }
@@ -441,6 +475,7 @@ impl NavSession {
         store: &Store,
     ) -> Option<Act> {
         let ctx = ui.ctx().clone();
+        self.last_ui = Instant::now();
         self.price = profile.price;
         self.voice_on = profile.voice;
         self.step(&ctx, backend, profile);
@@ -623,5 +658,85 @@ impl Drop for NavSession {
         if let Some(r) = &mut self.recorder {
             r.finish();
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use hc_core::nav::Fix;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    static STEPS: Mutex<Vec<Fix>> = Mutex::new(Vec::new());
+    static SAID: Mutex<Vec<String>> = Mutex::new(Vec::new());
+    static SERVICE: AtomicBool = AtomicBool::new(false);
+
+    struct FakeGps;
+    impl platform::LocationSource for FakeGps {
+        fn start(&self) {}
+        fn stop(&self) {}
+        fn guidance(&self, on: bool) {
+            SERVICE.store(on, Ordering::Relaxed);
+        }
+        fn take_fix(&self) -> Option<Fix> {
+            STEPS.lock().unwrap().pop()
+        }
+        fn state(&self) -> GpsState {
+            GpsState::Active
+        }
+    }
+    struct FakeVoice;
+    impl platform::AudioSink for FakeVoice {
+        fn play(&self, id: &str, _: &'static [u8]) -> bool {
+            SAID.lock().unwrap().push(id.to_string());
+            true
+        }
+        fn stop(&self) {}
+    }
+
+    /// Écran jamais dessiné : le fil de garde suit le GPS, parle, arrive et garde le trajet sur disque.
+    #[test]
+    fn guidance_goes_on_without_a_screen() {
+        let dir = std::env::temp_dir().join(format!("hc-nav-{}", std::process::id()));
+        // SAFETY: seul essai de ce module, et les autres ne lisent `HC_DATA` que pour trouver leur dossier.
+        unsafe { std::env::set_var("HC_DATA", &dir) };
+        platform::set_location(Box::new(FakeGps));
+        platform::set_audio(Box::new(FakeVoice));
+        // 400 m plein nord, un point tous les 50 m, le premier relevé au bout de la pile.
+        let line: Vec<LatLon> = (0..=8).map(|i| [43.3 + f64::from(i) * 50.0 / 111_320.0, -0.37]).collect();
+        let route = Route { geom: hc_core::geo::Geometry::new(line.clone()), seconds: 30.0, km: 0.4, ..Route::default() };
+        *STEPS.lock().unwrap() = (0..line.len())
+            .rev()
+            .map(|i| Fix {
+                lat: line[i][0],
+                lon: line[i][1],
+                accuracy: 5.0,
+                speed: 40.0,
+                bearing: Some(0.0),
+                time_ms: 1.0e9 + i as f64 * 4500.0,
+            })
+            .collect();
+        let backend = Arc::new(Mutex::new(Backend {
+            native: crate::engine::EngineNative::new(dir.clone()),
+            planner: hc_core::planner::Planner::default(),
+        }));
+        let to = json!({ "label": "B", "lat": line[8][0], "lon": line[8][1] });
+        let nav = Arc::new(Mutex::new(NavSession::new(route, "Éco".into(), BLUE, to, Intent::Eco, true)));
+        assert!(SERVICE.load(Ordering::Relaxed), "service de premier plan demandé");
+        NavSession::watch(&nav, &egui::Context::default(), &backend, &Profile::default());
+        let begun = Instant::now();
+        while !nav.lock().unwrap().arrived() && begun.elapsed() < Duration::from_secs(20) {
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        let said = SAID.lock().unwrap().clone();
+        assert!(nav.lock().unwrap().arrived(), "arrivée sans écran ; dit : {said:?}");
+        assert!(said.contains(&"start".to_string()) && said.contains(&"arrive".to_string()), "{said:?}");
+        assert!(!SERVICE.load(Ordering::Relaxed), "service arrêté à l'arrivée");
+        assert!(dir.join("arrivee.json").exists());
+        let store = Store::load();
+        assert_eq!(store.completed.len(), 1);
+        assert!(!dir.join("arrivee.json").exists(), "gardée une seule fois");
+        drop(nav);
+        let _ = std::fs::remove_dir_all(dir);
     }
 }

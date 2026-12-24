@@ -102,10 +102,15 @@ fn row(r: &PlannedRoute, p: &Profile) -> Value {
     })
 }
 
+fn toll(r: &hc_core::route::Route, p: &Profile) -> f64 {
+    hc_core::costs::cost_breakdown(r, p).toll_euros.unwrap_or(f64::NAN)
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut profile = Profile::default();
     let mut json_out: Option<std::fs::File> = None;
+    let mut encore = 0usize;
     let mut trips: Vec<String> = Vec::new();
     let mut it = args.into_iter();
     while let Some(a) = it.next() {
@@ -113,6 +118,7 @@ fn main() {
             "--sans-peage" => profile.no_tolls = true,
             "--sans-autoroute" => profile.no_highways = true,
             "--gros-axes" => profile.force_main_axes = true,
+            "--encore" => encore = it.next().and_then(|n| n.parse().ok()).expect("nombre de relances"),
             "--json" => json_out = Some(std::fs::File::create(it.next().expect("fichier")).expect("création")),
             _ => trips.push(a),
         }
@@ -172,6 +178,36 @@ fn main() {
                             j.ms,
                             j.duplicate_of.as_deref().unwrap_or("")
                         );
+                    }
+                }
+                // « Chercher d'autres compromis », autant de fois que demandé.
+                let mut others: Vec<(f64, f64)> =
+                    plan.compromise_options.iter().map(|o| (o.route.seconds / 60.0, toll(&o.route, &profile))).collect();
+                println!("  autres compromis : {others:.1?}");
+                for round in 0..encore {
+                    backend.planner.anytime = true;
+                    backend.planner.more = Some(round);
+                    let t = std::time::Instant::now();
+                    let killed = Arc::new(AtomicBool::new(false));
+                    match backend.planner.plan(&mut backend.native, None, &place(a), &place(b), &profile, None, killed, &mut |_| {}, None) {
+                        Err(e) => println!("  relance {round} : ÉCHEC {}", e.message),
+                        Ok(more) => {
+                            others = more.compromise_options.iter().map(|o| (o.route.seconds / 60.0, toll(&o.route, &profile))).collect();
+                            let cards: Vec<String> = more
+                                .routes
+                                .iter()
+                                .map(|r| {
+                                    format!("{} {:.0} min {:.2} €", r.selection_role, r.route.seconds / 60.0, toll(&r.route, &profile))
+                                })
+                                .collect();
+                            println!(
+                                "  relance {round} : {:.1} s, {} candidats, {} jobs · {} · options {others:.1?}",
+                                t.elapsed().as_secs_f64(),
+                                more.candidates,
+                                more.jobs.len(),
+                                cards.join(" | ")
+                            );
+                        }
                     }
                 }
                 if let Some(f) = &mut json_out {

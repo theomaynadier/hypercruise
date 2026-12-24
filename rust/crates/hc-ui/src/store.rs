@@ -116,6 +116,46 @@ fn saved_json(s: &Saved) -> Value {
     json!({"label": s.label, "lat": s.lat, "lon": s.lon, "at": s.at})
 }
 
+fn trip_json(t: &Trip) -> Value {
+    json!({
+        "id": t.id, "at": t.at, "label": t.label, "destination": saved_json(&t.destination),
+        "km": t.km, "saving": t.saving, "saving_available": t.saving_available,
+        "mode": t.mode.id(), "planned_s": t.planned_s, "actual_s": t.actual_s,
+    })
+}
+
+fn trip_from(t: &Value) -> Option<Trip> {
+    Some(Trip {
+        id: t.get("id").and_then(Value::as_str).unwrap_or("").to_string(),
+        at: t.get("at")?.as_str()?.to_string(),
+        label: t.get("label").and_then(Value::as_str).unwrap_or("").to_string(),
+        destination: saved_from(t.get("destination")?)?,
+        km: num(t, "km", 0.0),
+        saving: num(t, "saving", 0.0),
+        saving_available: flag(t, "saving_available", false),
+        mode: Mode::from_id(t.get("mode").and_then(Value::as_str).unwrap_or("")),
+        planned_s: num(t, "planned_s", 0.0),
+        actual_s: num(t, "actual_s", 0.0),
+    })
+}
+
+fn arrival_path() -> PathBuf {
+    data_dir().join("arrivee.json")
+}
+
+/// Garde une arrivée survenue écran éteint, au cas où l'application serait fermée avant de l'afficher.
+pub fn keep_arrival(t: &Trip) {
+    let _ = std::fs::create_dir_all(data_dir());
+    if let Err(e) = std::fs::write(arrival_path(), trip_json(t).to_string()) {
+        eprintln!("arrivée non gardée : {e}");
+    }
+}
+
+/// Arrivée gardée par `keep_arrival`, pas encore passée dans le bilan.
+fn kept_arrival() -> Option<Trip> {
+    trip_from(&serde_json::from_str(&std::fs::read_to_string(arrival_path()).ok()?).ok()?)
+}
+
 pub fn profile_from(v: &Value) -> Profile {
     let d = Profile::default();
     Profile {
@@ -158,23 +198,7 @@ impl Store {
         };
         let list = |k: &str| v.get(k).and_then(Value::as_array).cloned().unwrap_or_default();
         let words = |k: &str| list(k).iter().filter_map(|x| x.as_str().map(str::to_string)).collect::<Vec<_>>();
-        let completed = list("completed")
-            .iter()
-            .filter_map(|t| {
-                Some(Trip {
-                    id: t.get("id").and_then(Value::as_str).unwrap_or("").to_string(),
-                    at: t.get("at")?.as_str()?.to_string(),
-                    label: t.get("label").and_then(Value::as_str).unwrap_or("").to_string(),
-                    destination: saved_from(t.get("destination")?)?,
-                    km: num(t, "km", 0.0),
-                    saving: num(t, "saving", 0.0),
-                    saving_available: flag(t, "saving_available", false),
-                    mode: Mode::from_id(t.get("mode").and_then(Value::as_str).unwrap_or("")),
-                    planned_s: num(t, "planned_s", 0.0),
-                    actual_s: num(t, "actual_s", 0.0),
-                })
-            })
-            .collect();
+        let completed = list("completed").iter().filter_map(trip_from).collect();
         let mut store = Self {
             profile: v.get("profile").map(profile_from).unwrap_or_default(),
             home: v.get("home").and_then(saved_from),
@@ -203,6 +227,9 @@ impl Store {
         };
         // Les trajets d'avant les succès comptent aussi : leurs badges sont acquis sans annonce.
         store.earn_badges();
+        if let Some(t) = kept_arrival() {
+            store.record_trip(t);
+        }
         store
     }
 
@@ -213,11 +240,7 @@ impl Store {
             "home": self.home.as_ref().map(saved_json),
             "work": self.work.as_ref().map(saved_json),
             "destinations": self.destinations.iter().map(saved_json).collect::<Vec<_>>(),
-            "completed": self.completed.iter().map(|t| json!({
-                "id": t.id, "at": t.at, "label": t.label, "destination": saved_json(&t.destination),
-                "km": t.km, "saving": t.saving, "saving_available": t.saving_available,
-                "mode": t.mode.id(), "planned_s": t.planned_s, "actual_s": t.actual_s,
-            })).collect::<Vec<_>>(),
+            "completed": self.completed.iter().map(trip_json).collect::<Vec<_>>(),
             "goal": self.goal,
             "appearance": match self.appearance { Appearance::Auto => "auto", Appearance::Light => "light", Appearance::Dark => "dark" },
             "tunnel_theme": self.tunnel_theme,
@@ -294,6 +317,9 @@ impl Store {
             self.completed.drain(0..n - 500);
         }
         self.save();
+        if self.path.is_some() {
+            let _ = std::fs::remove_file(arrival_path());
+        }
         Some(Reward { line, unlocked: fresh.iter().map(|a| a.name).collect(), trips })
     }
 

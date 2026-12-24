@@ -10,14 +10,19 @@ import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.PowerManager;
 
 /**
  * Service de premier plan pendant un guidage (repris de NavigationService.java). Il ne calcule rien : il garde
- * le processus et le droit à la localisation quand une autre application passe devant, pour retrouver le trajet.
+ * le processus éveillé et le droit à la localisation quand une autre application passe devant ou que l'écran s'éteint ;
+ * le guidage et la voix continuent côté Rust (`NavSession::watch`).
  */
 public final class GuidanceService extends Service {
     private static final String CHANNEL = "guidage";
     private static final int NOTIFICATION_ID = 7;
+    /** Garde-fou : le verrou tombe de lui-même après une journée de route. */
+    private static final long AWAKE_MS = 12L * 60 * 60 * 1000;
+    private PowerManager.WakeLock awake;
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -32,7 +37,7 @@ public final class GuidanceService extends Service {
         Notification notification = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_menu_mylocation)
                 .setContentTitle("Hypercruise · guidage en cours")
-                .setContentText("Ton trajet est gardé. Touche pour revenir à la carte.")
+                .setContentText("La voix continue. Touche pour revenir à la carte.")
                 .setContentIntent(PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE))
                 .setOngoing(true)
                 .setCategory(Notification.CATEGORY_NAVIGATION)
@@ -46,8 +51,20 @@ public final class GuidanceService extends Service {
         } catch (RuntimeException e) {
             // Permission de localisation retirée entre-temps : pas de premier plan possible.
             stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (awake == null) {
+            awake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "hypercruise:guidage");
+            awake.acquire(AWAKE_MS);
         }
         return START_NOT_STICKY;
+    }
+
+    @Override
+    public void onDestroy() {
+        if (awake != null && awake.isHeld()) awake.release();
+        awake = null;
+        super.onDestroy();
     }
 
     @Override

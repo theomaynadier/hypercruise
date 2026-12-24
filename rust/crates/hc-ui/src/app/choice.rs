@@ -315,7 +315,11 @@ impl App {
             }
         }
         let options: Vec<usize> = (0..self.items.len()).filter(|&i| self.items[i].option).collect();
-        if !options.is_empty() {
+        // Sans péage sur le Rapide, il n'y a rien à arbitrer. Un péage inconnu reste une raison de chercher.
+        let toll_free = self.items.iter().any(|i| i.role == Role::Fast && i.cost.complete && i.cost.toll_euros.is_some_and(|t| t < 0.005));
+        let comparable = [Role::Eco, Role::Fast].iter().all(|r| self.items.iter().any(|i| i.role == *r));
+        if !options.is_empty() || (comparable && !toll_free && !self.profile.extreme) {
+            let empty = options.is_empty();
             self.compromise_card(ui, options.len());
             if self.others_open {
                 for i in options {
@@ -323,7 +327,17 @@ impl App {
                         self.selected = i;
                     }
                 }
-                ui.label(body("Coût total = carburant + péages estimés. Les tracés sont distincts.", 12.5));
+                let busy = self.refining && self.job.is_some();
+                let status = match self.more_msg {
+                    _ if busy => "Je compare d'autres compromis…",
+                    Some(m) => m,
+                    None if empty => "Aucun autre compromis utile vérifié pour le moment.",
+                    None => "Coût total = carburant + péages estimés. Les tracés sont distincts.",
+                };
+                ui.label(body(status, 12.5));
+                if !busy && theme::secondary_button(ui, "Chercher d'autres compromis").clicked() {
+                    self.start_more(&ui.ctx().clone());
+                }
             }
         }
         ui.add_space(6.0);
@@ -382,7 +396,12 @@ impl App {
         p.circle_filled(c, 20.0, COMP());
         theme::icon(p, c, glyphs::BALANCE, 22.0, Color32::from_rgb(0x14, 0x10, 0x29));
         let x = rect.left() + 66.0;
-        let title = format!("{n} autre{} compromis", if n > 1 { "s" } else { "" });
+        let title = match n {
+            0 if self.items.iter().any(|i| i.role == Role::Compromise) => "Autres compromis".to_string(),
+            0 => "Trouver un compromis".to_string(),
+            1 => "1 autre compromis".to_string(),
+            _ => format!("{n} autres compromis"),
+        };
         p.text(Pos2::new(x, rect.center().y - 11.0), Align2::LEFT_CENTER, title, FontId::new(16.0, xbold_family()), TEXT());
         let sub = "Moins de péages que le Rapide";
         p.text(Pos2::new(x, rect.center().y + 11.0), Align2::LEFT_CENTER, sub, FontId::new(13.0, FontFamily::Proportional), TEXT2());
@@ -392,6 +411,10 @@ impl App {
         p.line_segment([c + Vec2::new(0.0, d), c + Vec2::new(6.0, -d)], s);
         if resp.clicked() {
             self.others_open = !self.others_open;
+            // Ouvrir un tiroir vide lance la première recherche, comme dans l'app d'origine.
+            if self.others_open && n == 0 && self.rounds == 0 {
+                self.start_more(&ui.ctx().clone());
+            }
         }
     }
 

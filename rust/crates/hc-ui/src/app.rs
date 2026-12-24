@@ -18,7 +18,7 @@ use hc_map::{LatLon, MapView, Overlay};
 use serde_json::json;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 mod choice;
@@ -131,6 +131,7 @@ pub fn euros(v: f64) -> String {
 }
 
 pub struct App {
+    ctx: egui::Context,
     map: MapView,
     backend: Arc<Mutex<Backend>>,
     profile: Profile,
@@ -148,7 +149,7 @@ pub struct App {
     fast_total: Option<f64>,
     mascot: Mascot,
     auto: Option<(String, String)>,
-    nav: Option<NavSession>,
+    nav: Option<Arc<Mutex<NavSession>>>,
     auto_nav: bool,
     panel_w: f32,
     sheet: shell::Sheet,
@@ -157,6 +158,11 @@ pub struct App {
     /// Centrer la carte sur le prochain point GPS (bouton de localisation).
     center_next: bool,
     others_open: bool,
+    /// Demandes « Chercher d'autres compromis » déjà faites pour ce trajet, tracés connus avant la dernière, et son bilan.
+    rounds: usize,
+    known_options: Vec<Vec<LatLon>>,
+    plan_ends: Option<(Place, Place)>,
+    more_msg: Option<&'static str>,
     /// Vrai tant que le plan affiche un résultat intermédiaire (la recherche continue).
     refining: bool,
     store: Store,
@@ -214,6 +220,7 @@ impl App {
             map.set_view([p.lat, p.lon], 13.5);
         }
         Self {
+            ctx: ctx.clone(),
             map,
             backend: Arc::new(Mutex::new(backend)),
             profile: store.profile.clone(),
@@ -246,6 +253,10 @@ impl App {
             skin_tip: None,
             center_next: false,
             others_open: false,
+            rounds: 0,
+            known_options: Vec::new(),
+            plan_ends: None,
+            more_msg: None,
             refining: false,
             store,
             trips_view: std::env::var("HC_SCREEN").is_ok_and(|v| v == "trips"),
@@ -272,6 +283,8 @@ impl App {
     }
 
     fn start(&mut self, ctx: &egui::Context) {
+        self.rounds = 0;
+        self.more_msg = None;
         let (Some(a), Some(b)) = (self.from.place.clone(), self.to.place.clone()) else {
             self.error = Some("Choisis un départ et une arrivée dans les suggestions.".into());
             return;
@@ -293,6 +306,23 @@ impl App {
         let saved = |p: &Place| store::Saved { label: p.label.clone(), lat: p.lat, lon: p.lon, at: String::new() };
         self.store.last_plan = Some((saved(&a), saved(&b)));
         self.store.save();
+        self.plan_ends = Some((a.clone(), b.clone()));
+        self.launch(ctx, a, b, None);
+    }
+
+    /// « Chercher d'autres compromis » : élargit la recherche du trajet affiché, dont les cartes restent utilisables.
+    fn start_more(&mut self, ctx: &egui::Context) {
+        // Les lieux du trajet affiché, pas ceux d'une saisie en cours.
+        let Some((a, b)) = self.plan_ends.clone().filter(|_| self.job.is_none()) else { return };
+        self.more_msg = None;
+        self.known_options = self.items.iter().filter(|i| i.role == Role::Compromise).map(|i| i.points.clone()).collect();
+        self.refining = true;
+        self.launch(ctx, a, b, Some(self.rounds));
+        self.rounds += 1;
+    }
+
+    /// Lance le calcul dans son fil ; `more` : demande supplémentaire de compromis.
+    fn launch(&mut self, ctx: &egui::Context, a: Place, b: Place, more: Option<usize>) {
         let (tx, rx): (Sender<Msg>, Receiver<Msg>) = channel();
         let cancel = Arc::new(AtomicBool::new(false));
         self.job = Some(Job { rx, progress: "Démarrage…".into(), cancel: cancel.clone(), started: Instant::now() });
@@ -309,6 +339,7 @@ impl App {
                 pctx.request_repaint();
             };
             planner.anytime = true;
+            planner.more = more;
             let (stx, sctx) = (tx.clone(), ctx.clone());
             planner.on_snapshot = Some(Box::new(move |r| {
                 let _ = stx.send(Msg::Snapshot(Box::new(r)));
@@ -321,6 +352,7 @@ impl App {
             // Réglages propres à ce calcul : le recalcul de guidage partage ce planificateur et ne les veut pas.
             planner.anytime = false;
             planner.on_snapshot = None;
+            planner.more = None;
             let _ = tx.send(Msg::Done(Box::new(res)));
             ctx.request_repaint();
         });
@@ -598,13 +630,22 @@ impl App {
             });
         }
         let first = self.items.is_empty() || self.screen != Screen::Choice;
-        let prev = if first { None } else { self.items.get(self.selected).map(|i| (i.role, i.option)) };
+        let prev = if first { None } else { self.items.get(self.selected).map(|i| (i.role, i.option, i.points.clone())) };
         self.errors = res.errors;
         self.selected = prev
-            .and_then(|(r, o)| items.iter().position(|i| i.role == r && i.option == o))
+            .and_then(|(r, o, pts)| {
+                // Le même tracé d'abord : une nouvelle recherche ne doit pas changer le trajet choisi sans le dire.
+                let same = items.iter().position(|i| i.role == r && i.points == pts);
+                same.or_else(|| items.iter().position(|i| i.role == r && i.option == o))
+            })
             .or_else(|| items.iter().position(|i| i.role == Role::Eco))
             .unwrap_or(0);
         self.items = items;
+        if self.rounds > 0 && !partial {
+            let fresh = self.items.iter().any(|i| i.role == Role::Compromise && !self.known_options.contains(&i.points));
+            self.more_msg = Some(if fresh { "Nouveaux compromis trouvés." } else { "Rien de mieux cette fois." });
+            self.others_open = true;
+        }
         self.screen = Screen::Choice;
         self.refining = partial;
         if first || !partial {
@@ -644,6 +685,8 @@ impl App {
         let mut nav = NavSession::new(it.route.clone(), title, it.color, dest, intent, !demo);
         nav.saving = saving;
         nav.origin_label = self.from.text.clone();
+        let nav = Arc::new(Mutex::new(nav));
+        NavSession::watch(&nav, &self.ctx, &self.backend, &self.profile);
         self.nav = Some(nav);
     }
 
@@ -794,7 +837,7 @@ impl App {
             Appearance::Dark => Mode::Night,
         };
         let (pos, tunnel) = match &self.nav {
-            Some(n) => n.night_context(),
+            Some(n) => n.lock().unwrap_or_else(PoisonError::into_inner).night_context(),
             None => (self.map.center_latlon(), false),
         };
         let now_ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(f64::NAN, |d| d.as_millis() as f64);
@@ -852,24 +895,20 @@ impl App {
         self.update_appearance(&ctx);
         self.updater.poll();
         self.updater.auto(&ctx, self.store.auto_update);
-        if self.nav.is_some() {
+        if let Some(nav) = self.nav.clone() {
+            let mut n = nav.lock().unwrap_or_else(PoisonError::into_inner);
             let mut act = None;
             let (backend, profile) = (self.backend.clone(), self.profile.clone());
             egui::CentralPanel::default().frame(egui::Frame::new()).show(ui, |ui| {
-                if let Some(n) = &mut self.nav {
-                    n.danger_on = self.store.danger_zones;
-                    n.view_3d = self.store.view_3d;
-                    act = n.ui(ui, &mut self.map, &backend, &profile, &mut self.mascot, &self.store);
-                }
+                n.danger_on = self.store.danger_zones;
+                n.view_3d = self.store.view_3d;
+                act = n.ui(ui, &mut self.map, &backend, &profile, &mut self.mascot, &self.store);
             });
-            if let Some(n) = &mut self.nav
-                && n.arrived()
-                && !n.recorded
-                && n.is_real()
-            {
+            if n.arrived() && !n.recorded && n.is_real() {
                 n.recorded = true;
                 n.reward = self.store.record_trip(n.trip());
             }
+            drop(n);
             match act {
                 Some(NavAct::CancelReroute) => self.abort.abort(),
                 Some(NavAct::ToggleVoice) => self.profile.voice = !self.profile.voice,

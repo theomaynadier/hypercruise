@@ -316,6 +316,8 @@ pub struct Kept {
 }
 
 const REUSE_MS: f64 = 10.0 * 60.0 * 1000.0;
+/// Temps accordé à une demande « Chercher d'autres compromis ».
+const MORE_MS: f64 = 30.0 * 1000.0;
 
 pub fn profile_json(p: &Profile) -> Value {
     let rules = costs::rules(p);
@@ -360,6 +362,9 @@ pub struct Planner {
     pub anytime: bool,
     /// Reçoit l'état du plan à chaque nouveau jeu de cartes. Consommé par le prochain `plan`.
     pub on_snapshot: Option<Box<dyn FnMut(PlanResult) + Send>>,
+    /// `Some(n)` : n-ième demande « Chercher d'autres compromis ». Repart des tracés du dernier calcul s'il s'agit du
+    /// même trajet, sinon refait la recherche complète avant de l'élargir. Consommé par le prochain `plan`.
+    pub more: Option<usize>,
 }
 
 struct Req {
@@ -1304,7 +1309,7 @@ impl Discovery<'_> {
             jobs.extend(self.build(run, "freeFast", "fast", d));
         }
         let pending = run.spawn_requests(jobs)?;
-        let mixed = self.interchange_mixes(run, result);
+        let mixed = self.interchange_mixes(run, result, None);
         let mut names: Vec<String> = Vec::new();
         for q in run.collect_requests(pending)? {
             names.extend(q.names);
@@ -1316,7 +1321,8 @@ impl Discovery<'_> {
 
     /// Graphe des échangeurs : calcule les détours locaux possibles le long du Rapide, puis assemble les meilleures
     /// combinaisons au tarif exact. Renvoie vrai si au moins un trajet composé a été ajouté.
-    fn interchange_mixes(&self, run: &mut Run, result: &mut Evaluated) -> R<bool> {
+    /// `more` : ce n'est pas la première fois, on assemble les combinaisons suivantes.
+    fn interchange_mixes(&self, run: &mut Run, result: &mut Evaluated, more: Option<usize>) -> R<bool> {
         let Some(rc) = result.reference() else { return Ok(false) };
         let (mut name, mut backbone) = (rc.name.clone(), rc.normal.clone());
         if self.p.no_highways {
@@ -1372,7 +1378,11 @@ impl Discovery<'_> {
         }
         let max = if self.reference_km > 300.0 { 3 } else { 2 };
         let all = interchanges::combos(&backbone, &links, self.p, if self.p.no_tolls { 4 } else { max });
-        let mut chosen = interchanges::shortlist(&all, self.p.no_tolls);
+        let mut chosen = match more {
+            None => interchanges::shortlist(&all, self.p.no_tolls),
+            Some(round) => interchanges::next_best(&all, round),
+        };
+        let prefix = more.map_or(MIX.to_string(), |round| format!("{MIX}More{round}x"));
         if std::env::var_os("HC_LINKS").is_some() {
             for c in &chosen {
                 let names: Vec<String> = c.links.iter().map(|&l| format!("{}→{}", links[l].window.exit, links[l].window.entry)).collect();
@@ -1393,7 +1403,7 @@ impl Discovery<'_> {
                 .iter()
                 .map(|&l| json!({ "name": links[l].name, "cutFromMeters": links[l].window.cut.0, "cutToMeters": links[l].window.cut.1 }))
                 .collect();
-            reqs.extend(self.build(run, &format!("{MIX}{i}"), "compromise", d).map(|r| r.extra("parts", json!(parts))));
+            reqs.extend(self.build(run, &format!("{prefix}{i}"), "compromise", d).map(|r| r.extra("parts", json!(parts))));
         }
         let composed = run.request_many(reqs)?;
         let mut names = Vec::new();
@@ -1499,6 +1509,7 @@ struct PlanInput<'a> {
     key: &'a str,
     original_points: &'a str,
     extreme_requested: bool,
+    more: Option<usize>,
 }
 
 impl Planner {
@@ -1525,7 +1536,8 @@ impl Planner {
         let (a, b) = (xy(from), xy(to));
         let original_points = format!("{},{}|{},{}", n(a[1]), n(a[0]), n(b[1]), n(b[0]));
         let key = reuse_key(a, b, &p);
-        let reuse = if extreme_requested && start_heading.is_none() {
+        let more = self.more.take().filter(|_| !extreme_requested && start_heading.is_none());
+        let reuse = if (extreme_requested || more.is_some()) && start_heading.is_none() {
             self.last_normal.clone().filter(|k| k.key == key && native.wall_ms() - k.at < REUSE_MS)
         } else {
             None
@@ -1569,6 +1581,7 @@ impl Planner {
             key: &key,
             original_points: &original_points,
             extreme_requested,
+            more,
         };
         let out = self.plan_inner(&mut run, &input, reuse, &mut kept, &mut on_partial);
         let killed = run.killed.load(Ordering::Relaxed);
@@ -1609,8 +1622,50 @@ impl Planner {
                 self.search(run, input, &mut snapping, on_partial)?;
             }
         }
+        if let Some(round) = input.more {
+            Self::search_more(run, input, round)?;
+        }
         let result = run.select_now()?;
         self.finalize(run, input, result, snapping, kept_out)
+    }
+
+    /// « Chercher d'autres compromis » (`HCCompromise.search`) : combinaisons d'échangeurs pas encore essayées, sections
+    /// payantes évitées ailleurs, et d'autres prix du temps et du péage. `round` décale ce qui est essayé.
+    fn search_more(run: &mut Run, input: &PlanInput, round: usize) -> R<()> {
+        (run.progress)("Recherche d'autres compromis…");
+        let p = input.p;
+        // Les tracés repris comptent comme déjà vus : les retrouver ne coûte pas deux rejeux.
+        for name in run.names.clone() {
+            if let Some(raw) = run.data.get(&format!("{ID}-{name}")) {
+                run.seen_geometry.insert(geom_key(raw), name);
+            }
+        }
+        let mut result = run.select_now()?;
+        let Some((km, reference)) = result.reference().map(|c| (c.normal.km, c.normal.clone())) else { return Ok(()) };
+        let seeds = if p.no_tolls || p.no_highways { Vec::new() } else { mix_seeds::seeds(&reference, 6) };
+        let toll_d = if p.no_tolls { 0.0 } else { 0.03 };
+        let deadline = run.native.now_ms() + MORE_MS;
+        let d = Discovery { p, cfg: input.cfg, deadline, reference_km: km, reference_ms: 1000.0, mix_seeds: &seeds, toll_d };
+        if !p.no_tolls {
+            d.interchange_mixes(run, &mut result, Some(round))?;
+        }
+        let tolls = if p.no_tolls || p.no_highways { [0.0; 4] } else { [0.03, 0.03, 0.06, 0.12] };
+        let mut jobs: Vec<Req> = Vec::new();
+        for i in 0..2 {
+            let k = (round * 2 + i) % 4;
+            let mut q = D::new(8000.0);
+            q.time_weight = [8.0, 12.0, 8.0, 4.0][k];
+            q.toll_disutility = tolls[k];
+            jobs.extend(d.build(run, &format!("more{round}Mix{i}"), "compromise", q));
+        }
+        if let Some(seed) = (!seeds.is_empty()).then(|| &seeds[(round + 3) % seeds.len()]) {
+            let mut q = D::new(8000.0);
+            q.nogo = seed.nogo.clone();
+            jobs.extend(d.build(run, &format!("more{round}Section"), "fast", q));
+        }
+        let names: Vec<String> = run.request_many(jobs)?.into_iter().flat_map(|q| q.names).collect();
+        run.evaluate(&names)?;
+        Ok(())
     }
 
     /// `localBegin` : ouvre (ou reprend) la session du moteur.

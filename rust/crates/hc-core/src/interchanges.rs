@@ -362,6 +362,20 @@ pub fn shortlist(all: &[Combo], free_only: bool) -> Vec<Combo> {
     out
 }
 
+/// Combinaisons à essayer quand on en redemande : celles que `shortlist` a laissées de côté, par lots de quatre,
+/// étalées sur toute la part de péage (rien de plus cher et plus lent qu'une autre).
+pub fn next_best(all: &[Combo], round: usize) -> Vec<Combo> {
+    let tried = shortlist(all, false);
+    let mut rest: Vec<&Combo> = all
+        .iter()
+        .filter(|c| !c.links.is_empty() && c.euros.is_finite() && !tried.contains(c))
+        .filter(|c| !all.iter().any(|o| o.seconds < c.seconds - 1.0 && o.euros < c.euros - 0.05))
+        .collect();
+    rest.sort_by(|a, b| a.toll.total_cmp(&b.toll).then(a.seconds.total_cmp(&b.seconds)));
+    let step = rest.len().div_ceil(4).max(1);
+    (0..4).filter_map(|i| rest.get(i * step + round).map(|c| (*c).clone())).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -400,5 +414,8 @@ mod tests {
         let kept = shortlist(&all, false);
         assert!(kept.iter().all(|c| c.links != [1]) && !kept.is_empty());
         assert_eq!(shortlist(&all, true), vec![all[3].clone()]);
+        // Redemander donne d'autres combinaisons, jamais une déjà essayée ni une battue sur les deux tableaux.
+        let more = next_best(&all, 0);
+        assert!(more.iter().all(|c| !kept.contains(c) && c.links != [1]));
     }
 }
