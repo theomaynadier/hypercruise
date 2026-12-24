@@ -58,6 +58,7 @@ Lire d'abord `docs/CAHIER-DES-CHARGES.md` (règles produit et modèle de calcul)
   Mise en page téléphone sur PC : `HC_SIZE=411x731 HC_INSETS=24,49` (fausses barres système). Tout panneau se cale sur `ctx.content_rect()`,
   son fond va au bord avec `theme::edge_painter`. Recalcul : banc `trajets --recalcul`. APK de test : artefact `hypercruise-rs-debug` de la CI ;
   émulateur en Vulkan obligatoire (`-gpu swiftshader_indirect`, sans `-feature -Vulkan`), ≈ 4 Go de RAM.
+  Cartes sur émulateur : passer par « Télécharger et comparer » ; un `adb push` crée un dossier au nom de `shell`, parfois illisible par l'app.
 - **Les tests de parité s'ignorent en silence** sans `build/oracle-tape` et `build/oracle-js` (un test à 0,00 s n'a rien vérifié). Les oracles dépendent
   des cartes RD5 locales : si les cartes changent, les régénérer avec le Java (`rust/oracle/README.md`) avant de croire à une régression.
 - **PC de Théo souvent chargé** : une seule tâche lourde à la fois, peu de cœurs (`-j 3`), priorité basse. Des bancs en parallèle l'ont déjà fait planter.

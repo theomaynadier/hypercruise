@@ -47,7 +47,8 @@ Référence : `node tools/screens/tour.cjs` (58 écrans jour/nuit de la 0.8.90).
 - [x] Annuler un recalcul pendant le guidage — *essayé au clic : « Recalcul annulé. Je garde ton trajet. »*
 - [x] Le recalcul garde le mode choisi — *banc `--recalcul` : l'Éco reste à 0 € de péage sur les 5 trajets essayés, voir `bench/modes-rust.md`*
 - [x] Android : service de premier plan, icône, reprise après arrière-plan — *émulateur, GPS simulé : service actif et processeur maintenu écran éteint, annonce vocale jouée après l'extinction (journal), guidage retrouvé au retour. Le son n'a pas été écouté*
-- [x] Android : panneaux et boutons hors des barres du système — *vu sur émulateur, corrigé, recontrôlé sur PC avec `HC_INSETS=24,49` ; pas revu sur Android depuis*
+- [x] Android : panneaux et boutons hors des barres du système — *corrigé puis revu sur émulateur : accueil, recherche, planification, choix, guidage*
+- [x] Android : téléchargement des cartes depuis l'app — *émulateur : 2 cartes (213 Mo) téléchargées et vérifiées, puis trajet calculé*
 
 ## 5. Vérification
 
