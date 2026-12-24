@@ -92,6 +92,8 @@ struct Item {
     note: String,
     color: Color32,
     route: Route,
+    /// Comment la route a été trouvée : le recalcul en guidage repart dans le même esprit.
+    strategy: Option<serde_json::Map<String, serde_json::Value>>,
     cost: CostBreakdown,
     points: Vec<LatLon>,
     option: bool,
@@ -611,6 +613,7 @@ impl App {
                 points: r.route.coordinates().to_vec(),
                 cost: cost_breakdown(&r.route, p),
                 route: r.route.clone(),
+                strategy: r.routing_strategy.clone(),
                 option: false,
                 jams: jam_lines(&r.route),
             });
@@ -635,6 +638,7 @@ impl App {
                 points: o.route.coordinates().to_vec(),
                 cost: cost_breakdown(&o.route, p),
                 route: o.route.clone(),
+                strategy: Some(o.routing_strategy.clone()),
                 option: true,
                 jams: jam_lines(&o.route),
             });
@@ -697,6 +701,7 @@ impl App {
         });
         let mut nav = NavSession::new(it.route.clone(), title, it.color, dest, intent, !demo);
         nav.saving = saving;
+        nav.strategy = it.strategy.clone();
         nav.origin_label = self.from.text.clone();
         let nav = Arc::new(Mutex::new(nav));
         NavSession::watch(&nav, &self.ctx, &self.backend, &self.profile);

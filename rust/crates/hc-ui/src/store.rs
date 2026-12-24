@@ -364,7 +364,7 @@ impl Store {
     }
 
     pub fn month_saving_back(&self, back: u32) -> f64 {
-        self.month_trips(back).iter().map(|t| t.saving).sum()
+        self.month_trips(back).iter().fold(0.0, |n, t| n + t.saving)
     }
 
     /// Dernier trajet terminé vers un lieu à moins de 300 m de `p` (`lastTripTo`).
@@ -373,7 +373,7 @@ impl Store {
     }
 
     pub fn month_saving(&self) -> f64 {
-        self.this_month().iter().map(|t| t.saving).sum()
+        self.this_month().iter().fold(0.0, |n, t| n + t.saving)
     }
 
     /// Économies par semaine du mois (cinq barres : jours 1-7, 8-14, …).

@@ -669,7 +669,8 @@ impl LocalEngine {
         }
         let positions: Vec<&str> = points.split('|').collect();
         if op == "corridor" {
-            if mode != "compromise" || positions.len() < 3 || positions.len() > 14 {
+            // Écart voulu avec le Java (Compromis seul, 14 points) : l'Éco aussi se rejoint, avec un point par tronçon payant.
+            if !matches!(mode.as_str(), "compromise" | "thermal") || positions.len() < 3 || positions.len() > 32 {
                 return Err("Points de continuité invalides".into());
             }
         } else if positions.len() != 2 {

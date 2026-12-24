@@ -87,6 +87,8 @@ pub struct NavSession {
     leg_text: String,
     /// Mode demandé en route : adopté seulement si le recalcul aboutit.
     pending_mode: Option<(Intent, &'static str)>,
+    /// Stratégie de la route suivie, pour recalculer dans le même esprit.
+    pub strategy: Option<serde_json::Map<String, Value>>,
     /// Ce que l'arrivée a rapporté (vraie navigation seulement), et déroulé du bilan.
     pub reward: Option<Reward>,
     arrived_at: Option<Instant>,
@@ -172,6 +174,7 @@ impl NavSession {
             leg: 0.0,
             leg_text: String::new(),
             pending_mode: None,
+            strategy: None,
             reward: None,
             arrived_at: None,
             skip_show: false,
@@ -283,6 +286,7 @@ impl NavSession {
                         // Le gain annoncé valait pour l'ancienne route : on ne l'invente pas pour la nouvelle.
                         self.saving = None;
                     }
+                    self.strategy = out.routing_strategy;
                     self.set_route(out.route);
                     self.say("recalculated");
                 }
@@ -452,16 +456,28 @@ impl NavSession {
             (self.to.clone(), self.route.clone(), self.g.progress, self.heading, self.pending_mode.map_or(self.intent, |m| m.0));
         let (backend, mut profile, ctx) = (backend.clone(), profile.clone(), ctx.clone());
         profile.extreme = false;
+        let keep = self.pending_mode.is_none();
+        let strategy = self.strategy.clone().filter(|_| keep);
         std::thread::spawn(move || {
             let mut guard = backend.lock().unwrap();
             let Backend { native, planner } = &mut *guard;
-            let context = RerouteContext { route: &route, progress, compromise_choice: None };
+            let context = RerouteContext { route: &route, progress, keep, compromise_choice: None };
             let mode = if intent == Intent::Compromise { "compromise" } else { "eco" };
             let mut shared = crate::traffic::SharedTraffic;
             let traffic: Option<&mut dyn hc_core::planner::Traffic> =
                 if hc_core::planner::Traffic::enabled(&shared) { Some(&mut shared) } else { None };
-            let r =
-                planner.reroute(native, traffic, &from, &to, &profile, intent == Intent::Fast, Some(heading), mode, None, Some(&context));
+            let r = planner.reroute(
+                native,
+                traffic,
+                &from,
+                &to,
+                &profile,
+                intent == Intent::Fast,
+                Some(heading),
+                mode,
+                strategy.as_ref(),
+                Some(&context),
+            );
             let _ = tx.send(r);
             ctx.request_repaint();
         });

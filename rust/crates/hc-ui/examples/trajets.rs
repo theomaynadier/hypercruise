@@ -5,6 +5,7 @@
 
 use hc_core::planner::{PlannedRoute, Planner};
 use hc_core::profile::Profile;
+use hc_core::reroute::RerouteContext;
 use hc_ui::engine::{Backend, EngineNative, default_parallelism, segments_dir};
 use serde_json::{Value, json};
 use std::io::Write;
@@ -106,17 +107,64 @@ fn toll(r: &hc_core::route::Route, p: &Profile) -> f64 {
     hc_core::costs::cost_breakdown(r, p).toll_euros.unwrap_or(f64::NAN)
 }
 
+/// Recalcule chaque carte après 10 % du trajet, comme en guidage, et compare à ce qui restait de la route suivie.
+fn reroutes(backend: &mut Backend, cards: &[PlannedRoute], to: &Value, p: &Profile) {
+    backend.planner.anytime = false;
+    // Chaque carte dans son mode, puis le passage à l'Éco demandé en roulant sur le Rapide.
+    let switch = cards.iter().find(|r| r.selection_role == "fast").map(|r| (r, "economy", false));
+    for (r, role, keep) in cards.iter().map(|r| (r, r.selection_role.as_str(), true)).chain(switch) {
+        let total = r.route.cumulative().last().copied().unwrap_or(0.0);
+        let progress = total * 0.1;
+        let (a, b) = (r.route.geom.point_at(progress), r.route.geom.point_at(progress + 30.0));
+        let heading = ((b[1] - a[1]) * a[0].to_radians().cos()).atan2(b[0] - a[0]).to_degrees().rem_euclid(360.0);
+        let from = json!({ "lat": a[0], "lon": a[1], "label": "Position" });
+        let context = RerouteContext { route: &r.route, progress, keep, compromise_choice: None };
+        let mode = if role == "compromise" { "compromise" } else { "eco" };
+        let t = std::time::Instant::now();
+        let out = backend.planner.reroute(
+            &mut backend.native,
+            None,
+            &from,
+            to,
+            p,
+            role == "fast",
+            Some(heading),
+            mode,
+            r.routing_strategy.as_ref().filter(|_| keep),
+            Some(&context),
+        );
+        let secs = t.elapsed().as_secs_f64();
+        let left = (r.route.seconds * 0.9 / 60.0, r.route.km * 0.9, toll(&r.route, p));
+        match out {
+            Err(e) => println!("  {} {role:<10} {secs:>5.1} s · ÉCHEC {}", if keep { "recalcul" } else { "bascule " }, e.message),
+            Ok(n) => println!(
+                "  {} {role:<10} {secs:>5.1} s · restait ≈ {:.0} min {:.0} km, péage ≤ {:.2} € · devient {:.0} min {:.0} km, péage {:.2} €{}",
+                if keep { "recalcul" } else { "bascule " },
+                left.0,
+                left.1,
+                left.2,
+                n.route.seconds / 60.0,
+                n.route.km,
+                toll(&n.route, p),
+                n.fallback_reason.map(|f| format!(" (repli : {f})")).unwrap_or_default()
+            ),
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut profile = Profile::default();
     let mut json_out: Option<std::fs::File> = None;
     let mut encore = 0usize;
+    let mut recalcul = false;
     let mut trips: Vec<String> = Vec::new();
     let mut it = args.into_iter();
     while let Some(a) = it.next() {
         match a.as_str() {
             "--sans-peage" => profile.no_tolls = true,
             "--sans-autoroute" => profile.no_highways = true,
+            "--recalcul" => recalcul = true,
             "--gros-axes" => profile.force_main_axes = true,
             "--encore" => encore = it.next().and_then(|n| n.parse().ok()).expect("nombre de relances"),
             "--json" => json_out = Some(std::fs::File::create(it.next().expect("fichier")).expect("création")),
@@ -209,6 +257,9 @@ fn main() {
                             );
                         }
                     }
+                }
+                if recalcul {
+                    reroutes(&mut backend, &plan.routes, &place(b), &profile);
                 }
                 if let Some(f) = &mut json_out {
                     let _ = writeln!(f, "{}", json!({ "trip": trip, "seconds": secs, "first": shown, "cards": rows }));

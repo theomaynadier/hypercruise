@@ -104,7 +104,10 @@ impl App {
             let (area, _) = ui.allocate_exact_size(Vec2::new(rect.width(), height), Sense::click_and_drag());
             let round = CornerRadius { nw: 28, ne: 28, sw: 0, se: 0 };
             ui.painter().add(theme::card_shadow().as_shape(area, round));
-            ui.painter().rect_filled(area, round, SURFACE());
+            // Jusqu'en bas de l'écran, sous la barre de navigation d'Android.
+            let full = ctx.viewport_rect();
+            let to_edge = Rect::from_min_max(area.min, Pos2::new(area.right(), full.bottom().max(area.bottom())));
+            ui.painter().with_clip_rect(full).rect_filled(to_edge, round, SURFACE());
             let bar = Rect::from_center_size(Pos2::new(area.center().x, area.top() + 13.0), Vec2::new(42.0, 5.0));
             ui.painter().rect_filled(bar, CornerRadius::same(3), LINE());
             let grip = Rect::from_min_size(area.min, Vec2::new(area.width(), 64.0));
@@ -165,7 +168,9 @@ impl App {
         let id = egui::Id::new(("page", self.screen as u8));
         egui::Area::new(id).order(egui::Order::Foreground).fixed_pos(rect.min).constrain(false).show(ctx, |ui| {
             let (area, _) = ui.allocate_exact_size(rect.size(), Sense::click_and_drag());
-            ui.painter().rect_filled(area, 0.0, if self.screen == Screen::Plan { SURFACE() } else { PAGE() });
+            let full = ctx.viewport_rect();
+            let color = if self.screen == Screen::Plan { SURFACE() } else { PAGE() };
+            ui.painter().with_clip_rect(full).rect_filled(full.union(area), 0.0, color);
             let inner = area.shrink2(Vec2::new(18.0, 12.0));
             let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner));
             let ctx = child.ctx().clone();
