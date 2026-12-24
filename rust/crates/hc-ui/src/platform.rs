@@ -30,6 +30,8 @@ pub trait LocationSource: Send + Sync {
     /// Demande l'autorisation et démarre les mises à jour (idempotent).
     fn start(&self);
     fn stop(&self);
+    /// Début ou fin d'un vrai guidage (Android : service de premier plan).
+    fn guidance(&self, _on: bool) {}
     /// Dernier point reçu, une seule fois (`None` s'il n'y en a pas de nouveau).
     fn take_fix(&self) -> Option<Fix>;
     fn state(&self) -> GpsState;

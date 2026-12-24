@@ -1,0 +1,47 @@
+//! Généré par tools/icons/build-rust-font.py (Phosphor Icons, MIT) — ne pas modifier à la main.
+#![allow(dead_code)]
+
+pub const ARROW: char = '\u{e000}';
+pub const BACK: char = '\u{e001}';
+pub const BALANCE: char = '\u{e002}';
+pub const CAR: char = '\u{e003}';
+pub const CHECK: char = '\u{e004}';
+pub const CHEVRON: char = '\u{e005}';
+pub const CLOSE: char = '\u{e006}';
+pub const DOWNLOAD: char = '\u{e007}';
+pub const EDIT: char = '\u{e008}';
+pub const EXPAND: char = '\u{e009}';
+pub const EXPORT: char = '\u{e00a}';
+pub const FLAG: char = '\u{e00b}';
+pub const FUEL: char = '\u{e00c}';
+pub const GOAL: char = '\u{e00d}';
+pub const HISTORY: char = '\u{e00e}';
+pub const HOME: char = '\u{e00f}';
+pub const INFO: char = '\u{e010}';
+pub const LEAF: char = '\u{e011}';
+pub const LIST: char = '\u{e012}';
+pub const LOCATE: char = '\u{e013}';
+pub const LOCK: char = '\u{e014}';
+pub const MAP2D: char = '\u{e015}';
+pub const MAP3D: char = '\u{e016}';
+pub const MENU: char = '\u{e017}';
+pub const MORE: char = '\u{e018}';
+pub const MOTORWAY: char = '\u{e019}';
+pub const MOUNTAIN: char = '\u{e01a}';
+pub const MUTED: char = '\u{e01b}';
+pub const NAV: char = '\u{e01c}';
+pub const NORTH: char = '\u{e01d}';
+pub const PIN: char = '\u{e01e}';
+pub const PLAY: char = '\u{e01f}';
+pub const RADAR: char = '\u{e020}';
+pub const ROAD: char = '\u{e021}';
+pub const ROUTE: char = '\u{e022}';
+pub const SEARCH: char = '\u{e023}';
+pub const SETTINGS: char = '\u{e024}';
+pub const SOUND: char = '\u{e025}';
+pub const SPEED: char = '\u{e026}';
+pub const STOP: char = '\u{e027}';
+pub const SWAP: char = '\u{e028}';
+pub const TOLL: char = '\u{e029}';
+pub const WALLET: char = '\u{e02a}';
+pub const WORK: char = '\u{e02b}';

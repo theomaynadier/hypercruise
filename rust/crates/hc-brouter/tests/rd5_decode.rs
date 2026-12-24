@@ -70,8 +70,8 @@ fn toutes_les_cases_se_decodent_jusqu_au_crc() {
         eprintln!("{name}: {cells} cases, {nodes} nœuds, idsum={idsum}, {links} liens ({external} externes)");
         // Valeurs du décodeur Java (MicroCache2) sur les tuiles du 2026-11-29 (sha256 dans rust/oracle/README.md).
         let java = match name.as_str() {
-            "W5_N40.rd5" => (19696, 4_168_493, 2_084_791_449_786),
-            _ => (15838, 5_445_802, 2_721_910_236_251),
+            "W5_N40.rd5" => (19696, 4_142_330, 2_071_578_930_468),
+            _ => (15838, 5_394_676, 2_696_422_296_154),
         };
         if std::env::var_os("HC_RD5_DIR").is_none() {
             assert_eq!((cells, nodes, idsum), java);

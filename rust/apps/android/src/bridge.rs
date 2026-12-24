@@ -84,6 +84,18 @@ impl LocationSource for AndroidLocation {
         });
     }
 
+    fn guidance(&self, on: bool) {
+        with_bridge(&self.app, |env, act, class| {
+            env.call_static_method(
+                class,
+                jni::jni_str!("guidance"),
+                jni::jni_sig!("(Landroid/app/Activity;Z)V"),
+                &[JValue::Object(act), JValue::Bool(on)],
+            )?;
+            Ok(())
+        });
+    }
+
     fn take_fix(&self) -> Option<Fix> {
         // Permission accordée après coup, GPS activé en cours de route : on réessaie toutes les 2 s.
         if self.state.load(Ordering::Relaxed) == GpsState::Unavailable as u8

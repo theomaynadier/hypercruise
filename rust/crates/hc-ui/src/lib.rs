@@ -2,8 +2,10 @@
 
 mod app;
 pub mod engine;
+mod glyphs;
 mod icons;
 pub mod maps;
+mod mascot;
 mod navigation;
 pub mod places;
 pub mod platform;

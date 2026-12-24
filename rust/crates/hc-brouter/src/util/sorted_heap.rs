@@ -49,10 +49,8 @@ impl<V: Copy> SortedHeap<V> {
     /// Visite les valeurs présentes (ordre quelconque).
     pub fn for_each(&self, mut f: impl FnMut(V)) {
         for b in &self.bins {
-            for j in b.lp..b.binsize {
-                if let Some(v) = b.vla[j] {
-                    f(v);
-                }
+            for v in b.vla[b.lp..b.binsize].iter().flatten() {
+                f(*v);
             }
         }
     }

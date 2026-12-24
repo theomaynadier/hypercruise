@@ -42,8 +42,11 @@ pub fn allowed(route: &Route, p: &Profile) -> bool {
     if route.roads.status != "ready" {
         return false;
     }
-    let toll_euros = route.toll_quote.as_ref().and_then(|q| q.euros).unwrap_or(0.0);
-    if p.no_tolls && (route.toll || route.roads.toll || toll_euros > 0.0) {
+    // Un tronçon concédé dont le tarif publié est 0 € (A64 entre Tarbes-Est et Capvern) n'est pas un péage ;
+    // sans devis complet, le doute interdit le trajet.
+    let quote = route.toll_quote.as_ref();
+    let free = quote.is_some_and(|q| q.complete && q.euros.is_some_and(|e| e <= 0.0));
+    if p.no_tolls && (quote.and_then(|q| q.euros).unwrap_or(0.0) > 0.0 || ((route.toll || route.roads.toll) && !free)) {
         return false;
     }
     if p.no_highways && route.roads.segments.iter().any(|s| s.road_class == "motorway") {

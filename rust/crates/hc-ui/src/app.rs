@@ -3,12 +3,13 @@
 
 use crate::engine::{Backend, EngineNative, segments_dir};
 use crate::icons;
-use crate::navigation::{Intent, NavSession};
+use crate::mascot::Mascot;
+use crate::navigation::{Act as NavAct, Intent, NavSession};
 use crate::places::{self, Kind, Place, Suggestion};
 use crate::platform;
 use crate::store::{self, Appearance, Store};
 use crate::theme::{self, *};
-use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, StrokeKind, TextureHandle, Vec2};
+use egui::{Align2, Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, StrokeKind, Vec2};
 use hc_core::costs::{CostBreakdown, cost_breakdown};
 use hc_core::planner::{PlanError, PlanResult, Planner};
 use hc_core::profile::Profile;
@@ -20,8 +21,13 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+mod choice;
+mod garage;
+mod home;
 mod pick;
 mod screens;
+mod shell;
+pub(crate) use home::menu_row;
 
 const PANEL_W: f32 = 420.0;
 
@@ -81,6 +87,8 @@ struct Item {
     role: Role,
     title: String,
     sub: String,
+    /// Où l'on sort, où l'on rentre ; ou « même route que… » (vide sinon).
+    note: String,
     color: Color32,
     route: Route,
     cost: CostBreakdown,
@@ -100,6 +108,7 @@ enum Screen {
     Bilan,
     History,
     Detail,
+    Garage,
 }
 
 fn hex(s: &str, default: Color32) -> Color32 {
@@ -137,11 +146,16 @@ pub struct App {
     screen: Screen,
     fast_seconds: f64,
     fast_total: Option<f64>,
-    mascot: Option<TextureHandle>,
+    mascot: Mascot,
     auto: Option<(String, String)>,
     nav: Option<NavSession>,
     auto_nav: bool,
     panel_w: f32,
+    sheet: shell::Sheet,
+    /// Nom ou condition de la dernière tenue touchée.
+    skin_tip: Option<String>,
+    /// Centrer la carte sur le prochain point GPS (bouton de localisation).
+    center_next: bool,
     others_open: bool,
     /// Vrai tant que le plan affiche un résultat intermédiaire (la recherche continue).
     refining: bool,
@@ -185,8 +199,6 @@ pub struct App {
 impl App {
     pub fn new(ctx: &egui::Context) -> Self {
         theme::apply(ctx);
-        let img = egui::ColorImage::from_rgba_unmultiplied([160, 160], include_bytes!("../assets/mascot160.rgba"));
-        let mascot = Some(ctx.load_texture("mascot", img, egui::TextureOptions::LINEAR));
         let native = EngineNative::new(segments_dir());
         let abort = native.abort_handle();
         let backend = Backend { native, planner: Planner { parallel: crate::engine::default_parallelism(), ..Planner::default() } };
@@ -196,8 +208,13 @@ impl App {
             .flatten();
         let endpoint = |s: &store::Saved| Endpoint::with_place(Place { label: s.label.clone(), lat: s.lat, lon: s.lon });
         let auto = std::env::var("HC_AUTOPLAN").ok().and_then(|v| v.split_once('|').map(|(a, b)| (a.to_string(), b.to_string())));
+        let mut map = MapView::new(ctx.clone());
+        // On ouvre sur un lieu connu, jamais sur une carte de France vide de sens.
+        if let Some(p) = store.home.as_ref().or(store.destinations.first()) {
+            map.set_view([p.lat, p.lon], 13.5);
+        }
         Self {
-            map: MapView::new(ctx.clone()),
+            map,
             backend: Arc::new(Mutex::new(backend)),
             profile: store.profile.clone(),
             from: restored.as_ref().map_or_else(Endpoint::default, |r| endpoint(&r.0)),
@@ -212,6 +229,7 @@ impl App {
             screen: match std::env::var("HC_SCREEN").as_deref() {
                 Ok("menu") => Screen::Menu,
                 Ok("settings") => Screen::Settings,
+                Ok("garage") => Screen::Garage,
                 Ok("bilan") => Screen::Bilan,
                 Ok("trips") | Ok("history") => Screen::History,
                 _ if auto.is_some() || restored.is_some() => Screen::Plan,
@@ -219,11 +237,14 @@ impl App {
             },
             fast_seconds: 0.0,
             fast_total: None,
-            mascot,
+            mascot: Mascot::default(),
             nav: None,
             auto_nav: std::env::var("HC_AUTONAV").is_ok(),
             auto,
             panel_w: PANEL_W,
+            sheet: shell::Sheet::default(),
+            skin_tip: None,
+            center_next: false,
             others_open: false,
             refining: false,
             store,
@@ -320,6 +341,9 @@ impl App {
         if let (Some(since), Some(loc)) = (self.locating, platform::location()) {
             if let Some(fix) = loc.take_fix() {
                 let label = "Ma position".to_string();
+                if std::mem::take(&mut self.center_next) {
+                    self.map.set_view([fix.lat, fix.lon], 15.0);
+                }
                 let e = Endpoint::with_place(Place { label, lat: fix.lat, lon: fix.lon });
                 match self.locating_for {
                     Which::From => self.from = e,
@@ -530,16 +554,17 @@ impl App {
         let mut items = Vec::new();
         for r in &res.routes {
             let (role, color) = match r.selection_role.as_str() {
-                "economy" => (Role::Eco, ECO),
-                "fast" => (Role::Fast, FAST),
+                "economy" => (Role::Eco, ECO()),
+                "fast" => (Role::Fast, FAST()),
                 "variant" => (Role::Variant, GRAY_ROUTE),
-                _ => (Role::Compromise, COMP),
+                _ => (Role::Compromise, COMP()),
             };
             let _ = hex(r.color, color);
             items.push(Item {
                 role,
                 title: r.route.label.clone(),
                 sub: traffic_sub(&r.route),
+                note: choice::note(&r.selection_reasons, &choice::bypasses(r.routing_strategy.as_ref()), &r.route),
                 color,
                 points: r.route.coordinates().to_vec(),
                 cost: cost_breakdown(&r.route, p),
@@ -563,7 +588,8 @@ impl App {
                 .filter(|s| !s.is_empty())
                 .collect::<Vec<_>>()
                 .join(" · "),
-                color: COMP,
+                note: String::new(),
+                color: COMP(),
                 points: o.route.coordinates().to_vec(),
                 cost: cost_breakdown(&o.route, p),
                 route: o.route.clone(),
@@ -630,10 +656,9 @@ impl App {
                 if theme::round_button(ui, 44.0, |p, c| icons::back(p, c, 8.0, TEXT())).clicked() {
                     went_back = true;
                 }
-            } else if let Some(m) = &self.mascot {
+            } else {
                 let (rect, _) = ui.allocate_exact_size(Vec2::splat(44.0), Sense::hover());
-                ui.painter().circle_filled(rect.center(), 22.0, ACCENT_SOFT());
-                ui.painter().image(m.id(), rect.shrink(2.0), Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
+                self.mascot.badge(ui.painter(), rect.center(), 22.0, self.store.skin());
             }
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
@@ -668,290 +693,9 @@ impl App {
             let x = rect.left() + (rect.width() + w) * t - w;
             let bar = Rect::from_min_max(Pos2::new(x.max(rect.left()), rect.top()), Pos2::new((x + w).min(rect.right()), rect.bottom()));
             if bar.width() > 0.0 {
-                ui.painter().rect_filled(bar, CornerRadius::same(3), ACCENT);
+                ui.painter().rect_filled(bar, CornerRadius::same(3), ACCENT());
             }
         });
-    }
-
-    fn role_style(role: Role) -> (&'static str, Color32, Color32, Color32) {
-        match role {
-            Role::Eco => ("ÉCO", ECO, Color32::WHITE, ECO_SOFT()),
-            Role::Compromise => ("COMPROMIS", COMP, TEXT(), COMP_SOFT()),
-            Role::Fast => ("RAPIDE", LINE(), TEXT(), FAST_SOFT()),
-            Role::Variant => ("VARIANTE", LINE(), TEXT2(), SURFACE2()),
-        }
-    }
-
-    /// Carte d'itinéraire (gabarit commun à tous les rôles).
-    fn route_card(&self, ui: &mut egui::Ui, i: usize) -> Response2 {
-        let it = &self.items[i];
-        let sel = i == self.selected;
-        let (label, chip_bg, chip_fg, tint) = Self::role_style(it.role);
-        let h = if it.sub.is_empty() { 100.0 } else { 118.0 };
-        let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), h), Sense::click());
-        let accent = match it.role {
-            Role::Eco => ECO,
-            Role::Compromise => COMP,
-            Role::Fast => FAST,
-            Role::Variant => TEXT2(),
-        };
-        let p = ui.painter();
-        p.rect_filled(
-            rect,
-            CornerRadius::same(16),
-            if sel {
-                tint
-            } else if resp.hovered() {
-                SURFACE2()
-            } else {
-                SURFACE()
-            },
-        );
-        p.rect_stroke(
-            rect,
-            CornerRadius::same(16),
-            Stroke::new(if sel { 2.0 } else { 1.0 }, if sel { accent } else { LINE() }),
-            StrokeKind::Inside,
-        );
-        let l = rect.left() + 14.0;
-        // pastille de rôle
-        let g = p.layout_no_wrap(label.to_string(), FontId::new(12.5, bold_family()), chip_fg);
-        let chip = Rect::from_min_size(Pos2::new(l, rect.top() + 12.0), Vec2::new(g.size().x + 20.0, 24.0));
-        p.rect_filled(chip, CornerRadius::same(7), chip_bg);
-        p.galley(chip.center() - g.size() / 2.0, g, chip_fg);
-        if !it.title.is_empty() && it.option {
-            p.text(
-                Pos2::new(chip.right() + 8.0, chip.center().y),
-                Align2::LEFT_CENTER,
-                &it.title,
-                FontId::new(13.0, bold_family()),
-                TEXT2(),
-            );
-        }
-        // péage à droite
-        let toll_known = it.cost.toll_euros;
-        let (toll_txt, toll_col) = match (it.cost.complete, toll_known) {
-            (true, Some(t)) if t >= 0.005 => (format!("péage {}", euros(t)), TOLL),
-            (true, _) => ("sans péage".to_string(), TEXT2()),
-            _ => ("péage inconnu".to_string(), TOLL),
-        };
-        p.text(Pos2::new(rect.right() - 14.0, chip.center().y), Align2::RIGHT_CENTER, toll_txt, FontId::new(14.0, bold_family()), toll_col);
-        // durée
-        let y = rect.top() + 58.0;
-        p.text(Pos2::new(l, y), Align2::LEFT_CENTER, duration(it.route.seconds), FontId::new(28.0, xbold_family()), TEXT());
-        // gain à droite
-        match (it.role, self.fast_total, it.cost.total_euros) {
-            (Role::Fast, _, _) => {
-                p.text(Pos2::new(rect.right() - 14.0, y), Align2::RIGHT_CENTER, "référence", FontId::new(15.0, bold_family()), TEXT2());
-            }
-            (_, Some(f), Some(c)) if it.cost.complete => {
-                let g = f - c;
-                let (txt, col) = if g >= 0.005 { (format!("−{}", euros(g)), ECO_INK) } else { (format!("+{}", euros(-g)), TOLL) };
-                p.text(Pos2::new(rect.right() - 14.0, y), Align2::RIGHT_CENTER, txt, FontId::new(22.0, xbold_family()), col);
-            }
-            _ => {
-                p.text(Pos2::new(rect.right() - 14.0, y), Align2::RIGHT_CENTER, "coût incertain", FontId::new(14.0, bold_family()), TOLL);
-            }
-        }
-        // ligne du bas
-        let fuel = it.cost.fuel_euros.map_or(String::new(), |f| format!("carburant {}", euros(f)));
-        let line = if it.role == Role::Fast {
-            fuel
-        } else {
-            let d = it.route.seconds - self.fast_seconds;
-            let sign = if d >= 0.0 { "+" } else { "−" };
-            format!("{sign}{} · {fuel}", duration(d))
-        };
-        p.text(Pos2::new(l, rect.top() + 84.0), Align2::LEFT_CENTER, line, FontId::new(13.5, theme::bold_family()), TEXT2());
-        if !it.sub.is_empty() {
-            p.text(Pos2::new(l, rect.top() + 104.0), Align2::LEFT_CENTER, &it.sub, FontId::new(12.5, FontFamily::Proportional), TEXT2());
-        }
-        Response2(resp)
-    }
-
-    /// Phrase du copilote pour la route choisie (`updateRouteStory`) : gain face au Rapide, jamais un chiffre inventé.
-    fn copilot_say(&self) -> Option<String> {
-        let it = self.items.get(self.selected)?;
-        let eco = self.items.iter().find(|i| i.role == Role::Eco);
-        let span = |m: i64| if m >= 60 { format!("{} h {:02}", m / 60, m % 60) } else { format!("{m} min") };
-        let gain = |x: &Item| match (self.fast_total, x.cost.total_euros) {
-            (Some(f), Some(c)) if x.cost.complete => Some(f - c),
-            _ => None,
-        };
-        let minutes = |x: &Item| ((x.route.seconds - self.fast_seconds) / 60.0).round() as i64;
-        Some(if it.role == Role::Fast {
-            match eco.and_then(|e| gain(e).map(|g| (g, -minutes(e)))) {
-                Some((g, m)) if g > 0.005 => {
-                    format!(
-                        "Le Rapide te coûte {} de plus{}",
-                        euros(g),
-                        if m > 0 { format!(" pour {} de moins.", span(m)) } else { ".".into() }
-                    )
-                }
-                _ => "Le Rapide est la référence : les gains des autres routes se comptent par rapport à lui.".to_string(),
-            }
-        } else {
-            let (name, article) = match it.role {
-                Role::Eco => ("Éco", "L'"),
-                Role::Variant => ("Variante", "La "),
-                _ => ("Compromis", "Le "),
-            };
-            match gain(it) {
-                Some(g) => {
-                    let m = minutes(it);
-                    format!(
-                        "{article}{name} te fait gagner {}{}",
-                        euros(g.max(0.0)),
-                        if m > 1 { format!(" pour {} de plus.", span(m)) } else { " sans perdre de temps.".into() }
-                    )
-                }
-                None => format!("Gain {} {name} à confirmer : estimation incomplète.", if it.role == Role::Eco { "de l'" } else { "du" }),
-            }
-        })
-    }
-
-    /// Ligne « route » (`routeLine`) : carburant, péage, distance.
-    fn route_line(&self) -> Option<String> {
-        let it = self.items.get(self.selected)?;
-        let toll = if it.cost.complete {
-            match it.cost.toll_euros {
-                Some(t) if t > 0.005 => format!("péage {}", euros(t)),
-                _ => "sans péage".to_string(),
-            }
-        } else {
-            "péages à confirmer".to_string()
-        };
-        Some(
-            [it.cost.fuel_euros.map(|f| format!("Carburant {}", euros(f))), Some(toll), Some(format!("{:.0} km", it.route.km))]
-                .into_iter()
-                .flatten()
-                .collect::<Vec<_>>()
-                .join(" · "),
-        )
-    }
-
-    fn choice_panel(&mut self, ui: &mut egui::Ui) {
-        let sub = format!("{} → {}", short(&self.from.text), short(&self.to.text));
-        if self.header(ui, "Choisis ta route", Some(sub), true) {
-            self.screen = Screen::Plan;
-            return;
-        }
-        ui.add_space(8.0);
-        if self.refining
-            && let Some(j) = &self.job
-        {
-            let step = j.progress.clone();
-            let mut stop = false;
-            egui::Frame::new().fill(ACCENT_SOFT()).corner_radius(CornerRadius::same(14)).inner_margin(egui::Margin::symmetric(12, 8)).show(
-                ui,
-                |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.horizontal(|ui| {
-                        ui.vertical(|ui| {
-                            ui.spacing_mut().item_spacing.y = 1.0;
-                            ui.label(bold("Je cherche de meilleures routes…", 14.0));
-                            ui.label(body(step, 12.0));
-                        });
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::chip(ui, "Arrêter", false).clicked() {
-                                stop = true;
-                            }
-                        });
-                    });
-                    let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 4.0), Sense::hover());
-                    ui.painter().rect_filled(
-                        rect,
-                        CornerRadius::same(2),
-                        pick(Color32::from_rgb(0xD9, 0xCE, 0xF3), Color32::from_rgb(0x3B, 0x30, 0x70)),
-                    );
-                    let t = (ui.input(|i| i.time) * 0.9).fract() as f32;
-                    let w = rect.width() * 0.3;
-                    let x = rect.left() + (rect.width() + w) * t - w;
-                    let bar =
-                        Rect::from_min_max(Pos2::new(x.max(rect.left()), rect.top()), Pos2::new((x + w).min(rect.right()), rect.bottom()));
-                    if bar.width() > 0.0 {
-                        ui.painter().rect_filled(bar, CornerRadius::same(2), ACCENT);
-                    }
-                },
-            );
-            if stop {
-                j.cancel.store(true, Ordering::Relaxed);
-                self.abort.abort();
-                self.job = None;
-                self.refining = false;
-            }
-            ui.add_space(6.0);
-        }
-        let mut clicked = None;
-        let n = self.items.len();
-        for i in 0..n {
-            if self.items[i].option {
-                continue;
-            }
-            if self.route_card(ui, i).0.clicked() {
-                clicked = Some(i);
-            }
-        }
-        let options: Vec<usize> = (0..n).filter(|&i| self.items[i].option).collect();
-        if !options.is_empty() {
-            ui.add_space(2.0);
-            let head = ui.horizontal(|ui| {
-                ui.label(bold(format!("Autres compromis ({})", options.len()), 15.0));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    ui.label(body(if self.others_open { "Masquer" } else { "Voir" }, 14.0));
-                });
-            });
-            if ui.interact(head.response.rect, ui.id().with("others"), Sense::click()).clicked() {
-                self.others_open = !self.others_open;
-            }
-            if self.others_open {
-                for i in options {
-                    if self.route_card(ui, i).0.clicked() {
-                        clicked = Some(i);
-                    }
-                }
-            }
-        }
-        if let Some(i) = clicked {
-            self.selected = i;
-        }
-        ui.add_space(6.0);
-        if let (Some(say), Some(line)) = (self.copilot_say(), self.route_line()) {
-            egui::Frame::new().fill(SURFACE2()).corner_radius(CornerRadius::same(14)).inner_margin(egui::Margin::symmetric(12, 8)).show(
-                ui,
-                |ui| {
-                    ui.set_width(ui.available_width());
-                    ui.label(RichText::new(say).size(14.0).color(TEXT()).family(bold_family()));
-                    ui.label(body(line, 12.5));
-                },
-            );
-            ui.add_space(6.0);
-        }
-        let label = match self.items.get(self.selected).map(|i| i.role) {
-            Some(Role::Eco) => "Démarrer en Éco",
-            Some(Role::Fast) => "Démarrer en Rapide",
-            Some(Role::Variant) => "Démarrer cette variante",
-            _ => "Démarrer en Compromis",
-        };
-        if !self.items.is_empty() && theme::secondary_button(ui, "Détails de la route").clicked() {
-            self.export_msg = None;
-            self.screen = Screen::Detail;
-        }
-        ui.add_space(6.0);
-        if theme::primary_button(ui, label, !self.items.is_empty()).clicked() {
-            self.start_nav();
-        }
-        if !self.items.is_empty()
-            && crate::platform::location().is_some()
-            && theme::secondary_button(ui, "Essayer en démo (position simulée)").clicked()
-        {
-            self.start_nav_with(true);
-        }
-        ui.add_space(2.0);
-        ui.label(body("Estimations calculées localement : pas une garantie de consommation.", 12.0));
-        for e in self.errors.iter().take(2) {
-            ui.label(body(e, 12.5));
-        }
     }
 
     /* ------------------------------ carte ------------------------------ */
@@ -982,7 +726,7 @@ impl App {
         };
         let mut markers: Vec<(LatLon, Color32, &str)> = Vec::new();
         if let Some(p) = &self.from.place {
-            markers.push(([p.lat, p.lon], ACCENT, ""));
+            markers.push(([p.lat, p.lon], ACCENT(), ""));
         }
         if let Some(p) = &self.to.place {
             markers.push(([p.lat, p.lon], DANGER, ""));
@@ -1007,7 +751,9 @@ impl App {
             }
         });
         let ctx = ui.ctx().clone();
-        self.map_buttons(&ctx, rect, show_routes);
+        if !show_routes {
+            self.place_pins(ui.painter(), rect);
+        }
         if self.screen != Screen::Plan {
             self.plan_entered = false;
             self.active = None;
@@ -1016,7 +762,11 @@ impl App {
             self.pin_ui(&ctx, rect, wide);
             return;
         }
-        self.floating_panel(&ctx, rect, wide);
+        if self.screen == Screen::Choice && !wide && self.sheet.snap == 0 {
+            self.trip_card(&ctx, rect);
+        }
+        let hidden = self.panel(&ctx, rect, wide);
+        self.map_controls(&ctx, rect, hidden, wide, show_routes);
     }
 
     /// Recadre la carte sur le trajet sélectionné, en laissant la place du panneau flottant.
@@ -1025,81 +775,14 @@ impl App {
             && self.screen == Screen::Choice
             && let Some(it) = self.items.get(self.selected)
         {
-            let pad = if wide { Vec2::new(self.panel_w + 60.0, 60.0) } else { Vec2::new(40.0, size.y * 0.55) };
+            let pad = if wide { Vec2::new(self.panel_w + 60.0, 60.0) } else { Vec2::new(50.0, size.y * 0.62) };
             self.map.fit(&it.points, size, pad);
             if wide {
                 self.map.shift_px(Vec2::new(-self.panel_w / 2.0, 0.0));
             } else {
-                self.map.shift_px(Vec2::new(0.0, size.y * 0.22));
+                self.map.shift_px(Vec2::new(0.0, size.y * 0.09));
             }
         }
-    }
-
-    /// Boutons de carte (zoom, recadrage), à droite.
-    fn map_buttons(&mut self, ctx: &egui::Context, rect: Rect, show_routes: bool) {
-        egui::Area::new(egui::Id::new("map-buttons"))
-            .fixed_pos(Pos2::new(rect.right() - 16.0, rect.bottom() - 28.0))
-            .pivot(Align2::RIGHT_BOTTOM)
-            .show(ctx, |ui| {
-                ui.spacing_mut().item_spacing.y = 10.0;
-                if theme::round_button(ui, 46.0, |p, c| icons::plus(p, c, 8.0, TEXT())).clicked() {
-                    self.map.zoom_by(1.0);
-                }
-                if theme::round_button(ui, 46.0, |p, c| icons::minus(p, c, 8.0, TEXT())).clicked() {
-                    self.map.zoom_by(-1.0);
-                }
-                if show_routes && theme::round_button(ui, 46.0, |p, c| icons::expand(p, c, 8.0, TEXT())).clicked() {
-                    self.fit_pending = true;
-                }
-            });
-    }
-
-    /// Panneau flottant de l'écran courant (à gauche en large, en bas sinon).
-    fn floating_panel(&mut self, ctx: &egui::Context, rect: Rect, wide: bool) {
-        let (pos, pivot, width, max_h) = if wide {
-            (rect.left_top() + Vec2::new(16.0, 16.0), Align2::LEFT_TOP, PANEL_W, rect.height() - 32.0)
-        } else {
-            {
-                let searching = self.screen == Screen::Plan && self.active.is_some();
-                (
-                    rect.left_bottom() + Vec2::new(10.0, -10.0),
-                    Align2::LEFT_BOTTOM,
-                    rect.width() - 20.0,
-                    rect.height() * if searching { 0.96 } else { 0.62 },
-                )
-            }
-        };
-        let panel_id = ("panel", self.screen as u8, self.job.is_some());
-        // Une fenêtre sans barre de titre : contrairement à une Area, elle suit la hauteur de son contenu.
-        egui::Window::new("panel")
-            .id(egui::Id::new(panel_id))
-            .title_bar(false)
-            .auto_sized()
-            .collapsible(false)
-            .movable(false)
-            .fixed_pos(pos)
-            .pivot(pivot)
-            .default_width(width)
-            .max_width(width)
-            .max_height(max_h)
-            .order(egui::Order::Middle)
-            .frame(theme::card())
-            .show(ctx, |ui| {
-                ui.set_width(width - 32.0);
-                egui::ScrollArea::vertical().id_salt(panel_id).max_height(max_h - 40.0).auto_shrink([false, true]).show(ui, |ui| {
-                    ui.set_width(width - 32.0);
-                    match self.screen {
-                        Screen::Home => self.home_panel(ui),
-                        Screen::Plan => self.plan_panel(ui, ctx),
-                        Screen::Choice => self.choice_panel(ui),
-                        Screen::Menu => self.menu_panel(ui),
-                        Screen::Settings => self.settings_panel(ui),
-                        Screen::Bilan => self.bilan_panel(ui),
-                        Screen::History => self.history_panel(ui),
-                        Screen::Detail => self.detail_panel(ui),
-                    }
-                });
-            });
     }
 
     /// Thème jour / nuit : mode choisi, soleil à la position du véhicule (ou au centre de la carte), tunnels.
@@ -1142,6 +825,7 @@ impl App {
         let to = match self.screen {
             Screen::Home => return false,
             Screen::Plan | Screen::Menu | Screen::Settings | Screen::Bilan => Screen::Home,
+            Screen::Garage => Screen::Menu,
             Screen::Choice => Screen::Plan,
             Screen::History => Screen::Menu,
             Screen::Detail => Screen::Choice,
@@ -1169,14 +853,13 @@ impl App {
         self.updater.poll();
         self.updater.auto(&ctx, self.store.auto_update);
         if self.nav.is_some() {
-            let mut quit = false;
+            let mut act = None;
             let (backend, profile) = (self.backend.clone(), self.profile.clone());
             egui::CentralPanel::default().frame(egui::Frame::new()).show(ui, |ui| {
                 if let Some(n) = &mut self.nav {
                     n.danger_on = self.store.danger_zones;
                     n.view_3d = self.store.view_3d;
-                    n.month_line = format!("Ce mois : {} sur {} d'objectif", euros(self.store.month_saving()), euros(self.store.goal));
-                    quit = n.ui(ui, &mut self.map, &backend, &profile);
+                    act = n.ui(ui, &mut self.map, &backend, &profile, &mut self.mascot, &self.store);
                 }
             });
             if let Some(n) = &mut self.nav
@@ -1185,9 +868,20 @@ impl App {
                 && n.is_real()
             {
                 n.recorded = true;
-                self.store.record_trip(n.trip());
+                n.reward = self.store.record_trip(n.trip());
             }
-            if quit {
+            match act {
+                Some(NavAct::CancelReroute) => self.abort.abort(),
+                Some(NavAct::ToggleVoice) => self.profile.voice = !self.profile.voice,
+                Some(NavAct::ToggleRadars) => self.store.danger_zones = !self.store.danger_zones,
+                Some(NavAct::Toggle3d) => self.store.view_3d = !self.store.view_3d,
+                _ => {}
+            }
+            if act.is_some() {
+                self.store.profile = self.profile.clone();
+                self.store.save();
+            }
+            if act == Some(NavAct::Quit) {
                 self.nav = None;
                 self.map.locked = false;
                 self.map.rotation = 0.0;
@@ -1204,8 +898,6 @@ impl App {
         }
     }
 }
-
-struct Response2(egui::Response);
 
 const GRAY_ROUTE: Color32 = Color32::from_rgb(0x8D, 0x95, 0xA4);
 

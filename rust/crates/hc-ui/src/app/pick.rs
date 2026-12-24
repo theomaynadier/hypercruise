@@ -48,31 +48,31 @@ fn choice_row(ui: &mut egui::Ui, glyph: Glyph, title: &str, sub: &str) -> egui::
     p.circle_filled(c, 16.0, ACCENT_SOFT());
     match glyph {
         Glyph::Kind(Kind::Address) => {
-            p.circle_filled(c, 4.0, ACCENT);
+            p.circle_filled(c, 4.0, ACCENT());
         }
         Glyph::Kind(Kind::Town) => {
-            p.circle_stroke(c, 5.5, Stroke::new(2.5, ACCENT));
+            p.circle_stroke(c, 5.5, Stroke::new(2.5, ACCENT()));
         }
         Glyph::Kind(Kind::Poi) => {
             p.add(egui::Shape::convex_polygon(
                 vec![c + Vec2::new(0.0, -6.0), c + Vec2::new(6.0, 0.0), c + Vec2::new(0.0, 6.0), c + Vec2::new(-6.0, 0.0)],
-                ACCENT,
+                ACCENT(),
                 Stroke::NONE,
             ));
         }
-        Glyph::Locate => icons::locate(p, c, 7.0, ACCENT),
+        Glyph::Locate => icons::locate(p, c, 7.0, ACCENT()),
         Glyph::MapPin => {
             p.circle_filled(c + Vec2::new(0.0, -2.0), 6.0, DANGER);
             p.circle_filled(c + Vec2::new(0.0, -2.0), 2.2, Color32::WHITE);
             p.line_segment([c + Vec2::new(0.0, 3.0), c + Vec2::new(0.0, 8.0)], Stroke::new(2.0, DANGER));
         }
         Glyph::Letter(l) => {
-            p.text(c, Align2::CENTER_CENTER, l, FontId::new(14.0, xbold_family()), ACCENT);
+            p.text(c, Align2::CENTER_CENTER, l, FontId::new(14.0, xbold_family()), ACCENT());
         }
         Glyph::Recent => {
-            p.circle_stroke(c, 7.0, Stroke::new(1.8, ACCENT));
-            p.line_segment([c, c + Vec2::new(0.0, -4.5)], Stroke::new(1.8, ACCENT));
-            p.line_segment([c, c + Vec2::new(3.5, 1.5)], Stroke::new(1.8, ACCENT));
+            p.circle_stroke(c, 7.0, Stroke::new(1.8, ACCENT()));
+            p.line_segment([c, c + Vec2::new(0.0, -4.5)], Stroke::new(1.8, ACCENT()));
+            p.line_segment([c, c + Vec2::new(3.5, 1.5)], Stroke::new(1.8, ACCENT()));
         }
     }
     let x = rect.left() + 50.0;
@@ -114,13 +114,13 @@ impl App {
         let (rect, _) = ui.allocate_exact_size(Vec2::new(width, 46.0), Sense::hover());
         if active {
             ui.painter().rect_filled(rect, CornerRadius::same(14), SURFACE());
-            ui.painter().rect_stroke(rect, CornerRadius::same(14), Stroke::new(2.0, ACCENT), StrokeKind::Inside);
+            ui.painter().rect_stroke(rect, CornerRadius::same(14), Stroke::new(2.0, ACCENT()), StrokeKind::Inside);
         }
         let dot = rect.left_center() + Vec2::new(20.0, 0.0);
         if filled {
-            ui.painter().circle_filled(dot, 6.5, ACCENT);
+            ui.painter().circle_filled(dot, 6.5, ACCENT());
         } else {
-            ui.painter().circle_stroke(dot, 6.0, Stroke::new(3.0, ACCENT));
+            ui.painter().circle_stroke(dot, 6.0, Stroke::new(3.0, ACCENT()));
         }
         let edit_rect = Rect::from_min_max(rect.left_top() + Vec2::new(38.0, 0.0), Pos2::new(rect.right() - 44.0, rect.bottom()));
         let clear_rect = Rect::from_center_size(rect.right_center() - Vec2::new(22.0, 0.0), Vec2::splat(40.0));
@@ -236,7 +236,7 @@ impl App {
         self.screen = Screen::Plan;
     }
 
-    fn start_locating(&mut self, which: Which) {
+    pub(super) fn start_locating(&mut self, which: Which) {
         if let Some(loc) = platform::location() {
             self.locate_msg = None;
             self.locating = Some(Instant::now());
@@ -382,7 +382,7 @@ impl App {
         }
         if self.header(
             ui,
-            "Où va-t-on ?",
+            "Ton trajet",
             Some(match self.assign {
                 Some("home") => "Enregistre l'adresse de ta maison".to_string(),
                 Some(_) => "Enregistre l'adresse de ton travail".to_string(),
@@ -463,9 +463,9 @@ impl App {
                 ui,
                 |ui| {
                     ui.label(
-                        RichText::new(format!("La dernière fois, l'Éco t'a fait gagner {}. Je compare les trois routes.", euros(t.saving)))
+                        RichText::new(format!("La dernière fois, tu as gagné {}. Je compare les trois routes.", euros(t.saving)))
                             .size(13.0)
-                            .color(ECO_INK)
+                            .color(ECO_INK())
                             .family(bold_family()),
                     );
                 },
@@ -573,7 +573,7 @@ impl App {
         let c = rect.center();
         egui::Area::new(egui::Id::new("pin-marker")).fixed_pos(c).pivot(Align2::CENTER_CENTER).interactable(false).show(ctx, |ui| {
             let (r, _) = ui.allocate_exact_size(Vec2::splat(60.0), Sense::hover());
-            let col = if which == Which::From { ACCENT } else { DANGER };
+            let col = if which == Which::From { ACCENT() } else { DANGER };
             let tip = r.center();
             ui.painter().circle_filled(tip + Vec2::new(0.0, 2.0), 5.0, Color32::from_black_alpha(50));
             ui.painter().line_segment([tip, tip + Vec2::new(0.0, -20.0)], Stroke::new(3.0, col));

@@ -227,6 +227,9 @@ pub fn speed_target(limit: f64, route: &Route, comfort_cap: f64, expressway: boo
         let adaptive_70 = route.mode == "extreme";
         return Some(if adaptive_70 && expressway { capped } else { 70.0f64.min(capped) });
     }
+    if route.plan.cruise == crate::planner::GENTLE_CRUISE && !expressway {
+        return Some(70.0f64.min(capped));
+    }
     Some(if route.mode == "compromise" { normal.min(capped.max(((capped + normal) / 10.0).floor() * 5.0)) } else { capped })
 }
 

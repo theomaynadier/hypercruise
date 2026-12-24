@@ -69,6 +69,7 @@ function trips() {
   // Variantes d'options sur quelques trajets représentatifs.
   out.push({ name: 'pau-biarritz-sans-peage', from: P.pau, to: P.biarritz, family: 'sans péage', options: { noTolls: true } });
   out.push({ name: 'pau-bordeaux-sans-peage', from: P.pau, to: P.bordeaux, family: 'sans péage', options: { noTolls: true } });
+  out.push({ name: 'pau-valdurenque-sans-peage', from: P.pau, to: P.valdurenque, family: 'sans péage', options: { noTolls: true } });
   out.push({ name: 'pau-valdurenque-gros-axes', from: P.pau, to: P.valdurenque, family: 'gros axes', options: { forceMainAxes: true } });
   out.push({ name: 'orthez-gros-axes', from: P.orthezEst, to: P.orthezOuest, family: 'gros axes', options: { forceMainAxes: true } });
   return out;

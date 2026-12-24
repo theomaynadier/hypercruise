@@ -4,6 +4,7 @@
 
 use chrono::{Datelike, Local};
 use hc_core::profile::Profile;
+use hc_core::rewards::{self, Mode, TripFact};
 use serde_json::{Value, json};
 use std::path::PathBuf;
 
@@ -25,6 +26,22 @@ pub struct Trip {
     pub km: f64,
     pub saving: f64,
     pub saving_available: bool,
+    pub mode: Mode,
+    /// Durées prévue et constatée (s) ; 0 = inconnue (anciens trajets).
+    pub planned_s: f64,
+    pub actual_s: f64,
+}
+
+impl Trip {
+    pub fn fact(&self) -> TripFact {
+        TripFact {
+            mode: self.mode,
+            saving: self.saving_available.then_some(self.saving),
+            destination: [self.destination.lat, self.destination.lon],
+            planned_s: self.planned_s,
+            actual_s: self.actual_s,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -53,7 +70,23 @@ pub struct Store {
     pub auto_update: bool,
     /// Dernier plan lancé (départ, arrivée) : repris au lancement, effacé à l'arrivée.
     pub last_plan: Option<(Saved, Saved)>,
+    /// Tenue de l'éclair, succès déjà obtenus (jamais retirés) et dernières répliques d'arrivée.
+    pub skin: String,
+    pub badges: Vec<String>,
+    pub said: Vec<String>,
+    /// Animation d'arrivée et plaisanteries de l'éclair (réglages).
+    pub animations: bool,
+    pub jokes: bool,
     path: Option<PathBuf>,
+}
+
+/// Ce que l'arrivée d'un trajet a changé.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Reward {
+    pub line: String,
+    /// Succès obtenus à l'instant.
+    pub unlocked: Vec<&'static str>,
+    pub trips: usize,
 }
 
 pub fn data_dir() -> PathBuf {
@@ -124,6 +157,7 @@ impl Store {
             Err(_) => Value::Null,
         };
         let list = |k: &str| v.get(k).and_then(Value::as_array).cloned().unwrap_or_default();
+        let words = |k: &str| list(k).iter().filter_map(|x| x.as_str().map(str::to_string)).collect::<Vec<_>>();
         let completed = list("completed")
             .iter()
             .filter_map(|t| {
@@ -135,10 +169,13 @@ impl Store {
                     km: num(t, "km", 0.0),
                     saving: num(t, "saving", 0.0),
                     saving_available: flag(t, "saving_available", false),
+                    mode: Mode::from_id(t.get("mode").and_then(Value::as_str).unwrap_or("")),
+                    planned_s: num(t, "planned_s", 0.0),
+                    actual_s: num(t, "actual_s", 0.0),
                 })
             })
             .collect();
-        Self {
+        let mut store = Self {
             profile: v.get("profile").map(profile_from).unwrap_or_default(),
             home: v.get("home").and_then(saved_from),
             work: v.get("work").and_then(saved_from),
@@ -157,8 +194,16 @@ impl Store {
             view_3d: flag(&v, "view_3d", true),
             auto_update: flag(&v, "auto_update", true),
             last_plan: v.get("last_plan").and_then(|p| Some((saved_from(p.get("from")?)?, saved_from(p.get("to")?)?))),
+            skin: v.get("skin").and_then(Value::as_str).unwrap_or("classique").to_string(),
+            badges: words("badges"),
+            said: words("said"),
+            animations: flag(&v, "animations", true),
+            jokes: flag(&v, "jokes", true),
             path: Some(path),
-        }
+        };
+        // Les trajets d'avant les succès comptent aussi : leurs badges sont acquis sans annonce.
+        store.earn_badges();
+        store
     }
 
     pub fn save(&self) {
@@ -171,6 +216,7 @@ impl Store {
             "completed": self.completed.iter().map(|t| json!({
                 "id": t.id, "at": t.at, "label": t.label, "destination": saved_json(&t.destination),
                 "km": t.km, "saving": t.saving, "saving_available": t.saving_available,
+                "mode": t.mode.id(), "planned_s": t.planned_s, "actual_s": t.actual_s,
             })).collect::<Vec<_>>(),
             "goal": self.goal,
             "appearance": match self.appearance { Appearance::Auto => "auto", Appearance::Light => "light", Appearance::Dark => "dark" },
@@ -180,6 +226,8 @@ impl Store {
             "danger_zones": self.danger_zones,
             "view_3d": self.view_3d,
             "auto_update": self.auto_update,
+            "skin": self.skin, "badges": self.badges, "said": self.said,
+            "animations": self.animations, "jokes": self.jokes,
             "last_plan": self.last_plan.as_ref().map(|(a, b)| json!({"from": saved_json(a), "to": saved_json(b)})),
         });
         if let Some(dir) = path.parent() {
@@ -207,18 +255,46 @@ impl Store {
         self.save();
     }
 
-    /// Enregistre un trajet terminé (500 au plus) ; sans doublon d'identifiant.
-    pub fn record_trip(&mut self, trip: Trip) {
+    /// Ajoute les succès nouvellement atteints et les renvoie.
+    fn earn_badges(&mut self) -> Vec<rewards::Achievement> {
+        let fresh: Vec<_> =
+            rewards::achievements(&self.facts()).into_iter().filter(|a| a.unlocked() && !self.badges.iter().any(|b| b == a.id)).collect();
+        self.badges.extend(fresh.iter().map(|a| a.id.to_string()));
+        fresh
+    }
+
+    pub fn facts(&self) -> Vec<TripFact> {
+        self.completed.iter().map(Trip::fact).collect()
+    }
+
+    /// Une tenue est disponible si elle est offerte ou si son succès a été obtenu un jour.
+    pub fn skin_open(&self, s: &rewards::Skin) -> bool {
+        s.needs.is_none_or(|n| self.badges.iter().any(|b| b == n))
+    }
+
+    pub fn skin(&self) -> &'static rewards::Skin {
+        rewards::SKINS.iter().find(|s| s.id == self.skin && self.skin_open(s)).unwrap_or(&rewards::SKINS[0])
+    }
+
+    /// Enregistre un trajet terminé (500 au plus) ; un doublon ne compte pas et ne rapporte rien.
+    pub fn record_trip(&mut self, trip: Trip) -> Option<Reward> {
         if !trip.id.is_empty() && self.completed.iter().any(|t| t.id == trip.id) {
-            return;
+            return None;
         }
+        let fact = trip.fact();
         self.completed.push(trip);
+        let fresh = self.earn_badges();
+        let trips = self.completed.len();
+        let line = rewards::line(rewards::classify(&fact, !fresh.is_empty()), trips, &self.said).to_string();
+        self.said.push(line.clone());
+        self.said.drain(..self.said.len().saturating_sub(5));
         self.last_plan = None;
         let n = self.completed.len();
         if n > 500 {
             self.completed.drain(0..n - 500);
         }
         self.save();
+        Some(Reward { line, unlocked: fresh.iter().map(|a| a.name).collect(), trips })
     }
 
     /// Trajets du mois courant.
@@ -319,9 +395,34 @@ mod tests {
             km: 120.0,
             saving: 3.5,
             saving_available: true,
+            mode: Mode::Eco,
+            planned_s: 0.0,
+            actual_s: 0.0,
         });
         assert!((s.month_saving() - 3.5).abs() < 1e-9);
         assert!((s.weeks(0).iter().sum::<f64>() - 3.5).abs() < 1e-9);
         assert_eq!(s.total_km(), 120.0);
+    }
+    #[test]
+    fn a_trip_rewards_once() {
+        let mut s = Store { path: None, ..Store::load() };
+        (s.completed, s.badges, s.said) = (Vec::new(), Vec::new(), Vec::new());
+        let to = Saved { label: "B".into(), lat: 43.0, lon: 0.0, at: String::new() };
+        let trip = Trip {
+            id: "a".into(),
+            at: Local::now().to_rfc3339(),
+            label: String::new(),
+            destination: to,
+            km: 1.0,
+            saving: 2.0,
+            saving_available: true,
+            mode: Mode::Eco,
+            planned_s: 0.0,
+            actual_s: 0.0,
+        };
+        let r = s.record_trip(trip.clone()).unwrap();
+        assert_eq!(r.unlocked, ["Premier centime"]);
+        assert!(s.record_trip(trip).is_none(), "un doublon ne rapporte rien");
+        assert_eq!((s.completed.len(), s.badges.len()), (1, 1));
     }
 }

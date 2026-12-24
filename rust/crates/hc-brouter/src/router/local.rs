@@ -57,7 +57,8 @@ fn context(files: &EngineFiles, profile: &str, params: &HashMap<String, String>)
     if let Some(text) = params.get("lab_nogo").filter(|t| !t.is_empty()) {
         kv.remove("lab_nogo");
         let regions: Vec<&str> = text.split(';').collect();
-        if regions.len() > 4 {
+        // Le Java s'arrête à 4 ; le graphe des échangeurs ferme une zone par tronçon contourné.
+        if regions.len() > 24 {
             return Err("Trop de corridors exclus".into());
         }
         for region in regions {
@@ -263,6 +264,20 @@ pub fn splice_at(t: &RawTrack, meters: f64) -> usize {
     t.nodes.len() - 1
 }
 
+/// Premier et dernier point d'un trajet calculé, au format `lon,lat|lon,lat`.
+fn track_ends(json: &str) -> Option<String> {
+    let v: Value = serde_json::from_str(json).ok()?;
+    let c = v["features"][0]["geometry"]["coordinates"].as_array()?;
+    let point = |p: &Value| Some(format!("{},{}", p[0].as_f64()?, p[1].as_f64()?));
+    Some(format!("{}|{}", point(c.first()?)?, point(c.last()?)?))
+}
+
+/// Nœuds de coupe ; une coupe à 0 part de l'origine elle-même.
+fn splice_range(t: &RawTrack, from: Option<f64>, to: Option<f64>) -> (usize, usize) {
+    let from = from.unwrap_or(0.0);
+    (if from <= 0.0 { 0 } else { splice_at(t, from) }, splice_at(t, to.unwrap_or(0.0)))
+}
+
 pub fn splice_point(p: &RawNode) -> String {
     let lon = p.ilon as f64 / 1e6 - 180.0;
     let lat = p.ilat as f64 / 1e6 - 90.0;
@@ -276,7 +291,15 @@ fn same(a: &RawNode, b: &RawNode) -> bool {
 pub fn splice_join(r: &RawTrack, b: &RawTrack, from: usize, to: usize) -> Result<RawTrack, String> {
     let (rn, bn) = (&r.nodes, &b.nodes);
     let (mut ra, mut ba, mut rb, mut bb): (isize, isize, isize, isize) = (-1, -1, -1, -1);
+    // Détour qui part de l'origine ou va jusqu'à l'arrivée : les extrémités communes suffisent.
+    if from == 0 && same(&rn[0], &bn[0]) {
+        (ra, ba) = (0, 0);
+    }
+    let to_end = to + 1 == rn.len() && same(&rn[to], &bn[bn.len() - 1]);
     'start: for bi in 0..bn.len().saturating_sub(1) {
+        if ra >= 0 {
+            break;
+        }
         let lo = from.saturating_sub(12);
         let hi = rn.len().min(from + 13);
         let mut ri = lo;
@@ -290,6 +313,9 @@ pub fn splice_join(r: &RawTrack, b: &RawTrack, from: usize, to: usize) -> Result
         }
     }
     let mut bi = bn.len() as isize - 2;
+    if to_end {
+        (rb, bb, bi) = (to as isize, bn.len() as isize - 1, -1);
+    }
     'end: while bi > ba + 1 {
         let lo = to.saturating_sub(12);
         let hi = rn.len().min(to + 13);
@@ -324,6 +350,29 @@ pub fn splice_join(r: &RawTrack, b: &RawTrack, from: usize, to: usize) -> Result
 }
 
 // ---------------------------------------------------------------- LocalEngine
+
+/// Fils au plus : chaque recherche garde son propre graphe en mémoire (un téléphone ou un PC occupé ne suivrait pas).
+const MAX_WORKERS: usize = 4;
+
+/// Un moteur par requête, mais peu de fils : des dizaines de petits détours partagent la file.
+fn run_forks(forks: &mut [LocalEngine], inputs: &[Value]) -> Vec<Result<Value, String>> {
+    let workers = std::thread::available_parallelism().map_or(4, std::num::NonZero::get).min(MAX_WORKERS).clamp(1, forks.len().max(1));
+    let queue = std::sync::Mutex::new(forks.iter_mut().zip(inputs).enumerate());
+    let done = std::sync::Mutex::new(inputs.iter().map(|_| Err("calcul interrompu".to_string())).collect::<Vec<_>>());
+    std::thread::scope(|sc| {
+        for _ in 0..workers {
+            sc.spawn(|| {
+                while let Some((k, (fork, input))) = queue.lock().ok().and_then(|mut q| q.next()) {
+                    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| fork.job(input)));
+                    if let (Ok(r), Ok(mut d)) = (result, done.lock()) {
+                        d[k] = r;
+                    }
+                }
+            });
+        }
+    });
+    done.into_inner().unwrap_or_default()
+}
 
 struct Session {
     id: String,
@@ -546,10 +595,7 @@ impl LocalEngine {
     pub fn spawn_jobs(&mut self, inputs: Vec<Value>) -> PendingJobs {
         let mut forks = self.fork_for_jobs(inputs.len());
         let handle = std::thread::spawn(move || {
-            let results: Vec<Result<Value, String>> = std::thread::scope(|sc| {
-                let handles: Vec<_> = forks.iter_mut().zip(&inputs).map(|(f, i)| sc.spawn(move || f.job(i))).collect();
-                handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err("calcul interrompu".into()))).collect()
-            });
+            let results = run_forks(&mut forks, &inputs);
             let raws: Vec<HashMap<String, RouteResult>> = forks.into_iter().filter_map(|f| f.current.map(|c| c.raw)).collect();
             (results, raws)
         });
@@ -589,10 +635,7 @@ impl LocalEngine {
                 abort: self.abort.clone(),
             })
             .collect();
-        let results: Vec<Result<Value, String>> = std::thread::scope(|sc| {
-            let handles: Vec<_> = forks.iter_mut().zip(inputs).map(|(f, i)| sc.spawn(move || f.job(i))).collect();
-            handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err("calcul interrompu".into()))).collect()
-        });
+        let results = run_forks(&mut forks, inputs);
         if let Some(sess) = self.current.as_mut() {
             for f in &forks {
                 if let Some(fs) = &f.current {
@@ -718,11 +761,12 @@ impl LocalEngine {
                 routes.push(json!({"name": tag, "data": serde_json::from_str::<Value>(&r.json).unwrap()}));
                 Ok(None)
             }
-            "splice" => {
+            // `splice` : détour recollé puis trajet entier rejoué. `bypass` : le détour seul (raccord vérifié), pour
+            // mesurer beaucoup de détours sans rejouer tout le trajet à chaque fois ; `compose` les assemble ensuite.
+            "splice" | "bypass" => {
                 let last = s(input, "last")?;
                 let prior = sess.raw.get(&last).and_then(|r| r.raw.clone()).ok_or("Reference raw track unavailable")?;
-                let from = splice_at(&prior, get_f("cutFromMeters").unwrap_or(0.0));
-                let to = splice_at(&prior, get_f("cutToMeters").unwrap_or(0.0));
+                let (from, to) = splice_range(&prior, get_f("cutFromMeters"), get_f("cutToMeters"));
                 if to <= from + 2 {
                     return Err("Invalid local interval".into());
                 }
@@ -732,7 +776,10 @@ impl LocalEngine {
                 local.insert("pass1coefficient".into(), "1.5".into());
                 local.insert("pass2coefficient".into(), "-1".into());
                 let splice_start = Instant::now();
-                let local_points = format!("{}|{}", splice_point(&prior.nodes[from]), splice_point(&prior.nodes[to]));
+                let start = if from == 0 { positions[0].to_string() } else { splice_point(&prior.nodes[from]) };
+                let end = if to + 1 == prior.nodes.len() { positions[1].to_string() } else { splice_point(&prior.nodes[to]) };
+                let local_points = format!("{start}|{end}");
+                let replay_ms = if op == "splice" { 1800 } else { 0 };
                 let bypass = run(
                     &files,
                     cache,
@@ -740,10 +787,15 @@ impl LocalEngine {
                     &local_points,
                     &local,
                     None,
-                    200.max(ms_u.saturating_sub(1800)),
+                    200.max(ms_u.saturating_sub(replay_ms)),
                     Some(&watch),
                 )?;
                 let stitched = splice_join(&prior, bypass.raw.as_ref().ok_or("bypass sans tracé brut")?, from, to)?;
+                if op == "bypass" {
+                    routes.push(json!({"name": tag, "data": serde_json::from_str::<Value>(&bypass.json).unwrap()}));
+                    sess.raw.insert(tag.clone(), RouteResult { json: String::new(), raw: bypass.raw, anytime: None });
+                    return Ok(None);
+                }
                 let mut full = params.clone();
                 full.remove("lab_nogo");
                 full.remove("lab_time_cap");
@@ -762,6 +814,24 @@ impl LocalEngine {
                         "data": serde_json::from_str::<Value>(&result.json).unwrap(),
                         "splice": {"referenceNodes": prior.nodes.len(), "bypassNodes": bypass_nodes, "joinedNodes": stitched.nodes.len(), "cutFrom": from, "cutTo": to, "exactDirectedJoins": true}
                     }));
+                Ok(None)
+            }
+            // Recolle des détours déjà calculés par `bypass` (du dernier au premier : les positions restent valables).
+            "compose" => {
+                let last = s(input, "last")?;
+                let mut track = sess.raw.get(&last).and_then(|r| r.raw.clone()).ok_or("Reference raw track unavailable")?;
+                let parts = input.get("parts").and_then(Value::as_array).ok_or("parts")?;
+                for part in parts.iter().rev() {
+                    let name = s(part, "name")?;
+                    let bypass = sess.raw.get(&name).and_then(|r| r.raw.clone()).ok_or("Détour inconnu")?;
+                    let (from, to) = splice_range(&track, jnum(part, "cutFromMeters"), jnum(part, "cutToMeters"));
+                    track = splice_join(&track, &bypass, from, to)?;
+                }
+                let mut full = params.clone();
+                full.insert("thermal_local_preference".into(), "0".into());
+                let replay = run(&files, cache, "hypercruise-reference-temps", &points, &full, Some(&track), ms_u, Some(&watch))?;
+                routes.push(json!({"name": tag, "data": serde_json::from_str::<Value>(&replay.json).unwrap()}));
+                sess.raw.insert(tag.clone(), RouteResult { json: replay.json, raw: Some(track), anytime: None });
                 Ok(None)
             }
             "pool" => {
@@ -784,7 +854,15 @@ impl LocalEngine {
                     None
                 };
                 let profile = if mode == "fast" { "hypercruise-reference-temps" } else { "hypercruise-306-thermal" };
-                let r = run(&files, cache, profile, &points, &params, guide.as_ref(), ms_u, Some(&watch))?;
+                let mut r = run(&files, cache, profile, &points, &params, guide.as_ref(), ms_u, Some(&watch));
+                // La recherche a pu quitter un îlot routier (parking, station) pour une route voisine : le rejeu,
+                // lui, se recale sur l'îlot. On le relance depuis les extrémités réelles du tracé.
+                if r.as_ref().is_err_and(|e| e.contains("Reference replay unavailable"))
+                    && let Some(ends) = s(input, "last").ok().and_then(|l| sess.raw.get(&l)).and_then(|l| track_ends(&l.json))
+                {
+                    r = run(&files, cache, profile, &ends, &params, guide.as_ref(), ms_u, Some(&watch));
+                }
+                let r = r?;
                 routes.push(json!({
                     "name": tag,
                     "data": serde_json::from_str::<Value>(&r.json).unwrap(),

@@ -28,41 +28,16 @@ fn row(ui: &mut egui::Ui, title: &str, sub: &str) -> egui::Response {
     resp
 }
 
-fn greeting() -> &'static str {
-    use chrono::Timelike;
-    let h = chrono::Local::now().hour();
-    if !(5..22).contains(&h) {
-        "Bonne nuit"
-    } else if h >= 18 {
-        "Bonsoir"
-    } else {
-        "Bonjour"
-    }
-}
-
-/// « Ta 306 » : premier segment du nom du véhicule.
-fn vehicle_short(name: &str) -> String {
-    let n = name.split(" · ").next().unwrap_or("").trim();
-    if n.is_empty() { "Ta voiture".into() } else { format!("Ta {n}") }
-}
-
-/// Anneau de progression de l'objectif mensuel.
-fn ring(ui: &mut egui::Ui, size: f32, fraction: f32, label: &str) {
-    let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), Sense::hover());
-    let c = rect.center();
-    let r = size / 2.0 - 5.0;
-    ui.painter().circle_stroke(c, r, Stroke::new(8.0, ACCENT_SOFT()));
-    let n = (fraction.clamp(0.0, 1.0) * 64.0).ceil() as usize;
-    if n > 0 {
-        let pts: Vec<Pos2> = (0..=n)
-            .map(|i| {
-                let a = -std::f32::consts::FRAC_PI_2 + fraction.clamp(0.0, 1.0) * std::f32::consts::TAU * i as f32 / n as f32;
-                c + Vec2::new(a.cos(), a.sin()) * r
-            })
-            .collect();
-        ui.painter().add(egui::Shape::line(pts, Stroke::new(8.0, ECO)));
-    }
-    ui.painter().text(c, Align2::CENTER_CENTER, label, FontId::new(15.0, xbold_family()), TEXT());
+/// Bloc blanc titré des pages.
+fn group(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui)) {
+    ui.add_space(6.0);
+    let frame = egui::Frame::new().fill(SURFACE()).corner_radius(CornerRadius::same(22)).stroke(Stroke::new(1.0, LINE()));
+    frame.inner_margin(egui::Margin::same(16)).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.spacing_mut().item_spacing.y = 9.0;
+        ui.label(xbold(title, 17.0));
+        add(ui);
+    });
 }
 
 impl App {
@@ -91,7 +66,7 @@ impl App {
             ui,
             |ui| {
                 ui.set_width(ui.available_width());
-                ui.label(RichText::new(format!("Version {} disponible", rel.version)).size(15.0).color(ECO_INK).family(bold_family()));
+                ui.label(RichText::new(format!("Version {} disponible", rel.version)).size(15.0).color(ECO_INK()).family(bold_family()));
                 // Notes : les « Changements » seulement (pas les instructions d'installation), sans balisage Markdown.
                 let notes: String = rel
                     .notes
@@ -137,405 +112,244 @@ impl App {
         );
     }
 
-    pub(super) fn home_panel(&mut self, ui: &mut egui::Ui) {
-        // En-tête : mascotte, salutation, menu.
-        ui.horizontal(|ui| {
-            if let Some(m) = &self.mascot {
-                let (rect, _) = ui.allocate_exact_size(Vec2::splat(46.0), Sense::hover());
-                ui.painter().circle_filled(rect.center(), 23.0, ACCENT_SOFT());
-                ui.painter().image(m.id(), rect.shrink(2.0), Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)), Color32::WHITE);
-            }
-            ui.vertical(|ui| {
-                ui.spacing_mut().item_spacing.y = 0.0;
-                ui.label(xbold(greeting(), 22.0));
-                ui.label(body(vehicle_short(&self.profile.name), 13.0));
-            });
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if theme::round_button(ui, 44.0, |p, c| icons::list(p, c, 8.0, TEXT())).clicked() {
-                    self.screen = Screen::Menu;
-                }
-            });
-        });
-        if self.updater.available.is_some() && !self.updater.hidden {
-            self.update_card(ui);
-        }
-        ui.add_space(10.0);
-        // Économie du mois et objectif.
-        let month = self.store.month_saving();
-        let trips = self.store.this_month().len();
-        let frac = (month / self.store.goal) as f32;
-        let hero = egui::Frame::new().fill(HERO).corner_radius(CornerRadius::same(20)).inner_margin(egui::Margin::same(14));
-        let hero_resp = hero
-            .show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                ui.horizontal(|ui| {
-                    ui.vertical(|ui| {
-                        ui.spacing_mut().item_spacing.y = 2.0;
-                        ui.label(RichText::new("ÉCONOMISÉ CE MOIS-CI").size(12.5).color(BANNER_SUB).family(bold_family()));
-                        ui.label(RichText::new(euros(month)).size(30.0).color(Color32::WHITE).family(xbold_family()));
-                        let t = if trips == 0 {
-                            "Compare tes routes pour commencer".to_string()
-                        } else {
-                            format!("{trips} trajet{} terminé{}", if trips > 1 { "s" } else { "" }, if trips > 1 { "s" } else { "" })
-                        };
-                        ui.label(RichText::new(t).size(13.0).color(BANNER_SUB));
-                    });
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ring(ui, 64.0, frac, &format!("{:.0} %", (frac * 100.0).clamp(0.0, 100.0)));
-                    });
-                });
-            })
-            .response
-            .interact(Sense::click());
-        if hero_resp.clicked() {
-            self.screen = Screen::Bilan;
-        }
-        ui.add_space(10.0);
-        // Recherche.
-        let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 52.0), Sense::click());
-        ui.painter().rect_filled(rect, CornerRadius::same(18), if resp.hovered() { ACCENT_SOFT() } else { SURFACE2() });
-        icons::search(ui.painter(), rect.left_center() + Vec2::new(26.0, 0.0), 8.0, ACCENT);
-        ui.painter().text(
-            rect.left_center() + Vec2::new(50.0, 0.0),
-            Align2::LEFT_CENTER,
-            "Où va-t-on ?",
-            FontId::new(17.0, bold_family()),
-            TEXT2(),
-        );
-        if resp.clicked() {
-            self.screen = Screen::Plan;
-        }
-        ui.add_space(8.0);
-        // Maison / Travail.
-        ui.horizontal(|ui| {
-            for (key, label, saved) in [("home", "Maison", self.store.home.clone()), ("work", "Travail", self.store.work.clone())] {
-                let sub = saved.as_ref().map_or("Définir l'adresse".to_string(), |s| short(&s.label));
-                let w = if key == "home" { (ui.available_width() - 8.0) / 2.0 } else { ui.available_width() };
-                let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, 56.0), Sense::click());
-                let col = if key == "home" { ECO_SOFT() } else { COMP_SOFT() };
-                ui.painter().rect_filled(rect, CornerRadius::same(16), col);
-                ui.painter().text(
-                    rect.left_center() + Vec2::new(14.0, -9.0),
-                    Align2::LEFT_CENTER,
-                    label,
-                    FontId::new(15.0, bold_family()),
-                    TEXT(),
-                );
-                ui.painter().text(
-                    rect.left_center() + Vec2::new(14.0, 11.0),
-                    Align2::LEFT_CENTER,
-                    sub,
-                    FontId::new(12.5, FontFamily::Proportional),
-                    TEXT2(),
-                );
-                if resp.clicked() {
-                    match saved {
-                        Some(s) => self.use_destination(&s),
-                        None => {
-                            // Pas encore d'adresse : on la demande tout de suite, sans passer par les Réglages.
-                            self.assign = Some(key);
-                            self.to = Endpoint::default();
-                            self.plan_entered = false;
-                            self.screen = Screen::Plan;
-                        }
-                    }
-                }
-                resp.on_hover_text("Toucher : y aller · Réglages › Mes lieux pour modifier");
-                if key == "home" {
-                    ui.add_space(8.0);
-                }
-            }
-        });
-        if !self.items.is_empty() {
-            ui.add_space(8.0);
-            if theme::secondary_button(ui, "Reprendre mes routes").clicked() {
-                self.screen = Screen::Choice;
-            }
-        }
-        // Récents.
-        if !self.store.destinations.is_empty() {
-            ui.add_space(10.0);
-            ui.label(bold("Récents", 15.0));
-            let recents: Vec<Saved> = self.store.destinations.iter().take(4).cloned().collect();
-            for s in recents {
-                let sub = self
-                    .store
-                    .completed
-                    .iter()
-                    .rev()
-                    .find(|t| hc_core::geo::distance([t.destination.lat, t.destination.lon], [s.lat, s.lon]) < 200.0 && t.saving_available)
-                    .map_or(store::short_date(&s.at), |t| format!("{} · +{}", store::short_date(&t.at), euros(t.saving)));
-                if row(ui, &short(&s.label), &sub).clicked() {
-                    self.use_destination(&s);
-                }
-            }
-        }
-    }
-
-    pub(super) fn menu_panel(&mut self, ui: &mut egui::Ui) {
-        if self.header(ui, "Menu", Some(self.profile.name.clone()), true) {
-            self.screen = Screen::Home;
-            return;
-        }
-        ui.add_space(6.0);
-        let month = euros(self.store.month_saving());
-        if row(ui, "Mon véhicule", &self.profile.name.clone()).clicked() {
-            self.screen = Screen::Settings;
-        }
-        if row(ui, "Mon bilan", &format!("{month} économisés ce mois-ci")).clicked() {
-            self.screen = Screen::Bilan;
-        }
-        if row(ui, "Mes trajets terminés", &format!("{} au total", self.store.completed.len())).clicked() {
-            self.trips_view = true;
-            self.screen = Screen::History;
-        }
-        if row(ui, "Mes destinations", &format!("{} enregistrées", self.store.destinations.len())).clicked() {
-            self.trips_view = false;
-            self.screen = Screen::History;
-        }
-        if row(ui, "Réglages", "Véhicule, préférences, lieux, données").clicked() {
-            self.screen = Screen::Settings;
-        }
-        if row(ui, "À propos", "Hypercruise RS").clicked() {
-            self.about_open = !self.about_open;
-        }
-        if self.about_open {
-            ui.add_space(4.0);
-            ui.label(body(
-                format!(
-                    "Hypercruise RS {}\nGPS qui compare Éco, Compromis et Rapide (carburant et péages). Les litres, durées et gains sont des estimations.\nCartes © contributeurs OpenStreetMap, fond OpenFreeMap.",
-                    env!("CARGO_PKG_VERSION")
-                ),
-                13.0,
-            ));
-        }
-    }
-
     pub(super) fn settings_panel(&mut self, ui: &mut egui::Ui) {
         if self.header(ui, "Réglages", Some("Véhicule, préférences, lieux".into()), true) {
             self.screen = Screen::Home;
             return;
         }
         ui.add_space(6.0);
-        let section = |ui: &mut egui::Ui, t: &str| {
-            ui.add_space(10.0);
-            ui.label(bold(t, 15.0));
-            ui.add_space(2.0);
-        };
-        section(ui, "Mon véhicule");
-        let p = &mut self.profile;
-        ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(ui.available_width()));
-        egui::Grid::new("veh").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
-            ui.label(body("Consommation à 75 km/h (L/100)", 14.0));
-            ui.add(egui::DragValue::new(&mut p.base).speed(0.05).range(1.0..=30.0));
-            ui.end_row();
-            ui.label(body("Prix du carburant (€/L)", 14.0));
-            ui.add(egui::DragValue::new(&mut p.price).speed(0.01).range(0.3..=6.0));
-            ui.end_row();
-            ui.label(body("Masse du trajet (kg)", 14.0));
-            ui.add(egui::DragValue::new(&mut p.mass).speed(10.0).range(300.0..=6000.0));
-            ui.end_row();
-            ui.label(body("Masse de référence (kg)", 14.0));
-            ui.add(egui::DragValue::new(&mut p.calibration_mass).speed(10.0).range(300.0..=6000.0));
-            ui.end_row();
-        });
-        ui.label(body("Classe de péage", 14.0));
-        ui.horizontal(|ui| {
-            for c in 1..=5 {
-                if theme::chip(ui, &c.to_string(), p.toll_class as i32 == c).clicked() {
-                    p.toll_class = f64::from(c);
-                }
-            }
-        });
-        section(ui, "Préférences de route");
-        ui.horizontal_wrapped(|ui| {
-            ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
-            for (label, flag) in [
-                ("Sans péage", &mut p.no_tolls),
-                ("Sans autoroute", &mut p.no_highways),
-                ("Gros axes", &mut p.force_main_axes),
-                ("Extremiling", &mut p.extreme),
-                ("Voix", &mut p.voice),
-                ("Cap en haut", &mut p.heading_up),
-            ] {
-                if theme::chip(ui, label, *flag).clicked() {
-                    *flag = !*flag;
-                }
-            }
-        });
-        if p.voice && theme::secondary_button(ui, "Tester la voix").clicked() {
-            crate::platform::play("preview");
-        }
-        section(ui, "Apparence");
-        ui.horizontal(|ui| {
-            for (label, v) in [("Auto", Appearance::Auto), ("Jour", Appearance::Light), ("Nuit", Appearance::Dark)] {
-                if theme::chip(ui, label, self.store.appearance == v).clicked() {
-                    self.store.appearance = v;
-                    self.store.save();
-                }
-            }
-        });
-        let mut tunnel = self.store.tunnel_theme;
-        if theme::chip(ui, "Thème nuit dans les tunnels", tunnel).clicked() {
-            tunnel = !tunnel;
-            self.store.tunnel_theme = tunnel;
-            self.store.save();
-        }
-        ui.label(body("Auto : nuit quand le soleil est couché à l'endroit où tu es.", 12.5));
-        section(ui, "Mes lieux");
-        let dest = self.to.place.clone();
-        for (key, label) in [("home", "Maison"), ("work", "Travail")] {
-            let cur = if key == "home" { self.store.home.clone() } else { self.store.work.clone() };
+        group(ui, "Mon véhicule", |ui| {
+            let p = &mut self.profile;
+            ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(ui.available_width()));
+            egui::Grid::new("veh").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
+                ui.label(body("Consommation à 75 km/h (L/100)", 14.0));
+                ui.add(egui::DragValue::new(&mut p.base).speed(0.05).range(1.0..=30.0));
+                ui.end_row();
+                ui.label(body("Prix du carburant (€/L)", 14.0));
+                ui.add(egui::DragValue::new(&mut p.price).speed(0.01).range(0.3..=6.0));
+                ui.end_row();
+                ui.label(body("Masse du trajet (kg)", 14.0));
+                ui.add(egui::DragValue::new(&mut p.mass).speed(10.0).range(300.0..=6000.0));
+                ui.end_row();
+                ui.label(body("Masse de référence (kg)", 14.0));
+                ui.add(egui::DragValue::new(&mut p.calibration_mass).speed(10.0).range(300.0..=6000.0));
+                ui.end_row();
+            });
+            ui.label(body("Classe de péage", 14.0));
             ui.horizontal(|ui| {
-                ui.vertical(|ui| {
-                    ui.spacing_mut().item_spacing.y = 0.0;
-                    ui.label(bold(label, 15.0));
-                    ui.label(body(cur.as_ref().map_or("Non défini".to_string(), |s| short(&s.label)), 12.5));
-                });
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if cur.is_some() && theme::secondary_button(ui, "Retirer").clicked() {
-                        if key == "home" {
-                            self.store.home = None;
-                        } else {
-                            self.store.work = None;
-                        }
+                for c in 1..=5 {
+                    if theme::chip(ui, &c.to_string(), p.toll_class as i32 == c).clicked() {
+                        p.toll_class = f64::from(c);
+                    }
+                }
+            });
+        });
+        group(ui, "Préférences de route", |ui| {
+            let p = &mut self.profile;
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing = Vec2::new(8.0, 8.0);
+                for (label, flag) in [
+                    ("Sans péage", &mut p.no_tolls),
+                    ("Sans autoroute", &mut p.no_highways),
+                    ("Gros axes", &mut p.force_main_axes),
+                    ("Extremiling", &mut p.extreme),
+                    ("Voix", &mut p.voice),
+                    ("Cap en haut", &mut p.heading_up),
+                ] {
+                    if theme::chip(ui, label, *flag).clicked() {
+                        *flag = !*flag;
+                    }
+                }
+            });
+            if p.voice && theme::secondary_button(ui, "Tester la voix").clicked() {
+                crate::platform::play("preview");
+            }
+        });
+        group(ui, "Apparence", |ui| {
+            ui.horizontal(|ui| {
+                for (label, v) in [("Auto", Appearance::Auto), ("Jour", Appearance::Light), ("Nuit", Appearance::Dark)] {
+                    if theme::chip(ui, label, self.store.appearance == v).clicked() {
+                        self.store.appearance = v;
                         self.store.save();
                     }
-                    if let Some(d) = &dest
-                        && theme::secondary_button(ui, "Destination actuelle").clicked()
-                    {
-                        let s = Saved { label: d.label.clone(), lat: d.lat, lon: d.lon, at: String::new() };
-                        if key == "home" {
-                            self.store.home = Some(s);
-                        } else {
-                            self.store.work = Some(s);
+                }
+            });
+            let mut tunnel = self.store.tunnel_theme;
+            if theme::chip(ui, "Thème nuit dans les tunnels", tunnel).clicked() {
+                tunnel = !tunnel;
+                self.store.tunnel_theme = tunnel;
+                self.store.save();
+            }
+            ui.label(body("Auto : nuit quand le soleil est couché à l'endroit où tu es.", 12.5));
+        });
+        group(ui, "Mes lieux", |ui| {
+            let dest = self.to.place.clone();
+            for (key, label) in [("home", "Maison"), ("work", "Travail")] {
+                let cur = if key == "home" { self.store.home.clone() } else { self.store.work.clone() };
+                ui.horizontal(|ui| {
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 0.0;
+                        ui.label(bold(label, 15.0));
+                        ui.label(body(cur.as_ref().map_or("Non défini".to_string(), |s| short(&s.label)), 12.5));
+                    });
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if cur.is_some() && theme::secondary_button(ui, "Retirer").clicked() {
+                            if key == "home" {
+                                self.store.home = None;
+                            } else {
+                                self.store.work = None;
+                            }
+                            self.store.save();
                         }
-                        self.store.save();
-                    }
+                        if let Some(d) = &dest
+                            && theme::secondary_button(ui, "Destination actuelle").clicked()
+                        {
+                            let s = Saved { label: d.label.clone(), lat: d.lat, lon: d.lon, at: String::new() };
+                            if key == "home" {
+                                self.store.home = Some(s);
+                            } else {
+                                self.store.work = Some(s);
+                            }
+                            self.store.save();
+                        }
+                    });
                 });
-            });
-        }
-        if dest.is_none() {
-            ui.label(body("Choisis d'abord une destination dans le planificateur pour l'enregistrer ici.", 12.5));
-        }
-        section(ui, "Guidage");
-        if theme::chip(ui, "Caméra inclinée (3D)", self.store.view_3d).clicked() {
-            self.store.view_3d = !self.store.view_3d;
-            self.store.save();
-        }
-        section(ui, "Mises à jour");
-        ui.label(body(format!("Version installée : {}", crate::update::current_version()), 13.0));
-        if theme::chip(ui, "Vérifier automatiquement", self.store.auto_update).clicked() {
-            self.store.auto_update = !self.store.auto_update;
-            self.store.save();
-        }
-        if self.updater.checking {
-            ui.horizontal(|ui| {
-                ui.spinner();
-                ui.label(body("Recherche en cours…", 13.0));
-            });
-        } else if theme::secondary_button(ui, "Rechercher une mise à jour").clicked() {
-            self.updater.hidden = false;
-            self.updater.check(ui.ctx(), true);
-        }
-        if let Some(m) = &self.updater.message {
-            ui.label(RichText::new(m).color(if m.starts_with("Tu as") { ECO_INK } else { DANGER }).size(13.0));
-        }
-        self.update_card(ui);
-        section(ui, "Zones radar");
-        if theme::chip(ui, "Signaler les zones radar", self.store.danger_zones).clicked() {
-            self.store.danger_zones = !self.store.danger_zones;
-            self.store.save();
-        }
-        ui.label(body(
-            "Radars fixes publiés (data.gouv.fr) : zone large, pas une adresse précise. Les contrôles mobiles ne sont pas listés.",
-            12.0,
-        ));
-        section(ui, "Trafic");
-        if theme::chip(ui, "Tenir compte du trafic", self.store.traffic_routing).clicked() {
-            self.store.traffic_routing = !self.store.traffic_routing;
-            self.store.save();
-        }
-        ui.label(body("Clé TomTom (Traffic Flow)", 13.0));
-        let mut key = self.store.tomtom_key.clone();
-        let r =
-            ui.add(egui::TextEdit::singleline(&mut key).password(true).hint_text("Colle ta clé ici").desired_width(ui.available_width()));
-        if r.changed() {
-            self.store.tomtom_key = key.trim().to_string();
-        }
-        if r.lost_focus() {
-            self.store.save();
-        }
-        ui.label(body(
-            if self.store.tomtom_key.is_empty() {
-                "Sans clé, aucun trafic n'est utilisé : les durées sont celles de la route libre."
-            } else if self.store.traffic_routing {
-                "Mesures en direct sur quelques points du trajet (au plus 24 requêtes toutes les 5 min). Ce n'est pas une prévision."
-            } else {
-                "Trafic désactivé."
-            },
-            12.0,
-        ));
-        section(ui, "Cartes de routage");
-        let dir = segments_dir();
-        let n = crate::maps::count_cached(&dir);
-        let total = crate::maps::FILES.len();
-        ui.label(body(
-            if n == 0 {
-                "Aucune carte RD5 : le calcul d'itinéraire est impossible.".to_string()
-            } else {
-                format!("{n}/{total} cartes installées")
-            },
-            13.5,
-        ));
-        ui.label(body(dir.display().to_string(), 12.5));
-        if let Some(job) = &self.maps_job {
-            let done = job.result.lock().unwrap().take();
-            if let Some(r) = done {
-                self.maps_msg = Some(r.map(|()| format!("{} terminé", job.label)));
-                self.maps_job = None;
-            } else {
-                ui.label(body(job.label, 13.0));
-                ui.label(body(job.progress.lock().unwrap().clone(), 12.5));
-                ui.spinner();
-                if theme::secondary_button(ui, "Annuler").clicked() {
-                    job.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+            }
+            if dest.is_none() {
+                ui.label(body("Choisis d'abord une destination dans le planificateur pour l'enregistrer ici.", 12.5));
+            }
+        });
+        group(ui, "Guidage", |ui| {
+            if theme::chip(ui, "Caméra inclinée (3D)", self.store.view_3d).clicked() {
+                self.store.view_3d = !self.store.view_3d;
+                self.store.save();
+            }
+            if theme::chip(ui, "Animation d'arrivée", self.store.animations).clicked() {
+                self.store.animations = !self.store.animations;
+                self.store.save();
+            }
+            if theme::chip(ui, "Plaisanteries de l'éclair", self.store.jokes).clicked() {
+                self.store.jokes = !self.store.jokes;
+                self.store.save();
+            }
+        });
+        group(ui, "Mises à jour", |ui| {
+            ui.label(body(format!("Version installée : {}", crate::update::current_version()), 13.0));
+            if theme::chip(ui, "Vérifier automatiquement", self.store.auto_update).clicked() {
+                self.store.auto_update = !self.store.auto_update;
+                self.store.save();
+            }
+            if self.updater.checking {
+                ui.horizontal(|ui| {
+                    ui.spinner();
+                    ui.label(body("Recherche en cours…", 13.0));
+                });
+            } else if theme::secondary_button(ui, "Rechercher une mise à jour").clicked() {
+                self.updater.hidden = false;
+                self.updater.check(ui.ctx(), true);
+            }
+            if let Some(m) = &self.updater.message {
+                ui.label(RichText::new(m).color(if m.starts_with("Tu as") { ECO_INK() } else { DANGER }).size(13.0));
+            }
+            self.update_card(ui);
+        });
+        group(ui, "Zones radar", |ui| {
+            if theme::chip(ui, "Signaler les zones radar", self.store.danger_zones).clicked() {
+                self.store.danger_zones = !self.store.danger_zones;
+                self.store.save();
+            }
+            ui.label(body(
+                "Radars fixes publiés (data.gouv.fr) : zone large, pas une adresse précise. Les contrôles mobiles ne sont pas listés.",
+                12.0,
+            ));
+        });
+        group(ui, "Trafic", |ui| {
+            if theme::chip(ui, "Tenir compte du trafic", self.store.traffic_routing).clicked() {
+                self.store.traffic_routing = !self.store.traffic_routing;
+                self.store.save();
+            }
+            ui.label(body("Clé TomTom (Traffic Flow)", 13.0));
+            let mut key = self.store.tomtom_key.clone();
+            let r = ui
+                .add(egui::TextEdit::singleline(&mut key).password(true).hint_text("Colle ta clé ici").desired_width(ui.available_width()));
+            if r.changed() {
+                self.store.tomtom_key = key.trim().to_string();
+            }
+            if r.lost_focus() {
+                self.store.save();
+            }
+            ui.label(body(
+                if self.store.tomtom_key.is_empty() {
+                    "Sans clé, aucun trafic n'est utilisé : les durées sont celles de la route libre."
+                } else if self.store.traffic_routing {
+                    "Mesures en direct sur quelques points du trajet (au plus 24 requêtes toutes les 5 min). Ce n'est pas une prévision."
+                } else {
+                    "Trafic désactivé."
+                },
+                12.0,
+            ));
+        });
+        group(ui, "Cartes de routage", |ui| {
+            let dir = segments_dir();
+            let n = crate::maps::count_cached(&dir);
+            let total = crate::maps::FILES.len();
+            ui.label(body(
+                if n == 0 {
+                    "Aucune carte RD5 : le calcul d'itinéraire est impossible.".to_string()
+                } else {
+                    format!("{n}/{total} cartes installées")
+                },
+                13.5,
+            ));
+            ui.label(body(dir.display().to_string(), 12.5));
+            if let Some(job) = &self.maps_job {
+                let done = job.result.lock().unwrap().take();
+                if let Some(r) = done {
+                    self.maps_msg = Some(r.map(|()| format!("{} terminé", job.label)));
+                    self.maps_job = None;
+                } else {
+                    ui.label(body(job.label, 13.0));
+                    ui.label(body(job.progress.lock().unwrap().clone(), 12.5));
+                    ui.spinner();
+                    if theme::secondary_button(ui, "Annuler").clicked() {
+                        job.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+                    }
                 }
             }
-        }
-        if self.maps_job.is_none() {
-            if n < total
-                && theme::secondary_button(
-                    ui,
-                    &format!(
-                        "Télécharger les cartes manquantes (≈ {} Go)",
-                        (crate::maps::ESTIMATED_BYTES as f64 / 1e9 * 10.0).round() / 10.0
-                    ),
-                )
-                .clicked()
-            {
-                self.maps_msg = None;
-                self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), None, crate::maps::FILES.to_vec(), ui.ctx().clone()));
+            if self.maps_job.is_none() {
+                if n < total
+                    && theme::secondary_button(
+                        ui,
+                        &format!(
+                            "Télécharger les cartes manquantes (≈ {} Go)",
+                            (crate::maps::ESTIMATED_BYTES as f64 / 1e9 * 10.0).round() / 10.0
+                        ),
+                    )
+                    .clicked()
+                {
+                    self.maps_msg = None;
+                    self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), None, crate::maps::FILES.to_vec(), ui.ctx().clone()));
+                }
+                #[cfg(not(target_os = "android"))]
+                if theme::secondary_button(ui, "Importer un ZIP de cartes…").clicked()
+                    && let Some(p) = rfd::FileDialog::new().add_filter("Cartes RD5 (ZIP)", &["zip"]).pick_file()
+                {
+                    self.maps_msg = None;
+                    self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), Some(p), Vec::new(), ui.ctx().clone()));
+                }
+                #[cfg(target_os = "android")]
+                ui.label(body("Import : copie les .rd5 dans le dossier ci-dessus (adb push).", 12.0));
             }
-            #[cfg(not(target_os = "android"))]
-            if theme::secondary_button(ui, "Importer un ZIP de cartes…").clicked()
-                && let Some(p) = rfd::FileDialog::new().add_filter("Cartes RD5 (ZIP)", &["zip"]).pick_file()
-            {
-                self.maps_msg = None;
-                self.maps_job = Some(crate::maps::Job::spawn(dir.clone(), Some(p), Vec::new(), ui.ctx().clone()));
+            match &self.maps_msg {
+                Some(Ok(m)) => {
+                    ui.label(RichText::new(m).color(ECO_INK()).size(13.0));
+                }
+                Some(Err(e)) => {
+                    ui.label(RichText::new(e).color(DANGER).size(13.0));
+                }
+                None => {}
             }
-            #[cfg(target_os = "android")]
-            ui.label(body("Import : copie les .rd5 dans le dossier ci-dessus (adb push).", 12.0));
-        }
-        match &self.maps_msg {
-            Some(Ok(m)) => {
-                ui.label(RichText::new(m).color(ECO_INK).size(13.0));
-            }
-            Some(Err(e)) => {
-                ui.label(RichText::new(e).color(DANGER).size(13.0));
-            }
-            None => {}
-        }
+        });
     }
 
     pub(super) fn bilan_panel(&mut self, ui: &mut egui::Ui) {
@@ -549,8 +363,7 @@ impl App {
         let trips = self.store.month_trips(back).len();
         let goal = self.store.goal;
         let (year, mnum) = Store::month_of(back);
-        const MONTHS: [&str; 12] =
-            ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+        use home::MONTHS;
         let heading = if back == 0 {
             "ÉCONOMISÉ CE MOIS-CI".to_string()
         } else {
@@ -565,14 +378,18 @@ impl App {
             }
         });
         ui.add_space(4.0);
-        egui::Frame::new().fill(HERO).corner_radius(CornerRadius::same(20)).inner_margin(egui::Margin::same(14)).show(ui, |ui| {
+        egui::Frame::new().fill(HERO()).corner_radius(CornerRadius::same(20)).inner_margin(egui::Margin::same(14)).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new(heading).size(12.5).color(BANNER_SUB).family(bold_family()));
-            ui.label(RichText::new(euros(month)).size(32.0).color(Color32::WHITE).family(xbold_family()));
+            ui.label(RichText::new(heading).size(12.5).color(BANNER_SUB()).family(bold_family()));
+            ui.label(RichText::new(euros(month)).size(34.0).color(HERO_MONEY).family(xbold_family()));
             let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 10.0), Sense::hover());
             ui.painter().rect_filled(rect, CornerRadius::same(5), Color32::from_white_alpha(40));
             let f = (month / goal).clamp(0.0, 1.0) as f32;
-            ui.painter().rect_filled(Rect::from_min_size(rect.min, Vec2::new(rect.width() * f, rect.height())), CornerRadius::same(5), ECO);
+            ui.painter().rect_filled(
+                Rect::from_min_size(rect.min, Vec2::new(rect.width() * f, rect.height())),
+                CornerRadius::same(5),
+                ECO(),
+            );
             ui.label(
                 RichText::new(format!(
                     "{} / {:.0} € · {trips} trajet{}{}",
@@ -582,7 +399,7 @@ impl App {
                     if back == 0 { " ce mois-ci" } else { "" }
                 ))
                 .size(13.0)
-                .color(BANNER_SUB),
+                .color(BANNER_SUB()),
             );
         });
         ui.add_space(6.0);
@@ -607,7 +424,7 @@ impl App {
             ui.painter().rect_filled(
                 Rect::from_min_max(Pos2::new(x, rect.top() + 48.0 - h), Pos2::new(x + bw * 0.6, rect.top() + 48.0)),
                 CornerRadius::same(5),
-                if *w > 0.0 { ECO } else { SURFACE2() },
+                if *w > 0.0 { ECO() } else { SURFACE2() },
             );
             ui.painter().text(
                 Pos2::new(x + bw * 0.3, rect.top() + 60.0),
@@ -617,33 +434,18 @@ impl App {
                 TEXT2(),
             );
         }
-        // Badges.
         ui.add_space(6.0);
-        ui.label(bold("Badges", 15.0));
-        let km = self.store.total_km();
+        let w = (ui.available_width() - 8.0) / 2.0;
         let n = self.store.completed.len();
-        ui.horizontal_wrapped(|ui| {
-            for (title, sub, earned) in
-                [("Premier trajet", "1 trajet terminé", n >= 1), ("100 km", "parcourus", km >= 100.0), ("10 trajets", "terminés", n >= 10)]
-            {
-                let (rect, _) = ui.allocate_exact_size(Vec2::new((ui.available_width() / 3.0 - 6.0).max(90.0), 64.0), Sense::hover());
-                ui.painter().rect_filled(rect, CornerRadius::same(14), if earned { ECO_SOFT() } else { SURFACE2() });
-                let col = if earned { ECO_INK } else { TEXT2() };
-                ui.painter().text(rect.center() - Vec2::new(0.0, 9.0), Align2::CENTER_CENTER, title, FontId::new(14.0, bold_family()), col);
-                ui.painter().text(
-                    rect.center() + Vec2::new(0.0, 11.0),
-                    Align2::CENTER_CENTER,
-                    sub,
-                    FontId::new(12.5, FontFamily::Proportional),
-                    col,
-                );
-            }
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
+            stat_tile(ui, w, &format!("{:.0} km", self.store.total_km()), "parcourus ensemble");
+            stat_tile(ui, w, &n.to_string(), if n > 1 { "trajets terminés" } else { "trajet terminé" });
         });
-        ui.add_space(6.0);
-        ui.label(body(
-            format!("{:.0} km parcourus · {n} trajet{} terminé{}", km, if n > 1 { "s" } else { "" }, if n > 1 { "s" } else { "" }),
-            13.0,
-        ));
+        let lv = hc_core::rewards::level(n);
+        if home::menu_row(ui, crate::glyphs::LEAF, "Mon éclair", &format!("Niveau {} · {}", lv.level, lv.title)).clicked() {
+            self.screen = Screen::Garage;
+        }
         if row(ui, "Mes trajets terminés", "").clicked() {
             self.trips_view = true;
             self.screen = Screen::History;
@@ -663,14 +465,9 @@ impl App {
                 ui.label(body("Les trajets guidés jusqu'à l'arrivée apparaîtront ici.", 13.5));
             }
             let list: Vec<store::Trip> = self.store.completed.iter().rev().cloned().collect();
-            for t in list {
-                let sub = format!(
-                    "{} · {:.1} km · {}",
-                    store::short_date(&t.at),
-                    t.km,
-                    if t.saving_available { format!("{} estimés", euros(t.saving)) } else { "gain à confirmer".into() }
-                );
-                if row(ui, &short(&t.label), &sub).clicked() {
+            for (n, t) in list.into_iter().enumerate() {
+                let sub = format!("{} · {:.0} km", home::ago(&t.at), t.km);
+                if home::place_row(ui, n, &short(&t.label), &sub, Some(&t), true).clicked() {
                     self.use_destination(&t.destination.clone());
                 }
             }
@@ -680,8 +477,9 @@ impl App {
                 ui.label(body("Tes destinations apparaîtront après une comparaison.", 13.5));
             }
             let list = self.store.destinations.clone();
-            for s in list {
-                if row(ui, &short(&s.label), "Choisir cette destination").clicked() {
+            for (n, s) in list.into_iter().enumerate() {
+                let trip = self.store.last_trip_to(s.lat, s.lon).cloned();
+                if home::place_row(ui, n, &short(&s.label), &home::ago(&s.at), trip.as_ref(), true).clicked() {
                     self.use_destination(&s);
                 }
             }
@@ -705,7 +503,8 @@ fn gpx(name: &str, points: &[hc_map::LatLon]) -> String {
 
 fn stat_tile(ui: &mut egui::Ui, w: f32, value: &str, label: &str) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(w, 58.0), Sense::hover());
-    ui.painter().rect_filled(rect, CornerRadius::same(14), SURFACE2());
+    ui.painter().rect_filled(rect, CornerRadius::same(18), SURFACE());
+    ui.painter().rect_stroke(rect, CornerRadius::same(18), Stroke::new(1.0, LINE()), StrokeKind::Inside);
     ui.painter().text(rect.center() - Vec2::new(0.0, 9.0), Align2::CENTER_CENTER, value, FontId::new(17.0, xbold_family()), TEXT());
     ui.painter().text(
         rect.center() + Vec2::new(0.0, 14.0),
@@ -775,7 +574,7 @@ impl App {
         };
         let (title, route, cost) = (it.title.clone(), it.route.clone(), it.cost.clone());
         let fast = self.items.iter().find(|i| i.role == Role::Fast).map(|i| i.cost.clone());
-        if self.header(ui, "Détail de la route", Some(title), true) {
+        if self.header(ui, "Ton trajet en détail", Some(title), true) {
             self.screen = Screen::Choice;
             return;
         }
@@ -896,7 +695,7 @@ impl App {
                 let quad = vec![w[0], w[1], Pos2::new(w[1].x, base), Pos2::new(w[0].x, base)];
                 ui.painter().add(egui::Shape::convex_polygon(quad, ECO_SOFT(), Stroke::NONE));
             }
-            ui.painter().add(egui::Shape::line(pts, Stroke::new(2.0, ECO)));
+            ui.painter().add(egui::Shape::line(pts, Stroke::new(2.0, ECO())));
             ui.label(body(format!("0 km · {:.0} m min. → {:.0} km", e.min, route.km), 12.0));
         }
         // Étapes.

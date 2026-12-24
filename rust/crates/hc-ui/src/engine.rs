@@ -11,6 +11,26 @@ const LOOKUPS: &str = include_str!("../../../../app/assets/routing/lookups.dat")
 const PROFILE_THERMAL: &str = include_str!("../../../../app/assets/routing/hypercruise-306-thermal.brf");
 const PROFILE_REFERENCE: &str = include_str!("../../../../app/assets/routing/hypercruise-reference-temps.brf");
 
+/// glibc garde pour elle les gros tampons rendus par le moteur : 1,3 Go au pic sur Pau → Valdurenque, 0,65 Go
+/// avec ces seuils fixes et deux arènes, à vitesse égale (`docs/bench/modes-rust.md`).
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+fn tune_allocator() {
+    unsafe extern "C" {
+        fn mallopt(param: i32, value: i32) -> i32;
+    }
+    const M_TRIM_THRESHOLD: i32 = -1;
+    const M_MMAP_THRESHOLD: i32 = -3;
+    const M_ARENA_MAX: i32 = -8;
+    // SAFETY : `mallopt` ne prend que deux entiers et accepte d'être appelée à tout moment.
+    unsafe {
+        mallopt(M_TRIM_THRESHOLD, 1_000_000);
+        mallopt(M_MMAP_THRESHOLD, 200_000);
+        mallopt(M_ARENA_MAX, 2);
+    }
+}
+#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
+fn tune_allocator() {}
+
 pub struct EngineNative {
     engine: LocalEngine,
     t0: Instant,
@@ -20,14 +40,14 @@ pub struct EngineNative {
 
 impl EngineNative {
     pub fn new(segments: PathBuf) -> Self {
+        tune_allocator();
         let mut profiles = HashMap::new();
         profiles.insert("hypercruise-306-thermal".to_string(), PROFILE_THERMAL.to_string());
         profiles.insert("hypercruise-reference-temps".to_string(), PROFILE_REFERENCE.to_string());
         let files = EngineFiles { segments, lookups: LOOKUPS.to_string(), profiles, memory: 96 };
         let mut engine = LocalEngine::new(files);
-        if let Some(mb) = std::env::var("HC_CELL_CACHE_MB").ok().and_then(|v| v.parse().ok()) {
-            engine.set_cell_cache_mb(mb);
-        }
+        // 128 Mo de cases décodées : même vitesse que 256 à 4 % près, 200 Mo de moins au pic.
+        engine.set_cell_cache_mb(std::env::var("HC_CELL_CACHE_MB").ok().and_then(|v| v.parse().ok()).unwrap_or(128));
         Self { engine, t0: Instant::now(), pending: HashMap::new(), next_pending: 0 }
     }
 }

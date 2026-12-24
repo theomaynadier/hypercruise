@@ -39,6 +39,12 @@ fn install_platform() {
     }
 }
 
+/// Taille de la fenêtre ; `HC_SIZE=390x844` donne la mise en page d'un téléphone.
+fn window_size() -> [f32; 2] {
+    let parse = |v: String| v.split_once('x').and_then(|(w, h)| Some([w.parse().ok()?, h.parse().ok()?]));
+    std::env::var("HC_SIZE").ok().and_then(parse).unwrap_or([1280.0, 800.0])
+}
+
 fn main() -> eframe::Result {
     install_platform();
     eframe::run_native(
@@ -47,8 +53,8 @@ fn main() -> eframe::Result {
             viewport: eframe::egui::ViewportBuilder::default()
                 .with_title("Hypercruise")
                 .with_app_id("hypercruise")
-                .with_inner_size([1280.0, 800.0])
-                .with_min_inner_size([640.0, 480.0]),
+                .with_inner_size(window_size())
+                .with_min_inner_size([340.0, 480.0]),
             ..Default::default()
         },
         Box::new(|cc| {

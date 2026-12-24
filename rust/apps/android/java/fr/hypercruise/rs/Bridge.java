@@ -3,12 +3,14 @@ package fr.hypercruise.rs;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Looper;
 import android.view.WindowManager;
@@ -25,7 +27,7 @@ public final class Bridge implements LocationListener, Runnable {
     private static volatile double[] last;
     private static volatile String message = "";
     private static boolean updates;
-    /** 0 : rien ; 1 : demander les permissions ; 2 : écran allumé ; 3 : écran libre. */
+    /** 0 : rien ; 1 : permission GPS ; 2 : écran allumé ; 3 : écran libre ; 4 : permission de notification. */
     private int mode;
 
     private Bridge() {}
@@ -41,6 +43,8 @@ public final class Bridge implements LocationListener, Runnable {
             activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         } else if (mode == 3) {
             activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        } else if (mode == 4) {
+            activity.requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 8);
         }
     }
 
@@ -149,5 +153,25 @@ public final class Bridge implements LocationListener, Runnable {
 
     public static void keepAwake(boolean on) {
         if (activity != null) ui(on ? 2 : 3);
+    }
+
+    /** Début ou fin d'un vrai guidage : service de premier plan, pour garder le trajet en changeant d'application. */
+    public static void guidance(Activity a, boolean on) {
+        activity = a;
+        Intent service = new Intent(a, GuidanceService.class);
+        if (!on) {
+            a.stopService(service);
+            return;
+        }
+        if (a.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
+        if (Build.VERSION.SDK_INT >= 33
+                && a.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            ui(4);
+        }
+        try {
+            a.startForegroundService(service);
+        } catch (RuntimeException e) {
+            // Lancement refusé en arrière-plan : le guidage continue sans service.
+        }
     }
 }

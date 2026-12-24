@@ -88,14 +88,14 @@ fn tables() -> &'static Tables {
             t.vc_values[i] = bc.b;
             t.vc_length[i] = bc.writing_bit_position() - b0;
         }
-        for b in 0..256 {
+        for (b, out) in t.reverse_byte.iter_mut().enumerate() {
             let mut r = 0;
             for i in 0..8 {
                 if b & (1 << i) != 0 {
                     r |= 1 << (7 - i);
                 }
             }
-            t.reverse_byte[b] = r;
+            *out = r;
         }
         t
     })

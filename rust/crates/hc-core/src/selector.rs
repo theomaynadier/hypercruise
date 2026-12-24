@@ -840,6 +840,125 @@ fn apply(mut selection: Selection, candidates: &[Candidate], pool: &[usize], p: 
     Ok(selection)
 }
 
+/// Raison d'une carte qui reprend une route déjà proposée : l'interface doit le dire en toutes lettres.
+pub const SAME_AS_FAST: &str = "same-road-as-fast";
+pub const SAME_AS_ECO: &str = "same-road-as-eco";
+
+/// Règle produit de Théo (docs/MOTEUR-PROCHAINE-SESSION.md) : toujours de vrais modes. Le rendement (€/h) sert à
+/// bien choisir la route d'un mode, jamais à supprimer le mode. Ordre de préférence pour chaque rôle : une autre
+/// route utile, sinon la même route à une autre allure, annoncée comme telle.
+///
+/// `gentle` : la route du Rapide rejouée à allure douce (70 sur route, 110 sur autoroute), quand elle est connue.
+pub fn select_modes(candidates: &[Candidate], p: &Profile, gentle: Option<&Route>) -> Res<Selection> {
+    let mut sel = select(candidates, p)?;
+    let (Some(anchor), false) = (sel.reference, p.extreme) else { return Ok(sel) };
+    // Bretelle puis rond-point d'un échangeur : la « boucle » d'un détour est imposée par la route, pas une erreur.
+    let forced = |q: &(String, Vec<&str>)| q.0.starts_with(crate::planner::MIX) && q.1 == ["boucle"];
+    let rejected: HashSet<&str> = sel.quality_rejected.iter().filter(|q| !forced(q)).map(|q| q.0.as_str()).collect();
+    let comfort = sel.comfort_limit.unwrap_or(f64::INFINITY);
+    let mut pool: Vec<usize> = (0..candidates.len())
+        .filter(|&i| !closed(&candidates[i]) && !rejected.contains(candidates[i].name.as_str()))
+        .filter(|&i| i == anchor || local_share(&candidates[i].active) <= comfort)
+        .collect();
+    if p.force_main_axes {
+        let with_route = pool.iter().map(|&i| (i, &candidates[i].active)).collect();
+        pool = crate::main_axes::filter(with_route, p, |x| x.1).into_iter().map(|x| x.0).collect();
+    }
+    let fast = &candidates[anchor].normal;
+    let fast_price = price(fast, p);
+    if !fast_price.complete {
+        return Ok(sel);
+    }
+    let mut dist = Distinct::new(candidates.iter().map(|c| &c.normal).collect());
+    let card = |c: usize, role: Role, active: Route, reason: &'static str| Card {
+        candidate: c,
+        role,
+        liters: fuel(&active),
+        seconds: active.seconds,
+        cost: cost_breakdown(&active, p),
+        time_tradeoff: None,
+        reason: vec![reason],
+        savings: Savings { total: fuel(fast) - fuel(&active), driving: 0.0, routing: fuel(fast) - fuel(&active) },
+        strategy: None,
+        choice: None,
+        active,
+    };
+
+    if !sel.cards.iter().any(|c| c.role == Role::Economy) {
+        let mut best: Option<(f64, usize)> = None;
+        for &i in &pool {
+            let (r, q) = (&candidates[i].active, price(&candidates[i].active, p));
+            let useful = q.complete && q.total <= fast_price.total - 0.1 && r.seconds <= objectives::eco::duration_cap(fast.seconds);
+            let g = objectives::generalized(q.total, r.seconds, objectives::eco::VALUE_OF_TIME);
+            if useful && best.is_none_or(|b| g < b.0) && dist.get(i, anchor)? {
+                best = Some((g, i));
+            }
+        }
+        let eco = match best {
+            Some((_, i)) => Some(card(i, Role::Economy, candidates[i].active.clone(), "distinct-route-low-yield")),
+            // Une seule bonne route : l'Éco est la même, conduite plus doucement.
+            None => {
+                let slower = |r: &Route, least: f64| {
+                    let q = price(r, p);
+                    q.complete && q.total <= fast_price.total - least && r.seconds >= fast.seconds
+                };
+                let at_110 = Some(&candidates[anchor].active).filter(|r| slower(r, 0.25));
+                at_110.or(gentle.filter(|r| slower(r, 0.01))).map(|r| card(anchor, Role::Economy, r.clone(), SAME_AS_FAST))
+            }
+        };
+        sel.cards.retain(|c| eco.as_ref().is_none_or(|e| c.role == Role::Fast || c.candidate != e.candidate));
+        sel.cards.extend(eco);
+    }
+    let Some(eco) = sel.cards.iter().find(|c| c.role == Role::Economy).map(|c| (c.candidate, c.active.clone())) else { return Ok(sel) };
+    let eco_price = price(&eco.1, p);
+    if !sel.cards.iter().any(|c| c.role == Role::Compromise) && eco_price.complete {
+        let middle = |r: &Route, q: &Price| -> Option<f64> {
+            let t = (r.seconds - fast.seconds) / (eco.1.seconds - fast.seconds).max(1.0);
+            let c = (q.total - eco_price.total) / (fast_price.total - eco_price.total).max(0.01);
+            let between =
+                q.complete && q.total <= fast_price.total - 0.2 && r.seconds < eco.1.seconds - 60.0 && t.is_finite() && c.is_finite();
+            // Un Compromis paie moins de péage que le Rapide dès que celui-ci en paie.
+            (between && (fast_price.toll <= 0.005 || q.toll < fast_price.toll - 0.005))
+                .then_some(t.max(0.0).max(c.max(0.0)) + 0.1 * (t + c))
+        };
+        let mut best: Option<(f64, usize)> = None;
+        for &i in &pool {
+            let r = &candidates[i].normal;
+            if let Some(score) = middle(r, &price(r, p))
+                && best.is_none_or(|b| score < b.0)
+                && dist.get(i, anchor)?
+                && dist.get(i, eco.0)?
+            {
+                best = Some((score, i));
+            }
+        }
+        let balanced = |i: usize| candidates[i].balanced.clone().unwrap_or_else(|| candidates[i].normal.clone());
+        let pick = match best {
+            Some((_, i)) => Some(card(i, Role::Compromise, balanced(i), "nearest-middle-route")),
+            // Pas de troisième route : celle de l'Éco à allure normale, si elle change vraiment quelque chose.
+            None if eco.0 != anchor && middle(&candidates[eco.0].normal, &price(&candidates[eco.0].normal, p)).is_some_and(|s| s < 1.0) => {
+                Some(card(eco.0, Role::Compromise, balanced(eco.0), SAME_AS_ECO))
+            }
+            None => None,
+        };
+        sel.cards.extend(pick);
+    }
+    // « Rapide + 2 Variantes » n'aide personne : une variante ne reste que s'il manque un mode et qu'elle fait gagner.
+    let modes = sel.cards.iter().filter(|c| c.role != Role::Variant).count();
+    let mut room = 3usize.saturating_sub(modes);
+    sel.cards.retain(|c| {
+        if c.role != Role::Variant {
+            return true;
+        }
+        let beaten = |t: f64| eco_price.complete && eco_price.total <= t && eco.1.seconds <= c.seconds;
+        let useful = room > 0 && c.cost.total_euros.is_some_and(|t| t < fast_price.total - 0.1 && !beaten(t));
+        room -= usize::from(useful);
+        useful
+    });
+    sel.complete = sel.cards.len() >= 2;
+    Ok(sel)
+}
+
 /// Branche Extremiling : filtre de qualité, puis Rapide + le moins cher au rendement.
 fn select_extreme(candidates: &[Candidate], p: &Profile) -> Res<Selection> {
     let mut idx: Vec<usize> = (0..candidates.len()).collect();
